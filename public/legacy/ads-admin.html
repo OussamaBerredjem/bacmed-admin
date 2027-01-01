@@ -1,0 +1,2582 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BacMed — Ads Management Studio</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-soft: #94a3b8;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --info: #0284c7;
+      --info-soft: #f0f9ff;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.16);
+      --radius: 14px;
+      --radius-sm: 9px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font-family: inherit; font-size: 14px; }
+    a { color: var(--primary); }
+
+    /* Layout */
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #7c3aed);
+      color: #fff; display: grid; place-items: center;
+      font-weight: 700; font-size: 16px; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+    .brand-title { font-weight: 700; font-size: 16px; letter-spacing: -0.02em; }
+    .brand-sub { font-size: 12px; color: var(--text-muted); }
+
+    .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text-muted);
+    }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text-soft); }
+    .status-pill.connected { background: var(--success-soft); border-color: #a7f3d0; color: var(--success); }
+    .status-pill.connected .status-dot { background: var(--success); box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2); }
+    .status-pill.error { background: var(--danger-soft); border-color: #fecaca; color: var(--danger); }
+    .status-pill.error .status-dot { background: var(--danger); }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 24px; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 15px; border-radius: var(--radius-sm); font-weight: 600; font-size: 13.5px;
+      border: 1px solid transparent; cursor: pointer; transition: all 0.15s ease; white-space: nowrap;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(79, 70, 229, 0.25); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-strong); }
+    .btn-secondary:hover:not(:disabled) { background: var(--surface-2); }
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-2); color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-danger-soft { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .btn-danger-soft:hover:not(:disabled) { background: #fee2e2; }
+    .btn-sm { padding: 6px 10px; font-size: 12.5px; border-radius: 7px; }
+    .btn-icon { width: 32px; height: 32px; padding: 0; border-radius: 8px; }
+
+    /* Cards & Config Banner */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); box-shadow: var(--shadow-sm);
+    }
+    .conn-bar {
+      padding: 14px 18px; margin-bottom: 20px;
+      display: grid; grid-template-columns: 1.2fr 1.6fr auto auto; gap: 12px; align-items: end;
+    }
+    @media (max-width: 960px) { .conn-bar { grid-template-columns: 1fr; } }
+
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); display: flex; align-items: center; gap: 6px; }
+    .field label .req { color: var(--danger); }
+    .field-hint { font-size: 11.5px; color: var(--text-muted); }
+    .field-error { font-size: 11.5px; color: var(--danger); font-weight: 500; }
+
+    .input, .select, .textarea {
+      width: 100%; padding: 9px 12px; border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm); background: var(--surface); color: var(--text);
+      outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+    .input:disabled, .select:disabled { background: var(--surface-2); color: var(--text-soft); cursor: not-allowed; }
+    .textarea { resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; }
+    .input-group { position: relative; display: flex; align-items: center; }
+    .input-group .input { padding-right: 40px; }
+    .input-group .eye-btn { position: absolute; right: 6px; background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 4px; border-radius: 6px; }
+    .input-group .eye-btn:hover { background: var(--surface-2); color: var(--text); }
+
+    /* KPIs */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi { padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi-value { font-size: 26px; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
+    .kpi-icon { width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center; flex-shrink: 0; }
+
+    /* Filters */
+    .toolbar {
+      padding: 14px 16px; margin-bottom: 18px;
+      display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .toolbar .search-wrap { flex: 1 1 240px; position: relative; }
+    .toolbar .search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: var(--text-soft); pointer-events: none; }
+    .toolbar .search-wrap .input { padding-left: 34px; }
+    .toolbar .select { width: auto; min-width: 150px; }
+    .view-toggle { display: inline-flex; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; }
+    .view-toggle button { border: none; background: var(--surface); padding: 8px 11px; cursor: pointer; color: var(--text-muted); display: grid; place-items: center; }
+    .view-toggle button.active { background: var(--primary-soft); color: var(--primary); }
+
+    /* Badges */
+    .badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-info { background: var(--info-soft); color: var(--info); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-neutral { background: #f1f5f9; color: #475569; }
+
+    /* Ads Grid */
+    .ads-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 16px; }
+    .ad-card { overflow: hidden; display: flex; flex-direction: column; transition: transform 0.16s, box-shadow 0.16s; }
+    .ad-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+    .ad-media { position: relative; aspect-ratio: 16 / 9; background: #e2e8f0; overflow: hidden; }
+    .ad-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ad-media-id {
+      position: absolute; top: 10px; left: 10px;
+      background: rgba(15, 23, 42, 0.72); color: #fff;
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; backdrop-filter: blur(4px);
+    }
+    .ad-media-type { position: absolute; top: 10px; right: 10px; }
+    .ad-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .ad-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .ad-item-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 10px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .ad-item-thumb { width: 34px; height: 34px; border-radius: 7px; object-fit: cover; background: #e2e8f0; flex-shrink: 0; }
+    .ad-item-title { font-weight: 600; font-size: 13px; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .ad-item-sub { font-size: 11.5px; color: var(--text-muted); }
+    .ad-footer { padding: 10px 16px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; border-top: 1px solid var(--border); }
+
+    /* Table View */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; }
+    th {
+      text-align: left; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--text-muted); font-weight: 700; padding: 12px 16px; background: var(--surface-2);
+      border-bottom: 1px solid var(--border);
+    }
+    td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafbff; }
+    .tbl-thumb { width: 76px; height: 44px; border-radius: 7px; object-fit: cover; background: #e2e8f0; display: block; }
+
+    /* Empty / Loading */
+    .empty-state { padding: 56px 24px; text-align: center; color: var(--text-muted); }
+    .empty-icon { width: 52px; height: 52px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); display: inline-grid; place-items: center; margin-bottom: 12px; color: var(--text-soft); }
+    .empty-title { font-weight: 700; font-size: 16px; color: var(--text); margin-bottom: 4px; }
+    .spinner { width: 18px; height: 18px; border: 2.5px solid var(--border-strong); border-top-color: var(--primary); border-radius: 50%; animation: spin 0.7s linear infinite; display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Modal / Drawer */
+    .backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.52); backdrop-filter: blur(3px);
+      display: none; align-items: center; justify-content: center; padding: 18px;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface); border-radius: 16px; box-shadow: var(--shadow-lg);
+      width: 100%; max-width: 980px; max-height: 92vh;
+      display: flex; flex-direction: column; overflow: hidden;
+      animation: pop 0.16s ease-out;
+    }
+    .modal-sm { max-width: 440px; }
+    @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(0.985); } to { opacity: 1; transform: none; } }
+    .modal-header {
+      padding: 16px 22px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .modal-title { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; }
+    .modal-sub { font-size: 12.5px; color: var(--text-muted); }
+    .modal-body { padding: 20px 22px; overflow-y: auto; flex: 1; }
+    .modal-footer {
+      padding: 14px 22px; border-top: 1px solid var(--border); background: var(--surface-2);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    .form-layout { display: grid; grid-template-columns: 1.35fr 0.9fr; gap: 22px; align-items: start; }
+    @media (max-width: 820px) { .form-layout { grid-template-columns: 1fr; } }
+    .section-box {
+      border: 1px solid var(--border); border-radius: 12px; padding: 15px;
+      background: var(--surface); display: flex; flex-direction: column; gap: 13px;
+    }
+    .section-box + .section-box { margin-top: 14px; }
+    .section-title {
+      font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+      color: var(--primary); display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 540px) { .two-col { grid-template-columns: 1fr; } }
+
+    /* Cascade Box */
+    .cascade-panel {
+      background: #f8faff; border: 1px solid #dbe4ff; border-radius: 11px;
+      padding: 14px; display: flex; flex-direction: column; gap: 11px;
+    }
+    .cascade-steps { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 11.5px; color: var(--text-muted); }
+    .cascade-step { padding: 2px 8px; border-radius: 999px; background: #fff; border: 1px solid var(--border); font-weight: 600; }
+    .cascade-step.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .cascade-step.done { background: var(--success-soft); color: var(--success); border-color: #a7f3d0; }
+    .selected-summary {
+      display: flex; align-items: center; gap: 10px; padding: 10px 12px;
+      border-radius: 9px; background: #fff; border: 1px solid #a7f3d0;
+    }
+    .selected-summary img { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; background: #e2e8f0; }
+
+    /* Info alert */
+    .alert {
+      padding: 9px 12px; border-radius: 9px; font-size: 12.5px; display: flex; align-items: flex-start; gap: 8px;
+      border: 1px solid transparent;
+    }
+    .alert-info { background: var(--info-soft); border-color: #bae6fd; color: #075985; }
+    .alert-warning { background: var(--warning-soft); border-color: #fde68a; color: #92400e; }
+    .alert-danger { background: var(--danger-soft); border-color: #fecaca; color: #991b1b; }
+
+    /* Upload Dropzone */
+    .dropzone {
+      border: 2px dashed var(--border-strong); border-radius: 12px; padding: 18px;
+      text-align: center; cursor: pointer; background: var(--surface-2); transition: all 0.15s;
+      position: relative; overflow: hidden;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--primary); background: var(--primary-soft); }
+    .dropzone img { width: 100%; max-height: 210px; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 8px; }
+    .dropzone input[type="file"] { display: none; }
+
+    /* Toggle Switch */
+    .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider { position: absolute; inset: 0; cursor: pointer; background: #cbd5e1; border-radius: 999px; transition: 0.2s; }
+    .slider::before {
+      content: ""; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px;
+      background: #fff; border-radius: 50%; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .switch input:checked + .slider { background: var(--primary); }
+    .switch input:checked + .slider::before { transform: translateX(18px); }
+    .switch input:disabled + .slider { opacity: 0.55; cursor: not-allowed; }
+
+    /* Phone Banner Preview */
+    .preview-card { border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #0f172a; color: #fff; }
+    .preview-img { aspect-ratio: 16 / 9; background: linear-gradient(135deg, #1e293b, #334155); display: grid; place-items: center; position: relative; overflow: hidden; }
+    .preview-img img { width: 100%; height: 100%; object-fit: cover; }
+    .preview-overlay {
+      position: absolute; inset: auto 0 0 0; padding: 12px 14px;
+      background: linear-gradient(transparent, rgba(15, 23, 42, 0.88));
+      display: flex; align-items: end; justify-content: space-between; gap: 8px;
+    }
+    .preview-meta { padding: 12px 14px; background: var(--surface-2); color: var(--text); font-size: 12px; display: flex; flex-direction: column; gap: 6px; }
+    .kv { display: flex; justify-content: space-between; gap: 10px; }
+    .kv span:first-child { color: var(--text-muted); font-weight: 600; }
+    .kv span:last-child { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; text-align: right; word-break: break-all; }
+
+    pre.payload-pre {
+      margin: 0; padding: 10px 12px; border-radius: 9px; background: #0f172a; color: #e2e8f0;
+      font-size: 11.5px; overflow-x: auto; max-height: 220px; line-height: 1.5;
+    }
+
+    /* Toasts */
+    .toast-stack { position: fixed; bottom: 20px; right: 20px; z-index: 90; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      padding: 11px 16px; border-radius: 10px; background: #0f172a; color: #fff;
+      font-size: 13px; font-weight: 500; box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 9px; max-width: 380px;
+      animation: pop 0.18s ease-out;
+    }
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+    .toast.warning { background: #92400e; }
+
+    .hidden { display: none !important; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .muted { color: var(--text-muted); }
+      th { text-align: right; }
+    .toolbar .search-wrap svg { left: auto; right: 11px; }
+    .toolbar .search-wrap .input { padding-left: 12px; padding-right: 34px; }
+    .input-group .input { padding-right: 12px; padding-left: 40px; }
+    .input-group .eye-btn { right: auto; left: 6px; }
+    #apiBase, #adminToken, #fQuickUrl, #loginEmail, #loginPassword, .payload-pre, .kv span:last-child { direction: ltr; }
+    td[style*="text-align:right"], th[style*="text-align:right"] { text-align: left !important; }
+    div[style*="margin-left:auto"] { margin-left: 0 !important; margin-right: auto; }
+  </style>
+<style id="bacmed-unified-host">
+:root { --primary:#0786a3; --primary-color:#0786a3; --accent:#0786a3; --text:#182b39; --text-color:#182b39; --muted:#647887; --border:#e5ebef; --surface:#fff; --bg:#f7f9fb; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { min-height:100%!important; height:auto!important; width:100%!important; margin:0!important; background:#f7f9fb!important; color:#182b39!important; font-family:"Cairo","Tajawal",Arial,sans-serif!important; overflow-x:hidden!important; }
+body { padding:0!important; }
+header.topbar, .topbar, #topbar, #drawer, .drawer, #drawerBackdrop, .drawer-backdrop { display:none!important; }
+.shell { display:block!important; width:100%!important; min-height:0!important; height:auto!important; padding:0!important; margin:0!important; grid-template-columns:minmax(0,1fr)!important; }
+.main-col { display:block!important; width:100%!important; min-width:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+#app { display:block!important; width:100%!important; max-width:none!important; min-height:0!important; margin:0!important; padding:18px 20px!important; }
+#app > aside, #app > nav { display:none!important; }
+main.container, .container { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; }
+main.page { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; background:transparent!important; }
+.settingsModal, #settingsModal, #settingsBtn, #errorSettingsBtn, #btnOpenLogin, #loginModalBackdrop, #connect, .connection, .conn-bar, #authAlert, .auth-alert { display:none!important; }
+#cfgBaseUrl, #cfgToken, #cfgPasswordKey, #cfgEmailOverride, #apiBase, #adminToken, #base, #token { display:none!important; }
+.login, .login-card, #loginForm { display:none!important; }
+.card, .box, .panel, .stat-card, .kpi-card, .section-card, .table-card, .table-wrap, .data-card, .surface-card {
+  border-color:#e5ebef!important; border-radius:14px!important; box-shadow:0 1px 2px rgba(16,38,52,.035)!important;
+}
+table { border-collapse:separate!important; border-spacing:0!important; }
+thead th { background:#f7fafc!important; color:#526675!important; font-weight:700!important; }
+button, input, select, textarea { font-family:"Cairo","Tajawal",Arial,sans-serif!important; }
+.btn-primary, .btn.btn-primary, button.p, .button-primary { background:#087f9b!important; border-color:#087f9b!important; }
+.btn-secondary, .btn.btn-secondary { border-color:#dfe7ec!important; }
+:focus-visible { outline-color:rgba(8,127,155,.4)!important; }
+html[data-theme="dark"] body { background:#111827!important; color:#e7edf3!important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .box, html[data-theme="dark"] .panel, html[data-theme="dark"] .table-card { background:#182536!important; border-color:#2c3d50!important; }
+
+    /* Page header (same layout as packs.html) */
+    .page-head { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; }
+    .page-head h1 { margin: 0; margin-inline-end: auto; font-size: 22px; font-weight: 800; }
+    .page-head .view-toggle { gap: 4px; padding: 4px; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); }
+    .page-head .view-toggle button { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 4px 12px; border-radius: 7px; background: transparent; font-weight: 700; }
+    .page-head .view-toggle button.active { background: var(--surface); color: var(--primary); box-shadow: 0 1px 4px #0002; }
+    html[data-theme="dark"] .page-head .view-toggle { background: #111827; border-color: #2c3d50; }
+    html[data-theme="dark"] .page-head .view-toggle button.active { background: #182536; }
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    try { document.documentElement.dataset.theme = localStorage.getItem('bacmed-drawer-theme') === 'dark' ? 'dark' : 'light'; } catch(_) {}
+  }
+  syncTheme();
+  window.addEventListener('storage', function(e){ if(e.key === 'bacmed-drawer-theme') syncTheme(); });
+})();
+</script>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">BM</div>
+      <div>
+        <div class="brand-title">إدارة الإعلانات</div>
+        <div class="brand-sub">إنشاء إعلانات التطبيق وتوجيهها وإدارتها</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="connStatus" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="connStatusText">غير متصل</span>
+      </span>
+      <button class="btn btn-secondary btn-sm" id="btnOpenLogin" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        دخول المشرف
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Page Header -->
+    <div class="page-head">
+      <h1>الإعلانات</h1>
+      <div class="view-toggle" role="group" aria-label="View mode">
+        <button id="btnViewGrid" class="active" type="button" title="Grid View">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>بطاقات</span>
+        </button>
+        <button id="btnViewTable" type="button" title="Table View">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+          <span>جدول</span>
+        </button>
+      </div>
+      <button class="btn btn-secondary" id="btnRefresh" type="button" title="Reload ads & catalog data">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        تحديث
+      </button>
+      <button class="btn btn-primary" id="btnNewAd" type="button">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        إعلان جديد
+      </button>
+    </div>
+
+    <!-- Connection Bar -->
+    <section class="card conn-bar">
+      <div class="field">
+        <label for="apiBase">رابط الخادم</label>
+        <input id="apiBase" class="input" type="url" placeholder="http://localhost:3000" />
+      </div>
+      <div class="field">
+        <label for="adminToken">رمز المشرف (JWT)</label>
+        <div class="input-group">
+          <input id="adminToken" class="input mono" type="password" placeholder="Paste admin/owner JWT token or use Admin Login" />
+          <button class="eye-btn" id="btnToggleToken" type="button" title="Show/hide token">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnConnect" type="button">اتصال وتحميل</button>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="card kpi">
+        <div>
+          <div class="kpi-label">كل الإعلانات</div>
+          <div class="kpi-value" id="kpiTotal">—</div>
+        </div>
+        <div class="kpi-icon" style="background:var(--primary-soft);color:var(--primary);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        </div>
+      </div>
+      <div class="card kpi">
+        <div>
+          <div class="kpi-label">كل الشعب</div>
+          <div class="kpi-value" id="kpiAll">—</div>
+        </div>
+        <div class="kpi-icon" style="background:var(--info-soft);color:var(--info);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        </div>
+      </div>
+      <div class="card kpi">
+        <div>
+          <div class="kpi-label">موجّهة لشعبة</div>
+          <div class="kpi-value" id="kpiTargeted">—</div>
+        </div>
+        <div class="kpi-icon" style="background:var(--success-soft);color:var(--success);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+      </div>
+      <div class="card kpi">
+        <div>
+          <div class="kpi-label">وجهات مفقودة</div>
+          <div class="kpi-value" id="kpiMissing">—</div>
+        </div>
+        <div class="kpi-icon" style="background:var(--danger-soft);color:var(--danger);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters Toolbar -->
+    <section class="card toolbar">
+      <div class="search-wrap">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="filterSearch" class="input" type="search" placeholder="ابحث بالعنوان أو الرقم أو الشعبة أو الوجهة…" />
+      </div>
+      <select id="filterFilier" class="select">
+        <option value="">كل الشعب</option>
+      </select>
+      <select id="filterTarget" class="select">
+        <option value="">كل الوجهات</option>
+      </select>
+      <select id="filterType" class="select">
+        <option value="">كل الأنواع</option>
+      </select>
+      <button class="btn btn-ghost btn-sm" id="btnResetFilters" type="button">إعادة ضبط</button>
+    </section>
+
+    <!-- Ads Container -->
+    <section id="adsContainer"></section>
+  </main>
+
+  <!-- Create / Edit Ad Modal -->
+  <div id="adModalBackdrop" class="backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="adModalTitle">إنشاء إعلان جديد</div>
+          <div class="modal-sub" id="adModalSub">اختر الوجهة بالتسلسل ثم ارفع صورة الإعلان.</div>
+        </div>
+        <button class="btn btn-ghost btn-icon" id="btnCloseAdModal" type="button" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <form id="adForm" class="modal-body">
+        <div class="form-layout">
+          <!-- Left column: Form -->
+          <div>
+            <!-- 1. Routing -->
+            <div class="section-box">
+              <div class="section-title">
+                <span>1. الوجهة ونوع الإعلان</span>
+                <span id="targetRuleBadge" class="badge badge-neutral">اختياري</span>
+              </div>
+              <div class="two-col">
+                 <div class="field">
+                  <label for="fType">النوع <span class="req">*</span></label>
+                  <select id="fType" class="select"></select>
+                </div>
+                <div class="field">
+                  <label for="fTarget">الوجهة <span class="req">*</span></label>
+                  <select id="fTarget" class="select"></select>
+                </div>
+               
+              </div>
+              <div id="targetHelpAlert" class="alert alert-info"></div>
+            </div>
+
+            <!-- 2. Cascading Target Picker -->
+            <div class="section-box">
+              <div class="section-title">
+                <span>2. العنصر المستهدف (اختياري)</span>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnClearTarget">مسح الاختيار</button>
+              </div>
+              <div id="linkModeRow" class="switch-row">
+                <div>
+                  <div style="font-weight:600;font-size:13px;">ربط الإعلان بعنصر محدد</div>
+                  <div class="field-hint">أوقفه لعرض صفحة الوجهة فقط.</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="fLinkItem" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div id="cascadePanel" class="cascade-panel"></div>
+              <div id="selectedTargetSummary"></div>
+            </div>
+
+            <!-- 3. Audience & Metadata -->
+            <div class="section-box">
+              <div class="section-title">
+                <span>3. الجمهور</span>
+                <span id="audienceLockBadge" class="badge badge-neutral hidden">مقفل تلقائيًا</span>
+              </div>
+              <div class="switch-row">
+                <div>
+                  <div style="font-weight:600;font-size:13px;">إظهار لكل الشعب</div>
+                  <div class="field-hint">يُقفل تلقائيًا عند اختيار عنصر له شعبة.</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="fAll" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="field">
+                <label for="fFilierOverride">الشعبة</label>
+                <select id="fFilierOverride" class="select">
+                  <option value="">كل الشعب</option>
+                </select>
+                <div id="filierOverrideHint" class="field-hint">تُختار تلقائيًا من العنصر المحدد.</div>
+              </div>
+              <div id="quickLinkField" class="field hidden">
+                <label for="fQuickUrl">رابط الوجهة</label>
+                <input id="fQuickUrl" class="input" type="url" placeholder="https://..." />
+              </div>
+            </div>
+          </div>
+
+          <!-- Right column: Image & Live Preview -->
+          <div>
+            <div class="section-box">
+              <div class="section-title">
+                <span>صورة الإعلان <span class="req" id="imgReqMark">*</span></span>
+                <span class="muted" style="font-weight:500;text-transform:none;letter-spacing:0;">المقاس المفضل 16:9</span>
+              </div>
+              <div id="dropzone" class="dropzone">
+                <img id="imgPreview" class="hidden" alt="Preview" />
+                <div id="dropzonePrompt">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="1.8" style="margin-bottom:6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <div style="font-weight:600;">اضغط أو اسحب صورة هنا</div>
+                  <div class="field-hint">PNG, JPG, WebP</div>
+                </div>
+                <input id="fImage" type="file" accept="image/*" />
+              </div>
+              <div class="field-hint" id="imgFileInfo">لم تختر ملفًا جديدًا.</div>
+            </div>
+
+            <div class="section-box">
+              <div class="section-title"><span>معاينة مباشرة</span></div>
+              <div class="preview-card">
+                <div class="preview-img">
+                  <img id="livePreviewImg" class="hidden" alt="" />
+                  <span id="livePreviewPlaceholder" class="muted" style="color:#94a3b8;font-size:12px;">معاينة الصورة</span>
+                  <div class="preview-overlay">
+                    <div>
+                      <span class="badge badge-primary" id="prevTarget">COURSE</span>
+                      <span class="badge badge-info" id="prevType" style="margin-left:4px;">NEW</span>
+                    </div>
+                    <span class="badge badge-neutral" id="prevAudience">كل الشعب</span>
+                  </div>
+                </div>
+                <div class="preview-meta">
+                  <div class="kv"><span>targetId</span><span id="prevTargetId">null</span></div>
+                  <div class="kv"><span>filier_id</span><span id="prevFilierId">null (auto)</span></div>
+                  <div class="kv"><span>item</span><span id="prevItem">—</span></div>
+                </div>
+              </div>
+            </div>
+
+           
+          </div>
+        </div>
+      </form>
+
+      <div class="modal-footer">
+        <span class="field-hint" id="adFormError" style="color:var(--danger);font-weight:600;"></span>
+        <div style="display:flex;gap:8px;margin-left:auto;">
+          <button class="btn btn-secondary" id="btnCancelAdModal" type="button">إلغاء</button>
+          <button class="btn btn-primary" id="btnSubmitAd" type="submit" form="adForm">إنشاء الإعلان</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Login Modal -->
+  <div id="loginModalBackdrop" class="backdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title">دخول المشرف</div>
+          <div class="modal-sub">يُحفظ رمز الدخول في هذا المتصفح.</div>
+        </div>
+        <button class="btn btn-ghost btn-icon" id="btnCloseLogin" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <form id="loginForm" class="modal-body" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="field">
+          <label for="loginEmail">البريد الإلكتروني</label>
+          <input id="loginEmail" class="input" type="email" required placeholder="admin@bacmed.com" />
+        </div>
+        <div class="field">
+          <label for="loginPassword">كلمة المرور</label>
+          <input id="loginPassword" class="input" type="password" required placeholder="••••••••" />
+        </div>
+        <div class="field">
+          <label for="loginRole">الدور</label>
+          <select id="loginRole" class="select">
+            <option value="admin">admin</option>
+            <option value="owner">owner</option>
+          </select>
+        </div>
+        <div id="loginError" class="field-error hidden"></div>
+        <button class="btn btn-primary" id="btnSubmitLogin" type="submit">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirm Modal -->
+  <div id="deleteModalBackdrop" class="backdrop" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <div class="modal-title">حذف الإعلان؟</div>
+        <button class="btn btn-ghost btn-icon" id="btnCloseDelete" type="button">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body" style="display:flex;flex-direction:column;gap:10px;">
+        <img id="deletePreviewImg" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:#e2e8f0;" alt="" />
+        <p style="margin:0;color:var(--text-muted);" id="deleteMsg">سيُحذف الإعلان وصورته نهائيًا.</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="btnCancelDelete" type="button">إلغاء</button>
+        <button class="btn btn-danger" id="btnConfirmDelete" type="button">حذف نهائي</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastStack" class="toast-stack"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // =====================================================
+      // Constants matching Prisma enums & src/ads/helper.ts
+      // =====================================================
+      const NOTIFICATION_TYPES = ["NEW", "FREE", "LIVE_STARTING", "FILIER", "GENERAL"];
+      const NOTIFICATION_TARGETS = [
+        "COURSE", "EXAM", "PACK", "MOTABAA", "JALSA", "TEACHER",
+        "QUIZ", "FLASHCARD", "STUDYWITHME", "KHATEM_SOLAYMAN", "ZOBDA",
+        "VIDEO", "LINK", "NONE"
+      ];
+
+      // Exact allowed types per target when targetId != null (mirrors src/ads/helper.ts)
+      const TARGET_META = {
+        COURSE: {
+          allowedTypes: ["NEW", "FREE", "LIVE_STARTING", "FILIER", "GENERAL"],
+          steps: ["الشعبة", "المادة", "الدرس"],
+          desc: "اختر الشعبة ثم المادة ثم الدرس."
+        },
+        EXAM: {
+          allowedTypes: ["NEW", "FREE", "FILIER", "GENERAL"],
+          steps: ["الشعبة", "المادة", "الامتحان"],
+          desc: "اختر الشعبة ثم المادة ثم الامتحان."
+        },
+        QUIZ: {
+          allowedTypes: ["NEW", "FREE", "FILIER", "GENERAL"],
+          steps: ["الشعبة", "المادة", "الفصل", "الاختبار"],
+          desc: "اختر الشعبة ثم المادة ثم الفصل ثم الاختبار."
+        },
+        PACK: {
+          allowedTypes: ["NEW", "FREE", "FILIER", "GENERAL"],
+          steps: ["الشعبة", "الباقة"],
+          desc: "اختر الشعبة ثم الباقة."
+        },
+        MOTABAA: {
+          allowedTypes: ["NEW", "FREE", "LIVE_STARTING", "FILIER", "GENERAL"],
+          steps: ["الشعبة", "باقة المتابعة", "المتابعة"],
+          desc: "اختر الشعبة ثم باقة المتابعة ثم المتابعة."
+        },
+        JALSA: {
+          allowedTypes: ["NEW", "FREE", "LIVE_STARTING", "FILIER", "GENERAL"],
+          steps: ["الشعبة (اختياري)", "الجلسة", "الحصة"],
+          desc: "اختر الجلسة ثم الحصة المباشرة."
+        },
+        TEACHER: {
+          allowedTypes: ["NEW", "LIVE_STARTING"],
+          steps: ["الشعبة", "الأستاذ", "المباشر"],
+          desc: "اختر الشعبة ثم الأستاذ."
+        },
+        FLASHCARD: {
+          allowedTypes: ["FILIER", "GENERAL"],
+          steps: ["باقة البطاقات"],
+          desc: "يفتح صفحة البطاقات."
+        },
+        ZOBDA: {
+          allowedTypes: ["FILIER", "GENERAL"],
+          steps: ["الشعبة (اختياري)", "زبدة التجارب"],
+          desc: "يفتح صفحة زبدة التجارب."
+        },
+        STUDYWITHME: { allowedTypes: ["FILIER", "GENERAL"], steps: [], desc: "يفتح صفحة ادرس معي." },
+        KHATEM_SOLAYMAN: { allowedTypes: ["FILIER", "GENERAL"], steps: [], desc: "يفتح صفحة خاتم سليمان." },
+        VIDEO: { allowedTypes: ["FILIER", "GENERAL"], steps: [], desc: "أضف رابط الفيديو." },
+        LINK: { allowedTypes: ["FILIER", "GENERAL"], steps: [], desc: "أضف الرابط." },
+        NONE: { allowedTypes: ["GENERAL", "FILIER"], steps: [], desc: "إعلان بدون وجهة." }
+      };
+
+      const AR = {
+        COURSE: "درس", EXAM: "امتحان", PACK: "باقة", MOTABAA: "متابعة", JALSA: "جلسة", TEACHER: "أستاذ",
+        QUIZ: "اختبار قصير", FLASHCARD: "بطاقات", STUDYWITHME: "ادرس معي", KHATEM_SOLAYMAN: "خاتم سليمان",
+        ZOBDA: "زبدة التجارب", VIDEO: "فيديو", LINK: "رابط", NONE: "بدون",
+        NEW: "جديد", NEWCHILD: "محتوى جديد", FREE: "مجاني", LIVE_STARTING: "بدء المباشر", FILIER: "الشعبة", GENERAL: "عام"
+      };
+      const ar = (v) => AR[v] || v;
+
+      const STORAGE_KEY_URL = "bacmed_ads_api_base";
+      const STORAGE_KEY_TOKEN = "bacmed_ads_admin_token";
+      const STORAGE_KEY_VIEW = "bacmed_ads_view_mode";
+
+      // =====================================================
+      // Application State
+      // =====================================================
+      const state = {
+        apiBase: localStorage.getItem(STORAGE_KEY_URL) || (location.protocol.startsWith("http") ? location.origin : "http://localhost:3000"),
+        token: localStorage.getItem(STORAGE_KEY_TOKEN) || localStorage.getItem("token") || "",
+        viewMode: localStorage.getItem(STORAGE_KEY_VIEW) || "grid",
+        connected: false,
+        ads: [],
+        rawAdsById: new Map(),
+        // Cached catalog datasets
+        cache: {
+          filieres: [],
+          matieresByFilier: new Map(),
+          chapitresByMatiere: new Map(),
+          coursesByFilier: new Map(),
+          packsByFilier: new Map(),
+          exams: null,
+          quizzes: null,
+          motabaaPacks: null,
+          motabaaPackById: new Map(),
+          jalsas: null,
+          jalsaLivesById: new Map(),
+          teachers: null,
+          teacherLivesById: new Map(),
+          flashcardPrices: null,
+          zobdaItems: null,
+        },
+        // Modal state
+        editingAd: null,
+        selectedItem: null,       // { id, title, sub, image, filierId, extra }
+        selectedTargetId: null,   // number | null
+        pendingDeleteId: null,
+        currentImageUrl: "",
+        objectPreviewUrl: null,
+      };
+
+      // =====================================================
+      // Helpers
+      // =====================================================
+      const $ = (id) => document.getElementById(id);
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function normalizeBase(url) {
+        return String(url || "").trim().replace(/\/+$/, "");
+      }
+
+      function resolveImageUrl(path) {
+        if (!path) return "";
+        if (/^https?:\/\//i.test(path) || path.startsWith("data:") || path.startsWith("blob:")) return path;
+        const base = normalizeBase(state.apiBase);
+        return `${base}${path.startsWith("/") ? "" : "/"}${path}`;
+      }
+
+      function toast(message, kind = "info") {
+        const el = document.createElement("div");
+        el.className = `toast ${kind}`;
+        el.textContent = message;
+        $("toastStack").appendChild(el);
+        setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity 0.2s"; setTimeout(() => el.remove(), 220); }, 3400);
+      }
+
+      async function apiFetch(path, options = {}) {
+        const base = normalizeBase(state.apiBase);
+        if (!base) throw new Error("API Base URL is required");
+        const headers = new Headers(options.headers || {});
+        if (state.token) headers.set("Authorization", `Bearer ${state.token}`);
+        if (!(options.body instanceof FormData) && options.body && !headers.has("Content-Type")) {
+          headers.set("Content-Type", "application/json");
+        }
+        const res = await fetch(`${base}${path}`, { ...options, headers });
+        const text = await res.text();
+        let json = null;
+        try { json = text ? JSON.parse(text) : null; } catch { json = { raw: text }; }
+        if (!res.ok) {
+          const msg =
+            json?.data?.message ||
+            json?.message ||
+            (typeof json?.data === "string" ? json.data : null) ||
+            (json?.errors ? JSON.stringify(json.errors) : null) ||
+            `HTTP ${res.status}`;
+          const err = new Error(msg);
+          err.status = res.status;
+          err.payload = json;
+          throw err;
+        }
+        return json;
+      }
+
+      function unwrapArray(res, ...keys) {
+        if (Array.isArray(res)) return res;
+        for (const k of [...keys, "items", "data", "module", "chapitre", "users"]) {
+          if (Array.isArray(res?.[k])) return res[k];
+          if (Array.isArray(res?.data?.[k])) return res.data[k];
+        }
+        return [];
+      }
+
+      function typeBadgeClass(type) {
+        return {
+          NEW: "badge-primary",
+          FREE: "badge-success",
+          LIVE_STARTING: "badge-danger",
+          NEWCHILD: "badge-info",
+          FILIER: "badge-warning",
+          GENERAL: "badge-neutral",
+        }[type] || "badge-neutral";
+      }
+
+      function setConnStatus(status, text) {
+        const pill = $("connStatus");
+        pill.className = "status-pill" + (status ? ` ${status}` : "");
+        $("connStatusText").textContent = text;
+      }
+
+      // =====================================================
+      // Catalog Loaders (cached)
+      // =====================================================
+      async function loadFilieres(force = false) {
+        if (!force && state.cache.filieres.length) return state.cache.filieres;
+        const res = await apiFetch("/filieres");
+        state.cache.filieres = unwrapArray(res, "items");
+        populateFilierSelects();
+        return state.cache.filieres;
+      }
+
+      async function loadMatieres(filierId) {
+        if (!filierId) return [];
+        const key = Number(filierId);
+        if (state.cache.matieresByFilier.has(key)) return state.cache.matieresByFilier.get(key);
+        const res = await apiFetch(`/matieres?filierId=${key}`);
+        const items = unwrapArray(res, "items");
+        state.cache.matieresByFilier.set(key, items);
+        return items;
+      }
+
+      async function loadChapitres(matiereId) {
+        if (!matiereId) return [];
+        const key = Number(matiereId);
+        if (state.cache.chapitresByMatiere.has(key)) return state.cache.chapitresByMatiere.get(key);
+        const res = await apiFetch(`/chapitres?matiereId=${key}`);
+        const items = unwrapArray(res, "items");
+        state.cache.chapitresByMatiere.set(key, items);
+        return items;
+      }
+
+      async function loadCoursesByFilier(filierId) {
+        if (!filierId) return [];
+        const key = Number(filierId);
+        if (state.cache.coursesByFilier.has(key)) return state.cache.coursesByFilier.get(key);
+        const res = await apiFetch(`/courses/filier/${key}`);
+        const raw = unwrapArray(res, "data", "courses");
+        // Backend returns [{ moduleId, moduleName, courses: [...] }]
+        const items = raw.flatMap((entry) =>
+          Array.isArray(entry?.courses) ? entry.courses : entry && entry.id ? [entry] : []
+        );
+        state.cache.coursesByFilier.set(key, items);
+        return items;
+      }
+
+      async function loadMotabaaPackById(packId) {
+        if (!packId) return null;
+        const key = Number(packId);
+        if (state.cache.motabaaPackById.has(key)) return state.cache.motabaaPackById.get(key);
+        const res = await apiFetch(`/maystro/motabaa/packs/${key}`);
+        const pack = res?.data ?? res;
+        state.cache.motabaaPackById.set(key, pack);
+        return pack;
+      }
+
+      async function loadTeachers() {
+        if (state.cache.teachers) return state.cache.teachers;
+        const res = await apiFetch("/auth/teachers");
+        state.cache.teachers = unwrapArray(res, "data", "users");
+        return state.cache.teachers;
+      }
+
+      async function loadTeacherStandaloneLives(teacherId) {
+        if (!teacherId) return [];
+        const key = Number(teacherId);
+        if (state.cache.teacherLivesById.has(key)) return state.cache.teacherLivesById.get(key);
+        const res = await apiFetch(`/teachers/${key}/lives`);
+        const items = unwrapArray(res, "data", "items");
+        state.cache.teacherLivesById.set(key, items);
+        return items;
+      }
+
+      async function loadPacksByFilier(filierId) {
+        if (!filierId) return [];
+        const key = Number(filierId);
+        if (state.cache.packsByFilier.has(key)) return state.cache.packsByFilier.get(key);
+        const res = await apiFetch(`/packs/filier/${key}`);
+        const items = unwrapArray(res, "data", "packs");
+        state.cache.packsByFilier.set(key, items);
+        return items;
+      }
+
+      async function loadExams() {
+        if (state.cache.exams) return state.cache.exams;
+        const res = await apiFetch("/maystro/exam");
+        state.cache.exams = unwrapArray(res, "items");
+        return state.cache.exams;
+      }
+
+      async function loadQuizzes() {
+        if (state.cache.quizzes) return state.cache.quizzes;
+        const res = await apiFetch("/maystro/quiz");
+        state.cache.quizzes = unwrapArray(res, "data");
+        return state.cache.quizzes;
+      }
+
+      async function loadMotabaaPacks() {
+        if (state.cache.motabaaPacks) return state.cache.motabaaPacks;
+        const res = await apiFetch("/maystro/motabaa/packs");
+        state.cache.motabaaPacks = unwrapArray(res, "data", "items");
+        return state.cache.motabaaPacks;
+      }
+
+      async function loadJalsas() {
+        if (state.cache.jalsas) return state.cache.jalsas;
+        const res = await apiFetch("/jalsas/admin");
+        state.cache.jalsas = unwrapArray(res, "data");
+        return state.cache.jalsas;
+      }
+
+      async function loadJalsaLives(jalsaId) {
+        if (!jalsaId) return [];
+        const key = Number(jalsaId);
+        if (state.cache.jalsaLivesById.has(key)) return state.cache.jalsaLivesById.get(key);
+        const res = await apiFetch(`/jalsas/${key}/lives`);
+        const items = unwrapArray(res, "items");
+        state.cache.jalsaLivesById.set(key, items);
+        return items;
+      }
+
+      async function loadFlashcardPrices() {
+        if (state.cache.flashcardPrices) return state.cache.flashcardPrices;
+        const res = await apiFetch("/maystro/flashcards/prices");
+        state.cache.flashcardPrices = unwrapArray(res, "data", "items");
+        return state.cache.flashcardPrices;
+      }
+
+      async function loadZobdaItems() {
+        if (state.cache.zobdaItems) return state.cache.zobdaItems;
+        const res = await apiFetch("/maystro/zobda-tajarib");
+        state.cache.zobdaItems = unwrapArray(res, "items");
+        return state.cache.zobdaItems;
+      }
+
+      function clearCaches() {
+        state.cache = {
+          filieres: [],
+          matieresByFilier: new Map(),
+          chapitresByMatiere: new Map(),
+          coursesByFilier: new Map(),
+          packsByFilier: new Map(),
+          exams: null,
+          quizzes: null,
+          motabaaPacks: null,
+          motabaaPackById: new Map(),
+          jalsas: null,
+          jalsaLivesById: new Map(),
+          teachers: null,
+          teacherLivesById: new Map(),
+          flashcardPrices: null,
+          zobdaItems: null,
+        };
+      }
+
+      // =====================================================
+      // Load Ads & Render Dashboard
+      // =====================================================
+      async function loadAds() {
+        const container = $("adsContainer");
+        if (!state.token) {
+          renderEmpty("اتصل برمز المشرف", "Paste your admin/owner JWT token above or click Admin Login to start managing ads.");
+          return;
+        }
+        container.innerHTML = `<div class="card empty-state"><span class="spinner"></span><div style="margin-top:10px;">جارٍ تحميل الإعلانات…</div></div>`;
+
+        const params = new URLSearchParams();
+        if ($("filterFilier").value) params.set("filier_id", $("filterFilier").value);
+        if ($("filterTarget").value) params.set("target", $("filterTarget").value);
+        if ($("filterType").value) params.set("type", $("filterType").value);
+        const query = params.toString();
+
+        try {
+          const [listRes, allRes] = await Promise.all([
+            apiFetch(`/ads/list${query ? `?${query}` : ""}`),
+            apiFetch("/ads/all").catch(() => null),
+          ]);
+
+          const items = listRes?.data?.items || unwrapArray(listRes, "items");
+          const rawItems = unwrapArray(allRes, "data");
+          state.rawAdsById = new Map(rawItems.map((r) => [r.id, r]));
+          state.ads = items;
+          state.connected = true;
+          setConnStatus("connected", `Connected · ${items.length} ad${items.length === 1 ? "" : "s"}`);
+          updateKpis(items);
+          renderAds();
+        } catch (err) {
+          state.connected = false;
+          setConnStatus("error", err.status === 401 || err.status === 403 ? "Unauthorized" : "Connection error");
+          renderEmpty("تعذر تحميل الإعلانات", err.message, true);
+        }
+      }
+
+      function updateKpis(items) {
+        $("kpiTotal").textContent = items.length;
+        $("kpiAll").textContent = items.filter((a) => a.all).length;
+        $("kpiTargeted").textContent = items.filter((a) => !a.all && a.filier).length;
+        $("kpiMissing").textContent = items.filter((a) => a.itemMissing).length;
+      }
+
+      function getFilteredAds() {
+        const q = $("filterSearch").value.trim().toLowerCase();
+        if (!q) return state.ads;
+        return state.ads.filter((ad) => {
+          const haystack = [
+            ad.id, ad.target, ad.type, ad.targetId,
+            ad.filier?.name, ad.item?.title,
+            ad.all ? "all filieres global" : ""
+          ].filter(Boolean).join(" ").toLowerCase();
+          return haystack.includes(q);
+        });
+      }
+
+      function renderEmpty(title, sub, isError = false) {
+        $("adsContainer").innerHTML = `
+          <div class="card empty-state">
+            <div class="empty-icon" style="${isError ? "color:var(--danger);background:var(--danger-soft);border-color:#fecaca;" : ""}">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            </div>
+            <div class="empty-title">${escapeHtml(title)}</div>
+            <div style="max-width:440px;margin:0 auto;">${escapeHtml(sub)}</div>
+          </div>`;
+      }
+
+      function renderAds() {
+        const items = getFilteredAds();
+        if (!items.length) {
+          renderEmpty("لا توجد إعلانات", state.ads.length ? "Try clearing or changing your search/filters." : "Click \"New Ad\" to create your first banner.");
+          return;
+        }
+        if (state.viewMode === "table") {
+          renderAdsTable(items);
+        } else {
+          renderAdsGrid(items);
+        }
+      }
+
+      function renderAdsGrid(items) {
+        const html = items.map((ad) => {
+          const imgSrc = resolveImageUrl(ad.image);
+          const audienceBadge = ad.filier
+            ? `<span class="badge badge-warning">${escapeHtml(ad.filier.name)}</span>`
+            : `<span class="badge badge-success">كل الشعب</span>`;
+
+          const itemBlock = ad.itemMissing
+            ? `<div class="ad-item-row" style="background:var(--danger-soft);border-color:#fecaca;">
+                <div class="ad-item-title" style="color:var(--danger);">Missing target item (#${escapeHtml(ad.targetId)})</div>
+               </div>`
+            : ad.item
+              ? `<div class="ad-item-row">
+                  ${ad.item.image ? `<img class="ad-item-thumb" src="${escapeHtml(resolveImageUrl(ad.item.image))}" alt="" onerror="this.style.display='none'" />` : ""}
+                  <div style="min-width:0;">
+                    <div class="ad-item-title" title="${escapeHtml(ad.item.title || "")}">${escapeHtml(ad.item.title || `Item #${ad.item.id}`)}</div>
+                    <div class="ad-item-sub">ID: #${escapeHtml(ad.item.id)}</div>
+                  </div>
+                 </div>`
+              : `<div class="ad-item-row"><div class="ad-item-sub">إعلان بدون عنصر مرتبط</div></div>`;
+
+          return `
+            <article class="card ad-card">
+              <div class="ad-media">
+                <img src="${escapeHtml(imgSrc)}" alt="Ad #${ad.id}" loading="lazy" onerror="this.style.opacity=0.2" />
+                <span class="ad-media-id">#${ad.id}</span>
+                <span class="ad-media-type badge ${typeBadgeClass(ad.type)}">${escapeHtml(ar(ad.type))}</span>
+              </div>
+              <div class="ad-body">
+                <div class="ad-badges">
+                  <span class="badge badge-primary">${escapeHtml(ar(ad.target))}</span>
+                  ${audienceBadge}
+                  ${ad.all && ad.filier ? `<span class="badge badge-info">+ ALL</span>` : ""}
+                </div>
+                ${itemBlock}
+              </div>
+              <div class="ad-footer">
+                <span class="mono muted" style="font-size:11.5px;">targetId: ${ad.targetId ?? "null"}</span>
+                <div style="display:flex;gap:6px;">
+                  <button class="btn btn-secondary btn-sm" data-action="open" data-id="${ad.id}" type="button">فتح</button>
+                  <button class="btn btn-secondary btn-sm" data-action="edit" data-id="${ad.id}" type="button">تعديل</button>
+                  <button class="btn btn-danger-soft btn-sm" data-action="delete" data-id="${ad.id}" type="button">حذف</button>
+                </div>
+              </div>
+            </article>`;
+        }).join("");
+        $("adsContainer").innerHTML = `<div class="ads-grid">${html}</div>`;
+      }
+
+      function renderAdsTable(items) {
+        const rows = items.map((ad) => {
+          const imgSrc = resolveImageUrl(ad.image);
+          const audience = ad.filier
+            ? `<span class="badge badge-warning">${escapeHtml(ad.filier.name)}</span>`
+            : `<span class="badge badge-success">كل الشعب</span>`;
+          const targetDesc = ad.itemMissing
+            ? `<span class="badge badge-danger">Missing #${escapeHtml(ad.targetId)}</span>`
+            : ad.item
+              ? `<div style="font-weight:600;">${escapeHtml(ad.item.title || `#${ad.item.id}`)}</div><div class="muted mono" style="font-size:11.5px;">#${escapeHtml(ad.item.id)}</div>`
+              : `<span class="muted">إعلان عادي</span>`;
+          return `
+            <tr>
+              <td class="mono muted">#${ad.id}</td>
+              <td><img class="tbl-thumb" src="${escapeHtml(imgSrc)}" alt="" onerror="this.style.opacity=0.2" /></td>
+              <td><span class="badge badge-primary">${escapeHtml(ar(ad.target))}</span></td>
+              <td><span class="badge ${typeBadgeClass(ad.type)}">${escapeHtml(ar(ad.type))}</span></td>
+              <td>${targetDesc}</td>
+              <td>${audience}${ad.all && ad.filier ? ` <span class="badge badge-info">+ALL</span>` : ""}</td>
+              <td style="text-align:right;white-space:nowrap;">
+                <button class="btn btn-secondary btn-sm" data-action="open" data-id="${ad.id}" type="button">فتح</button>
+                <button class="btn btn-secondary btn-sm" data-action="edit" data-id="${ad.id}" type="button">تعديل</button>
+                <button class="btn btn-danger-soft btn-sm" data-action="delete" data-id="${ad.id}" type="button" style="margin-left:4px;">حذف</button>
+              </td>
+            </tr>`;
+        }).join("");
+        $("adsContainer").innerHTML = `
+          <div class="card table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الرقم</th><th>الصورة</th><th>الوجهة</th><th>النوع</th><th>العنصر المرتبط</th><th>الجمهور</th><th style="text-align:right;">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>`;
+      }
+
+      // =====================================================
+      // Populate Static Selects
+      // =====================================================
+      function populateStaticSelects() {
+        const makeOpts = (arr) => arr.map((v) => `<option value="${v}">${ar(v)}</option>`).join("");
+        $("filterTarget").innerHTML = `<option value="">كل الوجهات</option>${makeOpts(NOTIFICATION_TARGETS)}`;
+        $("filterType").innerHTML = `<option value="">كل الأنواع</option>${makeOpts(NOTIFICATION_TYPES)}`;
+        $("fTarget").innerHTML = makeOpts(NOTIFICATION_TARGETS);
+        $("fType").innerHTML = makeOpts(NOTIFICATION_TYPES);
+      }
+
+      function populateFilierSelects() {
+        const opts = state.cache.filieres
+          .map((f) => `<option value="${f.id}">${escapeHtml(f.name)}${f.niveau?.name ? ` (${escapeHtml(f.niveau.name)})` : ""}</option>`)
+          .join("");
+        const prevFilter = $("filterFilier").value;
+        $("filterFilier").innerHTML = `<option value="">كل الشعب</option>${opts}`;
+        $("filterFilier").value = prevFilter;
+
+        const prevOverride = $("fFilierOverride").value;
+        $("fFilierOverride").innerHTML = `<option value="">كل الشعب</option>${opts}`;
+        $("fFilierOverride").value = prevOverride;
+      }
+
+      function syncTypeOptionsForTarget(target, preserveValue) {
+        const meta = TARGET_META[target] || TARGET_META.NONE;
+        const allowed = meta.allowedTypes;
+        const prev = preserveValue ?? $("fType").value;
+        $("fType").innerHTML = NOTIFICATION_TYPES.map((t) => {
+          const ok = allowed.includes(t);
+          return `<option value="${t}" ${!ok ? "disabled" : ""}>${ar(t)}${!ok ? " (غير مسموح)" : ""}</option>`;
+        }).join("");
+        $("fType").value = allowed.includes(prev) ? prev : allowed[0];
+
+        $("targetHelpAlert").innerHTML = `<strong>${escapeHtml(ar(target))}:</strong> ${escapeHtml(meta.desc)}`;
+        $("targetRuleBadge").textContent = meta.steps.length ? meta.steps.join(" → ") : "Plain Ad";
+        $("targetRuleBadge").className = `badge ${meta.steps.length ? "badge-primary" : "badge-neutral"}`;
+        const hasSteps = meta.steps.length > 0;
+        $("linkModeRow").classList.toggle("hidden", !hasSteps);
+        $("quickLinkField").classList.toggle("hidden", target !== "LINK" && target !== "VIDEO");
+      }
+
+      // =====================================================
+      // Cascading Target Picker Engine
+      // =====================================================
+      function syncAudienceLock() {
+        const item = state.selectedItem;
+        const filierSel = $("fFilierOverride");
+        const allChk = $("fAll");
+        const badge = $("audienceLockBadge");
+        const hint = $("filierOverrideHint");
+
+        const type = $("fType").value;
+        const link = $("fLinkItem");
+        const plain = type === "GENERAL" || type === "FILIER";
+        if (link.disabled && !plain) link.checked = true;
+        link.disabled = plain;
+        $("btnClearTarget").disabled = plain;
+        if (plain) {
+          link.checked = false;
+          state.selectedItem = null;
+          state.selectedTargetId = null;
+          allChk.checked = type === "GENERAL";
+          allChk.disabled = true;
+          if (type === "GENERAL") filierSel.value = "";
+          filierSel.disabled = type === "GENERAL";
+          state.forcedAll = type === "GENERAL";
+          badge.classList.remove("hidden");
+          badge.textContent = "Auto-locked";
+          badge.className = "badge badge-success";
+          hint.textContent = type === "GENERAL" ? "الإعلان العام يظهر للجميع." : "اختر الشعبة المستهدفة (إجباري).";
+          return;
+        }
+        if (state.forcedAll) { allChk.checked = false; state.forcedAll = false; }
+
+        if (item && item.filierId) {
+          filierSel.value = String(item.filierId);
+          allChk.checked = false;
+          filierSel.disabled = true;
+          allChk.disabled = true;
+          badge.classList.remove("hidden");
+          badge.textContent = "Auto-locked";
+          badge.className = "badge badge-success";
+          hint.textContent = "مقفلة على شعبة العنصر المحدد.";
+        } else {
+          filierSel.disabled = false;
+          allChk.disabled = false;
+          badge.classList.add("hidden");
+          hint.textContent = item
+            ? "هذا العنصر ليس له شعبة واحدة: اختر شعبة أو اتركها للكل."
+            : "اتركها فارغة لإظهاره لكل الشعب.";
+        }
+      }
+
+      function setSelectedTarget(item) {
+        state.pickError = "";
+        state.selectedItem = item;
+        state.selectedTargetId = item ? Number(item.id) : null;
+        syncAudienceLock();
+        renderSelectedSummary();
+        updateLivePreview();
+      }
+
+      function setHint(id, text, isError = false) {
+        const el = $(id);
+        if (!el) return;
+        if (!text) { el.textContent = ""; el.classList.add("hidden"); return; }
+        el.textContent = text;
+        el.classList.remove("hidden");
+        el.style.color = isError ? "var(--danger)" : "var(--text-muted)";
+        if (isError) { state.pickError = text; validateAd(); }
+      }
+
+      function renderSelectedSummary() {
+        const el = $("selectedTargetSummary");
+        const item = state.selectedItem;
+        const linkEnabled = $("fLinkItem").checked && (TARGET_META[$("fTarget").value]?.steps.length > 0);
+        if (!item) {
+          el.innerHTML = `<div class="field-hint">${linkEnabled ? "لم تختر عنصرًا بعد: سيفتح الإعلان الصفحة فقط." : "سيفتح الإعلان الصفحة فقط."}</div>`;
+          return;
+        }
+        el.innerHTML = `
+          <div class="selected-summary">
+            ${item.image ? `<img src="${escapeHtml(resolveImageUrl(item.image))}" alt="" onerror="this.style.display='none'" />` : ""}
+            <div style="min-width:0;flex:1;">
+              <div style="font-weight:700;font-size:13px;color:var(--success);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(item.title)}</div>
+              <div class="field-hint mono">targetId = ${escapeHtml(item.id)}${item.sub ? ` · ${escapeHtml(item.sub)}` : ""}</div>
+            </div>
+            <span class="badge badge-success">محدد</span>
+          </div>`;
+      }
+
+      function filierOptionsHtml(placeholder = "— اختر الشعبة —") {
+        const opts = state.cache.filieres.map((f) =>
+          `<option value="${f.id}">${escapeHtml(f.name)}${f.niveau?.name ? ` (${escapeHtml(f.niveau.name)})` : ""}</option>`
+        ).join("");
+        return `<option value="">${placeholder}</option>${opts}`;
+      }
+
+      function renderCascadeSteps(target, activeIndex = 0) {
+        const steps = TARGET_META[target]?.steps || [];
+        if (!steps.length) return "";
+        return `<div class="cascade-steps">${steps.map((s, i) =>
+          `<span class="cascade-step ${i < activeIndex ? "done" : i === activeIndex ? "active" : ""}">${i + 1}. ${escapeHtml(s)}</span>` +
+          (i < steps.length - 1 ? `<span class="muted">→</span>` : "")
+        ).join("")}</div>`;
+      }
+
+      async function buildCascadeUI(target) {
+        const panel = $("cascadePanel");
+        panel.dataset.type = $("fType").value;
+
+        if (!TARGET_META[target]?.steps.length) {
+          panel.innerHTML = `<div class="field-hint">هذه الوجهة لا تحتاج إلى اختيار عنصر.</div>`;
+          return;
+        }
+
+        if (!$("fLinkItem").checked) {
+          panel.innerHTML = `<div class="field-hint">الربط بعنصر متوقف: سيفتح الإعلان صفحة <strong>${escapeHtml(ar(target))}</strong> فقط.</div>`;
+          return;
+        }
+
+        // Ensure filieres are loaded
+        if (!state.cache.filieres.length && state.token) {
+          panel.innerHTML = `<div class="field-hint"><span class="spinner" style="width:14px;height:14px;vertical-align:middle;"></span> Loading filieres...</div>`;
+          try { await loadFilieres(); } catch (e) { panel.innerHTML = `<div class="alert alert-danger">Failed to load filieres: ${escapeHtml(e.message)}</div>`; return; }
+        }
+
+        // ------ COURSE: Filiere -> Matiere -> Course (+ Live info for LIVE_STARTING) ------
+        if (target === "COURSE") {
+          panel.innerHTML = `
+            ${renderCascadeSteps(target, 0)}
+            <div class="two-col">
+              <div class="field">
+                <label>الشعبة</label>
+                <select id="cFilier" class="select">${filierOptionsHtml()}</select>
+                <div id="cFilierHint" class="field-hint hidden"></div>
+              </div>
+              <div class="field">
+                <label>المادة</label>
+                <select id="cMatiere" class="select" disabled><option value="">— اختر الشعبة أولًا —</option></select>
+                <div id="cMatiereHint" class="field-hint hidden"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label>الدرس</label>
+              <select id="cCourse" class="select" disabled><option value="">— اختر المادة أولًا —</option></select>
+              <div id="cCourseHint" class="field-hint hidden"></div>
+            </div>
+            <div id="cCourseLiveBox"></div>
+            <div id="cNote"></div>`;
+
+          const renderCourseLiveBox = (course) => {
+            const box = $("cCourseLiveBox");
+            if (!box) return;
+            if (!course || $("fType").value !== "LIVE_STARTING") { box.innerHTML = ""; return; }
+            if (course.live) {
+              const dt = course.live.startAt ? new Date(course.live.startAt).toLocaleString() : "";
+              box.innerHTML = `<div class="alert alert-info"><strong>Course Live found:</strong> ${escapeHtml(course.live.title || `Live #${course.live.id}`)} (#${course.live.id}${dt ? ` · ${escapeHtml(dt)}` : ""})</div>`;
+            } else {
+              box.innerHTML = ""; // reported as a form error
+            }
+          };
+
+          $("cFilier").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const fId = e.target.value;
+            $("cMatiere").disabled = true; $("cMatiere").innerHTML = `<option value="">Loading matieres...</option>`;
+            $("cCourse").disabled = true; $("cCourse").innerHTML = `<option value="">— اختر المادة أولًا —</option>`;
+            $("cCourseLiveBox").innerHTML = "";
+            $("cNote").innerHTML = "";
+            if (!fId) { setHint("cMatiereHint", ""); $("cMatiere").innerHTML = `<option value="">— اختر الشعبة أولًا —</option>`; return; }
+            setHint("cMatiereHint", "Loading matieres & courses...");
+            try {
+              const [matieres] = await Promise.all([loadMatieres(fId), loadCoursesByFilier(fId)]);
+              setHint("cMatiereHint", matieres.length ? `${matieres.length} matiere(s) loaded` : "No matieres found");
+              $("cMatiere").innerHTML = `<option value="">— اختر المادة —</option>` + matieres.map((m) => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join("");
+              $("cMatiere").disabled = !matieres.length;
+            } catch (err) {
+              setHint("cMatiereHint", err.message, true);
+              $("cNote").innerHTML = `<div class="alert alert-danger">${escapeHtml(err.message)}</div>`;
+            }
+          });
+
+          $("cMatiere").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const mId = Number(e.target.value);
+            const fId = Number($("cFilier").value);
+            $("cCourseLiveBox").innerHTML = "";
+            $("cNote").innerHTML = "";
+            if (!mId) { setHint("cCourseHint", ""); $("cCourse").disabled = true; $("cCourse").innerHTML = `<option value="">— اختر المادة أولًا —</option>`; return; }
+            setHint("cCourseHint", "Loading courses...");
+            $("cCourse").disabled = true; $("cCourse").innerHTML = `<option value="">Loading courses...</option>`;
+            const allCourses = await loadCoursesByFilier(fId);
+            const courses = allCourses.filter((c) => Number(c.matier_id ?? c.matier?.id) === mId && (!["FREE", "LIVE_STARTING"].includes($("fType").value) || c.free));
+            if (!courses.length) {
+              setHint("cCourseHint", "No courses in this matiere");
+              $("cCourse").disabled = true;
+              $("cCourse").innerHTML = `<option value="">No courses in this matiere</option>`;
+              return;
+            }
+            setHint("cCourseHint", `${courses.length} course(s) loaded`);
+            $("cCourse").innerHTML = `<option value="">— اختر الدرس (${courses.length}) —</option>` + courses.map((c) => {
+              const badges = [c.free ? "FREE" : `${c.price} DZD`, c.live ? "HAS LIVE" : ""].filter(Boolean).join(" · ");
+              return `<option value="${c.id}">${escapeHtml(c.title)} (#${c.id} · ${escapeHtml(badges)})</option>`;
+            }).join("");
+            $("cCourse").disabled = false;
+          });
+
+          $("cCourse").addEventListener("change", async (e) => {
+            const cId = Number(e.target.value);
+            $("cNote").innerHTML = "";
+            $("cCourseLiveBox").innerHTML = "";
+            if (!cId) { setSelectedTarget(null); return; }
+            const allCourses = await loadCoursesByFilier($("cFilier").value);
+            const course = allCourses.find((c) => c.id === cId);
+            if (!course) return;
+            setSelectedTarget({
+              id: course.id,
+              title: course.title,
+              sub: `${course.teacher?.name || "Teacher"}${course.live ? " · Has live" : ""}`,
+              image: course.image,
+              filierId: Number($("cFilier").value),
+              courseLive: course.live || null,
+            });
+            renderCourseLiveBox(course);
+          });
+          return;
+        }
+
+        // ------ EXAM: Filiere -> Matiere -> Exam ------
+        if (target === "EXAM") {
+          panel.innerHTML = `
+            ${renderCascadeSteps(target, 0)}
+            <div class="two-col">
+              <div class="field">
+                <label>الشعبة</label>
+                <select id="cFilier" class="select">${filierOptionsHtml()}</select>
+              </div>
+              <div class="field">
+                <label>المادة</label>
+                <select id="cMatiere" class="select" disabled><option value="">— اختر الشعبة أولًا —</option></select>
+                <div id="cMatiereHint" class="field-hint hidden"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label>الامتحان</label>
+              <select id="cExam" class="select" disabled><option value="">— اختر المادة أولًا —</option></select>
+              <div id="cExamHint" class="field-hint hidden"></div>
+            </div>`;
+
+          $("cFilier").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const fId = e.target.value;
+            $("cExam").disabled = true; $("cExam").innerHTML = `<option value="">— اختر المادة أولًا —</option>`;
+            setHint("cExamHint", "");
+            if (!fId) { setHint("cMatiereHint", ""); $("cMatiere").disabled = true; $("cMatiere").innerHTML = `<option value="">— اختر الشعبة أولًا —</option>`; return; }
+            setHint("cMatiereHint", "Loading matieres & exams...");
+            $("cMatiere").disabled = true; $("cMatiere").innerHTML = `<option value="">Loading...</option>`;
+            try {
+              const [matieres] = await Promise.all([loadMatieres(fId), loadExams()]);
+              setHint("cMatiereHint", `${matieres.length} matiere(s) loaded`);
+              $("cMatiere").innerHTML = `<option value="">— اختر المادة —</option>` + matieres.map((m) => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join("");
+              $("cMatiere").disabled = false;
+            } catch (err) { setHint("cMatiereHint", err.message, true); }
+          });
+
+          $("cMatiere").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const mId = Number(e.target.value);
+            if (!mId) { setHint("cExamHint", ""); $("cExam").disabled = true; return; }
+            setHint("cExamHint", "Loading exams...");
+            const exams = (await loadExams()).filter((ex) => Number(ex.matier_id ?? ex.matier?.id) === mId && ($("fType").value !== "FREE" || ex.free));
+            if (!exams.length) { setHint("cExamHint", "No exams in this matiere"); $("cExam").disabled = true; $("cExam").innerHTML = `<option value="">No exams in this matiere</option>`; return; }
+            setHint("cExamHint", `${exams.length} exam(s) loaded`);
+            $("cExam").innerHTML = `<option value="">— اختر الامتحان (${exams.length}) —</option>` + exams.map((ex) =>
+              `<option value="${ex.id}">${escapeHtml(ex.name || `Exam #${ex.id}`)} (#${ex.id}${ex.year ? ` · ${ex.year}` : ""})</option>`
+            ).join("");
+            $("cExam").disabled = false;
+          });
+
+          $("cExam").addEventListener("change", async (e) => {
+            const id = Number(e.target.value);
+            if (!id) { setSelectedTarget(null); return; }
+            const ex = (await loadExams()).find((x) => x.id === id);
+            if (ex) setSelectedTarget({ id: ex.id, title: ex.name, sub: ex.matier?.name || "Exam", image: null, filierId: ex.matier?.filierId ?? Number($("cFilier").value) });
+          });
+          return;
+        }
+
+        // ------ QUIZ: Filiere -> Matiere -> Chapitre -> Quiz ------
+        if (target === "QUIZ") {
+          panel.innerHTML = `
+            ${renderCascadeSteps(target, 0)}
+            <div class="two-col">
+              <div class="field"><label>الشعبة</label><select id="cFilier" class="select">${filierOptionsHtml()}</select></div>
+              <div class="field">
+                <label>المادة</label>
+                <select id="cMatiere" class="select" disabled><option value="">— اختر الشعبة أولًا —</option></select>
+                <div id="cMatiereHint" class="field-hint hidden"></div>
+              </div>
+            </div>
+            <div class="two-col">
+              <div class="field">
+                <label>الفصل</label>
+                <select id="cChapitre" class="select" disabled><option value="">— اختر المادة أولًا —</option></select>
+                <div id="cChapHint" class="field-hint hidden"></div>
+              </div>
+              <div class="field">
+                <label>الاختبار (المستوى)</label>
+                <select id="cQuiz" class="select" disabled><option value="">— اختر الفصل أولًا —</option></select>
+                <div id="cQuizHint" class="field-hint hidden"></div>
+              </div>
+            </div>`;
+
+          $("cFilier").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const fId = e.target.value;
+            $("cChapitre").disabled = true; $("cChapitre").innerHTML = `<option value="">— اختر المادة أولًا —</option>`;
+            $("cQuiz").disabled = true; $("cQuiz").innerHTML = `<option value="">— اختر الفصل أولًا —</option>`;
+            setHint("cChapHint", ""); setHint("cQuizHint", "");
+            if (!fId) { setHint("cMatiereHint", ""); $("cMatiere").disabled = true; return; }
+            setHint("cMatiereHint", "Loading matieres & quizzes...");
+            $("cMatiere").disabled = true; $("cMatiere").innerHTML = `<option value="">Loading...</option>`;
+            try {
+              const [matieres] = await Promise.all([loadMatieres(fId), loadQuizzes()]);
+              setHint("cMatiereHint", `${matieres.length} matiere(s) loaded`);
+              $("cMatiere").innerHTML = `<option value="">— اختر المادة —</option>` + matieres.map((m) => `<option value="${m.id}">${escapeHtml(m.name)}</option>`).join("");
+              $("cMatiere").disabled = false;
+            } catch (err) { setHint("cMatiereHint", err.message, true); }
+          });
+
+          $("cMatiere").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const mId = e.target.value;
+            $("cQuiz").disabled = true; $("cQuiz").innerHTML = `<option value="">— اختر الفصل أولًا —</option>`;
+            setHint("cQuizHint", "");
+            if (!mId) { setHint("cChapHint", ""); $("cChapitre").disabled = true; return; }
+            setHint("cChapHint", "Loading chapitres...");
+            $("cChapitre").disabled = true; $("cChapitre").innerHTML = `<option value="">Loading...</option>`;
+            try {
+              const chaps = await loadChapitres(mId);
+              setHint("cChapHint", `${chaps.length} chapitre(s) loaded`);
+              $("cChapitre").innerHTML = `<option value="">— اختر الفصل —</option>` + chaps.map((c) => `<option value="${c.id}">${escapeHtml(c.name)}</option>`).join("");
+              $("cChapitre").disabled = !chaps.length;
+            } catch (err) { setHint("cChapHint", err.message, true); }
+          });
+
+          $("cChapitre").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const chId = Number(e.target.value);
+            if (!chId) { setHint("cQuizHint", ""); $("cQuiz").disabled = true; return; }
+            setHint("cQuizHint", "Loading quizzes...");
+            const quizzes = (await loadQuizzes()).filter((q) => Number(q.chapitre_id ?? q.chapitre?.id) === chId && ($("fType").value !== "FREE" || q.nojoum === 0));
+            if (!quizzes.length) { setHint("cQuizHint", "No quizzes in this chapitre"); $("cQuiz").disabled = true; $("cQuiz").innerHTML = `<option value="">No quizzes in this chapitre</option>`; return; }
+            setHint("cQuizHint", `${quizzes.length} quiz(zes) loaded`);
+            $("cQuiz").innerHTML = `<option value="">— اختر الاختبار (${quizzes.length}) —</option>` + quizzes.map((q) =>
+              `<option value="${q.id}">Level ${q.level} — ${escapeHtml(q.chapitre?.name || "")} (#${q.id} · ${q.nojoum === 0 ? "FREE" : `${q.nojoum} nojoum`})</option>`
+            ).join("");
+            $("cQuiz").disabled = false;
+          });
+
+          $("cQuiz").addEventListener("change", async (e) => {
+            const id = Number(e.target.value);
+            if (!id) { setSelectedTarget(null); return; }
+            const q = (await loadQuizzes()).find((x) => x.id === id);
+            if (q) setSelectedTarget({
+              id: q.id,
+              title: `${q.chapitre?.name || "Quiz"} — Level ${q.level}`,
+              sub: `${q.chapitre?.matiere?.name || ""} · ${q.nojoum} nojoum`,
+              image: null,
+              filierId: q.chapitre?.matiere?.filierId ?? Number($("cFilier").value),
+            });
+          });
+          return;
+        }
+
+        // ------ PACK: Filiere -> Pack ------
+        if (target === "PACK") {
+          panel.innerHTML = `
+            ${renderCascadeSteps(target, 0)}
+            <div class="two-col">
+              <div class="field"><label>الشعبة</label><select id="cFilier" class="select">${filierOptionsHtml()}</select></div>
+              <div class="field">
+                <label>الباقة</label>
+                <select id="cPack" class="select" disabled><option value="">— اختر الشعبة أولًا —</option></select>
+                <div id="cPackHint" class="field-hint hidden"></div>
+              </div>
+            </div>`;
+
+          $("cFilier").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const fId = e.target.value;
+            if (!fId) { setHint("cPackHint", ""); $("cPack").disabled = true; $("cPack").innerHTML = `<option value="">— اختر الشعبة أولًا —</option>`; return; }
+            setHint("cPackHint", "Loading packs...");
+            $("cPack").disabled = true; $("cPack").innerHTML = `<option value="">Loading packs...</option>`;
+            try {
+              const packs = (await loadPacksByFilier(fId)).filter((p) => ($("fType").value !== "FREE" || Number(p.price) === 0));
+              if (!packs.length) { setHint("cPackHint", "No packs in this filiere"); $("cPack").innerHTML = `<option value="">No packs in this filiere</option>`; return; }
+              setHint("cPackHint", `${packs.length} pack(s) loaded`);
+              $("cPack").innerHTML = `<option value="">— اختر الباقة (${packs.length}) —</option>` + packs.map((p) =>
+                `<option value="${p.id}">${escapeHtml(p.title)} (#${p.id} · ${p.price} DZD)</option>`
+              ).join("");
+              $("cPack").disabled = false;
+            } catch (err) { setHint("cPackHint", err.message, true); }
+          });
+
+          $("cPack").addEventListener("change", async (e) => {
+            const id = Number(e.target.value);
+            if (!id) { setSelectedTarget(null); return; }
+            const p = (await loadPacksByFilier($("cFilier").value)).find((x) => x.id === id);
+            if (p) setSelectedTarget({ id: p.id, title: p.title, sub: `${p.price} DZD`, image: p.image, filierId: p.filer_id ?? Number($("cFilier").value) });
+          });
+          return;
+        }
+
+        // ------ MOTABAA: Filiere -> Motabaa Pack -> fetch GET /maystro/motabaa/packs/:id -> Motabaa ------
+        if (target === "MOTABAA") {
+          panel.innerHTML = `
+            ${renderCascadeSteps(target, 0)}
+            <div class="two-col">
+              <div class="field"><label>الشعبة</label><select id="cFilier" class="select">${filierOptionsHtml()}</select></div>
+              <div class="field">
+                <label>باقة المتابعة</label>
+                <select id="cMPack" class="select" disabled><option value="">— اختر الشعبة أولًا —</option></select>
+                <div id="cMPackHint" class="field-hint hidden"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label>المتابعة</label>
+              <select id="cMotabaa" class="select" disabled><option value="">— اختر باقة المتابعة أولًا —</option></select>
+              <div id="cMotabaaHint" class="field-hint hidden"></div>
+            </div>`;
+
+          $("cFilier").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const fId = Number(e.target.value);
+            $("cMotabaa").disabled = true; $("cMotabaa").innerHTML = `<option value="">— اختر باقة المتابعة أولًا —</option>`;
+            setHint("cMotabaaHint", "");
+            if (!fId) { setHint("cMPackHint", ""); $("cMPack").disabled = true; return; }
+            setHint("cMPackHint", "Loading Motabaa packs...");
+            $("cMPack").disabled = true; $("cMPack").innerHTML = `<option value="">Loading packs...</option>`;
+            try {
+              const packs = (await loadMotabaaPacks()).filter((p) => Number(p.filier_id) === fId);
+              if (!packs.length) { setHint("cMPackHint", "No Motabaa packs in this filiere"); $("cMPack").innerHTML = `<option value="">No Motabaa packs in this filiere</option>`; return; }
+              setHint("cMPackHint", `${packs.length} pack(s) loaded`);
+              $("cMPack").innerHTML = `<option value="">— اختر الباقة (${packs.length}) —</option>` + packs.map((p) =>
+                `<option value="${p.id}">${escapeHtml(p.title)} (#${p.id})</option>`
+              ).join("");
+              $("cMPack").disabled = false;
+            } catch (err) { setHint("cMPackHint", err.message, true); }
+          });
+
+          $("cMPack").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const pId = Number(e.target.value);
+            if (!pId) { setHint("cMotabaaHint", ""); $("cMotabaa").disabled = true; return; }
+            setHint("cMotabaaHint", "Loading pack items...");
+            $("cMotabaa").disabled = true; $("cMotabaa").innerHTML = `<option value="">Loading Motabaa items...</option>`;
+            try {
+              const pack = await loadMotabaaPackById(pId);
+              const list = (pack?.motabaa || pack?.motabaas || []).filter((m) => ($("fType").value !== "FREE" || m.free));
+              if (!list.length) { setHint("cMotabaaHint", "No Motabaa items in this pack"); $("cMotabaa").innerHTML = `<option value="">No Motabaa items in this pack</option>`; return; }
+              setHint("cMotabaaHint", `${list.length} item(s) loaded`);
+              $("cMotabaa").innerHTML = `<option value="">— اختر المتابعة (${list.length}) —</option>` + list.map((m) =>
+                `<option value="${m.id}">${escapeHtml(m.title)} (#${m.id} · ${m.free ? "FREE" : `${m.nojoum} nojoum`})</option>`
+              ).join("");
+              $("cMotabaa").disabled = false;
+            } catch (err) { setHint("cMotabaaHint", err.message, true); }
+          });
+
+          $("cMotabaa").addEventListener("change", async (e) => {
+            const id = Number(e.target.value);
+            if (!id) { setSelectedTarget(null); return; }
+            const pack = await loadMotabaaPackById(Number($("cMPack").value));
+            const m = (pack?.motabaa || pack?.motabaas || []).find((x) => x.id === id);
+            if (m) setSelectedTarget({ id: m.id, title: m.title, sub: `${pack?.title || ""} · ${m.free ? "FREE" : `${m.nojoum} nojoum`}`, free: Boolean(m.free), image: null, filierId: Number($("cFilier").value) });
+          });
+          return;
+        }
+
+        // ------ JALSA: Filiere (filter) -> Jalsa -> Jalsa Live ------
+        if (target === "JALSA") {
+          panel.innerHTML = `
+            ${renderCascadeSteps(target, 0)}
+            <div class="two-col">
+              <div class="field"><label>تصفية حسب الشعبة (اختياري)</label><select id="cFilier" class="select">${filierOptionsHtml("— كل الشعب —")}</select></div>
+              <div class="field">
+                <label>الجلسة</label>
+                <select id="cJalsa" class="select"><option value="">Loading jalsas...</option></select>
+                <div id="cJalsaHint" class="field-hint">Loading jalsas...</div>
+              </div>
+            </div>
+            <div class="field">
+              <label>Jalsa Live (sent as <code>targetId</code>)</label>
+              <select id="cLive" class="select" disabled><option value="">— اختر الجلسة أولًا —</option></select>
+              <div id="cLiveHint" class="field-hint hidden"></div>
+            </div>
+            <div id="cNote"></div>`;
+
+          const jalsas = await loadJalsas();
+          const fillJalsas = (fId) => {
+            const filtered = fId
+              ? jalsas.filter((j) => (j.modules || []).some((g) => Number(g.filier_id) === Number(fId)))
+              : jalsas;
+            setHint("cJalsaHint", `${filtered.length} jalsa(s) available`);
+            $("cJalsa").innerHTML = filtered.length
+              ? `<option value="">— اختر الجلسة (${filtered.length}) —</option>` + filtered.map((j) =>
+                  `<option value="${j.id}">${escapeHtml(j.title)} — ${escapeHtml(j.mowajih?.name || "")} (${j.livesCount || 0} lives)</option>`
+                ).join("")
+              : `<option value="">No jalsas found</option>`;
+          };
+          fillJalsas("");
+
+          $("cFilier").addEventListener("change", (e) => {
+            setSelectedTarget(null);
+            $("cLive").disabled = true; $("cLive").innerHTML = `<option value="">— اختر الجلسة أولًا —</option>`;
+            setHint("cLiveHint", "");
+            $("cNote").innerHTML = "";
+            fillJalsas(e.target.value);
+          });
+
+          $("cJalsa").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const jId = Number(e.target.value);
+            $("cNote").innerHTML = "";
+            if (!jId) { setHint("cLiveHint", ""); $("cLive").disabled = true; $("cLive").innerHTML = `<option value="">— اختر الجلسة أولًا —</option>`; return; }
+            setHint("cLiveHint", "Loading lives...");
+            $("cLive").disabled = true; $("cLive").innerHTML = `<option value="">Loading lives...</option>`;
+            try {
+              const lives = (await loadJalsaLives(jId)).filter((l) => ($("fType").value !== "FREE" || l.free));
+              if (!lives.length) { setHint("cLiveHint", "No lives in this jalsa"); $("cLive").innerHTML = `<option value="">No lives in this jalsa</option>`; return; }
+              setHint("cLiveHint", `${lives.length} live(s) loaded`);
+              $("cLive").innerHTML = `<option value="">— اختر الحصة (${lives.length}) —</option>` + lives.map((l) => {
+                const dt = l.startsAt ? new Date(l.startsAt).toLocaleString() : "";
+                const freeTag = l.free ? "FREE" : `${l.price ?? 0} nojoum`;
+                return `<option value="${l.id}">${escapeHtml(l.title || `Live #${l.id}`)} (#${l.id} · ${freeTag}${dt ? ` · ${dt}` : ""})</option>`;
+              }).join("");
+              $("cLive").disabled = false;
+              const jalsa = jalsas.find((j) => j.id === jId);
+              const filierCount = (jalsa?.modules || []).length;
+              if (filierCount !== 1 && !$("fFilierOverride").value) {
+                $("cNote").innerHTML = `<div class="alert alert-warning">This jalsa spans ${filierCount} filieres — pick a <strong>الشعبة</strong> below or the backend will return 400.</div>`;
+              }
+            } catch (err) { setHint("cLiveHint", err.message, true); }
+          });
+
+          $("cLive").addEventListener("change", async (e) => {
+            const lId = Number(e.target.value);
+            if (!lId) { setSelectedTarget(null); return; }
+            const jId = Number($("cJalsa").value);
+            const jalsa = jalsas.find((j) => j.id === jId);
+            const live = (await loadJalsaLives(jId)).find((l) => l.id === lId);
+            if (!live) return;
+            setSelectedTarget({
+              id: live.id,
+              title: live.title || jalsa?.title || `Live #${live.id}`,
+              sub: `${jalsa?.title || "Jalsa"} · ${live.free ? "FREE" : "Paid"}`,
+              free: Boolean(live.free),
+              image: null,
+              filierId: (jalsa?.modules || []).length === 1 ? jalsa.modules[0].filier_id : null,
+            });
+          });
+          return;
+        }
+
+        // ------ TEACHER: Filiere (by allowed matieres) -> Teacher -> Standalone Live (course_id: null) ------
+        if (target === "TEACHER") {
+          panel.innerHTML = `
+            ${renderCascadeSteps(target, 0)}
+            <div class="two-col">
+              <div class="field">
+                <label>الشعبة (حسب مواد الأستاذ)</label>
+                <select id="cFilier" class="select">${filierOptionsHtml()}</select>
+              </div>
+              <div class="field">
+                <label>الأستاذ</label>
+                <select id="cTeacher" class="select" disabled><option value="">— اختر الشعبة أولًا —</option></select>
+                <div id="cTeacherHint" class="field-hint hidden"></div>
+              </div>
+            </div>
+            <div class="field">
+              <label>Teacher Live (<code>course_id: null</code>)</label>
+              <select id="cTeacherLive" class="select" disabled><option value="">— اختر الأستاذ أولًا —</option></select>
+              <div id="cTeacherLiveHint" class="field-hint hidden"></div>
+            </div>`;
+
+          const teacherOnly = true; // one live per teacher: targetId is the teacher id
+          if (teacherOnly) {
+            $("cTeacherLive").parentElement.classList.add("hidden");
+            panel.querySelector(".cascade-steps").innerHTML = `<span class="cascade-step">1. Filiere</span><span class="muted">→</span><span class="cascade-step">2. Teacher</span>`;
+          }
+
+          $("cFilier").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const fId = Number(e.target.value);
+            $("cTeacherLive").disabled = true; $("cTeacherLive").innerHTML = `<option value="">— اختر الأستاذ أولًا —</option>`;
+            setHint("cTeacherLiveHint", "");
+            if (!fId) { setHint("cTeacherHint", ""); $("cTeacher").disabled = true; $("cTeacher").innerHTML = `<option value="">— اختر الشعبة أولًا —</option>`; return; }
+            setHint("cTeacherHint", "Loading teachers...");
+            $("cTeacher").disabled = true; $("cTeacher").innerHTML = `<option value="">Loading teachers...</option>`;
+            try {
+              const allTeachers = await loadTeachers();
+              const teachers = allTeachers.filter((t) =>
+                (t.matiers || []).some((m) => Number(m.filierId ?? m.filier?.id) === fId)
+              );
+              if (!teachers.length) {
+                setHint("cTeacherHint", "No teachers assigned to this filiere");
+                $("cTeacher").innerHTML = `<option value="">No teachers in this filiere</option>`;
+                return;
+              }
+              setHint("cTeacherHint", `${teachers.length} teacher(s) loaded`);
+              $("cTeacher").innerHTML = `<option value="">— اختر الأستاذ (${teachers.length}) —</option>` + teachers.map((t) =>
+                `<option value="${t.id}">${escapeHtml(t.name)} (#${t.id})</option>`
+              ).join("");
+              $("cTeacher").disabled = false;
+            } catch (err) { setHint("cTeacherHint", err.message, true); }
+          });
+
+          $("cTeacher").addEventListener("change", async (e) => {
+            setSelectedTarget(null);
+            const tId = Number(e.target.value);
+            if (!tId) { setHint("cTeacherLiveHint", ""); $("cTeacherLive").disabled = true; return; }
+            if (teacherOnly) {
+              const teacher = (await loadTeachers()).find((t) => t.id === tId);
+              if ($("fType").value === "LIVE_STARTING" && !(await loadTeacherStandaloneLives(tId)).some((l) => l.free)) {
+                setHint("cTeacherLiveHint", "");
+                setHint("cTeacherHint", "ليس لهذا الأستاذ مباشر مجاني.", true);
+                return;
+              }
+              if (teacher) setSelectedTarget({ id: teacher.id, title: teacher.name, sub: "Teacher", image: teacher.profileImage || null, filierId: Number($("cFilier").value) || null });
+              return;
+            }
+            setHint("cTeacherLiveHint", "Loading standalone lives (course_id: null)...");
+            $("cTeacherLive").disabled = true; $("cTeacherLive").innerHTML = `<option value="">Loading lives...</option>`;
+            try {
+              const lives = await loadTeacherStandaloneLives(tId);
+              if (!lives.length) {
+                setHint("cTeacherLiveHint", "No standalone lives (course_id: null) for this teacher");
+                $("cTeacherLive").innerHTML = `<option value="">No standalone lives found</option>`;
+                return;
+              }
+              setHint("cTeacherLiveHint", `${lives.length} live(s) loaded`);
+              $("cTeacherLive").innerHTML = `<option value="">— اختر الحصة (${lives.length}) —</option>` + lives.map((l) => {
+                const dt = l.startAt ? new Date(l.startAt).toLocaleString() : "";
+                return `<option value="${l.id}">${escapeHtml(l.title || `Live #${l.id}`)} (#${l.id} · ${l.free ? "FREE" : "Paid"}${dt ? ` · ${dt}` : ""})</option>`;
+              }).join("");
+              $("cTeacherLive").disabled = false;
+            } catch (err) { setHint("cTeacherLiveHint", err.message, true); }
+          });
+
+          $("cTeacherLive").addEventListener("change", async (e) => {
+            const liveId = Number(e.target.value);
+            if (!liveId) { setSelectedTarget(null); return; }
+            const tId = Number($("cTeacher").value);
+            const teacher = (await loadTeachers()).find((t) => t.id === tId);
+            const live = (await loadTeacherStandaloneLives(tId)).find((l) => l.id === liveId);
+            if (live) {
+              setSelectedTarget({
+                id: live.id,
+                title: live.title || `Teacher Live #${live.id}`,
+                sub: `${teacher?.name || "Teacher"} · ${live.free ? "FREE" : "Paid"}`,
+                image: teacher?.profileImage || null,
+                filierId: Number($("cFilier").value) || null,
+              });
+            }
+          });
+          return;
+        }
+
+        // ------ FLASHCARD: FlashCardPrice ------
+        if (target === "FLASHCARD") {
+          panel.innerHTML = `${renderCascadeSteps(target, 0)}<div class="field"><label>Flashcard Pack (Price)</label><select id="cFlash" class="select"><option value="">Loading...</option></select><div id="cFlashHint" class="field-hint">Loading flashcard packs...</div></div>`;
+          const prices = await loadFlashcardPrices();
+          setHint("cFlashHint", `${prices.length} pack(s) loaded`);
+          $("cFlash").innerHTML = prices.length
+            ? `<option value="">— Select Flashcard Pack (${prices.length}) —</option>` + prices.map((p) =>
+                `<option value="${p.id}">${p.number} cards — ${p.nojoum} nojoum (ID #${p.id})</option>`
+              ).join("")
+            : `<option value="">No flashcard packs found</option>`;
+          $("cFlash").addEventListener("change", (e) => {
+            const id = Number(e.target.value);
+            const p = prices.find((x) => x.id === id);
+            setSelectedTarget(p ? { id: p.id, title: `Flashcards pack (${p.number} cards)`, sub: `${p.nojoum} nojoum`, image: null, filierId: null } : null);
+          });
+          return;
+        }
+
+        // ------ ZOBDA: Filiere (filter) -> ZobdaTajarib ------
+        if (target === "ZOBDA") {
+          panel.innerHTML = `
+            ${renderCascadeSteps(target, 0)}
+            <div class="two-col">
+              <div class="field"><label>تصفية حسب الشعبة (اختياري)</label><select id="cFilier" class="select">${filierOptionsHtml("— كل الشعب —")}</select></div>
+              <div class="field"><label>Zobda Tajarib</label><select id="cZobda" class="select"><option value="">Loading...</option></select><div id="cZobdaHint" class="field-hint">Loading items...</div></div>
+            </div>`;
+          const items = await loadZobdaItems();
+          const fill = (fId) => {
+            const list = fId ? items.filter((z) => Number(z.filiere_id) === Number(fId)) : items;
+            setHint("cZobdaHint", `${list.length} item(s) loaded`);
+            $("cZobda").innerHTML = list.length
+              ? `<option value="">— Select Item (${list.length}) —</option>` + list.map((z) =>
+                  `<option value="${z.id}">Moyen ${z.moyen} — ${escapeHtml(z.filiere?.name || "")} (#${z.id})</option>`
+                ).join("")
+              : `<option value="">No items found</option>`;
+          };
+          fill("");
+          $("cFilier").addEventListener("change", (e) => { setSelectedTarget(null); fill(e.target.value); });
+          $("cZobda").addEventListener("change", (e) => {
+            const z = items.find((x) => x.id === Number(e.target.value));
+            setSelectedTarget(z ? { id: z.id, title: `Zobda Tajarib (${z.moyen})`, sub: z.filiere?.name || "", image: z.image, filierId: z.filiere_id } : null);
+          });
+        }
+      }
+
+      // =====================================================
+      // Live Preview & FormData Builder
+      // =====================================================
+      function buildFormData() {
+        const fd = new FormData();
+        if (state.editingAd) fd.append("id", String(state.editingAd.id));
+        const target = $("fTarget").value;
+        const type = $("fType").value;
+        const overrideFilier = $("fFilierOverride").value;
+        const all = $("fAll").checked;
+        const quickUrl = $("fQuickUrl").value.trim();
+
+        fd.append("target", target);
+        fd.append("type", type);
+        fd.append("targetId", state.selectedTargetId ? String(state.selectedTargetId) : "");
+        const filierToSend = state.selectedItem?.filierId
+          ? String(state.selectedItem.filierId)
+          : overrideFilier
+            ? String(overrideFilier)
+            : "";
+        fd.append("filier_id", filierToSend);
+        fd.append("all", String(filierToSend ? all : true));
+
+        if ((target === "LINK" || target === "VIDEO") && quickUrl) {
+          fd.append("data", JSON.stringify({ url: quickUrl }));
+        }
+
+        const file = $("fImage").files?.[0];
+        if (file) fd.append("image", file);
+        return fd;
+      }
+
+      function updateLivePreview() {
+        const target = $("fTarget").value;
+        const type = $("fType").value;
+        const overrideFilier = $("fFilierOverride").value;
+        const all = $("fAll").checked;
+        const effectiveFilierId = overrideFilier ? Number(overrideFilier) : state.selectedItem?.filierId ?? null;
+        const filierObj = state.cache.filieres.find((f) => f.id === effectiveFilierId);
+
+        $("prevTarget").textContent = ar(target);
+        $("prevType").textContent = ar(type);
+        $("prevType").className = `badge ${typeBadgeClass(type)}`;
+        $("prevTargetId").textContent = state.selectedTargetId ?? "null";
+        $("prevFilierId").textContent = overrideFilier
+          ? `${overrideFilier} (override)`
+          : state.selectedItem?.filierId
+            ? `${state.selectedItem.filierId} (auto)`
+            : "null (all)";
+        $("prevItem").textContent = state.selectedItem?.title || "—";
+
+        const audienceText = all || !effectiveFilierId ? "All Filieres" : (filierObj?.name || `Filiere #${effectiveFilierId}`);
+        $("prevAudience").textContent = audienceText;
+
+        const imgSrc = state.objectPreviewUrl || state.currentImageUrl;
+        if (imgSrc) {
+          $("livePreviewImg").src = imgSrc;
+          $("livePreviewImg").classList.remove("hidden");
+          $("livePreviewPlaceholder").classList.add("hidden");
+        } else {
+          $("livePreviewImg").classList.add("hidden");
+          $("livePreviewPlaceholder").classList.remove("hidden");
+        }
+
+        // FormData preview
+        const fd = buildFormData();
+        const obj = {};
+        for (const [k, v] of fd.entries()) {
+          obj[k] = v instanceof File ? `[File: ${v.name} (${Math.round(v.size / 1024)} KB)]` : v;
+        }
+        
+        validateAd();
+      }
+
+      // =====================================================
+      // Modal Open / Close / Submit
+      // =====================================================
+      async function openAdModal(ad = null) {
+        state.editingAd = ad;
+        state.filling = false;
+        state.pickError = "";
+        state.objectPreviewUrl = null;
+        $("fImage").value = "";
+        $("adFormError").textContent = "";
+        $("fQuickUrl").value = "";
+
+        const raw = ad ? state.rawAdsById.get(ad.id) : null;
+
+        if (ad) {
+          $("adModalTitle").textContent = `تعديل الإعلان #${ad.id}`;
+          $("adModalSub").textContent = "اترك الصورة فارغة للإبقاء على الحالية.";
+          $("btnSubmitAd").textContent = "حفظ التعديلات";
+          $("imgReqMark").classList.add("hidden");
+          state.currentImageUrl = resolveImageUrl(ad.image);
+          $("imgPreview").src = state.currentImageUrl;
+          $("imgPreview").classList.remove("hidden");
+          $("dropzonePrompt").classList.add("hidden");
+          $("imgFileInfo").textContent = "تبقى الصورة الحالية ما لم تختر ملفًا جديدًا.";
+
+          $("fLinkItem").disabled = false;
+          state.forcedAll = false;
+          $("fTarget").value = ad.target;
+          syncTypeOptionsForTarget(ad.target, ad.type);
+          $("fLinkItem").checked = Boolean(ad.targetId);
+          $("fAll").checked = Boolean(ad.all);
+          $("fFilierOverride").value = ad.filier?.id ? String(ad.filier.id) : "";
+          if ((ad.target === "LINK" || ad.target === "VIDEO") && raw?.data?.url) {
+            $("fQuickUrl").value = raw.data.url;
+          }
+
+          setSelectedTarget(
+            ad.targetId
+              ? {
+                  id: ad.targetId,
+                  title: ad.item?.title || `Item #${ad.targetId}`,
+                  sub: ad.itemMissing ? "⚠ Item missing in DB" : "Currently linked",
+                  image: ad.item?.image || null,
+                  filierId: ad.filier?.id ?? null,
+                }
+              : null
+          );
+        } else {
+          $("adModalTitle").textContent = "إنشاء إعلان جديد";
+          $("adModalSub").textContent = "اختر الوجهة بالتسلسل ثم ارفع صورة الإعلان.";
+          $("btnSubmitAd").textContent = "إنشاء الإعلان";
+          $("imgReqMark").classList.remove("hidden");
+          state.currentImageUrl = "";
+          $("imgPreview").classList.add("hidden");
+          $("dropzonePrompt").classList.remove("hidden");
+          $("imgFileInfo").textContent = "لم تختر ملفًا.";
+
+          $("fLinkItem").disabled = false;
+          state.forcedAll = false;
+          $("fTarget").value = "COURSE";
+          syncTypeOptionsForTarget("COURSE", "NEW");
+          $("fLinkItem").checked = true;
+          $("fAll").checked = false;
+          $("fFilierOverride").value = "";
+          setSelectedTarget(null);
+        }
+
+        $("adModalBackdrop").classList.add("open");
+        await buildCascadeUI($("fTarget").value);
+        updateLivePreview();
+        await prefillCascade(ad);
+      }
+
+      async function findTargetPath(target, id, filierId) {
+        const filiers = filierId ? [filierId] : state.cache.filieres.map((f) => f.id);
+        if (target === "COURSE") for (const f of filiers) {
+          const c = (await loadCoursesByFilier(f)).find((x) => x.id === id);
+          if (c) return [["cFilier", f], ["cMatiere", c.matier_id ?? c.matier?.id], ["cCourse", id]];
+        }
+        if (target === "PACK") for (const f of filiers) {
+          if ((await loadPacksByFilier(f)).some((x) => x.id === id)) return [["cFilier", f], ["cPack", id]];
+        }
+        if (target === "EXAM") {
+          const x = (await loadExams()).find((e) => e.id === id);
+          if (x) return [["cFilier", x.matier?.filierId ?? filierId], ["cMatiere", x.matiere_id ?? x.matier_id ?? x.matier?.id], ["cExam", id]];
+        }
+        if (target === "QUIZ") {
+          const q = (await loadQuizzes()).find((e) => e.id === id);
+          const ch = q?.chapitre;
+          if (q) return [["cFilier", ch?.matiere?.filierId ?? filierId], ["cMatiere", ch?.matiereId ?? ch?.matiere_id ?? ch?.matiere?.id], ["cChapitre", q.chapitre_id ?? ch?.id], ["cQuiz", id]];
+        }
+        if (target === "MOTABAA") for (const p of await loadMotabaaPacks()) {
+          if (filierId && Number(p.filier_id) !== filierId) continue;
+          const pack = await loadMotabaaPackById(p.id);
+          if ((pack?.motabaa || pack?.motabaas || []).some((m) => m.id === id)) return [["cFilier", p.filier_id], ["cMPack", p.id], ["cMotabaa", id]];
+        }
+        if (target === "JALSA") for (const j of await loadJalsas()) {
+          if ((await loadJalsaLives(j.id)).some((l) => l.id === id)) return [["cJalsa", j.id], ["cLive", id]];
+        }
+        if (target === "TEACHER") {
+          const t = (await loadTeachers()).find((x) => x.id === id);
+          const ids = (t?.matiers || []).map((m) => Number(m.filierId ?? m.filier?.id));
+          if (ids.length) return [["cFilier", ids.includes(filierId) ? filierId : ids[0]], ["cTeacher", id]];
+        }
+        return null;
+      }
+
+      const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+      async function pickWhenReady(ad, selectId, value) {
+        for (let i = 0; i < 100 && state.editingAd === ad; i++) {
+          const el = $(selectId);
+          if (el && !el.disabled && [...el.options].some((o) => o.value === String(value))) {
+            el.value = String(value);
+            el.dispatchEvent(new Event("change"));
+            return true;
+          }
+          await sleep(80);
+        }
+        return false;
+      }
+
+      async function prefillCascade(ad) {
+        const original = state.selectedItem;
+        if (!ad?.targetId || !original || !$("fLinkItem").checked) return;
+        const filier = $("fFilierOverride").value;
+        const all = $("fAll").checked;
+        state.filling = true; // no saving while the lists are loading
+        let done = false;
+        try {
+          const path = await findTargetPath(ad.target, ad.targetId, ad.filier?.id ?? null);
+          if (path) {
+            done = true;
+            for (const [selectId, value] of path) {
+              if (!(await pickWhenReady(ad, selectId, value))) { done = false; break; }
+            }
+            for (let i = 0; done && i < 50 && state.selectedTargetId !== ad.targetId; i++) await sleep(80);
+          }
+        } catch (err) {
+          toast(err.message, "error");
+        }
+        if (state.editingAd !== ad) return;
+        state.filling = false;
+        if (!done || state.selectedTargetId !== ad.targetId) setSelectedTarget(original); // never lose the link
+        $("fFilierOverride").value = filier;
+        if (!$("fAll").disabled) $("fAll").checked = all;
+        updateLivePreview();
+      }
+
+      function closeAdModal() {
+        $("adModalBackdrop").classList.remove("open");
+        if (state.objectPreviewUrl) { URL.revokeObjectURL(state.objectPreviewUrl); state.objectPreviewUrl = null; }
+      }
+
+      async function findAdError() {
+        const target = $("fTarget").value;
+        const type = $("fType").value;
+        const id = state.selectedTargetId;
+        const item = state.selectedItem;
+        const live = type === "LIVE_STARTING";
+
+        if (state.pickError) return state.pickError;
+        if (type === "FILIER" && !$("fFilierOverride").value) return "اختر الشعبة لنوع «الشعبة».";
+        if (id && target === "JALSA") {
+          if (type === "NEW") return "الجلسة لا تقبل النوع «جديد» مع حصة محددة.";
+          if ((live || type === "FREE") && item.free === false) return "هذه الحصة ليست مجانية.";
+          if (!item.filierId && !$("fFilierOverride").value) return "هذه الجلسة تخص عدة شعب: اختر الشعبة.";
+        }
+        if (id && target === "QUIZ" && type === "FREE") {
+          const quiz = (await loadQuizzes()).find((q) => q.id === id);
+          if (!quiz || quiz.nojoum !== 0) return "هذا الاختبار ليس مجانيًا.";
+        }
+        if (type === "FREE" && !id && ["COURSE", "EXAM", "QUIZ", "PACK", "MOTABAA", "JALSA"].includes(target)) return "النوع «مجاني» يتطلب اختيار عنصر مجاني.";
+        if (id && type === "FREE" && target === "COURSE") {
+          if (!(await loadCoursesByFilier(item.filierId)).find((c) => c.id === id)?.free) return "هذا الدرس ليس مجانيًا.";
+        }
+        if (id && type === "FREE" && target === "EXAM") {
+          if (!(await loadExams()).find((x) => x.id === id)?.free) return "هذا الامتحان ليس مجانيًا.";
+        }
+        if (id && type === "FREE" && target === "PACK") {
+          const pack = (await loadPacksByFilier(item.filierId)).find((p) => p.id === id);
+          if (!pack || Number(pack.price) !== 0) return "هذه الباقة ليست مجانية (يجب أن يكون السعر 0).";
+        }
+        if (id && type === "FREE" && target === "MOTABAA" && item.free === false) return "هذه المتابعة ليست مجانية.";
+        if (id && live && target === "COURSE") {
+          const course = (await loadCoursesByFilier(item.filierId)).find((c) => c.id === id);
+          if (!course?.free) return "المباشر متاح للدروس المجانية فقط.";
+          if (!course.live) return "هذا الدرس ليس له مباشر.";
+        }
+        if (id && live && target === "MOTABAA" && item.free === false) return "المباشر متاح للمتابعة المجانية فقط.";
+        if (id && live && target === "TEACHER") {
+          if (!(await loadTeacherStandaloneLives(id)).some((l) => l.free)) return "ليس لهذا الأستاذ مباشر مجاني.";
+        }
+        if (!state.editingAd && !$("fImage").files?.[0]) return "ارفع صورة للإعلان.";
+        return "";
+      }
+
+      let validationRun = 0;
+      async function validateAd() {
+        const run = ++validationRun;
+        const btn = $("btnSubmitAd");
+        btn.disabled = true;
+        let error;
+        try { error = await findAdError(); } catch (err) { error = err.message; }
+        if (run !== validationRun) return false;
+        $("adFormError").textContent = error;
+        btn.disabled = Boolean(error) || Boolean(state.submitting) || Boolean(state.filling);
+        return !error;
+      }
+
+      async function handleSubmitAd(e) {
+        e.preventDefault();
+        $("adFormError").textContent = "";
+
+        if (!(await validateAd())) return;
+
+        const btn = $("btnSubmitAd");
+        btn.disabled = true;
+        state.submitting = true;
+        let failed = false;
+        btn.textContent = state.editingAd ? "جارٍ الحفظ…" : "جارٍ الإنشاء…";
+
+        try {
+          const fd = buildFormData();
+          await apiFetch(state.editingAd ? "/ads/update" : "/ads", { method: "POST", body: fd });
+          toast(state.editingAd ? `Ad #${state.editingAd.id} updated!` : "تم إنشاء الإعلان", "success");
+          closeAdModal();
+          await loadAds();
+        } catch (err) {
+          failed = true;
+          $("adFormError").textContent = err.message;
+          toast(err.message, "error");
+        } finally {
+          state.submitting = false;
+          btn.disabled = failed; // stays off until something in the form changes
+          btn.textContent = state.editingAd ? "حفظ التعديلات" : "إنشاء الإعلان";
+        }
+      }
+
+      // =====================================================
+      // Open an ad's target in a new tab
+      // =====================================================
+      const SITE_BASE = ""; // e.g. "https://your-site.com" (empty = same site as this page)
+      const TARGET_PATHS = {
+        COURSE: "/course", EXAM: "/exam", QUIZ: "/quiz", PACK: "/pack",
+        MOTABAA: "/motabaa", JALSA: "/jalsa", TEACHER: "/teacher",
+        FLASHCARD: "/flashcard", STUDYWITHME: "/study-with-me",
+        KHATEM_SOLAYMAN: "/khatem-solayman", ZOBDA: "/zobda",
+      };
+      // these always open the page itself, never /page/id
+      const PAGE_ONLY = ["KHATEM_SOLAYMAN", "ZOBDA", "FLASHCARD", "STUDYWITHME"];
+
+      function targetUrl(ad) {
+        if (ad.target === "LINK" || ad.target === "VIDEO") {
+          const url = String(state.rawAdsById.get(ad.id)?.data?.url || "");
+          return /^https?:\/\//i.test(url) ? url : null;
+        }
+        const path = TARGET_PATHS[ad.target];
+        if (!path) return null; // NONE has no page
+        const pageOnly = PAGE_ONLY.includes(ad.target) || ad.type === "FILIER" || ad.type === "GENERAL" || !ad.targetId;
+        return SITE_BASE + path + (pageOnly ? "" : `/${ad.targetId}`);
+      }
+
+      function openTarget(ad) {
+        const url = targetUrl(ad);
+        if (!url) { toast("لا توجد صفحة لهذا الإعلان", "warning"); return; }
+        window.open(url, "_blank", "noopener");
+      }
+
+      // =====================================================
+      // Delete Flow
+      // =====================================================
+      function openDeleteModal(ad) {
+        state.pendingDeleteId = ad.id;
+        $("deletePreviewImg").src = resolveImageUrl(ad.image);
+        $("deleteMsg").textContent = `Delete Ad #${ad.id} (${ad.target} · ${ad.type})? Its uploaded image file will also be removed.`;
+        $("deleteModalBackdrop").classList.add("open");
+      }
+
+      async function confirmDelete() {
+        if (!state.pendingDeleteId) return;
+        const btn = $("btnConfirmDelete");
+        btn.disabled = true;
+        try {
+          await apiFetch(`/ads/${state.pendingDeleteId}`, { method: "DELETE" });
+          toast(`Ad #${state.pendingDeleteId} deleted`, "success");
+          $("deleteModalBackdrop").classList.remove("open");
+          state.pendingDeleteId = null;
+          await loadAds();
+        } catch (err) {
+          toast(err.message, "error");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      // =====================================================
+      // Admin Login Flow
+      // =====================================================
+      async function handleLogin(e) {
+        e.preventDefault();
+        $("loginError").classList.add("hidden");
+        const btn = $("btnSubmitLogin");
+        btn.disabled = true;
+        try {
+          const res = await apiFetch("/auth/login", {
+            method: "POST",
+            body: JSON.stringify({
+              email: $("loginEmail").value.trim(),
+              password: $("loginPassword").value,
+              type: $("loginRole").value,
+              device: { deviceId: "bacmed-ads-studio-web", platform: "web", model: "Browser", appVersion: "1.0.0" },
+            }),
+          });
+          if (!res?.token) throw new Error("No token returned from login");
+          state.token = res.token;
+          $("adminToken").value = res.token;
+          localStorage.setItem(STORAGE_KEY_TOKEN, res.token);
+          $("loginModalBackdrop").classList.remove("open");
+          toast("تم الدخول", "success");
+          clearCaches();
+          await Promise.all([loadFilieres(true).catch(() => {}), loadAds()]);
+        } catch (err) {
+          $("loginError").textContent = err.message;
+          $("loginError").classList.remove("hidden");
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      // =====================================================
+      // Image Selection & Drag/Drop
+      // =====================================================
+      function handleFileSelected(file) {
+        if (!file) return;
+        if (!file.type.startsWith("image/")) {
+          toast("يُسمح بالصور فقط", "warning");
+          return;
+        }
+        if (state.objectPreviewUrl) URL.revokeObjectURL(state.objectPreviewUrl);
+        state.objectPreviewUrl = URL.createObjectURL(file);
+        $("imgPreview").src = state.objectPreviewUrl;
+        $("imgPreview").classList.remove("hidden");
+        $("dropzonePrompt").classList.add("hidden");
+        $("imgFileInfo").textContent = `${file.name} · ${Math.round(file.size / 1024)} KB`;
+        updateLivePreview();
+      }
+
+      // =====================================================
+      // Wire Events
+      // =====================================================
+      function bindEvents() {
+        $("apiBase").value = state.apiBase;
+        $("adminToken").value = state.token;
+
+        $("btnToggleToken").addEventListener("click", () => {
+          const input = $("adminToken");
+          input.type = input.type === "password" ? "text" : "password";
+        });
+
+        $("btnConnect").addEventListener("click", async () => {
+          state.apiBase = normalizeBase($("apiBase").value);
+          state.token = $("adminToken").value.trim();
+          localStorage.setItem(STORAGE_KEY_URL, state.apiBase);
+          localStorage.setItem(STORAGE_KEY_TOKEN, state.token);
+          clearCaches();
+          await Promise.all([loadFilieres(true).catch(() => {}), loadAds()]);
+        });
+
+        $("btnRefresh").addEventListener("click", async () => {
+          clearCaches();
+          await Promise.all([loadFilieres(true).catch(() => {}), loadAds()]);
+          toast("تم التحديث", "info");
+        });
+
+        // Filters
+        $("filterSearch").addEventListener("input", renderAds);
+        ["filterFilier", "filterTarget", "filterType"].forEach((id) => $(id).addEventListener("change", loadAds));
+        $("btnResetFilters").addEventListener("click", () => {
+          $("filterSearch").value = "";
+          $("filterFilier").value = "";
+          $("filterTarget").value = "";
+          $("filterType").value = "";
+          loadAds();
+        });
+
+        // View toggle
+        const applyView = (mode) => {
+          state.viewMode = mode;
+          localStorage.setItem(STORAGE_KEY_VIEW, mode);
+          $("btnViewGrid").classList.toggle("active", mode === "grid");
+          $("btnViewTable").classList.toggle("active", mode === "table");
+          renderAds();
+        };
+        $("btnViewGrid").addEventListener("click", () => applyView("grid"));
+        $("btnViewTable").addEventListener("click", () => applyView("table"));
+        applyView(state.viewMode);
+
+        // Card/Table actions (delegated)
+        $("adsContainer").addEventListener("click", (e) => {
+          const btn = e.target.closest("button[data-action]");
+          if (!btn) return;
+          const id = Number(btn.dataset.id);
+          const ad = state.ads.find((a) => a.id === id);
+          if (!ad) return;
+          if (btn.dataset.action === "open") openTarget(ad);
+          if (btn.dataset.action === "edit") openAdModal(ad);
+          if (btn.dataset.action === "delete") openDeleteModal(ad);
+        });
+
+        // Ad modal
+        $("btnNewAd").addEventListener("click", () => {
+          if (!state.token) { toast("اتصل برمز المشرف أولًا", "warning"); return; }
+          openAdModal(null);
+        });
+        $("btnCloseAdModal").addEventListener("click", closeAdModal);
+        $("btnCancelAdModal").addEventListener("click", closeAdModal);
+        $("adForm").addEventListener("submit", handleSubmitAd);
+
+        $("fTarget").addEventListener("change", async (e) => {
+          syncTypeOptionsForTarget(e.target.value);
+          setSelectedTarget(null);
+          await buildCascadeUI(e.target.value);
+          updateLivePreview();
+        });
+        $("fType").addEventListener("change", async () => {
+          const wasPlain = $("fLinkItem").disabled;
+          const isPlain = ["GENERAL", "FILIER"].includes($("fType").value);
+          const liveCourse = $("fTarget").value === "COURSE" && [$("fType").value, $("cascadePanel").dataset.type].some((t) => t === "LIVE_STARTING" || t === "FREE");
+          const freeList = ["EXAM", "QUIZ", "PACK", "MOTABAA", "JALSA"].includes($("fTarget").value) && [$("fType").value, $("cascadePanel").dataset.type].includes("FREE");
+          if (isPlain || wasPlain || liveCourse || freeList || $("fTarget").value === "TEACHER") {
+            setSelectedTarget(null);
+            await buildCascadeUI($("fTarget").value);
+          } else {
+            $("cascadePanel").dataset.type = $("fType").value;
+            syncAudienceLock();
+          }
+          updateLivePreview();
+          if ($("fTarget").value === "COURSE" && state.selectedItem) {
+            const box = $("cCourseLiveBox");
+            if (!box) return;
+            if ($("fType").value === "LIVE_STARTING") {
+              const live = state.selectedItem.courseLive;
+              if (live) {
+                const dt = live.startAt ? new Date(live.startAt).toLocaleString() : "";
+                box.innerHTML = `<div class="alert alert-info"><strong>Course Live found:</strong> ${escapeHtml(live.title || `Live #${live.id}`)} (#${live.id}${dt ? ` · ${escapeHtml(dt)}` : ""})</div>`;
+              } else {
+                box.innerHTML = ""; // reported as a form error
+              }
+            } else {
+              box.innerHTML = "";
+            }
+          }
+        });
+        $("fLinkItem").addEventListener("change", async () => {
+          if (!$("fLinkItem").checked) setSelectedTarget(null);
+          await buildCascadeUI($("fTarget").value);
+          renderSelectedSummary();
+          updateLivePreview();
+        });
+        $("fAll").addEventListener("change", updateLivePreview);
+        $("fFilierOverride").addEventListener("change", updateLivePreview);
+        $("fQuickUrl").addEventListener("input", updateLivePreview);
+        $("btnClearTarget").addEventListener("click", () => {
+          setSelectedTarget(null);
+          buildCascadeUI($("fTarget").value);
+        });
+
+        // Dropzone
+        const dz = $("dropzone");
+        dz.addEventListener("click", () => $("fImage").click());
+        $("fImage").addEventListener("change", (e) => handleFileSelected(e.target.files?.[0]));
+        dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+        dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+        dz.addEventListener("drop", (e) => {
+          e.preventDefault();
+          dz.classList.remove("dragover");
+          const file = e.dataTransfer?.files?.[0];
+          if (file) {
+            const dt = new DataTransfer();
+            dt.items.add(file);
+            $("fImage").files = dt.files;
+            handleFileSelected(file);
+          }
+        });
+
+        // Login modal
+        $("btnOpenLogin").addEventListener("click", () => $("loginModalBackdrop").classList.add("open"));
+        $("btnCloseLogin").addEventListener("click", () => $("loginModalBackdrop").classList.remove("open"));
+        $("loginForm").addEventListener("submit", handleLogin);
+
+        // Delete modal
+        $("btnCloseDelete").addEventListener("click", () => $("deleteModalBackdrop").classList.remove("open"));
+        $("btnCancelDelete").addEventListener("click", () => $("deleteModalBackdrop").classList.remove("open"));
+        $("btnConfirmDelete").addEventListener("click", confirmDelete);
+
+        // Escape key closes modals
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+          closeAdModal();
+          $("loginModalBackdrop").classList.remove("open");
+          $("deleteModalBackdrop").classList.remove("open");
+        });
+      }
+
+      // Boot
+      populateStaticSelects();
+      bindEvents();
+      if (state.token) {
+        loadFilieres().catch(() => {});
+        loadAds();
+      } else {
+        renderEmpty("اتصل برمز المشرف", "Paste your admin/owner JWT token above or click Admin Login to manage ads.");
+      }
+    })();
+  </script>
+</body>
+</html>

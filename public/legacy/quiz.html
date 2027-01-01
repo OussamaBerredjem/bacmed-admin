@@ -1,0 +1,3096 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>الكويز — لوحة أكاديمية وليد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#17202e;--mute:#687386;--line:#e6e9ef;--acc:#0786a3;--soft:#e0f2fe;--bad:#c0362c;--ok:#15803d;--ok-bar:#22c55e;--gold:#f2b33d;--star-ink:#c48400;--navy:#132a46;--indigo:#5b46c4;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10141a;--card:#181e27;--ink:#e9edf3;--mute:#98a3b5;--line:#2a323f;--acc:#4ac3a6;--soft:#18332e;--bad:#ff8d83;--ok:#4ade80;--ok-bar:#22c55e;--gold:#f2b33d;--star-ink:#f2b33d;--navy:#0c1726;--indigo:#7c6cf0}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif}
+#app{display:flex;min-height:100vh}
+aside{width:240px;flex:none;background:var(--navy);padding:20px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+aside b{color:#fff;font-size:20px;padding:0 12px 18px}
+aside nav{display:flex;flex-direction:column;gap:3px}
+aside a{color:#d5e0ef;text-decoration:none;padding:10px 12px;border-radius:9px;font-weight:500;display:flex;align-items:center;gap:10px}
+aside a i{width:18px;text-align:center;opacity:.9}
+aside a:hover{background:#ffffff14}
+aside a.on{background:var(--gold);color:#132a46;font-weight:700}
+aside nav button{margin-top:16px;background:transparent;color:#d5e0ef;border:1px solid #3a5273;width:100%}
+.menu{display:none}
+main{flex:1;min-width:0;padding:28px 32px 64px;max-width:1380px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 12px}
+.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.head h1{margin:0;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.head-title-ico{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-size:19px;flex:none;border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line))}
+.head-cnt{font-family:var(--mono);font-size:13px;background:var(--soft);color:var(--acc);padding:2px 10px;border-radius:99px;direction:ltr;unicode-bidi:isolate}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 14px;min-height:44px}
+textarea{min-height:76px;resize:vertical;line-height:1.5}
+button{cursor:pointer;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover{border-color:var(--acc)}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+button.alt{background:var(--navy);border-color:#2c4669;color:#fff;font-weight:700}
+button.alt-2{background:var(--indigo);border-color:var(--indigo);color:#fff;font-weight:700}
+button.d{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+button.sm-btn,a.sm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:5px 11px;font-size:13px;border-radius:8px;white-space:nowrap;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);font-weight:500;cursor:pointer}
+button.icon-btn{min-height:40px;width:40px;padding:0;border-radius:9px;flex:none}
+button.icon-btn.sm{min-height:34px;width:34px;font-size:13px}
+button.is-armed{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+button:disabled,select:disabled,input:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:13px;direction:ltr;unicode-bidi:isolate}
+.star-ico{color:var(--star-ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:auto}.pad{padding:20px}
+.warn-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;margin-bottom:14px;background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line));color:var(--bad);font-size:14px}
+
+/* KPI strip */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.kpi-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none;background:var(--soft);color:var(--acc)}
+.kpi-ico.gold{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--star-ink)}
+.kpi-ico.blue{background:color-mix(in srgb,#4a7dff 15%,var(--card));color:color-mix(in srgb,#2952cc 85%,var(--ink))}
+.kpi-ico.purple{background:color-mix(in srgb,#8b5cf6 15%,var(--card));color:color-mix(in srgb,#6d28d9 85%,var(--ink))}
+.kpi-ico.green{background:color-mix(in srgb,var(--ok-bar) 18%,var(--card));color:var(--ok)}
+.kpi-meta{display:grid;gap:1px;min-width:0}
+.kpi-meta small{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+.kpi-meta b{font-size:20px;line-height:1.25;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);direction:ltr;unicode-bidi:isolate;justify-self:start}
+
+/* Filter bar */
+.cascade-box{padding:16px 18px;overflow:visible}
+.cascade-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cascade-head h2{margin:0;display:flex;align-items:center;gap:8px;font-size:16.5px}
+.cascade-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr auto;gap:10px;align-items:end}
+.cascade-step{display:grid;gap:5px;min-width:0}
+.cascade-step-label{display:flex;align-items:center;justify-content:flex-start;font-size:13px;font-weight:700;color:var(--mute)}
+.cascade-step-label small{font-size:12.5px;font-weight:700;color:var(--acc)}
+.cascade-step select{width:100%;min-width:0;min-height:42px;padding:6px 10px;font-size:14px}
+.cascade-control{display:flex;gap:6px;align-items:center;min-width:0}
+.cascade-control select{flex:1;min-width:0;min-height:42px;padding:6px 10px;font-size:14px}
+.many-cascade-wrap{display:grid;gap:6px}
+.many-cascade-title{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;flex-wrap:wrap}
+
+/* tags */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--soft);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.tag.off{background:var(--line);color:var(--mute)}
+.tag.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.tag.done{background:color-mix(in srgb,var(--ok-bar) 18%,var(--card));color:var(--ok);font-weight:700}
+.tag.gold{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:color-mix(in srgb,var(--ink) 92%,#5c3f00);font-weight:700}
+.tag.gold i{color:var(--star-ink)}
+.tag.warn{background:color-mix(in srgb,var(--gold) 24%,var(--card));color:color-mix(in srgb,var(--star-ink) 95%,var(--ink));font-weight:700}
+.tag.blue{background:color-mix(in srgb,#4a7dff 14%,var(--card));color:color-mix(in srgb,#2952cc 85%,var(--ink))}
+.tag.purple{background:color-mix(in srgb,#8b5cf6 14%,var(--card));color:color-mix(in srgb,#6d28d9 85%,var(--ink))}
+.tag.mono{font-family:var(--mono);font-size:12px;direction:ltr;unicode-bidi:isolate}
+
+/* toolbar */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;margin-bottom:16px;overflow:visible}
+.filters input[type=search]{flex:2;min-width:210px;min-height:40px}
+.filters select{min-height:40px;padding:6px 12px;font-size:14px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.view-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--bg);border:1px solid var(--line);flex:none}
+.view-toggle button{min-height:34px;padding:4px 11px;border:0;background:transparent;color:var(--mute);border-radius:7px;font-weight:700;font-size:13.5px}
+.view-toggle button.on{background:var(--card);color:var(--acc);box-shadow:0 1px 4px #0002}
+
+/* quiz cards */
+.q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(370px,1fr));gap:14px}
+.m-card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .14s ease,box-shadow .14s ease}
+.m-card:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 8px 20px #00000010}
+.m-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 16px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--card));flex-wrap:wrap}
+.lvl-title{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:16.5px}
+.lvl-badge{padding:3px 10px;border-radius:9px;background:var(--navy);color:#fff;font-family:var(--mono);font-size:12.5px;direction:ltr;unicode-bidi:isolate}
+.m-card-body{padding:14px 16px;display:grid;gap:11px;flex:1;align-content:start}
+.card-path{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.card-path b{color:var(--ink);font-weight:700}
+.card-path i{font-size:10px;opacity:.65}
+.q-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:9px 8px;border-radius:12px;background:var(--bg);border:1px solid var(--line);text-align:center}
+.q-stat{display:grid;gap:1px;min-width:0}
+.q-stat small{font-size:11.5px;color:var(--mute)}
+.q-stat b{font-family:var(--mono);font-size:13.5px;display:inline-flex;align-items:center;justify-content:center;gap:4px;direction:ltr;unicode-bidi:isolate}
+.rev-strip{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rev-pill{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:11px;background:var(--bg);border:1px solid var(--line);font-size:13px}
+.rev-pill small{color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.rev-pill b{font-family:var(--mono);font-size:14.5px;display:inline-flex;align-items:center;gap:4px;direction:ltr;unicode-bidi:isolate}
+.rev-pill.profit{background:color-mix(in srgb,var(--gold) 12%,var(--card));border-color:color-mix(in srgb,var(--gold) 38%,var(--line))}
+.m-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card));flex-wrap:wrap}
+
+/* non-expanding preview button on card */
+button.q-preview-btn{width:100%;min-height:40px;padding:8px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--acc);font-weight:700;font-size:13.5px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+button.q-preview-btn:hover{border-color:var(--acc);background:color-mix(in srgb,var(--soft) 55%,var(--bg))}
+button.q-preview-btn>span{display:inline-flex;align-items:center;gap:7px}
+
+/* table */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;color:var(--mute);font-weight:700;white-space:nowrap}
+tr:last-child td{border:0}tbody tr:hover{background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.t-path{display:grid;gap:1px;min-width:165px;line-height:1.3}
+.t-path b{font-size:14px}
+.t-path small{font-size:12px;color:var(--mute)}
+.metric-val{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:13.5px;font-weight:700;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+
+/* modal */
+dialog{width:min(580px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:18px;padding:0;background:var(--card);color:var(--ink);overflow:hidden}
+dialog.dlg-wide{width:min(940px,96vw)}
+dialog::backdrop{background:#0008}
+dialog form{display:flex;flex-direction:column;max-height:92vh}
+.dlg-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(120deg,var(--soft),color-mix(in srgb,var(--navy) 6%,var(--card)));border-bottom:1px solid var(--line)}
+.dlg-icon{width:40px;height:40px;border-radius:11px;background:var(--acc);color:var(--card);display:grid;place-items:center;font-size:17px;flex:none}
+.dlg-icon.is-post{background:var(--navy);color:#fff}
+.dlg-icon.is-put{background:var(--indigo);color:#fff}
+.dlg-icon.is-view{background:var(--navy);color:#fff}
+.dlg-head h2{margin:0;font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}
+.dlg-close{min-height:34px;width:34px;padding:0;border:0;background:transparent;color:var(--mute);border-radius:50%;font-size:20px}
+.dlg-close:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.dlg-body-wrap{position:relative;flex:1;min-height:0;display:flex;flex-direction:column}
+.dlg-body{padding:18px 20px;overflow-y:auto;display:grid;gap:14px;flex:1;min-height:0}
+.dlg-body.has-req-nav{padding-bottom:76px}
+.dlg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;border-top:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.dlg-foot-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-inline-start:auto}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.row-4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.field>label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;margin-bottom:5px;flex-wrap:wrap}
+.field input[type=text],.field input[type=number],.field select,.field textarea{display:block;width:100%}
+.input-ico-wrap{position:relative}
+.input-ico-wrap>i{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:14px}
+.input-ico-wrap>input{padding-inline-start:36px}
+.hint{margin:4px 0 0;color:var(--mute);font-size:12.5px;line-height:1.45}
+.hint.ok{color:var(--ok)}.hint.bad{color:var(--bad)}
+.chk-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;cursor:pointer;user-select:none;min-height:38px}
+.chk-pill input{min-height:0;width:16px;height:16px;margin:0;accent-color:var(--acc)}
+.chk-pill.is-disabled{opacity:.55;cursor:not-allowed}
+
+/* Crisp read-only view styling matching Edit dialog exactly */
+dialog.is-readonly input:disabled,
+dialog.is-readonly select:disabled,
+dialog.is-readonly textarea:disabled,
+dialog.is-readonly input[readonly],
+dialog.is-readonly textarea[readonly]{opacity:1;color:var(--ink);background:var(--card);cursor:default}
+dialog.is-readonly .chk-pill.is-disabled{opacity:1;cursor:default}
+dialog.is-readonly .chk-pill input:disabled{opacity:1;cursor:default}
+dialog.is-readonly .rep-correct-btn:disabled{opacity:1;cursor:default}
+dialog.is-readonly .rep-correct-btn.on:disabled{background:color-mix(in srgb,var(--ok-bar) 18%,var(--card));border-color:color-mix(in srgb,var(--ok-bar) 55%,var(--line));color:var(--ok)}
+
+/* Bottom-left navigator for require_image = true */
+.req-img-nav{position:absolute;bottom:14px;left:16px;z-index:20;display:inline-flex;align-items:center;gap:4px;padding:5px;border-radius:99px;background:var(--navy);color:#fff;border:1px solid #355075;box-shadow:0 8px 24px #00000038;direction:rtl}
+.req-img-nav button{min-height:32px;padding:0 10px;border:0;border-radius:99px;background:transparent;color:#fff;font-size:13px;font-weight:700}
+.req-img-nav button:hover:not(:disabled){background:#ffffff1f;border-color:transparent}
+.req-img-nav button:disabled{opacity:.38}
+.req-img-nav .req-nav-mid{display:inline-flex;align-items:center;gap:6px;padding:0 11px;white-space:nowrap}
+.req-img-nav .req-nav-mid i{color:var(--gold)}
+
+/* quiz editor blocks */
+.parse-box{border:1px dashed color-mix(in srgb,var(--acc) 55%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--soft) 35%,var(--card));overflow:hidden}
+.parse-box>summary{padding:10px 14px;cursor:pointer;font-weight:700;font-size:14px;color:var(--acc);display:flex;align-items:center;gap:8px;list-style:none}
+.parse-box>summary::-webkit-details-marker{display:none}
+.parse-inner{padding:0 14px 14px;display:grid;gap:8px}
+.q-builder-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:4px}
+.q-builder-head h3{margin:0;font-size:16px;display:flex;align-items:center;gap:8px}
+.q-list-edit{display:grid;gap:12px}
+.q-editor{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;display:grid;gap:10px;transition:border-color .15s ease,background .15s ease,box-shadow .2s ease}
+.q-editor.is-req-img{border-color:color-mix(in srgb,var(--gold) 70%,var(--line))}
+.q-editor.is-modified{border-color:color-mix(in srgb,var(--indigo) 60%,var(--line));background:color-mix(in srgb,var(--indigo) 5%,var(--bg))}
+.q-editor.is-new{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));background:color-mix(in srgb,var(--acc) 5%,var(--bg))}
+@keyframes qFlash{0%,100%{box-shadow:0 0 0 0 transparent}30%,70%{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 55%,transparent)}}
+.q-editor.is-flash{animation:qFlash 1.2s ease}
+.q-editor-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.q-editor-head .q-num{background:var(--navy);color:#fff;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:700}
+.q-editor-toggles{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:auto;align-items:center}
+.q-editor textarea{background:var(--card);min-height:60px;padding:9px 12px}
+
+/* Question image on RIGHT, question area on LEFT (RTL column order) */
+.q-media-row{display:grid;grid-template-columns:152px 1fr;gap:12px;align-items:stretch}
+.q-img-slot{display:flex;flex-direction:column;gap:6px;min-width:0}
+.q-img-link{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--card);flex:1;min-height:110px}
+.q-img-link:hover{border-color:var(--acc)}
+.q-img-thumb{width:100%;height:116px;object-fit:contain;display:block;background:var(--card)}
+.q-img-empty{flex:1;min-height:110px;border:1.5px dashed var(--line);border-radius:10px;background:var(--card);color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:10px;text-align:center;font-size:12.5px}
+.q-img-empty i{font-size:24px;opacity:.6}
+.q-img-empty.is-req{border-color:color-mix(in srgb,var(--gold) 75%,var(--line));color:var(--star-ink);background:color-mix(in srgb,var(--gold) 10%,var(--card))}
+.q-upload-btn{width:100%;min-height:34px;font-size:12.5px;padding:4px 8px}
+.q-upload-btn.is-req{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.q-media-row>textarea{min-height:116px;height:100%;margin:0}
+
+.rep-list{display:grid;gap:7px}
+.rep-row{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:7px;align-items:center}
+.rep-row.is-ro{grid-template-columns:auto 1fr 1fr}
+.rep-row input[type=text]{min-height:38px;padding:6px 10px;font-size:14px;background:var(--card)}
+.rep-correct-btn{min-height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--mute);font-size:13px;font-weight:700;white-space:nowrap}
+.rep-correct-btn.on{background:color-mix(in srgb,var(--ok-bar) 18%,var(--card));border-color:color-mix(in srgb,var(--ok-bar) 55%,var(--line));color:var(--ok)}
+.diff-banner{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 13px;border-radius:11px;border:1px solid var(--line);background:var(--bg);font-size:13px;color:var(--mute)}
+.diff-banner.has-diff{background:color-mix(in srgb,var(--indigo) 8%,var(--card));border-color:color-mix(in srgb,var(--indigo) 38%,var(--line));color:var(--ink)}
+.json-prev{border:1px solid var(--line);border-radius:11px;background:var(--bg);overflow:hidden}
+.json-prev>summary{padding:8px 12px;cursor:pointer;font-size:13px;color:var(--mute);font-weight:700}
+.json-prev-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.json-prev pre{margin:0;padding:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:12px;direction:ltr;text-align:left;max-height:240px;overflow:auto;white-space:pre-wrap;word-break:break-word}
+
+/* bulk many modal */
+.prompt-panel{border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--soft) 35%,var(--card));padding:13px 15px;display:grid;gap:10px}
+.prompt-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.prompt-panel-head b{display:inline-flex;align-items:center;gap:7px;font-size:14.5px}
+.json-editor{font-family:var(--mono);font-size:12.5px;direction:ltr;text-align:left;min-height:240px;line-height:1.5;tab-size:2;white-space:pre}
+.val-report{border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-size:13.5px;border:1px solid var(--line);background:var(--bg)}
+.val-report.is-ok{background:color-mix(in srgb,var(--ok-bar) 10%,var(--card));border-color:color-mix(in srgb,var(--ok-bar) 45%,var(--line))}
+.val-report.is-bad{background:color-mix(in srgb,var(--bad) 9%,var(--card));border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.val-report-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.val-report ul{margin:0;padding-inline-start:20px;display:grid;gap:4px;max-height:190px;overflow-y:auto}
+.val-report li.err{color:var(--bad)}
+.val-report li.warn{color:var(--star-ink)}
+
+.empty-state{text-align:center;padding:42px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute)}
+.empty-state i{font-size:38px;opacity:.5;color:var(--acc)}
+.empty-state p{margin:0;max-width:50ch}
+.login{margin:auto;width:min(400px,92vw);padding:32px}.login h1{margin-bottom:4px}.login p{color:var(--mute);margin:0 0 18px}.login label{display:block;margin-bottom:14px;font-weight:500}.login label input{display:block;width:100%;margin-top:6px}.login button{width:100%;display:flex}
+.error{color:var(--bad);margin:0;font-size:14px;white-space:pre-wrap}
+#toast{position:fixed;bottom:18px;inset-inline-end:18px;z-index:50;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;max-width:90vw;box-shadow:0 6px 20px #0003}#toast:empty{display:none}
+.skeleton{color:var(--mute);padding:24px;text-align:center}
+
+@media(max-width:1040px){
+  .cascade-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .row-4{grid-template-columns:1fr 1fr}
+  .row-3{grid-template-columns:1fr 1fr}
+  .rep-row,.rep-row.is-ro{grid-template-columns:auto 1fr auto}
+  .rep-row.is-ro{grid-template-columns:auto 1fr}
+  .rep-row .rep-just-in{grid-column:2 / 3}
+}
+@media(max-width:860px){
+  #app{display:block}
+  aside{display:block;width:auto;height:auto;padding:10px 12px;max-height:100vh;z-index:20}
+  aside b{display:inline-block;padding:8px}
+  .menu{display:inline-flex;float:left;margin:0;background:transparent;color:#fff;border-color:#3a5273}
+  aside nav{display:none;clear:both;margin-top:8px}aside.open nav{display:flex}
+  main{padding:16px 16px 64px}
+  .cascade-grid,.row-2,.row-3,.q-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .q-media-row{grid-template-columns:1fr}
+  .q-img-thumb{height:160px}
+  .req-img-nav{left:12px;bottom:10px}
+}
+</style><style id="bacmed-unified-host">
+:root { --primary:#0786a3; --primary-color:#0786a3; --accent:#0786a3; --text:#182b39; --text-color:#182b39; --muted:#647887; --border:#e5ebef; --surface:#fff; --bg:#f7f9fb; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { min-height:100%!important; height:auto!important; width:100%!important; margin:0!important; background:#f7f9fb!important; color:#182b39!important; font-family:"Cairo","Tajawal",Arial,sans-serif!important; overflow-x:hidden!important; }
+body { padding:0!important; }
+header.topbar, .topbar, #topbar, #drawer, .drawer, #drawerBackdrop, .drawer-backdrop { display:none!important; }
+.shell { display:block!important; width:100%!important; min-height:0!important; height:auto!important; padding:0!important; margin:0!important; grid-template-columns:minmax(0,1fr)!important; }
+.main-col { display:block!important; width:100%!important; min-width:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+#app { display:block!important; width:100%!important; max-width:none!important; min-height:0!important; margin:0!important; padding:18px 20px!important; }
+#app > aside, #app > nav { display:none!important; }
+main.container, .container { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; }
+main.page { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; background:transparent!important; }
+.settingsModal, #settingsModal, #settingsBtn, #errorSettingsBtn, #btnOpenLogin, #loginModalBackdrop, #connect, .connection, .conn-bar, #authAlert, .auth-alert { display:none!important; }
+#cfgBaseUrl, #cfgToken, #cfgPasswordKey, #cfgEmailOverride, #apiBase, #adminToken, #base, #token { display:none!important; }
+.login, .login-card, #loginForm { display:none!important; }
+.card, .box, .panel, .stat-card, .kpi-card, .section-card, .table-card, .table-wrap, .data-card, .surface-card {
+  border-color:#e5ebef!important; border-radius:14px!important; box-shadow:0 1px 2px rgba(16,38,52,.035)!important;
+}
+table { border-collapse:separate!important; border-spacing:0!important; }
+thead th { background:#f7fafc!important; color:#526675!important; font-weight:700!important; }
+button, input, select, textarea { font-family:"Cairo","Tajawal",Arial,sans-serif!important; }
+.btn-primary, .btn.btn-primary, button.p, .button-primary { background:#087f9b!important; border-color:#087f9b!important; }
+.btn-secondary, .btn.btn-secondary { border-color:#dfe7ec!important; }
+:focus-visible { outline-color:rgba(8,127,155,.4)!important; }
+html[data-theme="dark"] body { background:#111827!important; color:#e7edf3!important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .box, html[data-theme="dark"] .panel, html[data-theme="dark"] .table-card { background:#182536!important; border-color:#2c3d50!important; }
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    try { document.documentElement.dataset.theme = localStorage.getItem('bacmed-drawer-theme') === 'dark' ? 'dark' : 'light'; } catch(_) {}
+  }
+  syncTheme();
+  window.addEventListener('storage', function(e){ if(e.key === 'bacmed-drawer-theme') syncTheme(); });
+})();
+</script>
+</head><body><div id="app"></div><div id="toast" role="status"></div>
+<script>
+'use strict';
+const API = 'http://127.0.0.1:3000';
+
+const ROUTES = {
+  filieres: '/filieres',
+  matieres: '/matieres',
+  chapitres: '/chapitres',
+  quizListAll: '/maystro/quiz',
+  quizMany: '/maystro/quiz/many',
+  quizById: id => `/maystro/quiz/${id}`,
+  questionById: id => `/maystro/quiz/question/${id}`,
+  questionImage: '/maystro/quiz/question/image',
+  reponseById: id => `/maystro/quiz/reponse/${id}`
+};
+
+const READ_ONLY_QUIZ_KEYS = ['chapitre', 'sell', 'profit', 'nbr_question', 'progress', 'purchased', 'seconds_per_question'];
+const READ_ONLY_QUESTION_KEYS = ['level_id'];
+const READ_ONLY_REPONSE_KEYS = ['question_id'];
+
+const $ = s => document.querySelector(s);
+let ls; try { ls = localStorage; } catch { ls = {}; }
+
+/* Runtime state */
+let filieres = [];
+let matieres = [];
+let chapitres = [];
+let quizzes = [];
+let loadErrors = {};
+
+/* Optional filters (null = All) */
+let filterFiliereId = toPosInt(ls.quizFilterFiliere);
+let filterMatiereId = toPosInt(ls.quizFilterMatiere);
+let filterChapitreId = toPosInt(ls.quizFilterChapitre);
+let filterFree = ['free', 'paid'].includes(ls.quizFilterFree) ? ls.quizFilterFree : 'all';
+let viewMode = ls.quizView === 'table' ? 'table' : 'cards';
+let includeSkipInPut = ls.quizIncludeSkip === '1';
+let searchQ = '';
+let sortBy = 'chap_level';
+let seq = 0;
+
+function h(t, a = {}, ...c) {
+  const e = document.createElement(t);
+  for (const [k, v] of Object.entries(a)) {
+    if (k.startsWith('on')) e[k] = v;
+    else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...c.flat(9).filter(x => x != null && x !== false));
+  return e;
+}
+const ico = (cls, extra = '') => h('i', { class: cls + (extra ? ' ' + extra : ''), 'aria-hidden': 'true' });
+const starIco = () => ico('fas fa-star', 'star-ico');
+const toast = m => { $('#toast').textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => $('#toast').textContent = '', 5000); };
+const num = x => (Number(x) || 0).toLocaleString('en-US');
+
+function safeRun(fn) {
+  try { fn(); }
+  catch (err) { console.error(err); toast('حدث خطأ: ' + (err?.message || err)); }
+}
+
+function toPosInt(v) {
+  if (v === undefined || v === null || v === '') return null;
+  const n = Number(v);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+function toNonNegNum(v) {
+  if (v === undefined || v === null || v === '') return 0;
+  const n = Number(String(v).replace(',', '.'));
+  return Number.isFinite(n) && n >= 0 ? n : 0;
+}
+
+function parseBoolLoose(v) {
+  if (typeof v === 'boolean') return v;
+  if (v === 'true') return true;
+  if (v === 'false') return false;
+  return null;
+}
+
+function resolveMediaUrl(raw) {
+  const s = String(raw ?? '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.startsWith('//')) return 'https:' + s;
+  if (/^(javascript|vbscript|data):/i.test(s)) return '';
+  return API.replace(/\/+$/, '') + '/' + s.replace(/^\/+/, '');
+}
+
+function unwrapMediaStr(val) {
+  if (val && typeof val === 'object') {
+    return String(val.url ?? val.path ?? val.file ?? val.link ?? '').trim();
+  }
+  return String(val ?? '').trim();
+}
+
+function extractUploadedImage(res) {
+  const d = res?.data ?? res;
+  if (typeof d === 'string') return d.trim();
+  const cand =
+    d?.image ?? d?.url ?? d?.imageUrl ?? d?.image_url ?? d?.path ?? d?.file ??
+    d?.question?.image ?? d?.question?.imageUrl ??
+    res?.image ?? res?.url ?? res?.imageUrl ?? res?.path;
+  return unwrapMediaStr(cand);
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;top:-9999px;opacity:0';
+  document.body.append(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  return ok;
+}
+
+async function api(method, path, bodyData) {
+  const o = { method, headers: {} };
+  if (ls.token) o.headers.Authorization = 'Bearer ' + ls.token;
+  if (bodyData instanceof FormData) {
+    o.body = bodyData;
+  } else if (bodyData !== undefined) {
+    o.headers['Content-Type'] = 'application/json';
+    o.body = JSON.stringify(bodyData);
+  }
+  let r;
+  try { r = await fetch(API + path, o); }
+  catch { throw Error('تعذّر الاتصال بالخادم على ' + API + '. إذا كنت تفتح الصفحة داخل معاينة، نزّل الملف وافتحه مباشرة في المتصفح.'); }
+  if (r.status === 204 && r.ok) return { success: true };
+  const d = await r.json().catch(() => null);
+  if (r.status === 401 && ls.token && path !== '/auth/login') { delete ls.token; boot(); }
+  if (r.ok && !d) return { success: true };
+  if (!d) {
+    const err = Error('لم يُرجع الخادم بيانات (' + r.status + ').');
+    err.status = r.status;
+    throw err;
+  }
+  if (!r.ok || d.success === false) {
+    const e = d.errors ?? d.data?.issues ?? d.data?.errors;
+    const err = Error((d.message ?? d.data?.message ?? 'فشل الطلب (' + r.status + ')') + (e ? ': ' + JSON.stringify(e.fieldErrors ?? e) : ''));
+    err.status = r.status;
+    throw err;
+  }
+  return d;
+}
+
+/* ---------- Data Extraction & Normalization ---------- */
+function extractList(res, keys = []) {
+  const root = res?.data ?? res;
+  if (Array.isArray(root?.items)) return root.items;
+  for (const k of keys) {
+    if (Array.isArray(root?.[k])) return root[k];
+    if (Array.isArray(res?.[k])) return res[k];
+  }
+  if (Array.isArray(root)) return root;
+  if (Array.isArray(res?.items)) return res.items;
+  if (Array.isArray(res)) return res;
+  return [];
+}
+
+function normalizeFiliere(raw) {
+  const id = toPosInt(raw?.id) ?? Number(raw?.id);
+  const niv = raw?.niveau && typeof raw.niveau === 'object' ? raw.niveau : null;
+  return {
+    id,
+    name: String(raw?.name ?? raw?.title ?? '').trim() || ('شعبة #' + id),
+    niveauId: toPosInt(raw?.niveauId ?? raw?.niveau_id ?? niv?.id),
+    niveauName: String(niv?.name ?? niv?.title ?? raw?.niveauName ?? '').trim()
+  };
+}
+
+function normalizeMatiere(raw) {
+  const id = toPosInt(raw?.id) ?? Number(raw?.id);
+  const filObj = raw?.filier ?? raw?.filiere ?? null;
+  const filiereId = toPosInt(
+    raw?.filierId ?? raw?.filiereId ?? raw?.filier_id ?? raw?.filiere_id ??
+    (filObj && typeof filObj === 'object' ? filObj.id : null)
+  );
+  const filiereIds = [];
+  if (Array.isArray(raw?.filieres)) {
+    raw.filieres.forEach(f => {
+      const fid = toPosInt(typeof f === 'object' ? (f?.id ?? f?.filierId ?? f?.filiereId) : f);
+      if (fid && !filiereIds.includes(fid)) filiereIds.push(fid);
+    });
+  }
+  if (filiereId && !filiereIds.includes(filiereId)) filiereIds.push(filiereId);
+  return {
+    id,
+    name: String(raw?.name ?? raw?.title ?? '').trim() || ('مادة #' + id),
+    coef: raw?.coef != null ? toNonNegNum(raw.coef) : null,
+    filiereId,
+    filiereIds
+  };
+}
+
+function normalizeChapitre(raw) {
+  const id = toPosInt(raw?.id) ?? Number(raw?.id);
+  const matObj = raw?.matiere ?? raw?.matier ?? raw?.subject ?? null;
+  return {
+    id,
+    name: String(raw?.name ?? raw?.title ?? '').trim() || ('فصل #' + id),
+    matiereId: toPosInt(
+      raw?.matiereId ?? raw?.matierId ?? raw?.matiere_id ?? raw?.matier_id ??
+      (matObj && typeof matObj === 'object' ? matObj.id : null)
+    )
+  };
+}
+
+function normalizeReponse(raw) {
+  return {
+    id: toPosInt(raw?.id),
+    title: String(raw?.title ?? raw?.text ?? raw?.label ?? '').trim(),
+    correct: parseBoolLoose(raw?.correct ?? raw?.isCorrect ?? raw?.is_correct) ?? false,
+    justification: String(raw?.justification ?? raw?.explanation ?? '').trim(),
+    question_id: toPosInt(raw?.question_id ?? raw?.questionId)
+  };
+}
+
+function normalizeQuestion(raw) {
+  const imgRaw = unwrapMediaStr(raw?.image ?? raw?.imageUrl ?? raw?.image_url);
+  const reps = Array.isArray(raw?.reponses) ? raw.reponses
+    : (Array.isArray(raw?.responses) ? raw.responses
+    : (Array.isArray(raw?.answers) ? raw.answers : []));
+  return {
+    id: toPosInt(raw?.id),
+    title: String(raw?.title ?? raw?.question ?? raw?.text ?? '').trim(),
+    multiple: parseBoolLoose(raw?.multiple ?? raw?.mutilple) ?? false,
+    require_image: parseBoolLoose(raw?.require_image ?? raw?.requireImage) ?? false,
+    imageRaw: imgRaw,
+    imageUrl: resolveMediaUrl(imgRaw),
+    level_id: toPosInt(raw?.level_id ?? raw?.levelId),
+    reponses: reps.map(normalizeReponse)
+  };
+}
+
+function normalizeQuiz(raw, idx) {
+  const chapObj = raw?.chapitre && typeof raw.chapitre === 'object' ? raw.chapitre : null;
+  const matObj = chapObj?.matiere && typeof chapObj.matiere === 'object' ? chapObj.matiere
+    : (chapObj?.matier && typeof chapObj.matier === 'object' ? chapObj.matier : null);
+  const filObj = matObj?.filier && typeof matObj.filier === 'object' ? matObj.filier
+    : (matObj?.filiere && typeof matObj.filiere === 'object' ? matObj.filiere : null);
+
+  const qs = Array.isArray(raw?.questions) ? raw.questions.map(normalizeQuestion) : [];
+  const id = toPosInt(raw?.id) ?? raw?.id;
+
+  return {
+    id,
+    level: toPosInt(raw?.level) ?? (idx + 1),
+    chapitre_id: toPosInt(raw?.chapitre_id ?? raw?.chapitreId ?? chapObj?.id),
+    chapitreName: String(chapObj?.name ?? chapObj?.title ?? '').trim(),
+    matiereId: toPosInt(chapObj?.matiereId ?? chapObj?.matierId ?? matObj?.id),
+    matiereName: String(matObj?.name ?? matObj?.title ?? '').trim(),
+    matiereCoef: matObj?.coef != null ? toNonNegNum(matObj.coef) : null,
+    filierId: toPosInt(matObj?.filierId ?? matObj?.filiereId ?? filObj?.id),
+    filierName: String(filObj?.name ?? filObj?.title ?? '').trim(),
+    niveauId: toPosInt(filObj?.niveauId ?? filObj?.niveau_id),
+    nojoum: toNonNegNum(raw?.nojoum ?? raw?.price ?? raw?.stars ?? 0),
+    min_progress: toNonNegNum(raw?.min_progress ?? raw?.minProgress ?? 0),
+    duration: toNonNegNum(raw?.duration ?? 0),
+    free: parseBoolLoose(raw?.free) ?? false,
+    sell: toNonNegNum(raw?.sell ?? raw?.sells ?? raw?.sales ?? 0),
+    profit: toNonNegNum(raw?.profit ?? raw?.profits ?? 0),
+    nbr_question: raw?.nbr_question != null ? toNonNegNum(raw.nbr_question) : qs.length,
+    questions: qs
+  };
+}
+
+function mergeCatalogFromQuizzes(rawQuizzes) {
+  const filMap = new Map(filieres.map(f => [f.id, f]));
+  const matMap = new Map(matieres.map(m => [m.id, m]));
+  const chapMap = new Map(chapitres.map(c => [c.id, c]));
+
+  for (const raw of rawQuizzes) {
+    const c = raw?.chapitre;
+    if (!c || typeof c !== 'object') continue;
+    const m = c.matiere ?? c.matier;
+    const f = m?.filier ?? m?.filiere;
+
+    if (f && typeof f === 'object' && toPosInt(f.id) && !filMap.has(toPosInt(f.id))) {
+      filMap.set(toPosInt(f.id), normalizeFiliere(f));
+    }
+    if (m && typeof m === 'object' && toPosInt(m.id) && !matMap.has(toPosInt(m.id))) {
+      matMap.set(toPosInt(m.id), normalizeMatiere(m));
+    }
+    if (toPosInt(c.id) && !chapMap.has(toPosInt(c.id))) {
+      chapMap.set(toPosInt(c.id), normalizeChapitre(c));
+    }
+  }
+
+  filieres = [...filMap.values()].sort((a, b) => a.id - b.id);
+  matieres = [...matMap.values()].sort((a, b) => a.id - b.id);
+  chapitres = [...chapMap.values()].sort((a, b) => a.id - b.id);
+}
+
+function enrichQuizzesWithCatalog() {
+  const chapMap = new Map(chapitres.map(c => [c.id, c]));
+  const matMap = new Map(matieres.map(m => [m.id, m]));
+  const filMap = new Map(filieres.map(f => [f.id, f]));
+
+  quizzes.forEach(q => {
+    const chap = chapMap.get(q.chapitre_id);
+    if (chap) {
+      if (!q.chapitreName) q.chapitreName = chap.name;
+      if (!q.matiereId) q.matiereId = chap.matiereId;
+    }
+    const mat = matMap.get(q.matiereId);
+    if (mat) {
+      if (!q.matiereName) q.matiereName = mat.name;
+      if (!q.filierId) q.filierId = mat.filiereId;
+    }
+    const fil = filMap.get(q.filierId);
+    if (fil && !q.filierName) q.filierName = fil.name;
+  });
+}
+
+/* ---------- Hierarchy Filter Helpers ---------- */
+function saveFilters() {
+  if (filterFiliereId) ls.quizFilterFiliere = String(filterFiliereId); else delete ls.quizFilterFiliere;
+  if (filterMatiereId) ls.quizFilterMatiere = String(filterMatiereId); else delete ls.quizFilterMatiere;
+  if (filterChapitreId) ls.quizFilterChapitre = String(filterChapitreId); else delete ls.quizFilterChapitre;
+  ls.quizFilterFree = filterFree;
+}
+
+function getMatieresForFiliere(filId) {
+  if (!filId) return [];
+  return matieres.filter(m => m.filiereId === filId || m.filiereIds.includes(filId));
+}
+
+function getMatieresForFilter() {
+  if (!filterFiliereId) return matieres;
+  return getMatieresForFiliere(filterFiliereId);
+}
+
+function getChapitresForFilter() {
+  if (filterMatiereId) return chapitres.filter(c => c.matiereId === filterMatiereId);
+  if (filterFiliereId) {
+    const matIds = new Set(getMatieresForFilter().map(m => m.id));
+    return chapitres.filter(c => matIds.has(c.matiereId));
+  }
+  return chapitres;
+}
+
+function reconcileFilters() {
+  if (filterFiliereId && !filieres.some(f => f.id === filterFiliereId)) filterFiliereId = null;
+  if (filterMatiereId) {
+    const m = matieres.find(x => x.id === filterMatiereId);
+    const fitsFil = !filterFiliereId || (m && (m.filiereId === filterFiliereId || m.filiereIds.includes(filterFiliereId)));
+    if (!m || !fitsFil) filterMatiereId = null;
+  }
+  if (filterChapitreId) {
+    const c = chapitres.find(x => x.id === filterChapitreId);
+    const allowedChaps = getChapitresForFilter();
+    if (!c || !allowedChaps.some(x => x.id === c.id)) filterChapitreId = null;
+  }
+  saveFilters();
+}
+
+function resolveInitialCascade() {
+  let selChapId = filterChapitreId;
+  let selMatId = filterMatiereId;
+  let selFilId = filterFiliereId;
+
+  if (selChapId) {
+    const c = chapitres.find(x => x.id === selChapId);
+    if (c && !selMatId) selMatId = c.matiereId;
+    if (!c) selChapId = null;
+  }
+  if (selMatId) {
+    const m = matieres.find(x => x.id === selMatId);
+    if (m && !selFilId) selFilId = m.filiereId || m.filiereIds[0] || null;
+    if (!m) { selMatId = null; selChapId = null; }
+  }
+  if (selFilId && !filieres.some(x => x.id === selFilId)) {
+    selFilId = null; selMatId = null; selChapId = null;
+  }
+  if (selFilId && selMatId) {
+    const m = matieres.find(x => x.id === selMatId);
+    if (!m || !(m.filiereId === selFilId || m.filiereIds.includes(selFilId))) {
+      selMatId = null; selChapId = null;
+    }
+  }
+  if (selMatId && selChapId) {
+    const c = chapitres.find(x => x.id === selChapId);
+    if (!c || c.matiereId !== selMatId) selChapId = null;
+  }
+  if (!selFilId) { selMatId = null; selChapId = null; }
+  if (!selMatId) { selChapId = null; }
+
+  return { filiereId: selFilId, matiereId: selMatId, chapitreId: selChapId };
+}
+
+function createCascadeSelector({ optional = false, title = '', onChange = null } = {}) {
+  const init = resolveInitialCascade();
+  let selFilId = init.filiereId;
+  let selMatId = init.matiereId;
+  let selChapId = init.chapitreId;
+
+  const filCountEl = h('small', { class: 'mono' }, `(${num(filieres.length)})`);
+  const matCountEl = h('small', { class: 'mono' }, '(0)');
+  const chapCountEl = h('small', { class: 'mono' }, '(0)');
+
+  const filSel = h('select', { 'aria-label': 'الشعبة (Filière)' });
+  const matSel = h('select', { 'aria-label': 'المادة (Matière)' });
+  const chapSel = h('select', { 'aria-label': 'الفصل (Chapitre)' });
+
+  const sync = () => {
+    filCountEl.textContent = `(${num(filieres.length)})`;
+    filSel.replaceChildren(
+      h('option', { value: '' }, optional ? 'كل الشعب (اختياري)' : '— اختر الشعبة —'),
+      ...filieres.map(f => h('option', { value: String(f.id) }, f.name))
+    );
+    filSel.value = selFilId ? String(selFilId) : '';
+
+    const matList = selFilId ? getMatieresForFiliere(selFilId) : [];
+    matCountEl.textContent = `(${num(matList.length)})`;
+    matSel.disabled = !selFilId || !matList.length;
+    matSel.replaceChildren(
+      h('option', { value: '' },
+        !selFilId
+          ? '— اختر الشعبة أولًا —'
+          : (!matList.length ? 'لا توجد مواد لهذه الشعبة' : (optional ? 'كل المواد (اختياري)' : '— اختر المادة —'))),
+      ...matList.map(m => h('option', { value: String(m.id) }, m.name))
+    );
+    matSel.value = selMatId ? String(selMatId) : '';
+
+    const chapList = selMatId ? chapitres.filter(c => c.matiereId === selMatId) : [];
+    chapCountEl.textContent = `(${num(chapList.length)})`;
+    chapSel.disabled = !selMatId || !chapList.length;
+    chapSel.replaceChildren(
+      h('option', { value: '' },
+        !selMatId
+          ? '— اختر المادة أولًا —'
+          : (!chapList.length ? 'لا توجد فصول لهذه المادة' : (optional ? 'كل الفصول (اختياري)' : '— اختر الفصل —'))),
+      ...chapList.map(c => h('option', { value: String(c.id) }, `${c.name} (#${c.id})`))
+    );
+    chapSel.value = selChapId ? String(selChapId) : '';
+  };
+
+  const emit = () => onChange?.({ filiereId: selFilId, matiereId: selMatId, chapitreId: selChapId });
+
+  filSel.onchange = () => {
+    selFilId = toPosInt(filSel.value);
+    selMatId = null;
+    selChapId = null;
+    sync();
+    emit();
+  };
+  matSel.onchange = () => {
+    selMatId = toPosInt(matSel.value);
+    selChapId = null;
+    sync();
+    emit();
+  };
+  chapSel.onchange = () => {
+    selChapId = toPosInt(chapSel.value);
+    emit();
+  };
+
+  sync();
+
+  const el = h('div', { class: 'many-cascade-wrap' },
+    title && h('div', { class: 'many-cascade-title' }, ico('fas fa-sitemap'), title),
+    h('div', { class: 'row-3' },
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'الشعبة (Filière) ', filCountEl)),
+        filSel),
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'المادة (Matière) ', matCountEl)),
+        matSel),
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'الفصل (Chapitre) ', chapCountEl)),
+        chapSel)));
+
+  return {
+    el,
+    filSel,
+    matSel,
+    chapSel,
+    getState: () => ({ filiereId: selFilId, matiereId: selMatId, chapitreId: selChapId })
+  };
+}
+
+function getFilteredQuizzes() {
+  const q = searchQ.trim().toLowerCase();
+  const list = quizzes.filter(item => {
+    if (filterFiliereId && item.filierId !== filterFiliereId) return false;
+    if (filterMatiereId && item.matiereId !== filterMatiereId) return false;
+    if (filterChapitreId && item.chapitre_id !== filterChapitreId) return false;
+    if (filterFree === 'free' && !item.free) return false;
+    if (filterFree === 'paid' && item.free) return false;
+    if (q) {
+      const hay = `${item.id} ${item.level} ${item.nojoum} ${item.chapitreName} ${item.matiereName} ${item.filierName}`.toLowerCase();
+      const inQs = item.questions.some(qs =>
+        qs.title.toLowerCase().includes(q) ||
+        qs.reponses.some(r => r.title.toLowerCase().includes(q))
+      );
+      if (!hay.includes(q) && !inQs) return false;
+    }
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortBy === 'id_desc') return Number(b.id) - Number(a.id);
+    if (sortBy === 'level_asc') return a.level - b.level || Number(a.id) - Number(b.id);
+    if (sortBy === 'level_desc') return b.level - a.level || Number(a.id) - Number(b.id);
+    if (sortBy === 'profit_desc') return b.profit - a.profit || b.sell - a.sell;
+    if (sortBy === 'sell_desc') return b.sell - a.sell || b.profit - a.profit;
+    if (sortBy === 'noj_desc') return b.nojoum - a.nojoum;
+    if (sortBy === 'qs_desc') return (b.questions.length || b.nbr_question) - (a.questions.length || a.nbr_question);
+    return (a.chapitre_id || 0) - (b.chapitre_id || 0) || a.level - b.level || Number(a.id) - Number(b.id);
+  });
+
+  return list;
+}
+
+function getMatiereLabel(mat) {
+  const fil = filieres.find(f => f.id === mat.filiereId);
+  return fil ? `${mat.name} — ${fil.name}` : mat.name;
+}
+
+function getChapitreLabel(chap) {
+  const mat = matieres.find(m => m.id === chap.matiereId);
+  const fil = mat ? filieres.find(f => f.id === mat.filiereId) : null;
+  const parts = [chap.name];
+  if (mat) parts.push(mat.name);
+  if (fil) parts.push(fil.name);
+  return `${parts.join(' · ')} (#${chap.id})`;
+}
+
+/* ---------- API Loader ---------- */
+async function fetchAll() {
+  const [fRes, mRes, cRes, qRes] = await Promise.allSettled([
+    api('GET', ROUTES.filieres),
+    api('GET', ROUTES.matieres),
+    api('GET', ROUTES.chapitres),
+    api('GET', ROUTES.quizListAll)
+  ]);
+
+  loadErrors = {};
+  if (fRes.status === 'fulfilled') filieres = extractList(fRes.value, ['filieres', 'filiers']).map(normalizeFiliere);
+  else loadErrors.filieres = fRes.reason?.message || 'تعذّر جلب الشعب';
+
+  if (mRes.status === 'fulfilled') matieres = extractList(mRes.value, ['matieres', 'matiers', 'subjects']).map(normalizeMatiere);
+  else loadErrors.matieres = mRes.reason?.message || 'تعذّر جلب المواد';
+
+  if (cRes.status === 'fulfilled') chapitres = extractList(cRes.value, ['chapitres', 'chapters']).map(normalizeChapitre);
+  else loadErrors.chapitres = cRes.reason?.message || 'تعذّر جلب الفصول';
+
+  if (qRes.status === 'fulfilled') {
+    const rawList = extractList(qRes.value, ['quizzes', 'quiz', 'levels']);
+    mergeCatalogFromQuizzes(rawList);
+    quizzes = rawList.map(normalizeQuiz);
+    enrichQuizzesWithCatalog();
+  } else {
+    quizzes = [];
+    loadErrors.quizzes = qRes.reason?.message || 'تعذّر جلب قائمة الكويزات';
+  }
+
+  reconcileFilters();
+}
+
+/* ---------- Payload Builders matching exact POST & PUT /many specs ---------- */
+function buildChapterGroups(items, fallbackChapId = null) {
+  const groups = new Map();
+  for (const item of items) {
+    const cid = toPosInt(item._chapitre_id ?? item.chapitre_id) || toPosInt(fallbackChapId);
+    if (!cid) throw Error('يجب تحديد chapitre_id لكل مجموعة.');
+    const copy = { ...item };
+    delete copy._chapitre_id;
+    delete copy.chapitre_id;
+    if (!groups.has(cid)) groups.set(cid, []);
+    groups.get(cid).push(copy);
+  }
+  return [...groups.entries()].map(([chapitre_id, quizzes]) => ({ chapitre_id, quizzes }));
+}
+
+function toEditableQuizObj(quiz) {
+  return {
+    action: 'update',
+    id: quiz.id,
+    level: quiz.level,
+    free: quiz.free ? 'true' : 'false',
+    nojoum: quiz.nojoum,
+    min_progress: quiz.min_progress,
+    duration: quiz.duration,
+    questions: quiz.questions.map(q => ({
+      action: 'update',
+      id: q.id,
+      title: q.title,
+      image: q.imageRaw || '',
+      multiple: Boolean(q.multiple),
+      require_image: Boolean(q.require_image),
+      reponses: q.reponses.map(r => ({
+        action: 'update',
+        id: r.id,
+        title: r.title,
+        justification: r.justification || '',
+        correct: Boolean(r.correct)
+      }))
+    }))
+  };
+}
+
+/* ---------- Bulk Text parseQ Parser ---------- */
+function parseQBlocks(text) {
+  const blocks = String(text ?? '')
+    .split(/\r?\n\s*\r?\n/)
+    .map(b => b.split(/\r?\n/).map(l => l.trim()).filter(Boolean))
+    .filter(lines => lines.length > 0);
+
+  if (!blocks.length) throw Error('أدخل سؤالًا واحدًا على الأقل (افصل بين كل سؤال بسطر فارغ).');
+
+  return blocks.map((lines, i) => {
+    const idx = i + 1;
+    const title = lines[0];
+    if (!title) throw Error(`السؤال رقم ${idx}: نص السؤال فارغ.`);
+    const repLines = lines.slice(1);
+    if (repLines.length < 2) throw Error(`السؤال رقم ${idx}: أضف إجابتين على الأقل بعد سطر السؤال.`);
+    const reponses = repLines.map(line => {
+      const correct = line.startsWith('*');
+      const body = correct ? line.slice(1).trim() : line;
+      const splitIdx = body.indexOf('//');
+      const repTitle = (splitIdx >= 0 ? body.slice(0, splitIdx) : body).trim();
+      const justification = (splitIdx >= 0 ? body.slice(splitIdx + 2) : '').trim();
+      return { id: null, title: repTitle, correct, justification };
+    });
+    if (reponses.some(r => !r.title)) throw Error(`السؤال رقم ${idx}: توجد إجابة بدون نص.`);
+    const correctCount = reponses.filter(r => r.correct).length;
+    if (correctCount === 0) throw Error(`السؤال رقم ${idx}: حدّد إجابة صحيحة واحدة على الأقل بوضع * في بدايتها.`);
+    return {
+      id: null,
+      title,
+      multiple: correctCount > 1,
+      require_image: false,
+      imageRaw: '',
+      imageUrl: '',
+      reponses
+    };
+  });
+}
+
+/* ---------- UI Primitives ---------- */
+function armDanger(text, onConfirm, opts = {}) {
+  const iconCls = opts.icon ?? 'fas fa-trash';
+  const confirmText = opts.confirmText ?? 'تأكيد';
+  let armed = false, t;
+  const b = h('button', { type: 'button', class: opts.cls ?? 'sm-btn d', title: opts.title ?? text });
+  const paint = (iCls, lbl) => {
+    const nodes = [ico(iCls)];
+    if (lbl !== '' && lbl != null && lbl !== false) nodes.push(lbl);
+    b.replaceChildren(...nodes);
+  };
+  paint(iconCls, text);
+  b.onclick = async e => {
+    e.stopPropagation();
+    if (!armed) {
+      armed = true; b.classList.add('is-armed'); paint('fas fa-triangle-exclamation', confirmText);
+      t = setTimeout(() => { armed = false; b.classList.remove('is-armed'); paint(iconCls, text); }, 4000);
+      return;
+    }
+    clearTimeout(t); b.disabled = true; b.classList.remove('is-armed');
+    try { await onConfirm(); }
+    catch (err) { toast(err.message); b.disabled = false; armed = false; paint(iconCls, text); }
+  };
+  return b;
+}
+
+function openModal({ title, icon = 'fas fa-sliders', iconClass = '', dialogClass = '', wide = false, bodyEls, bodyOverlay = null, footLeft = null, footEls, onSubmit, onClose }) {
+  const errEl = h('p', { class: 'error', role: 'alert', hidden: true });
+  const setErr = msg => { errEl.textContent = msg ?? ''; errEl.hidden = !msg; };
+  const close = () => d.close();
+  const head = h('div', { class: 'dlg-head' },
+    h('div', { class: 'dlg-icon' + (iconClass ? ' ' + iconClass : '') }, ico(icon)),
+    h('h2', {}, title),
+    h('button', { type: 'button', class: 'dlg-close', 'aria-label': 'إغلاق', onclick: close }, '×'));
+  const dBody = h('div', { class: 'dlg-body' }, errEl, bodyEls);
+  const bodyWrap = h('div', { class: 'dlg-body-wrap' }, dBody, bodyOverlay);
+  const dFoot = h('div', { class: 'dlg-foot' }, footLeft, h('div', { class: 'dlg-foot-btns' }, footEls));
+  const form = h('form', { novalidate: true }, head, bodyWrap, dFoot);
+  const cls = [wide ? 'dlg-wide' : '', dialogClass].filter(Boolean).join(' ');
+  const d = h('dialog', { class: cls, 'aria-label': title }, form);
+  form.onsubmit = async ev => {
+    ev.preventDefault(); setErr('');
+    if (!onSubmit) return;
+    try { await onSubmit({ close, setErr }); }
+    catch (e) { setErr(e.message); }
+  };
+  d.onclose = () => { onClose?.(); d.remove(); };
+  document.body.append(d);
+  d.showModal();
+  return { d, dBody, close, setErr };
+}
+
+/* ---------- Dialog: Add / Edit Chapitre ONLY ---------- */
+function openChapitreDialog(existing = null) {
+  const isEdit = Boolean(existing);
+  const nameEl = h('input', { type: 'text', dir: 'auto', placeholder: 'مثال: الشعر الاجتماعي' });
+  nameEl.value = existing?.name ?? '';
+
+  const matsOfFil = fid => fid
+    ? matieres.filter(m => m.filiereId === fid || (Array.isArray(m.filiereIds) && m.filiereIds.includes(fid)))
+    : [];
+
+  let selFilId = typeof filterFiliereId !== 'undefined' ? toPosInt(filterFiliereId) : null;
+  let selMatId = toPosInt(filterMatiereId);
+  if (selMatId) {
+    const m = matieres.find(x => x.id === selMatId);
+    if (!m) {
+      selMatId = null;
+    } else if (!selFilId || !(m.filiereId === selFilId || (Array.isArray(m.filiereIds) && m.filiereIds.includes(selFilId)))) {
+      selFilId = m.filiereId || (Array.isArray(m.filiereIds) ? m.filiereIds[0] : null) || null;
+    }
+  }
+  if (selFilId && !filieres.some(f => f.id === selFilId)) {
+    selFilId = null;
+    selMatId = null;
+  }
+  if (!selFilId) selMatId = null;
+
+  const filSelect = h('select', { 'aria-label': 'الشعبة (Filière)' });
+  const matSelect = h('select', { 'aria-label': 'المادة (Matière)' });
+
+  const syncMatieres = () => {
+    const matList = matsOfFil(selFilId);
+    matSelect.disabled = !selFilId || !matList.length;
+    matSelect.replaceChildren(
+      h('option', { value: '' },
+        !selFilId
+          ? '— اختر الشعبة أولًا —'
+          : (!matList.length ? 'لا توجد مواد لهذه الشعبة' : '— اختر المادة —')),
+      ...matList.map(m => h('option', { value: String(m.id) }, m.name))
+    );
+    matSelect.value = selMatId ? String(selMatId) : '';
+  };
+
+  filSelect.replaceChildren(
+    h('option', { value: '' }, '— اختر الشعبة —'),
+    ...filieres.map(f => h('option', { value: String(f.id) }, f.name))
+  );
+  filSelect.value = selFilId ? String(selFilId) : '';
+
+  filSelect.onchange = () => {
+    selFilId = toPosInt(filSelect.value);
+    selMatId = null;
+    syncMatieres();
+  };
+  matSelect.onchange = () => {
+    selMatId = toPosInt(matSelect.value);
+  };
+  syncMatieres();
+
+  const submitBtn = h('button', { type: 'submit', class: 'p' },
+    ico(isEdit ? 'fas fa-check' : 'fas fa-plus'),
+    isEdit ? 'حفظ التعديلات' : 'إضافة الفصل');
+
+  let ctrl;
+  const footLeft = isEdit ? armDanger('حذف الفصل', async () => {
+    await api('DELETE', `${ROUTES.chapitres}/${existing.id}`);
+    if (filterChapitreId === existing.id) { filterChapitreId = null; saveFilters(); }
+    await fetchAll();
+    ctrl.close();
+    toast('تم حذف الفصل بنجاح');
+    renderCurrent();
+  }) : null;
+
+  ctrl = openModal({
+    title: isEdit ? `تعديل الفصل #${existing.id}` : 'إضافة فصل جديد (Chapitre)',
+    icon: isEdit ? 'fas fa-pen' : 'fas fa-layer-group',
+    bodyEls: [
+      !isEdit && h('div', { class: 'row-2' },
+        h('div', { class: 'field' }, h('label', {}, 'الشعبة (Filière) *'), filSelect),
+        h('div', { class: 'field' }, h('label', {}, 'المادة (matiereId) *'), matSelect)),
+      h('div', { class: 'field' }, h('label', {}, 'اسم الفصل (name) *'), nameEl)
+    ],
+    footLeft,
+    footEls: [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'), submitBtn],
+    onSubmit: async ({ close, setErr }) => {
+      const name = nameEl.value.trim();
+      if (!name) throw Error('اسم الفصل مطلوب.');
+      let payload;
+      if (isEdit) {
+        payload = { name, title: name };
+      } else {
+        if (!toPosInt(filSelect.value)) throw Error('يرجى اختيار الشعبة أولًا.');
+        const targetMatId = toPosInt(matSelect.value);
+        if (!targetMatId) throw Error('يرجى اختيار المادة أولًا.');
+        payload = { name, matiereId: targetMatId };
+      }
+      submitBtn.disabled = true;
+      try {
+        if (isEdit) await api('PATCH', `${ROUTES.chapitres}/${existing.id}`, payload);
+        else await api('POST', ROUTES.chapitres, payload);
+        await fetchAll();
+        close();
+        toast(isEdit ? 'تم تحديث الفصل بنجاح' : 'تمت إضافة الفصل بنجاح');
+        renderCurrent();
+      } catch (e) {
+        submitBtn.disabled = false;
+        setErr(e.message);
+      }
+    }
+  });
+}
+/* ---------- Dialog: View / Create (POST /many) / Diff-Only Update (PUT /many) ---------- */
+function makeBlankQuestion() {
+  return {
+    id: null,
+    title: '',
+    multiple: false,
+    require_image: false,
+    imageRaw: '',
+    imageUrl: '',
+    reponses: [
+      { id: null, title: '', correct: true, justification: '' },
+      { id: null, title: '', correct: false, justification: '' },
+      { id: null, title: '', correct: false, justification: '' },
+      { id: null, title: '', correct: false, justification: '' }
+    ]
+  };
+}
+
+function openQuizDialog(existing = null, focusNewQuestion = false, readOnly = false) {
+  const isView = Boolean(existing && readOnly);
+  const isEdit = Boolean(existing && !readOnly);
+  const hasExisting = Boolean(existing);
+  let mutatedServer = false;
+  const blobUrls = [];
+  let activeReqCursor = 0;
+
+  const suggestNextLevel = chapId => {
+    const existingLevels = quizzes.filter(q => q.chapitre_id === chapId).map(q => q.level);
+    return existingLevels.length ? Math.max(...existingLevels) + 1 : 1;
+  };
+
+  /* Snapshot original questions for strict diff detection & safe image-flag PUT */
+  const origQMap = new Map();
+  if (hasExisting) {
+    existing.questions.forEach(q => {
+      origQMap.set(q.id, {
+        id: q.id,
+        title: String(q.title ?? '').trim(),
+        multiple: Boolean(q.multiple),
+        require_image: Boolean(q.require_image),
+        imageRaw: String(q.imageRaw ?? '').trim(),
+        reponses: q.reponses.map(r => ({
+          id: r.id,
+          title: String(r.title ?? '').trim(),
+          correct: Boolean(r.correct),
+          justification: String(r.justification ?? '').trim()
+        }))
+      });
+    });
+  }
+
+  const draftQuestions = hasExisting
+    ? existing.questions.map(q => ({
+        id: q.id,
+        title: q.title,
+        multiple: q.multiple,
+        require_image: q.require_image,
+        imageRaw: q.imageRaw || '',
+        imageUrl: q.imageUrl || '',
+        reponses: q.reponses.map(r => ({
+          id: r.id,
+          title: r.title,
+          correct: r.correct,
+          justification: r.justification
+        }))
+      }))
+    : [makeBlankQuestion()];
+
+  if (focusNewQuestion && isEdit) draftQuestions.push(makeBlankQuestion());
+
+  const getQuestionStatus = q => {
+    if (!isEdit || !q.id) return 'new';
+    const orig = origQMap.get(q.id);
+    if (!orig) return 'new';
+    if (q.title.trim() !== orig.title) return 'modified';
+    if (Boolean(q.multiple) !== orig.multiple) return 'modified';
+    if (Boolean(q.require_image) !== orig.require_image) return 'modified';
+    if (String(q.imageRaw ?? '').trim() !== orig.imageRaw) return 'modified';
+    if (q.reponses.length !== orig.reponses.length) return 'modified';
+    for (let i = 0; i < q.reponses.length; i++) {
+      const r = q.reponses[i];
+      const or = orig.reponses[i];
+      if (!or) return 'modified';
+      if (r.id !== or.id) return 'modified';
+      if (r.title.trim() !== or.title) return 'modified';
+      if (Boolean(r.correct) !== or.correct) return 'modified';
+      if (r.justification.trim() !== or.justification) return 'modified';
+    }
+    return 'unchanged';
+  };
+
+  /* POST /many question serializer (no action, no id) */
+  const serializeQuestionForPost = q => ({
+    title: q.title.trim(),
+    image: String(q.imageRaw ?? '').trim(),
+    multiple: Boolean(q.multiple),
+    require_image: Boolean(q.require_image),
+    reponses: q.reponses.map(r => ({
+      title: r.title.trim(),
+      justification: r.justification.trim(),
+      correct: Boolean(r.correct)
+    }))
+  });
+
+  /* PUT /many question serializer (explicit action on question + every response) */
+  const serializeQuestionForPut = (q, status) => {
+    if (status === 'new') {
+      return {
+        action: 'create',
+        title: q.title.trim(),
+        image: String(q.imageRaw ?? '').trim(),
+        multiple: Boolean(q.multiple),
+        require_image: Boolean(q.require_image),
+        reponses: q.reponses.map(r => ({
+          action: 'create',
+          title: r.title.trim(),
+          justification: r.justification.trim(),
+          correct: Boolean(r.correct)
+        }))
+      };
+    }
+    return {
+      action: 'update',
+      id: q.id,
+      title: q.title.trim(),
+      image: String(q.imageRaw ?? '').trim(),
+      multiple: Boolean(q.multiple),
+      require_image: Boolean(q.require_image),
+      reponses: q.reponses.map(r => r.id
+        ? {
+            action: 'update',
+            id: r.id,
+            title: r.title.trim(),
+            justification: r.justification.trim(),
+            correct: Boolean(r.correct)
+          }
+        : {
+            action: 'create',
+            title: r.title.trim(),
+            justification: r.justification.trim(),
+            correct: Boolean(r.correct)
+          })
+    };
+  };
+
+  const chapSel = hasExisting
+    ? h('select', { disabled: true, title: isEdit ? 'الفصل الأب في ' : '' },
+        h('option', { value: '' }, '— اختر الفصل —'),
+        chapitres.map(c => h('option', { value: String(c.id) }, getChapitreLabel(c))))
+    : null;
+  if (chapSel && existing?.chapitre_id) chapSel.value = String(existing.chapitre_id);
+
+  const createCascade = !hasExisting
+    ? createCascadeSelector({
+        optional: false,
+        title: 'تحديد الفصل (chapitre_id) * — اختر الشعبة ثم المادة ثم الفصل',
+        onChange: ({ chapitreId }) => {
+          if (chapitreId) levelEl.value = String(suggestNextLevel(chapitreId));
+          syncDiffUI();
+        }
+      })
+    : null;
+
+  const initChapId = hasExisting ? existing.chapitre_id : createCascade.getState().chapitreId;
+
+  const levelEl = h('input', {
+    type: 'number', min: '1', step: '1', dir: 'ltr', style: 'text-align:left', disabled: isView,
+    value: String(existing?.level ?? (initChapId ? suggestNextLevel(initChapId) : 1))
+  });
+  const nojoumEl = h('input', {
+    type: 'number', min: '0', step: '1', dir: 'ltr', style: 'text-align:left', disabled: isView,
+    value: String(existing?.nojoum ?? 0)
+  });
+  const minProgEl = h('input', {
+    type: 'number', min: '0', max: '100', step: '1', dir: 'ltr', style: 'text-align:left', disabled: isView,
+    value: String(existing?.min_progress ?? 90)
+  });
+  const durationEl = h('input', {
+    type: 'number', min: '0', step: '1', dir: 'ltr', style: 'text-align:left', disabled: isView,
+    value: String(existing?.duration ?? 300)
+  });
+  const freeChk = h('input', {
+    type: 'checkbox', checked: Boolean(existing?.free ?? false), disabled: !isEdit
+  });
+
+  const skipChk = isEdit ? h('input', {
+    type: 'checkbox', checked: includeSkipInPut,
+    onchange: e => {
+      includeSkipInPut = e.target.checked;
+      ls.quizIncludeSkip = includeSkipInPut ? '1' : '0';
+      syncDiffUI();
+    }
+  }) : null;
+
+  const qCountBadge = h('span', { class: 'head-cnt' }, num(draftQuestions.length));
+  const diffBanner = isEdit ? h('div', { class: 'diff-banner' }) : null;
+  const qListWrap = h('div', { class: 'q-list-edit' });
+  const jsonPre = isView ? null : h('pre', {});
+  const submitBtn = isView ? null : h('button', { type: 'submit', class: 'p' });
+  const footHint = isView
+    ? h('span', { class: 'hint', style: 'margin:0' }, ico('fas fa-eye'), ' وضع المعاينة (بدون تعديل)')
+    : h('span', { class: 'hint mono', style: 'margin:0' },
+        isEdit ? `PUT ${ROUTES.quizMany}` : `POST ${ROUTES.quizMany}`);
+
+  const qCardRefs = new Map();
+  let ctrl = null;
+
+  /* Bottom-left navigator between questions where require_image === true */
+  const reqPrevBtn = h('button', { type: 'button', title: 'السؤال السابق الذي يتطلب صورة' }, ico('fas fa-arrow-up'));
+  const reqMidBtn = h('button', { type: 'button', class: 'req-nav-mid', title: 'الانتقال للسؤال الذي يتطلب صورة' });
+  const reqNextBtn = h('button', { type: 'button', title: 'السؤال التالي الذي يتطلب صورة' }, ico('fas fa-arrow-down'));
+  const reqNav = h('div', { class: 'req-img-nav', hidden: true, role: 'region', 'aria-label': 'التنقل بين الأسئلة التي تتطلب صورة' },
+    reqPrevBtn, reqMidBtn, reqNextBtn);
+
+  const getReqIndices = () => {
+    const out = [];
+    draftQuestions.forEach((q, idx) => { if (q.require_image) out.push(idx); });
+    return out;
+  };
+
+  const jumpToReqCursor = cursor => {
+    const idxs = getReqIndices();
+    if (!idxs.length) return;
+    activeReqCursor = ((cursor % idxs.length) + idxs.length) % idxs.length;
+    const targetIdx = idxs[activeReqCursor];
+    const targetQ = draftQuestions[targetIdx];
+    const card = qCardRefs.get(targetQ)?.card;
+    syncReqNav();
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.remove('is-flash');
+      void card.offsetWidth;
+      card.classList.add('is-flash');
+      setTimeout(() => card.classList.remove('is-flash'), 1250);
+    }
+  };
+
+  reqPrevBtn.onclick = () => jumpToReqCursor(activeReqCursor - 1);
+  reqMidBtn.onclick = () => jumpToReqCursor(activeReqCursor);
+  reqNextBtn.onclick = () => jumpToReqCursor(activeReqCursor + 1);
+
+  const syncReqNav = () => {
+    const idxs = getReqIndices();
+    if (!idxs.length) {
+      reqNav.hidden = true;
+      ctrl?.dBody?.classList.remove('has-req-nav');
+      activeReqCursor = 0;
+      return;
+    }
+    if (activeReqCursor >= idxs.length) activeReqCursor = 0;
+    const qNum = idxs[activeReqCursor] + 1;
+    reqNav.hidden = false;
+    ctrl?.dBody?.classList.add('has-req-nav');
+    reqPrevBtn.disabled = idxs.length <= 1;
+    reqNextBtn.disabled = idxs.length <= 1;
+    reqMidBtn.replaceChildren(
+      ico('fas fa-image'),
+      `صور مطلوبة: ${activeReqCursor + 1} / ${idxs.length} (س${qNum})`
+    );
+  };
+
+  const computePayload = () => {
+    if (isView) return null;
+    if (!isEdit) {
+      const chapId = createCascade ? toPosInt(createCascade.getState().chapitreId) : null;
+      const body = {
+        chapitre_id: chapId,
+        quizzes: [{
+          level: toPosInt(levelEl.value) ?? 1,
+          nojoum: Number(String(nojoumEl.value ?? '').trim() || 0),
+          min_progress: Number(String(minProgEl.value ?? '').trim() || 0),
+          duration: Number(String(durationEl.value ?? '').trim() || 0),
+          questions: draftQuestions.map(serializeQuestionForPost)
+        }]
+      };
+      return {
+        body,
+        changedFields: ['all'],
+        changedQs: draftQuestions.map((q, idx) => ({ q, idx, status: 'new' })),
+        modCount: 0,
+        newCount: draftQuestions.length,
+        hasChanges: true
+      };
+    }
+
+    const changedFields = [];
+    const curLvl = toPosInt(levelEl.value) ?? existing.level;
+    if (curLvl !== existing.level) changedFields.push('level');
+
+    const curNojRaw = String(nojoumEl.value ?? '').trim();
+    const curNoj = curNojRaw === '' ? existing.nojoum : Number(curNojRaw);
+    if (curNojRaw !== '' && curNoj !== existing.nojoum) changedFields.push('nojoum');
+
+    const curMpRaw = String(minProgEl.value ?? '').trim();
+    const curMp = curMpRaw === '' ? existing.min_progress : Number(curMpRaw);
+    if (curMpRaw !== '' && curMp !== existing.min_progress) changedFields.push('min_progress');
+
+    const curDurRaw = String(durationEl.value ?? '').trim();
+    const curDur = curDurRaw === '' ? existing.duration : Number(curDurRaw);
+    if (curDurRaw !== '' && curDur !== existing.duration) changedFields.push('duration');
+
+    const curFree = Boolean(freeChk.checked);
+    if (curFree !== Boolean(existing.free)) changedFields.push('free');
+
+    const changedQs = [];
+    let modCount = 0;
+    let newCount = 0;
+    draftQuestions.forEach((q, idx) => {
+      const status = getQuestionStatus(q);
+      if (status === 'unchanged') return;
+      if (status === 'new') newCount++; else modCount++;
+      changedQs.push({ q, idx, status });
+    });
+
+    const emitSkip = includeSkipInPut || (changedQs.length === 0 && changedFields.length > 0);
+    const questionsPayload = [];
+    draftQuestions.forEach(q => {
+      const status = getQuestionStatus(q);
+      if (status === 'unchanged') {
+        if (emitSkip && q.id) questionsPayload.push({ action: 'skip', id: q.id });
+        return;
+      }
+      questionsPayload.push(serializeQuestionForPut(q, status));
+    });
+
+    const body = {
+      chapitre_id: existing.chapitre_id,
+      quizzes: [{
+        action: 'update',
+        id: existing.id,
+        level: curLvl,
+        free: curFree ? 'true' : 'false',
+        nojoum: curNoj,
+        min_progress: curMp,
+        duration: curDur,
+        questions: questionsPayload
+      }]
+    };
+
+    return {
+      body,
+      changedFields,
+      changedQs,
+      modCount,
+      newCount,
+      emitSkip,
+      hasChanges: changedFields.length > 0 || changedQs.length > 0
+    };
+  };
+
+  const paintQuestionStatus = q => {
+    const ref = qCardRefs.get(q);
+    if (!ref) return;
+    ref.card.classList.toggle('is-req-img', Boolean(q.require_image));
+    if (!isEdit) return;
+    const st = getQuestionStatus(q);
+    ref.card.classList.toggle('is-modified', st === 'modified');
+    ref.card.classList.toggle('is-new', st === 'new');
+    if (st === 'modified') {
+      ref.badge.className = 'tag purple';
+      ref.badge.replaceChildren(ico('fas fa-pen'), 'معدّل — action: update');
+    } else if (st === 'new') {
+      ref.badge.className = 'tag done';
+      ref.badge.replaceChildren(ico('fas fa-plus'), 'جديد — action: create');
+    } else {
+      ref.badge.className = 'tag off';
+      ref.badge.replaceChildren('بدون تعديل');
+    }
+  };
+
+  const syncDiffUI = () => {
+    syncReqNav();
+    if (isView) return;
+    const info = computePayload();
+    jsonPre.textContent = JSON.stringify(info.body, null, 2);
+
+    if (!isEdit) {
+      submitBtn.disabled = false;
+      submitBtn.replaceChildren(ico('fas fa-plus'), 'إنشاء الكويز');
+      return;
+    }
+
+    if (!info.hasChanges) {
+      submitBtn.disabled = true;
+      submitBtn.replaceChildren(ico('fas fa-check'), 'لا توجد تغييرات');
+      diffBanner.className = 'diff-banner';
+      diffBanner.replaceChildren(
+        h('span', {}, ico('fas fa-circle-info'), ' عدّل سؤالًا أو أضف سؤالًا جديدًا؛ ستُرسل الأسئلة المعدّلة/الجديدة فقط مع action.'),
+        h('span', { class: 'tag off' }, 'لا تغييرات'));
+      return;
+    }
+
+    const parts = [];
+    if (info.changedFields.length) parts.push(`${num(info.changedFields.length)} حقل (${info.changedFields.join(', ')})`);
+    if (info.modCount) parts.push(`${num(info.modCount)} سؤال معدّل (update)`);
+    if (info.newCount) parts.push(`${num(info.newCount)} سؤال جديد (create)`);
+    if (info.emitSkip && draftQuestions.length > info.changedQs.length) {
+      parts.push(`${num(draftQuestions.length - info.changedQs.length)} سؤال (skip)`);
+    }
+
+    submitBtn.disabled = false;
+    submitBtn.replaceChildren(
+      ico('fas fa-floppy-disk'),
+      info.changedQs.length ? `حفظ التغييرات (${num(info.changedQs.length)} سؤال)` : 'حفظ التغييرات'
+    );
+    diffBanner.className = 'diff-banner has-diff';
+    diffBanner.replaceChildren(
+      h('span', {}, ico('fas fa-paper-plane'), ' سيُرسل: ', h('b', {}, parts.join(' · '))),
+      h('span', { class: 'tag purple' }, 'PUT /many'));
+  };
+
+  async function handleQuestionImageUpload(q, file, uploadBtn) {
+    if (!q.id || !file) return;
+    ctrl?.setErr('');
+    const prevNodes = [...uploadBtn.childNodes].map(n => n.cloneNode(true));
+    uploadBtn.disabled = true;
+    uploadBtn.replaceChildren(ico('fas fa-spinner fa-spin'), 'جارٍ الرفع…');
+
+    try {
+      const fd = new FormData();
+      fd.append('question_id', String(q.id));
+      fd.append('image', file);
+      const res = await api('POST', ROUTES.questionImage, fd);
+
+      const uploadedRaw = extractUploadedImage(res);
+      if (uploadedRaw) {
+        q.imageRaw = uploadedRaw;
+        q.imageUrl = resolveMediaUrl(uploadedRaw);
+      } else {
+        const localUrl = URL.createObjectURL(file);
+        blobUrls.push(localUrl);
+        q.imageUrl = localUrl;
+      }
+
+      const origQ = origQMap.get(q.id);
+      const targetQ = existing?.questions.find(eq => eq.id === q.id);
+      if (uploadedRaw) {
+        if (origQ) origQ.imageRaw = uploadedRaw;
+        if (targetQ) { targetQ.imageRaw = uploadedRaw; targetQ.imageUrl = q.imageUrl; }
+      } else if (targetQ) {
+        targetQ.imageUrl = q.imageUrl;
+      }
+
+      mutatedServer = true;
+
+      const wasRequired = Boolean(q.require_image);
+      const serverReqImg = parseBoolLoose(
+        res?.data?.require_image ?? res?.data?.question?.require_image ?? res?.require_image
+      );
+
+      if (wasRequired) {
+        q.require_image = false;
+        if (serverReqImg !== false) {
+          const putBody = {
+            chapitre_id: existing.chapitre_id,
+            quizzes: [{
+              action: 'update',
+              id: existing.id,
+              level: existing.level,
+              free: existing.free ? 'true' : 'false',
+              nojoum: existing.nojoum,
+              min_progress: existing.min_progress,
+              duration: existing.duration,
+              questions: [{
+                action: 'update',
+                id: q.id,
+                title: String(origQ?.title ?? q.title).trim(),
+                image: q.imageRaw || '',
+                multiple: Boolean(origQ?.multiple ?? q.multiple),
+                require_image: false,
+                reponses: (origQ?.reponses ?? q.reponses)
+                  .filter(r => r.id)
+                  .map(r => ({
+                    action: 'update',
+                    id: r.id,
+                    title: String(r.title ?? '').trim(),
+                    justification: String(r.justification ?? '').trim(),
+                    correct: Boolean(r.correct)
+                  }))
+              }]
+            }]
+          };
+          try {
+            await api('PUT', ROUTES.quizMany, putBody);
+            if (origQ) origQ.require_image = false;
+            if (targetQ) targetQ.require_image = false;
+            toast('تم رفع الصورة وتحديث require_image إلى false');
+          } catch (putErr) {
+            ctrl?.setErr('تم رفع الصورة، لكن تعذّر تحديث require_image: ' + putErr.message);
+            toast('تم رفع الصورة، لكن تعذّر تحديث require_image');
+          }
+        } else {
+          if (origQ) origQ.require_image = false;
+          if (targetQ) targetQ.require_image = false;
+          toast('تم رفع الصورة وتحديث require_image إلى false');
+        }
+      } else {
+        toast('تم رفع صورة السؤال بنجاح');
+      }
+
+      const prevScroll = ctrl?.dBody?.scrollTop ?? 0;
+      renderQuestions(false);
+      if (ctrl?.dBody) ctrl.dBody.scrollTop = prevScroll;
+    } catch (err) {
+      uploadBtn.disabled = false;
+      uploadBtn.replaceChildren(...prevNodes);
+      ctrl?.setErr('تعذّر رفع الصورة: ' + err.message);
+      toast('تعذّر رفع الصورة: ' + err.message);
+    }
+  }
+
+  const renderQuestions = (scrollLast = false) => {
+    qCountBadge.textContent = num(draftQuestions.length);
+    qCardRefs.clear();
+
+    if (!draftQuestions.length) {
+      qListWrap.replaceChildren(h('div', { class: 'empty-state', style: 'padding:24px 12px;border:1px dashed var(--line);border-radius:12px' },
+        ico('fas fa-circle-question'),
+        h('p', {}, isView ? 'لا توجد أسئلة في هذا الكويز.' : 'لا توجد أسئلة بعد. أضف سؤالًا يدويًا أو استورده عبر parseQ أعلاه.')));
+      syncDiffUI();
+      return;
+    }
+
+    qListWrap.replaceChildren(...draftQuestions.map((q, qi) => {
+      const repListEl = h('div', { class: 'rep-list' });
+      const statusBadge = isEdit ? h('span', { class: 'tag off' }) : null;
+      const reqImgBadge = q.require_image
+        ? h('span', { class: 'tag warn' }, ico('fas fa-image'), 'مطلوب صورة')
+        : null;
+
+      const onFieldChange = () => {
+        paintQuestionStatus(q);
+        syncDiffUI();
+      };
+
+      const paintReps = () => {
+        repListEl.replaceChildren(...q.reponses.map((r, ri) => {
+          const okBtn = h('button', {
+            type: 'button',
+            disabled: isView,
+            class: 'rep-correct-btn' + (r.correct ? ' on' : ''),
+            title: r.correct ? 'إجابة صحيحة' : 'تعيين كإجابة صحيحة',
+            onclick: () => {
+              if (isView) return;
+              if (q.multiple) r.correct = !r.correct;
+              else q.reponses.forEach((other, idx) => { other.correct = idx === ri; });
+              paintReps();
+              onFieldChange();
+            }
+          }, ico(r.correct ? 'fas fa-circle-check' : 'far fa-circle'), r.correct ? 'صحيحة' : 'خاطئة');
+
+          const titleIn = h('input', {
+            type: 'text', dir: 'auto', placeholder: isView ? '—' : `الإجابة ${ri + 1} *`, value: r.title,
+            readonly: isView,
+            oninput: isView ? null : e => { r.title = e.target.value; onFieldChange(); }
+          });
+
+          const justIn = h('input', {
+            type: 'text', class: 'rep-just-in', dir: 'auto', placeholder: isView ? 'بدون تعليل' : 'التعليل / الشرح (اختياري)', value: r.justification,
+            readonly: isView,
+            oninput: isView ? null : e => { r.justification = e.target.value; onFieldChange(); }
+          });
+
+          const delRepBtn = isView ? null : (r.id
+            ? armDanger('', async () => {
+                await api('DELETE', ROUTES.reponseById(r.id));
+                q.reponses.splice(ri, 1);
+                if (existing) {
+                  const snapQ = origQMap.get(q.id);
+                  if (snapQ) snapQ.reponses = snapQ.reponses.filter(er => er.id !== r.id);
+                  const targetQ = existing.questions.find(eq => eq.id === q.id);
+                  if (targetQ) targetQ.reponses = targetQ.reponses.filter(er => er.id !== r.id);
+                  mutatedServer = true;
+                }
+                toast('تم حذف الإجابة من الخادم');
+                paintReps();
+                onFieldChange();
+              }, { cls: 'icon-btn sm d', confirmText: '؟', title: 'حذف هذه الإجابة نهائيًا' })
+            : h('button', {
+                type: 'button', class: 'icon-btn sm d', title: 'إزالة الإجابة',
+                onclick: () => { q.reponses.splice(ri, 1); paintReps(); onFieldChange(); }
+              }, ico('fas fa-xmark')));
+
+          return h('div', { class: 'rep-row' + (isView ? ' is-ro' : '') }, okBtn, titleIn, justIn, delRepBtn);
+        }));
+      };
+      paintReps();
+
+      const multiChk = h('input', {
+        type: 'checkbox', checked: q.multiple, disabled: isView,
+        onchange: e => {
+          q.multiple = e.target.checked;
+          if (!q.multiple) {
+            const firstOk = q.reponses.findIndex(r => r.correct);
+            if (firstOk >= 0) q.reponses.forEach((r, idx) => { r.correct = idx === firstOk; });
+            paintReps();
+          }
+          onFieldChange();
+        }
+      });
+
+      const reqImgChk = h('input', {
+        type: 'checkbox', checked: q.require_image, disabled: isView,
+        onchange: e => {
+          q.require_image = e.target.checked;
+          const prevScroll = ctrl?.dBody?.scrollTop ?? 0;
+          renderQuestions(false);
+          if (ctrl?.dBody) ctrl.dBody.scrollTop = prevScroll;
+        }
+      });
+
+      const qTitleEl = h('textarea', {
+        dir: 'auto', placeholder: isView ? '—' : 'اكتب نص السؤال هنا…',
+        readonly: isView,
+        oninput: isView ? null : e => { q.title = e.target.value; onFieldChange(); }
+      });
+      qTitleEl.value = q.title;
+
+      /* Image slot on RIGHT, question area on LEFT (no image path text shown) */
+      const showMediaRow = Boolean(q.imageUrl || q.require_image || !isView);
+      const canUpload = Boolean(q.id && (!isView || q.require_image));
+      let mediaBlock = qTitleEl;
+
+      if (showMediaRow) {
+        const imgVisual = q.imageUrl
+          ? h('a', { href: q.imageUrl, target: '_blank', rel: 'noopener noreferrer', class: 'q-img-link', title: 'فتح الصورة بالحجم الكامل' },
+              h('img', { src: q.imageUrl, alt: 'صورة السؤال', class: 'q-img-thumb', loading: 'lazy' }))
+          : h('div', { class: 'q-img-empty' + (q.require_image ? ' is-req' : '') },
+              ico(q.require_image ? 'fas fa-image' : 'far fa-image'),
+              h('span', {}, q.require_image ? 'مطلوب صورة' : 'لا توجد صورة'));
+
+        let uploadControls = null;
+        if (canUpload) {
+          const uploadBtn = h('button', {
+            type: 'button',
+            class: 'sm-btn q-upload-btn' + (q.require_image ? ' is-req' : '')
+          }, ico('fas fa-cloud-arrow-up'), q.imageUrl ? 'تغيير الصورة' : 'رفع صورة');
+          const fileInput = h('input', {
+            type: 'file', accept: 'image/*', hidden: true,
+            onchange: e => {
+              const file = e.target.files?.[0];
+              e.target.value = '';
+              if (file) handleQuestionImageUpload(q, file, uploadBtn);
+            }
+          });
+          uploadBtn.onclick = () => fileInput.click();
+          uploadControls = [fileInput, uploadBtn];
+        } else if (!isView && !q.id) {
+          uploadControls = h('button', {
+            type: 'button', class: 'sm-btn q-upload-btn', disabled: true,
+            title: 'احفظ الكويز أولًا لرفع الصورة'
+          }, ico('fas fa-cloud-arrow-up'), 'احفظ أولًا للرفع');
+        }
+
+        const imgSlot = h('div', { class: 'q-img-slot' }, imgVisual, uploadControls);
+        mediaBlock = h('div', { class: 'q-media-row' }, imgSlot, qTitleEl);
+      }
+
+      const delQBtn = isView ? null : (q.id
+        ? armDanger('حذف', async () => {
+            await api('DELETE', ROUTES.questionById(q.id));
+            draftQuestions.splice(qi, 1);
+            origQMap.delete(q.id);
+            if (existing) {
+              existing.questions = existing.questions.filter(eq => eq.id !== q.id);
+              mutatedServer = true;
+            }
+            toast('تم حذف السؤال من الخادم');
+            renderQuestions();
+          }, { title: 'حذف هذا السؤال نهائيًا من الخادم' })
+        : h('button', {
+            type: 'button', class: 'sm-btn d', title: 'إزالة السؤال',
+            onclick: () => { draftQuestions.splice(qi, 1); renderQuestions(); }
+          }, ico('fas fa-trash'), 'إزالة'));
+
+      const card = h('div', { class: 'q-editor' + (q.require_image ? ' is-req-img' : '') },
+        h('div', { class: 'q-editor-head' },
+          h('span', { class: 'q-num' }, `سؤال ${qi + 1}`),
+          q.id && h('span', { class: 'tag mono' }, '#' + q.id),
+          reqImgBadge,
+          statusBadge,
+          h('div', { class: 'q-editor-toggles' },
+            h('label', { class: 'chk-pill' + (isView ? ' is-disabled' : '') }, multiChk, 'متعدد الإجابات'),
+            h('label', { class: 'chk-pill' + (isView ? ' is-disabled' : '') }, reqImgChk, 'يتطلب صورة'),
+            delQBtn)),
+        mediaBlock,
+        repListEl,
+        !isView && h('div', {},
+          h('button', {
+            type: 'button', class: 'sm-btn',
+            onclick: () => { q.reponses.push({ id: null, title: '', correct: false, justification: '' }); paintReps(); onFieldChange(); }
+          }, ico('fas fa-plus'), 'إضافة إجابة')));
+
+      qCardRefs.set(q, { card, badge: statusBadge });
+      paintQuestionStatus(q);
+      return card;
+    }));
+
+    syncDiffUI();
+    if (scrollLast && qListWrap.lastElementChild) {
+      qListWrap.lastElementChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  };
+
+  /* Bulk text parseQ importer (Edit/Create only) */
+  let parseDetails = null;
+  if (!isView) {
+    const parseArea = h('textarea', {
+      dir: 'auto', style: 'min-height:105px;background:var(--card)',
+      placeholder: 'ما ناتج ٩ × ٦؟\n* ٥٤ // لأن 9 × 6 = 54\n ٤٥\n ٥٦\n\nافصل بين الأسئلة بسطر فارغ...'
+    });
+    const parseErr = h('p', { class: 'hint bad', hidden: true });
+    parseDetails = h('details', { class: 'parse-box' },
+      h('summary', {}, ico('fas fa-wand-magic-sparkles'), 'استيراد سريع للأسئلة من نص (parseQ)'),
+      h('div', { class: 'parse-inner' },
+        h('p', { class: 'hint', style: 'margin:0' }, 'السطر الأول = السؤال، الأسطر التالية = الإجابات. ضع * قبل الإجابة الصحيحة، واستخدم // للتعليل الاختياري.'),
+        parseArea,
+        parseErr,
+        h('div', { class: 'tools' },
+          h('button', {
+            type: 'button', class: 'sm-btn',
+            onclick: () => {
+              parseErr.hidden = true;
+              try {
+                const parsed = parseQBlocks(parseArea.value);
+                const onlyEmpty = draftQuestions.length === 1 && !draftQuestions[0].id && !draftQuestions[0].title.trim() && draftQuestions[0].reponses.every(r => !r.title.trim());
+                if (onlyEmpty) draftQuestions.length = 0;
+                draftQuestions.push(...parsed);
+                parseArea.value = '';
+                parseDetails.open = false;
+                renderQuestions(true);
+                toast(`تم تحليل وإضافة ${num(parsed.length)} سؤال`);
+              } catch (e) {
+                parseErr.textContent = e.message;
+                parseErr.hidden = false;
+              }
+            }
+          }, ico('fas fa-file-import'), 'تحليل وإضافة للأسئلة'))));
+  }
+
+  let jsonDetails = null;
+  if (!isView) {
+    jsonDetails = h('details', { class: 'json-prev', ontoggle: () => { if (jsonDetails.open) syncDiffUI(); } },
+      h('summary', {}, ico('fas fa-code'), isEdit ? ' معاينة البيانات التي ستُرسل فقط (PUT JSON Payload)' : ' معاينة الحمولة (POST JSON Payload)'),
+      isEdit && h('div', { class: 'json-prev-bar' },
+        h('label', { class: 'chk-pill', style: 'min-height:32px;padding:3px 10px;font-size:12.5px' },
+          skipChk,
+          'تضمين الأسئلة غير المعدّلة كـ action: "skip"')),
+      jsonPre);
+
+    [chapSel, levelEl, nojoumEl, minProgEl, durationEl, freeChk].filter(Boolean).forEach(el => {
+      el.addEventListener('input', syncDiffUI);
+      el.addEventListener('change', syncDiffUI);
+    });
+  }
+
+  const freeLabelText = isView
+    ? (existing?.free ? 'كويز مجاني للطلبة' : 'كويز مدفوع')
+    : (isEdit ? 'كويز مجاني للطلبة (free: "true")' : 'يُضبط في التعديل (PUT /many)');
+
+  const freeField = h('div', { class: 'field' },
+    h('label', {}, ico('fas fa-gift'), 'الوصول المجاني (free)'),
+    h('div', { style: 'display:flex;align-items:center;min-height:44px' },
+      h('label', { class: 'chk-pill' + (!isEdit ? ' is-disabled' : '') },
+        freeChk,
+        freeLabelText)));
+
+  const headerFields = hasExisting
+    ? [
+        h('div', { class: 'row-2' },
+          h('div', { class: 'field' },
+            h('label', {}, ico('fas fa-layer-group'), 'الفصل (chapitre_id) *'),
+            chapSel),
+          freeField),
+        h('div', { class: 'row-4' },
+          h('div', { class: 'field' }, h('label', {}, ico('fas fa-ranking-star'), 'المستوى (level)'), levelEl),
+          h('div', { class: 'field' },
+            h('label', {}, starIco(), 'السعر نجوم (nojoum) *'),
+            h('div', { class: 'input-ico-wrap' }, starIco(), nojoumEl)),
+          h('div', { class: 'field' }, h('label', {}, ico('fas fa-percent'), 'الحد الأدنى (min_progress)'), minProgEl),
+          h('div', { class: 'field' }, h('label', {}, ico('fas fa-clock'), 'المدة (duration)'), durationEl))
+      ]
+    : [
+        createCascade.el,
+        h('div', { class: 'row-4' },
+          h('div', { class: 'field' }, h('label', {}, ico('fas fa-ranking-star'), 'المستوى (level)'), levelEl),
+          h('div', { class: 'field' },
+            h('label', {}, starIco(), 'السعر نجوم (nojoum) *'),
+            h('div', { class: 'input-ico-wrap' }, starIco(), nojoumEl)),
+          h('div', { class: 'field' }, h('label', {}, ico('fas fa-percent'), 'الحد الأدنى (min_progress)'), minProgEl),
+          h('div', { class: 'field' }, h('label', {}, ico('fas fa-clock'), 'المدة (duration)'), durationEl)),
+        freeField
+      ];
+
+  ctrl = openModal({
+    title: isView
+      ? `معاينة الكويز #${existing.id} (المستوى ${existing.level})`
+      : (isEdit ? `تعديل الكويز #${existing.id} (المستوى ${existing.level})` : 'إنشاء كويز جديد'),
+    icon: isView ? 'fas fa-eye' : (isEdit ? 'fas fa-pen-to-square' : 'fas fa-circle-plus'),
+    iconClass: isView ? 'is-view' : '',
+    dialogClass: isView ? 'is-readonly' : '',
+    wide: true,
+    bodyOverlay: reqNav,
+    bodyEls: [
+      diffBanner,
+      ...headerFields,
+      parseDetails,
+      h('div', { class: 'q-builder-head' },
+        h('h3', {}, ico('fas fa-list-check'), 'الأسئلة والإجابات', qCountBadge),
+        !isView && h('button', {
+          type: 'button', class: 'sm-btn',
+          onclick: () => { draftQuestions.push(makeBlankQuestion()); renderQuestions(true); }
+        }, ico('fas fa-plus'), 'إضافة سؤال')),
+      qListWrap,
+      jsonDetails
+    ],
+    footLeft: footHint,
+    footEls: isView
+      ? [h('button', { type: 'button', class: 'p', onclick: () => ctrl.close() }, 'إغلاق')]
+      : [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'), submitBtn],
+    onClose: () => {
+      blobUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch {} });
+      if (mutatedServer) {
+        renderCurrent();
+        fetchAll().then(() => renderCurrent()).catch(() => {});
+      }
+    },
+    onSubmit: isView ? null : async ({ close, setErr }) => {
+      const info = computePayload();
+      if (isEdit && !info.hasChanges) {
+        toast('لا توجد تغييرات لإرسالها.');
+        return;
+      }
+
+      if (!isEdit) {
+        const st = createCascade.getState();
+        if (!st.filiereId) throw Error('يرجى اختيار الشعبة أولًا.');
+        if (!st.matiereId) throw Error('يرجى اختيار المادة ثم الفصل.');
+        if (!st.chapitreId) throw Error('يرجى تحديد الفصل (chapitre_id).');
+      }
+      if (!toPosInt(levelEl.value)) throw Error('المستوى (level) يجب أن يكون عددًا صحيحًا موجبًا.');
+
+      const noj = Number(String(nojoumEl.value ?? '').trim());
+      if (String(nojoumEl.value ?? '').trim() === '' || !Number.isInteger(noj) || noj < 0) {
+        throw Error('قيمة النجوم (nojoum) يجب أن تكون عددًا صحيحًا (0 أو أكثر).');
+      }
+      const mp = Number(String(minProgEl.value ?? '').trim());
+      if (String(minProgEl.value ?? '').trim() === '' || !Number.isFinite(mp) || mp < 0 || mp > 100) {
+        throw Error('الحد الأدنى للتقدم (min_progress) يجب أن يكون بين 0 و 100.');
+      }
+      const dur = Number(String(durationEl.value ?? '').trim());
+      if (String(durationEl.value ?? '').trim() === '' || !Number.isInteger(dur) || dur < 0) {
+        throw Error('المدة (duration) يجب أن تكون عددًا صحيحًا (0 أو أكثر).');
+      }
+
+      if (!isEdit && !draftQuestions.length) throw Error('أضف سؤالًا واحدًا على الأقل.');
+      for (const { q, idx } of info.changedQs) {
+        const qn = idx + 1;
+        if (!q.title.trim()) throw Error(`السؤال ${qn}: نص السؤال مطلوب.`);
+        if (q.reponses.length < 2) throw Error(`السؤال ${qn}: أضف إجابتين على الأقل.`);
+        if (q.reponses.some(r => !r.title.trim())) throw Error(`السؤال ${qn}: توجد إجابة فارغة.`);
+        const okCount = q.reponses.filter(r => r.correct).length;
+        if (okCount === 0) throw Error(`السؤال ${qn}: حدّد إجابة صحيحة واحدة على الأقل.`);
+        if (!q.multiple && okCount > 1) throw Error(`السؤال ${qn}: فعّل "متعدد الإجابات" أو اختر إجابة صحيحة واحدة فقط.`);
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = isEdit ? 'جارٍ التحديث…' : 'جارٍ الإنشاء…';
+      try {
+        if (isEdit) await api('PUT', ROUTES.quizMany, info.body);
+        else await api('POST', ROUTES.quizMany, info.body);
+        mutatedServer = false;
+        await fetchAll();
+        close();
+        toast(isEdit
+          ? (info.changedQs.length ? `تم تحديث ${num(info.changedQs.length)} سؤال بنجاح` : 'تم تحديث بيانات الكويز بنجاح')
+          : 'تم إنشاء الكويز بنجاح');
+        renderCurrent();
+      } catch (e) {
+        syncDiffUI();
+        setErr(e.message);
+      }
+    }
+  });
+
+  renderQuestions(focusNewQuestion);
+}
+
+/* ---------- Bulk JSON Validation & Prompt Builder ---------- */
+function cleanPostQuizItem(rawItem) {
+  const out = {};
+  if (rawItem.chapitre_id !== undefined) out._chapitre_id = rawItem.chapitre_id;
+  if (rawItem.level !== undefined) out.level = rawItem.level;
+  if (rawItem.nojoum !== undefined) out.nojoum = rawItem.nojoum;
+  if (rawItem.min_progress !== undefined) out.min_progress = rawItem.min_progress;
+  if (rawItem.duration !== undefined) out.duration = rawItem.duration;
+  if (Array.isArray(rawItem.questions)) {
+    out.questions = rawItem.questions.map(q => ({
+      title: String(q?.title ?? '').trim(),
+      image: typeof q?.image === 'string' ? q.image : '',
+      multiple: parseBoolLoose(q?.multiple) ?? false,
+      require_image: parseBoolLoose(q?.require_image) ?? false,
+      reponses: Array.isArray(q?.reponses)
+        ? q.reponses.map(r => ({
+            title: String(r?.title ?? '').trim(),
+            justification: typeof r?.justification === 'string' ? r.justification : '',
+            correct: parseBoolLoose(r?.correct) ?? false
+          }))
+        : []
+    }));
+  }
+  return out;
+}
+
+function cleanPutQuizItem(rawItem, inferredAction) {
+  const act = rawItem.action || inferredAction;
+  const out = { action: act };
+  if (rawItem._chapitre_id !== undefined || rawItem.chapitre_id !== undefined) {
+    out._chapitre_id = rawItem._chapitre_id ?? rawItem.chapitre_id;
+  }
+  if (act === 'skip' || act === 'delete') {
+    out.id = rawItem.id;
+    return out;
+  }
+  if (act === 'update') out.id = rawItem.id;
+  if (rawItem.level !== undefined) out.level = rawItem.level;
+  if (rawItem.free !== undefined) {
+    const fb = parseBoolLoose(rawItem.free);
+    out.free = fb === null ? String(rawItem.free) : (fb ? 'true' : 'false');
+  }
+  if (rawItem.nojoum !== undefined) out.nojoum = rawItem.nojoum;
+  if (rawItem.min_progress !== undefined) out.min_progress = rawItem.min_progress;
+  if (rawItem.duration !== undefined) out.duration = rawItem.duration;
+  if (Array.isArray(rawItem.questions)) {
+    out.questions = rawItem.questions.map(q => {
+      if (!q || typeof q !== 'object') return q;
+      const qAct = q.action || (act === 'create' ? 'create' : (q.id ? 'update' : 'create'));
+      if (qAct === 'skip' || qAct === 'delete') return { action: qAct, id: q.id };
+      const qOut = { action: qAct };
+      if (qAct === 'update') qOut.id = q.id;
+      if (q.title !== undefined) qOut.title = String(q.title).trim();
+      qOut.image = typeof q.image === 'string' ? q.image : '';
+      qOut.multiple = parseBoolLoose(q.multiple) ?? false;
+      qOut.require_image = parseBoolLoose(q.require_image) ?? false;
+      if (Array.isArray(q.reponses)) {
+        qOut.reponses = q.reponses.map(r => {
+          if (!r || typeof r !== 'object') return r;
+          const rAct = r.action || (qAct === 'create' ? 'create' : (r.id ? 'update' : 'create'));
+          if (rAct === 'delete') return { action: 'delete', id: r.id };
+          const rOut = { action: rAct };
+          if (rAct === 'update') rOut.id = r.id;
+          rOut.title = String(r?.title ?? '').trim();
+          rOut.justification = typeof r?.justification === 'string' ? r.justification : '';
+          rOut.correct = parseBoolLoose(r?.correct) ?? false;
+          return rOut;
+        });
+      }
+      return qOut;
+    });
+  }
+  return out;
+}
+
+function validateManyJson(text, mode, fallbackChapId = null) {
+  const errors = [];
+  const warnings = [];
+  const counts = { create: 0, update: 0, skip: 0, delete: 0, questions: 0, reponses: 0 };
+  let needsClean = false;
+
+  const rawText = String(text ?? '').trim();
+  if (!rawText) {
+    return { ok: false, errors: ['حقل JSON فارغ. الصق JSON أولًا.'], warnings, counts, items: [], cleanedItems: [], needsClean: false };
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(rawText);
+  } catch (e) {
+    const hint = /^```/.test(rawText) ? ' (يبدو أنك لصقت علامات ``` — أزلها وأعد المحاولة)' : '';
+    return { ok: false, errors: [`خطأ في صيغة JSON: ${e.message}${hint}`], warnings, counts, items: [], cleanedItems: [], needsClean: false };
+  }
+
+  const isStrictInt = (v, min = 0) => typeof v === 'number' && Number.isInteger(v) && v >= min;
+  const items = [];
+
+  if (parsed && typeof parsed === 'object' && !Array.isArray(parsed) && Array.isArray(parsed.quizzes) && 'chapitre_id' in parsed) {
+    if (!isStrictInt(parsed.chapitre_id, 1)) errors.push('الجذر: حقل "chapitre_id" يجب أن يكون عددًا صحيحًا موجبًا.');
+    if (!parsed.quizzes.length) errors.push('الجذر: مصفوفة "quizzes" فارغة.');
+    parsed.quizzes.forEach(q => {
+      if (q && typeof q === 'object' && !Array.isArray(q)) items.push({ ...q, _chapitre_id: parsed.chapitre_id });
+      else items.push(q);
+    });
+  } else if (Array.isArray(parsed) && parsed.length && parsed.every(x => x && typeof x === 'object' && Array.isArray(x.quizzes))) {
+    parsed.forEach((chap, ci) => {
+      if (!isStrictInt(chap.chapitre_id, 1)) errors.push(`مجموعة فصل [${ci + 1}]: حقل "chapitre_id" يجب أن يكون عددًا صحيحًا موجبًا.`);
+      if (!chap.quizzes.length) errors.push(`مجموعة فصل [${ci + 1}]: مصفوفة "quizzes" فارغة.`);
+      chap.quizzes.forEach(q => {
+        if (q && typeof q === 'object' && !Array.isArray(q)) items.push({ ...q, _chapitre_id: chap.chapitre_id });
+        else items.push(q);
+      });
+    });
+  } else {
+    return {
+      ok: false,
+      errors: ['بنية الجذر غير صالحة: يجب أن تكون { "chapitre_id": <id>, "quizzes": [...] } (أو مصفوفة منها لعدة فصول).'],
+      warnings, counts, items: [], cleanedItems: [], needsClean: false
+    };
+  }
+
+  const chapIds = new Set(chapitres.map(c => c.id));
+  const quizIds = new Set(quizzes.map(q => q.id));
+  const cleanedItems = [];
+
+  items.forEach((item, idx) => {
+    const pfx = `كويز [${idx + 1}]`;
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      errors.push(`${pfx}: يجب أن يكون كائن JSON.`);
+      return;
+    }
+
+    const chapId = toPosInt(item._chapitre_id ?? fallbackChapId);
+    if (chapId && chapIds.size && !chapIds.has(chapId)) {
+      warnings.push(`${pfx}: الفصل chapitre_id=${chapId} غير موجود ضمن الفصول المحملة.`);
+    }
+
+    const extraQKeys = READ_ONLY_QUIZ_KEYS.filter(k => k in item);
+    if (extraQKeys.length) {
+      warnings.push(`${pfx}: حقول قراءة/غير مدعومة (${extraQKeys.join(', ')}) ستُزال عند التنظيف.`);
+      needsClean = true;
+    }
+
+    if (mode === 'create') {
+      if ('action' in item || 'id' in item || 'free' in item) {
+        warnings.push(`${pfx}: POST /many لا يحتاج action / id / free — ستُزال عند التنظيف.`);
+        needsClean = true;
+      }
+      counts.create++;
+      if (item.level !== undefined && !isStrictInt(item.level, 1)) errors.push(`${pfx}: "level" يجب أن يكون عددًا صحيحًا >= 1.`);
+      if (item.nojoum !== undefined && !isStrictInt(item.nojoum, 0)) errors.push(`${pfx}: "nojoum" يجب أن يكون عددًا صحيحًا >= 0.`);
+      if (item.min_progress !== undefined && (typeof item.min_progress !== 'number' || !Number.isFinite(item.min_progress) || item.min_progress < 0 || item.min_progress > 100)) {
+        errors.push(`${pfx}: "min_progress" يجب أن يكون بين 0 و 100.`);
+      }
+      if (item.duration !== undefined && !isStrictInt(item.duration, 0)) errors.push(`${pfx}: "duration" يجب أن يكون عددًا صحيحًا >= 0.`);
+
+      if (!Array.isArray(item.questions) || !item.questions.length) {
+        errors.push(`${pfx}: يجب تضمين سؤال واحد على الأقل داخل "questions".`);
+      } else {
+        item.questions.forEach((q, qi) => {
+          const qp = `${pfx} › سؤال [${qi + 1}]`;
+          if (!q || typeof q !== 'object' || Array.isArray(q)) { errors.push(`${qp}: يجب أن يكون كائن JSON.`); return; }
+          counts.questions++;
+          if ('action' in q || 'id' in q) { needsClean = true; }
+          if (READ_ONLY_QUESTION_KEYS.some(k => k in q)) { needsClean = true; warnings.push(`${qp}: حقل level_id سيُزال عند التنظيف.`); }
+          if (typeof q.title !== 'string' || !q.title.trim()) errors.push(`${qp}: حقل "title" مطلوب.`);
+          const mult = q.multiple === undefined ? false : parseBoolLoose(q.multiple);
+          if (mult === null) errors.push(`${qp}: حقل "multiple" يجب أن يكون boolean.`);
+          if (q.require_image !== undefined && parseBoolLoose(q.require_image) === null) errors.push(`${qp}: حقل "require_image" يجب أن يكون boolean.`);
+          if (q.image !== undefined && typeof q.image !== 'string') errors.push(`${qp}: حقل "image" يجب أن يكون نصًا.`);
+          if (!Array.isArray(q.reponses) || q.reponses.length < 2) {
+            errors.push(`${qp}: يجب أن يحتوي "reponses" على إجابتين على الأقل.`);
+            return;
+          }
+          let okCnt = 0;
+          q.reponses.forEach((r, ri) => {
+            const rp = `${qp} › إجابة [${ri + 1}]`;
+            if (!r || typeof r !== 'object' || Array.isArray(r)) { errors.push(`${rp}: يجب أن تكون كائن JSON.`); return; }
+            counts.reponses++;
+            if ('action' in r || 'id' in r) needsClean = true;
+            if (typeof r.title !== 'string' || !r.title.trim()) errors.push(`${rp}: "title" مطلوب.`);
+            const c = parseBoolLoose(r.correct);
+            if (c === null) errors.push(`${rp}: "correct" يجب أن يكون true أو false.`);
+            else if (c) okCnt++;
+            if (r.justification !== undefined && typeof r.justification !== 'string') errors.push(`${rp}: "justification" يجب أن يكون نصًا.`);
+          });
+          if (okCnt === 0) errors.push(`${qp}: حدّد إجابة صحيحة واحدة على الأقل (correct: true).`);
+          else if (okCnt > 1 && mult !== true) errors.push(`${qp}: توجد ${okCnt} إجابات صحيحة، اضبط "multiple": true.`);
+        });
+      }
+      cleanedItems.push(cleanPostQuizItem(item));
+      return;
+    }
+
+    /* PUT /many validation */
+    let action = item.action;
+    if (!action) {
+      warnings.push(`${pfx}: مفقود حقل "action" (مطلوب في PUT /many). اضغط "تنظيف وتصحيح" لإضافته تلقائيًا.`);
+      needsClean = true;
+      action = item.id ? 'update' : 'create';
+    } else if (!['create', 'update', 'skip', 'delete'].includes(action)) {
+      errors.push(`${pfx}: قيمة action غير صالحة ("${String(action)}"). المسموح: create | update | skip | delete.`);
+      action = item.id ? 'update' : 'create';
+    }
+    counts[action]++;
+
+    if (action === 'skip' || action === 'delete') {
+      if (!isStrictInt(item.id, 1)) errors.push(`${pfx}: action="${action}" يتطلب "id" رقميًا صحيحًا موجبًا.`);
+      else if (quizIds.size && !quizIds.has(item.id)) warnings.push(`${pfx}: الكويز #${item.id} غير موجود في القائمة المحملة.`);
+      cleanedItems.push(cleanPutQuizItem(item, action));
+      return;
+    }
+
+    const isUpdate = action === 'update';
+    if (isUpdate) {
+      if (!isStrictInt(item.id, 1)) errors.push(`${pfx}: action="update" يتطلب "id" رقميًا صحيحًا موجبًا.`);
+      else if (quizIds.size && !quizIds.has(item.id)) warnings.push(`${pfx}: الكويز #${item.id} غير موجود في القائمة المحملة.`);
+    }
+    if (item.level !== undefined && !isStrictInt(item.level, 1)) errors.push(`${pfx}: "level" يجب أن يكون عددًا صحيحًا >= 1.`);
+    if (item.free !== undefined) {
+      if (parseBoolLoose(item.free) === null) errors.push(`${pfx}: "free" يجب أن يكون "true" أو "false".`);
+      else if (typeof item.free === 'boolean') { needsClean = true; warnings.push(`${pfx}: سيتم تحويل "free" من boolean إلى نص "${item.free}" لمطابقة PUT /many.`); }
+    }
+    if (item.nojoum !== undefined && !isStrictInt(item.nojoum, 0)) errors.push(`${pfx}: "nojoum" يجب أن يكون عددًا صحيحًا >= 0.`);
+    if (item.min_progress !== undefined && (typeof item.min_progress !== 'number' || !Number.isFinite(item.min_progress) || item.min_progress < 0 || item.min_progress > 100)) {
+      errors.push(`${pfx}: "min_progress" يجب أن يكون بين 0 و 100.`);
+    }
+    if (item.duration !== undefined && !isStrictInt(item.duration, 0)) errors.push(`${pfx}: "duration" يجب أن يكون عددًا صحيحًا >= 0.`);
+
+    if (!isUpdate || item.questions !== undefined) {
+      if (!Array.isArray(item.questions)) {
+        errors.push(`${pfx}: "questions" يجب أن يكون مصفوفة.`);
+      } else if (!isUpdate && !item.questions.length) {
+        errors.push(`${pfx}: يجب تضمين سؤال واحد على الأقل عند create.`);
+      } else {
+        item.questions.forEach((q, qi) => {
+          const qp = `${pfx} › سؤال [${qi + 1}]`;
+          if (!q || typeof q !== 'object' || Array.isArray(q)) { errors.push(`${qp}: يجب أن يكون كائن JSON.`); return; }
+          counts.questions++;
+          if (READ_ONLY_QUESTION_KEYS.some(k => k in q)) { needsClean = true; warnings.push(`${qp}: حقل level_id سيُزال عند التنظيف.`); }
+
+          let qAct = q.action;
+          if (!qAct) {
+            warnings.push(`${qp}: مفقود "action" على السؤال (create | update | skip | delete).`);
+            needsClean = true;
+            qAct = isUpdate && q.id ? 'update' : 'create';
+          } else if (!['create', 'update', 'skip', 'delete'].includes(qAct)) {
+            errors.push(`${qp}: قيمة action غير صالحة ("${String(qAct)}").`);
+            qAct = isUpdate && q.id ? 'update' : 'create';
+          }
+
+          if (qAct === 'skip' || qAct === 'delete') {
+            if (!isStrictInt(q.id, 1)) errors.push(`${qp}: action="${qAct}" يتطلب "id" رقميًا صحيحًا موجبًا.`);
+            return;
+          }
+          if (qAct === 'update' && !isStrictInt(q.id, 1)) errors.push(`${qp}: action="update" يتطلب "id" رقميًا صحيحًا موجبًا.`);
+          if (typeof q.title !== 'string' || !q.title.trim()) errors.push(`${qp}: حقل "title" مطلوب.`);
+          const mult = q.multiple === undefined ? false : parseBoolLoose(q.multiple);
+          if (mult === null) errors.push(`${qp}: حقل "multiple" يجب أن يكون true أو false.`);
+          if (q.require_image !== undefined && parseBoolLoose(q.require_image) === null) errors.push(`${qp}: حقل "require_image" يجب أن يكون true أو false.`);
+          if (q.image !== undefined && typeof q.image !== 'string') errors.push(`${qp}: حقل "image" يجب أن يكون نصًا.`);
+
+          if (!Array.isArray(q.reponses)) {
+            errors.push(`${qp}: حقل "reponses" يجب أن يكون مصفوفة.`);
+            return;
+          }
+          if (qAct === 'create' && q.reponses.length < 2) {
+            errors.push(`${qp}: السؤال الجديد يتطلب إجابتين على الأقل.`);
+            return;
+          }
+
+          let activeOkCnt = 0;
+          let activeTotal = 0;
+          q.reponses.forEach((r, ri) => {
+            const rp = `${qp} › إجابة [${ri + 1}]`;
+            if (!r || typeof r !== 'object' || Array.isArray(r)) { errors.push(`${rp}: يجب أن تكون كائن JSON.`); return; }
+            counts.reponses++;
+            if (READ_ONLY_REPONSE_KEYS.some(k => k in r)) { needsClean = true; warnings.push(`${rp}: حقل question_id سيُزال.`); }
+            let rAct = r.action;
+            if (!rAct) {
+              warnings.push(`${rp}: مفقود "action" على الإجابة (create | update | delete).`);
+              needsClean = true;
+              rAct = qAct === 'update' && r.id ? 'update' : 'create';
+            } else if (!['create', 'update', 'delete'].includes(rAct)) {
+              errors.push(`${rp}: قيمة action غير صالحة ("${String(rAct)}"). المسموح: create | update | delete.`);
+              rAct = qAct === 'update' && r.id ? 'update' : 'create';
+            }
+            if (rAct === 'delete') {
+              if (!isStrictInt(r.id, 1)) errors.push(`${rp}: action="delete" يتطلب "id" رقميًا صحيحًا موجبًا.`);
+              return;
+            }
+            activeTotal++;
+            if (rAct === 'update' && !isStrictInt(r.id, 1)) errors.push(`${rp}: action="update" يتطلب "id" رقميًا صحيحًا موجبًا.`);
+            if (typeof r.title !== 'string' || !r.title.trim()) errors.push(`${rp}: حقل "title" مطلوب.`);
+            const c = parseBoolLoose(r.correct);
+            if (c === null) errors.push(`${rp}: حقل "correct" مطلوب كقيمة true أو false.`);
+            else if (c) activeOkCnt++;
+            if (r.justification !== undefined && typeof r.justification !== 'string') errors.push(`${rp}: "justification" يجب أن يكون نصًا.`);
+          });
+
+          if (qAct === 'create') {
+            if (activeOkCnt === 0) errors.push(`${qp}: حدّد إجابة صحيحة واحدة على الأقل (correct: true).`);
+            else if (activeOkCnt > 1 && mult !== true) errors.push(`${qp}: توجد ${activeOkCnt} إجابات صحيحة، اضبط "multiple": true.`);
+          } else if (activeTotal > 0 && activeOkCnt === 0) {
+            warnings.push(`${qp}: لا توجد إجابة صحيحة ضمن الإجابات المرسلة (تأكد أن إجابة صحيحة موجودة مسبقًا في الخادم).`);
+          } else if (activeOkCnt > 1 && mult !== true) {
+            errors.push(`${qp}: توجد ${activeOkCnt} إجابات صحيحة، اضبط "multiple": true.`);
+          }
+        });
+      }
+    }
+
+    cleanedItems.push(cleanPutQuizItem(item, action));
+  });
+
+  return { ok: errors.length === 0, errors, warnings, counts, items, cleanedItems, needsClean };
+}
+
+function buildBulkPrompt({ mode, filiereId = null, matiereId = null, chapitreId = null, notes, embedCurrent, filteredList }) {
+  const chap = chapitreId ? (chapitres.find(c => c.id === chapitreId) || null) : null;
+  const mat = matiereId ? (matieres.find(m => m.id === matiereId) || null)
+    : (chap ? (matieres.find(m => m.id === chap.matiereId) || null) : null);
+  const fil = filiereId ? (filieres.find(f => f.id === filiereId) || null)
+    : (mat ? (filieres.find(f => f.id === mat.filiereId) || null) : null);
+
+  let chapContext;
+  if (chap) {
+    chapContext = `الفصل المستهدف: "${chap.name}" (chapitre_id: ${chap.id})${mat ? ` | المادة: "${mat.name}"` : ''}${fil ? ` | الشعبة: "${fil.name}"` : ''}.`;
+  } else {
+    let scopedChaps = chapitres;
+    let scopeNote = 'الفصول المتاحة';
+    if (mat) {
+      scopedChaps = chapitres.filter(c => c.matiereId === mat.id);
+      scopeNote = `فصول مادة "${mat.name}"${fil ? ` (${fil.name})` : ''}`;
+    } else if (fil) {
+      const matIds = new Set(getMatieresForFiliere(fil.id).map(m => m.id));
+      scopedChaps = chapitres.filter(c => matIds.has(c.matiereId));
+      scopeNote = `فصول شعبة "${fil.name}"`;
+    }
+    chapContext = scopedChaps.length
+      ? `اختر قيم chapitre_id الصحيحة من ${scopeNote}:\n${scopedChaps.slice(0, 40).map(c => `- id=${c.id}: ${getChapitreLabel(c)}`).join('\n')}`
+      : `لا توجد فصول مطابقة ضمن ${scopeNote}. حدد chapitre_id الصحيح عند الحاجة.`;
+  }
+
+  if (mode === 'edit') {
+    const targetList = chapitreId
+      ? quizzes.filter(q => q.chapitre_id === chapitreId)
+      : (matiereId
+          ? quizzes.filter(q => q.matiereId === matiereId)
+          : (filiereId
+              ? quizzes.filter(q => q.filierId === filiereId)
+              : filteredList));
+    const sampleItems = (embedCurrent && targetList.length)
+      ? targetList.slice(0, 15).map(q => ({ ...toEditableQuizObj(q), _chapitre_id: q.chapitre_id }))
+      : [{
+          _chapitre_id: chapitreId || 1,
+          action: 'update',
+          id: 10,
+          level: 1,
+          free: 'false',
+          nojoum: 200,
+          min_progress: 90,
+          duration: 300,
+          questions: [
+            {
+              action: 'update',
+              id: 20,
+              title: 'Updated Question?',
+              image: '',
+              multiple: false,
+              require_image: false,
+              reponses: [
+                { action: 'update', id: 30, title: 'Option A', justification: 'Updated explanation', correct: true },
+                { action: 'delete', id: 31 },
+                { action: 'create', title: 'Option C', justification: 'Why C is wrong', correct: false }
+              ]
+            },
+            {
+              action: 'skip',
+              id: 21
+            }
+          ]
+        }];
+    const groups = buildChapterGroups(sampleItems, chapitreId || 1);
+    const sampleJson = JSON.stringify(groups.length === 1 ? groups[0] : groups, null, 2);
+
+    return `أعد JSON صالحًا فقط (بدون أي شرح أو نص إضافي أو علامات \`\`\`).
+المطلوب: تعديل كويزات منصة تعليمية جزائرية وفق هيكل .
+${chapContext}
+${notes ? `التعديلات المطلوبة: ${notes}\n` : ''}
+قواعد صارمة:
+1. أعد فقط كائن JSON مطابق تمامًا للهيكل أدناه بدون \`\`\`json أو تعليقات.
+2. الجذر: { "chapitre_id": ${chapitreId || '<chapitre_id>'}, "quizzes": [...] }.
+3. كل عنصر في "quizzes" يجب أن يحتوي على "action": "update" | "create" | "skip" | "delete".
+   - للحذف/التخطي فقط: { "action": "delete" | "skip", "id": <quiz_id> }.
+4. كل عنصر في "questions" يجب أن يحتوي على "action": "update" | "create" | "skip" | "delete".
+   - للحذف/التخطي فقط: { "action": "delete" | "skip", "id": <question_id> }.
+5. كل عنصر في "reponses" يجب أن يحتوي على "action": "update" | "create" | "delete".
+   - للحذف فقط: { "action": "delete", "id": <reponse_id> }.
+6. حقل "free" نص "true" أو "false". أما "multiple" و"require_image" و"correct" فقيم منطقية (true / false).
+7. حافظ على "image": "" لكل سؤال، ولا تُضف حقول قراءة فقط مثل: chapitre, sell, profit, level_id, question_id.
+
+البيانات الحالية / الهيكل المطلوب:
+${sampleJson}`;
+  }
+
+  /* Add Many (POST /many): ask the user first what content they want to create */
+  const nextLvl = chapitreId
+    ? (quizzes.filter(q => q.chapitre_id === chapitreId).reduce((mx, q) => Math.max(mx, q.level), 0) + 1)
+    : 1;
+
+  const createObj = {
+    chapitre_id: chapitreId || 1,
+    quizzes: [{
+      level: nextLvl,
+      nojoum: 200,
+      min_progress: 90,
+      duration: 300,
+      questions: [{
+        title: 'What is 2 + 2?',
+        image: '',
+        multiple: false,
+        require_image: false,
+        reponses: [
+          { title: '3', justification: '2 + 2 is not 3', correct: false },
+          { title: '4', justification: '2 + 2 equals 4', correct: true }
+        ]
+      }]
+    }]
+  };
+
+  return `أنت مساعد لإنشاء كويزات منصة تعليمية جزائرية وفق هيكل .
+
+الخطوة 1 (مهم جدًا):
+لا تُنشئ أي JSON الآن! ابدأ بسؤالي باختصار وبالعربية عن المحتوى الذي أريد إنشاءه (مثل: موضوع الدرس أو النص المصدري، عدد المستويات/الكويزات، عدد الأسئلة لكل مستوى، مستوى الصعوبة، وهل توجد تعليمات خاصة أو أسئلة متعددة الإجابات، وقيم nojoum / min_progress / duration، وchapitre_id إن لم يكن محددًا).
+
+${chapContext}
+
+الخطوة 2 (بعد إجابتي فقط):
+أعد JSON صالحًا فقط (بدون أي شرح أو نص إضافي أو علامات \`\`\`) مطابقًا تمامًا للقواعد التالية:
+1. الجذر: { "chapitre_id": ${chapitreId || '<chapitre_id>'}, "quizzes": [...] }.
+2. لا تُضف حقول "action" أو "id" أو "free" أو حقول قراءة فقط (chapitre, sell, profit, level_id, question_id).
+3. ابدأ الترقيم في "level" من ${nextLvl} بالتسلسل (${nextLvl}, ${nextLvl + 1}...).
+4. كل سؤال يجب أن يحتوي على إجابتين على الأقل (يفضّل 4 إجابات)، مع "image": "" و"justification" لكل إجابة.
+5. يجب وجود إجابة صحيحة واحدة على الأقل (correct: true). إذا وُجدت أكثر من إجابة صحيحة اضبط "multiple": true، وإلا "multiple": false.
+6. الحقول "multiple", "require_image", "correct" قيم منطقية (true / false)، و"level", "nojoum", "min_progress", "duration" أرقام صحيحة.
+
+الهيكل المطلوب:
+${JSON.stringify(createObj, null, 2)}`;
+}
+
+/* ---------- Dialog: Dedicated Add Many (POST) or Update Many (PUT) ---------- */
+function openManyQuizDialog(mode = 'create') {
+  const isEdit = mode === 'edit';
+  let lastValidation = null;
+  const currentFiltered = getFilteredQuizzes();
+
+  const cascade = createCascadeSelector({
+    optional: isEdit,
+    title: isEdit
+      ? 'تحديد الفصل المستهدف في البرومبت (اختياري — اختر الشعبة ثم المادة ثم الفصل)'
+      : 'تحديد الفصل المستهدف في البرومبت (اختر الشعبة ثم المادة ثم الفصل)',
+    onChange: () => syncPrompt()
+  });
+
+  const notesEl = isEdit ? h('input', {
+    type: 'text', dir: 'auto',
+    placeholder: 'مثال: عدّل السؤال #20 واحذف الإجابة #31 وتخطّ باقي الأسئلة...'
+  }) : null;
+  const embedChk = isEdit ? h('input', { type: 'checkbox', checked: true }) : null;
+
+  const optsSection = isEdit
+    ? h('div', { class: 'row-2', style: 'align-items:end' },
+        h('div', { class: 'field' }, h('label', {}, 'التعديلات المطلوبة في البرومبت'), notesEl),
+        h('div', { style: 'padding-bottom:3px' },
+          h('label', { class: 'chk-pill' }, embedChk, 'تضمين الكويزات الحالية داخل البرومبت')))
+    : h('p', { class: 'hint', style: 'margin:0' },
+        ico('fas fa-circle-info'), ' عند لصق البرومبت، سيسألك الذكاء الاصطناعي أولًا عن المحتوى والعدد المطلوب، ثم يُرجع JSON جاهزًا للإرسال.');
+
+  const promptPre = h('pre', {});
+  const jsonArea = h('textarea', {
+    class: 'json-editor',
+    spellcheck: 'false',
+    placeholder: isEdit
+      ? 'اضغط "تحميل الكويزات للتعديل" أو الصق JSON بصيغة { "chapitre_id": 1, "quizzes": [...] }…'
+      : 'الصق JSON بصيغة { "chapitre_id": 1, "quizzes": [...] }…'
+  });
+
+  const valReport = h('div', { class: 'val-report', hidden: true });
+  const submitBtn = h('button', { type: 'submit', class: isEdit ? 'alt-2' : 'p', disabled: true },
+    ico(isEdit ? 'fas fa-floppy-disk' : 'fas fa-paper-plane'),
+    isEdit ? 'إرسال التعديلات' : 'إرسال الإنشاء');
+
+  const footHint = h('span', { class: 'hint mono', style: 'margin:0' },
+    `${isEdit ? '' : ''} ${''}`);
+
+  const getPromptString = () => {
+    const st = cascade.getState();
+    return buildBulkPrompt({
+      mode: isEdit ? 'edit' : 'create',
+      filiereId: st.filiereId,
+      matiereId: st.matiereId,
+      chapitreId: st.chapitreId,
+      notes: notesEl ? notesEl.value.trim() : '',
+      embedCurrent: embedChk ? embedChk.checked : false,
+      filteredList: currentFiltered
+    });
+  };
+
+  const syncPrompt = () => { promptPre.textContent = getPromptString(); };
+
+  const resetValidation = () => {
+    lastValidation = null;
+    submitBtn.disabled = true;
+    valReport.hidden = true;
+    valReport.className = 'val-report';
+    valReport.replaceChildren();
+  };
+
+  const runValidation = () => {
+    const st = cascade.getState();
+    const res = validateManyJson(jsonArea.value, isEdit ? 'edit' : 'create', st.chapitreId);
+    lastValidation = res;
+    submitBtn.disabled = !res.ok;
+    valReport.hidden = false;
+    valReport.className = 'val-report ' + (res.ok ? 'is-ok' : 'is-bad');
+
+    const summaryTags = h('div', { class: 'tag-row' },
+      h('span', { class: 'tag mono' }, `${num(res.items.length)} كويز`),
+      res.counts.create > 0 && h('span', { class: 'tag blue mono' }, `create: ${res.counts.create}`),
+      res.counts.update > 0 && h('span', { class: 'tag purple mono' }, `update: ${res.counts.update}`),
+      res.counts.skip > 0 && h('span', { class: 'tag off mono' }, `skip: ${res.counts.skip}`),
+      res.counts.delete > 0 && h('span', { class: 'tag bad mono' }, `delete: ${res.counts.delete}`),
+      h('span', { class: 'tag mono' }, `${num(res.counts.questions)} سؤال`),
+      h('span', { class: 'tag mono' }, `${num(res.counts.reponses)} إجابة`));
+
+    const cleanBtn = res.needsClean
+      ? h('button', {
+          type: 'button', class: 'sm-btn',
+          onclick: () => {
+            try {
+              const grps = buildChapterGroups(res.cleanedItems, cascade.getState().chapitreId);
+              jsonArea.value = JSON.stringify(grps.length === 1 ? grps[0] : grps, null, 2);
+              runValidation();
+              toast('تم تنظيف JSON وضبط action والأنواع وفق الهيكل المطلوب');
+            } catch (e) { toast(e.message); }
+          }
+        }, ico('fas fa-broom'), 'تنظيف وتصحيح الهيكل')
+      : null;
+
+    const headRow = h('div', { class: 'val-report-head' },
+      h('span', { style: `color:var(${res.ok ? '--ok' : '--bad'})` },
+        ico(res.ok ? 'fas fa-circle-check' : 'fas fa-circle-xmark'),
+        res.ok ? ' JSON صالح وجاهز للإرسال' : ` توجد ${num(res.errors.length)} أخطاء يجب إصلاحها`),
+      cleanBtn || summaryTags);
+
+    const kids = [headRow];
+    if (cleanBtn) kids.push(summaryTags);
+    if (res.errors.length || res.warnings.length) {
+      kids.push(h('ul', {},
+        res.errors.map(err => h('li', { class: 'err' }, err)),
+        res.warnings.map(w => h('li', { class: 'warn' }, w))));
+    }
+    valReport.replaceChildren(...kids);
+    return res;
+  };
+
+  [notesEl, embedChk].filter(Boolean).forEach(el => {
+    el.addEventListener('input', syncPrompt);
+    el.addEventListener('change', syncPrompt);
+  });
+  jsonArea.addEventListener('input', () => { if (lastValidation) resetValidation(); });
+
+  const loadCurrentBtn = isEdit ? h('button', {
+    type: 'button', class: 'sm-btn',
+    onclick: () => {
+      const st = cascade.getState();
+      const src = st.chapitreId
+        ? quizzes.filter(q => q.chapitre_id === st.chapitreId)
+        : (st.matiereId
+            ? quizzes.filter(q => q.matiereId === st.matiereId)
+            : (st.filiereId
+                ? quizzes.filter(q => q.filierId === st.filiereId)
+                : currentFiltered));
+      if (!src.length) { toast('لا توجد كويزات محمّلة ضمن هذا الاختيار.'); return; }
+      const tagged = src.map(q => ({ ...toEditableQuizObj(q), _chapitre_id: q.chapitre_id }));
+      const grps = buildChapterGroups(tagged, st.chapitreId);
+      jsonArea.value = JSON.stringify(grps.length === 1 ? grps[0] : grps, null, 2);
+      resetValidation();
+      runValidation();
+      toast(grps.length > 1
+        ? `تم تحميل ${num(src.length)} كويز عبر ${num(grps.length)} فصول (ستُرسل تباعًا)`
+        : `تم تحميل ${num(src.length)} كويز للتعديل`);
+    }
+  }, ico('fas fa-download'), 'تحميل الكويزات للتعديل') : null;
+
+  const copyPromptBtn = h('button', {
+    type: 'button', class: 'p',
+    onclick: async () => {
+      const ok = await copyText(getPromptString());
+      if (ok) toast('تم نسخ البرومبت بنجاح — الصقه في أي نموذج ذكاء اصطناعي');
+      else toast('تعذّر النسخ التلقائي — افتح معاينة البرومبت وانسخه يدويًا');
+    }
+  }, ico('fas fa-copy'), 'نسخ البرومبت');
+
+  const promptPreview = h('details', { class: 'json-prev', ontoggle: () => { if (promptPreview.open) syncPrompt(); } },
+    h('summary', {}, ico('fas fa-eye'), ' عرض نص البرومبت قبل النسخ'),
+    promptPre);
+
+  const validateBtn = h('button', {
+    type: 'button', class: 'alt',
+    onclick: () => {
+      const r = runValidation();
+      if (r.ok) toast('JSON صالح وجاهز للإرسال');
+    }
+  }, ico('fas fa-shield-halved'), 'التحقق من JSON');
+
+  const pasteBtn = h('button', {
+    type: 'button', class: 'sm-btn',
+    onclick: async () => {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (!txt) { toast('الحافظة فارغة.'); return; }
+        jsonArea.value = txt;
+        resetValidation();
+        runValidation();
+      } catch {
+        toast('المتصفح لم يسمح بقراءة الحافظة — استخدم Ctrl/Cmd + V.');
+      }
+    }
+  }, ico('fas fa-paste'), 'لصق');
+
+  const fmtBtn = h('button', {
+    type: 'button', class: 'sm-btn',
+    onclick: () => {
+      try {
+        const obj = JSON.parse(jsonArea.value);
+        jsonArea.value = JSON.stringify(obj, null, 2);
+        toast('تم تنسيق JSON');
+      } catch (e) {
+        toast('تعذّر التنسيق: JSON غير صالح (' + e.message + ')');
+      }
+    }
+  }, ico('fas fa-align-left'), 'تنسيق');
+
+  const clearBtn = h('button', {
+    type: 'button', class: 'sm-btn d',
+    onclick: () => { jsonArea.value = ''; resetValidation(); }
+  }, ico('fas fa-eraser'), 'مسح');
+
+  syncPrompt();
+
+  let ctrl;
+  ctrl = openModal({
+    title: isEdit ? 'تعديل متعدد للكويزات ' : 'إضافة متعددة للكويزات',
+    icon: isEdit ? 'fas fa-pen-to-square' : 'fas fa-layer-group',
+    iconClass: isEdit ? 'is-put' : 'is-post',
+    wide: true,
+    bodyEls: [
+      h('div', { class: 'prompt-panel' },
+        h('div', { class: 'prompt-panel-head' },
+          h('b', {}, ico('fas fa-wand-magic-sparkles'), isEdit ? 'برومبت التعديل (JSON فقط)' : 'برومبت الإنشاء (يسألك أولًا ثم يُرجع JSON)'),
+          h('div', { class: 'tools' }, copyPromptBtn)),
+        cascade.el,
+        optsSection,
+        promptPreview),
+      h('div', { class: 'field' },
+        h('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px' },
+          h('label', { style: 'margin:0;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px' },
+            ico('fas fa-code'), 'بيانات JSON'),
+          h('div', { class: 'tools' }, loadCurrentBtn, pasteBtn, fmtBtn, clearBtn)),
+        jsonArea,
+        h('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px' },
+          h('div', { class: 'tools' }, validateBtn),
+          h('span', { class: 'hint mono', style: 'margin:0' }, '{ "chapitre_id": <id>, "quizzes": [...] }'))),
+      valReport
+    ],
+    footLeft: footHint,
+    footEls: [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إغلاق'), submitBtn],
+    onSubmit: async ({ close, setErr }) => {
+      const check = lastValidation || runValidation();
+      if (!check.ok) throw Error('أصلح أخطاء التحقق من JSON قبل الإرسال.');
+
+      const groups = buildChapterGroups(check.cleanedItems, cascade.getState().chapitreId);
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جارٍ الإرسال…';
+      try {
+        if (isEdit) {
+          for (const grp of groups) {
+            await api('PUT', ROUTES.quizMany, grp);
+          }
+        } else {
+          await api('POST', ROUTES.quizMany, groups.length === 1 ? groups[0] : groups);
+        }
+        await fetchAll();
+        close();
+        toast(isEdit
+          ? `تم تحديث ${num(check.cleanedItems.length)} كويز بنجاح`
+          : `تم إنشاء ${num(check.cleanedItems.length)} كويز بنجاح`);
+        renderCurrent();
+      } catch (e) {
+        submitBtn.disabled = false;
+        submitBtn.replaceChildren(
+          ico(isEdit ? 'fas fa-floppy-disk' : 'fas fa-paper-plane'),
+          isEdit ? 'إرسال التعديلات' : 'إرسال الإنشاء'
+        );
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- Page Sections ---------- */
+function renderWarn(text) {
+  if (!text) return null;
+  return h('div', { class: 'warn-bar', role: 'alert' }, ico('fas fa-triangle-exclamation'), text);
+}
+
+function hasActiveFilters() {
+  return Boolean(filterFiliereId || filterMatiereId || filterChapitreId || filterFree !== 'all' || searchQ.trim());
+}
+
+function renderFilterBar() {
+  const matOptions = getMatieresForFilter();
+  const chapOptions = getChapitresForFilter();
+  const selChapObj = filterChapitreId ? chapitres.find(c => c.id === filterChapitreId) : null;
+
+  const filSel = h('select', {
+    'aria-label': 'تصفية حسب الشعبة',
+    onchange: e => {
+      filterFiliereId = toPosInt(e.target.value);
+      reconcileFilters();
+      renderCurrent();
+    }
+  },
+    h('option', { value: '' }, 'كل الشعب'),
+    filieres.map(f => h('option', { value: String(f.id) }, f.name)));
+  filSel.value = filterFiliereId ? String(filterFiliereId) : '';
+
+  const matSel = h('select', {
+    'aria-label': 'تصفية حسب المادة',
+    onchange: e => {
+      filterMatiereId = toPosInt(e.target.value);
+      if (filterMatiereId) {
+        const m = matieres.find(x => x.id === filterMatiereId);
+        if (m?.filiereId && !filterFiliereId) filterFiliereId = m.filiereId;
+      }
+      reconcileFilters();
+      renderCurrent();
+    }
+  },
+    h('option', { value: '' }, 'كل المواد'),
+    matOptions.map(m => h('option', { value: String(m.id) }, m.name)));
+  matSel.value = filterMatiereId ? String(filterMatiereId) : '';
+
+  const chapSel = h('select', {
+    'aria-label': 'تصفية حسب الفصل',
+    onchange: e => {
+      filterChapitreId = toPosInt(e.target.value);
+      saveFilters();
+      renderCurrent();
+    }
+  },
+    h('option', { value: '' }, 'كل الفصول'),
+    chapOptions.map(c => h('option', { value: String(c.id) }, c.name)));
+  chapSel.value = filterChapitreId ? String(filterChapitreId) : '';
+
+  const resetBtn = hasActiveFilters()
+    ? h('button', {
+        type: 'button', class: 'sm-btn',
+        onclick: () => {
+          filterFiliereId = null;
+          filterMatiereId = null;
+          filterChapitreId = null;
+          filterFree = 'all';
+          searchQ = '';
+          saveFilters();
+          renderCurrent();
+        }
+      }, ico('fas fa-filter-circle-xmark'), 'إلغاء التصفية')
+    : null;
+
+  return h('div', { class: 'box cascade-box' },
+    h('div', { class: 'cascade-head' },
+      h('h2', {}, ico('fas fa-filter'), 'تصفية حسب المسار الدراسي (اختياري)'),
+      resetBtn),
+    h('div', { class: 'cascade-grid' },
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'الشعبة (Filière) ', h('small', { class: 'mono' }, `(${num(filieres.length)})`))),
+        h('div', { class: 'cascade-control' }, filSel)),
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'المادة (Matière) ', h('small', { class: 'mono' }, `(${num(matOptions.length)})`))),
+        h('div', { class: 'cascade-control' }, matSel)),
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'الفصل (Chapitre) ', h('small', { class: 'mono' }, `(${num(chapOptions.length)})`))),
+        h('div', { class: 'cascade-control' },
+          chapSel,
+          h('button', {
+            type: 'button', class: 'icon-btn', title: 'إضافة فصل جديد',
+            disabled: !matieres.length,
+            onclick: () => safeRun(() => openChapitreDialog())
+          }, ico('fas fa-plus')),
+          selChapObj && h('button', {
+            type: 'button', class: 'icon-btn', title: 'تعديل الفصل المحدد',
+            onclick: () => safeRun(() => openChapitreDialog(selChapObj))
+          }, ico('fas fa-pen')))),
+      h('div', { class: 'cascade-step' },
+        h('button', {
+          type: 'button', class: 'sm-btn', style: 'min-height:42px',
+          disabled: !matieres.length,
+          onclick: () => safeRun(() => openChapitreDialog())
+        }, ico('fas fa-plus'), 'إضافة فصل'))));
+}
+
+function renderQuizzesSection(shown, listWrap) {
+  const removeQuiz = async quiz => {
+    await api('DELETE', ROUTES.quizById(quiz.id));
+    toast(`تم حذف الكويز #${quiz.id} بنجاح`);
+    await fetchAll();
+    renderCurrent();
+  };
+
+  if (!quizzes.length) {
+    listWrap.replaceChildren(h('div', { class: 'box empty-state' },
+      ico('fas fa-clipboard-question'),
+      h('h2', { style: 'margin:0;color:var(--ink)' }, loadErrors.quizzes ? 'تعذّر جلب الكويزات' : 'لا توجد كويزات بعد'),
+      h('p', {}, loadErrors.quizzes || 'أضف أول كويز أو استخدم أزرار الإضافة والتعديل المتعدد (JSON).'),
+      h('div', { class: 'tools' },
+        h('button', { type: 'button', class: 'p', onclick: () => safeRun(() => openQuizDialog()) }, ico('fas fa-plus'), 'إنشاء كويز جديد'),
+        h('button', { type: 'button', class: 'alt', onclick: () => safeRun(() => openManyQuizDialog('create')) }, ico('fas fa-layer-group'), 'إضافة متعددة'),
+        h('button', { type: 'button', class: 'alt-2', onclick: () => safeRun(() => openManyQuizDialog('edit')) }, ico('fas fa-pen-to-square'), 'تعديل متعدد'))));
+    return;
+  }
+
+  if (!shown.length) {
+    listWrap.replaceChildren(h('div', { class: 'box pad', style: 'display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap' },
+      h('p', { style: 'margin:0;color:var(--mute)' }, 'لا توجد كويزات مطابقة للفلاتر أو البحث الحالي.'),
+      h('button', {
+        type: 'button', class: 'sm-btn',
+        onclick: () => {
+          filterFiliereId = null; filterMatiereId = null; filterChapitreId = null; filterFree = 'all'; searchQ = '';
+          saveFilters(); renderCurrent();
+        }
+      }, ico('fas fa-rotate-left'), 'عرض الكل')));
+    return;
+  }
+
+  if (viewMode === 'table') {
+    listWrap.replaceChildren(h('div', { class: 'box' }, h('table', {},
+      h('thead', {}, h('tr', {}, ['#', 'المستوى', 'الفصل / المادة / الشعبة', 'الأسئلة', 'السعر', 'النوع', 'الحد الأدنى', 'المدة', 'المبيعات', 'الأرباح (نجوم)', ''].map(x => h('th', {}, x)))),
+      h('tbody', {}, shown.map(item => h('tr', {},
+        h('td', { class: 'mono' }, '#' + item.id),
+        h('td', {}, h('span', { class: 'lvl-badge' }, `LVL ${item.level}`)),
+        h('td', {}, h('div', { class: 't-path' },
+          h('b', { dir: 'auto' }, item.chapitreName || `فصل #${item.chapitre_id ?? '—'}`),
+          h('small', { dir: 'auto' }, [item.matiereName, item.filierName].filter(Boolean).join(' · ') || '—'))),
+        h('td', {},
+          h('button', {
+            type: 'button', class: 'sm-btn mono', title: 'معاينة الأسئلة',
+            onclick: () => safeRun(() => openQuizDialog(item, false, true))
+          }, ico('fas fa-eye'), num(item.questions.length || item.nbr_question))),
+        h('td', {}, h('span', { class: 'tag gold mono' }, starIco(), num(item.nojoum))),
+        h('td', {}, item.free
+          ? h('span', { class: 'tag done' }, ico('fas fa-gift'), 'مجاني')
+          : h('span', { class: 'tag off' }, 'مدفوع')),
+        h('td', { class: 'mono' }, `${item.min_progress}%`),
+        h('td', { class: 'mono' }, `${item.duration}`),
+        h('td', {}, h('span', { class: 'metric-val' }, ico('fas fa-bag-shopping'), num(item.sell))),
+        h('td', {}, h('span', { class: 'metric-val' }, starIco(), num(item.profit))),
+        h('td', {}, h('div', { class: 'tools' },
+          h('button', { type: 'button', class: 'sm-btn', onclick: () => safeRun(() => openQuizDialog(item)) }, ico('fas fa-pen'), 'تعديل'),
+          h('button', { type: 'button', class: 'sm-btn', title: 'إضافة سؤال', onclick: () => safeRun(() => openQuizDialog(item, true)) }, ico('fas fa-plus')),
+          armDanger('', () => removeQuiz(item), { cls: 'icon-btn sm d', title: 'حذف الكويز' })))))))));
+    return;
+  }
+
+  listWrap.replaceChildren(h('div', { class: 'q-grid' }, shown.map(item => {
+    const qCnt = item.questions.length || item.nbr_question;
+    return h('article', { class: 'm-card' },
+      h('div', { class: 'm-card-head' },
+        h('div', { class: 'lvl-title' },
+          h('span', { class: 'lvl-badge' }, `LVL ${item.level}`),
+          h('span', {}, `كويز #${item.id}`)),
+        h('div', { class: 'tag-row' },
+          item.free && h('span', { class: 'tag done' }, ico('fas fa-gift'), 'مجاني'),
+          h('span', { class: 'tag gold mono' }, starIco(), num(item.nojoum)))),
+      h('div', { class: 'm-card-body' },
+        h('div', { class: 'card-path' },
+          ico('fas fa-sitemap'),
+          item.filierName && [h('span', {}, item.filierName), ico('fas fa-chevron-left')],
+          item.matiereName && [h('span', {}, item.matiereName), ico('fas fa-chevron-left')],
+          h('b', {}, item.chapitreName || `فصل #${item.chapitre_id ?? '—'}`)),
+        h('div', { class: 'q-stats' },
+          h('div', { class: 'q-stat' }, h('small', {}, 'الأسئلة'), h('b', {}, num(qCnt))),
+          h('div', { class: 'q-stat' }, h('small', {}, 'الحد الأدنى'), h('b', {}, `${item.min_progress}%`)),
+          h('div', { class: 'q-stat' }, h('small', {}, 'المدة'), h('b', {}, `${item.duration}`))),
+        h('div', { class: 'rev-strip' },
+          h('div', { class: 'rev-pill' },
+            h('small', {}, ico('fas fa-bag-shopping'), 'المبيعات'),
+            h('b', {}, num(item.sell))),
+          h('div', { class: 'rev-pill profit' },
+            h('small', {}, 'الأرباح (نجوم)'),
+            h('b', {}, starIco(), num(item.profit)))),
+        item.questions.length
+          ? h('button', {
+              type: 'button', class: 'q-preview-btn',
+              onclick: () => safeRun(() => openQuizDialog(item, false, true))
+            },
+              h('span', {}, ico('fas fa-eye'), `معاينة الأسئلة (${num(item.questions.length)})`),
+              ico('fas fa-up-right-from-square'))
+          : h('p', { class: 'hint', style: 'margin:0' }, 'لا توجد أسئلة بعد.')),
+      h('div', { class: 'm-card-foot' },
+        h('div', { class: 'tools' },
+          h('button', { type: 'button', class: 'sm-btn', onclick: () => safeRun(() => openQuizDialog(item)) }, ico('fas fa-pen'), 'تعديل'),
+          h('button', { type: 'button', class: 'sm-btn', onclick: () => safeRun(() => openQuizDialog(item, true)) }, ico('fas fa-plus'), 'سؤال')),
+        armDanger('حذف', () => removeQuiz(item))));
+  })));
+}
+
+/* ---------- Main Page Shell ---------- */
+let currentMain = null;
+
+function renderCurrent() {
+  if (!currentMain) return;
+  const shown = getFilteredQuizzes();
+
+  const totalQs = shown.reduce((acc, q) => acc + (q.questions.length || q.nbr_question || 0), 0);
+  const totalSells = shown.reduce((acc, q) => acc + (Number(q.sell) || 0), 0);
+  const totalProfit = shown.reduce((acc, q) => acc + (Number(q.profit) || 0), 0);
+  const freeCount = shown.filter(q => q.free).length;
+  const isFiltered = hasActiveFilters();
+
+  const kpiStrip = h('div', { class: 'kpi-grid' },
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico' }, ico('fas fa-clipboard-question')),
+      h('div', { class: 'kpi-meta' },
+        h('small', {}, isFiltered ? `الكويزات (من ${num(quizzes.length)})` : 'إجمالي الكويزات'),
+        h('b', { id: 'kpi-quizzes' }, num(shown.length)))),
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico purple' }, ico('fas fa-list-check')),
+      h('div', { class: 'kpi-meta' }, h('small', {}, 'إجمالي الأسئلة'), h('b', { id: 'kpi-qs' }, num(totalQs)))),
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico blue' }, ico('fas fa-bag-shopping')),
+      h('div', { class: 'kpi-meta' }, h('small', {}, 'إجمالي المبيعات (sell)'), h('b', { id: 'kpi-sells' }, num(totalSells)))),
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico gold' }, starIco()),
+      h('div', { class: 'kpi-meta' }, h('small', {}, 'إجمالي الأرباح (نجوم)'), h('b', { id: 'kpi-profit' }, starIco(), num(totalProfit)))),
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico green' }, ico('fas fa-gift')),
+      h('div', { class: 'kpi-meta' }, h('small', {}, 'كويزات مجانية'), h('b', { id: 'kpi-free' }, num(freeCount)))));
+
+  const listWrap = h('div');
+
+  const updateListAndKpis = () => {
+    const cur = getFilteredQuizzes();
+    const curQs = cur.reduce((acc, q) => acc + (q.questions.length || q.nbr_question || 0), 0);
+    const curSells = cur.reduce((acc, q) => acc + (Number(q.sell) || 0), 0);
+    const curProfit = cur.reduce((acc, q) => acc + (Number(q.profit) || 0), 0);
+    const curFree = cur.filter(q => q.free).length;
+    const kq = $('#kpi-quizzes'); if (kq) kq.textContent = num(cur.length);
+    const kqs = $('#kpi-qs'); if (kqs) kqs.textContent = num(curQs);
+    const ks = $('#kpi-sells'); if (ks) ks.textContent = num(curSells);
+    const kp = $('#kpi-profit'); if (kp) kp.replaceChildren(starIco(), num(curProfit));
+    const kf = $('#kpi-free'); if (kf) kf.textContent = num(curFree);
+    renderQuizzesSection(cur, listWrap);
+  };
+
+  const qInput = h('input', {
+    type: 'search', placeholder: 'ابحث بالفصل، المادة، الشعبة، رقم المستوى أو نص سؤال…', 'aria-label': 'بحث', dir: 'auto',
+    value: searchQ,
+    oninput: e => { searchQ = e.target.value; updateListAndKpis(); }
+  });
+
+  const freeSel = h('select', {
+    'aria-label': 'نوع الوصول',
+    onchange: e => { filterFree = e.target.value; saveFilters(); updateListAndKpis(); }
+  },
+    [['all', 'الكل (مدفوع + مجاني)'], ['paid', 'مدفوع فقط'], ['free', 'مجاني فقط']]
+      .map(([v, lbl]) => h('option', { value: v }, lbl)));
+  freeSel.value = filterFree;
+
+  const sSelect = h('select', {
+    'aria-label': 'الترتيب',
+    onchange: e => { sortBy = e.target.value; updateListAndKpis(); }
+  },
+    [
+      ['chap_level', 'الفصل ثم المستوى'],
+      ['id_desc', 'الأحدث (id تنازلي)'],
+      ['profit_desc', 'الأرباح: الأعلى'],
+      ['sell_desc', 'المبيعات: الأعلى'],
+      ['noj_desc', 'السعر: الأعلى نجومًا'],
+      ['qs_desc', 'الأكثر أسئلة'],
+      ['level_asc', 'المستوى: تصاعدي'],
+      ['level_desc', 'المستوى: تنازلي']
+    ].map(([v, lbl]) => h('option', { value: v }, lbl)));
+  sSelect.value = sortBy;
+
+  const bCards = h('button', { type: 'button', onclick: () => { viewMode = 'cards'; ls.quizView = 'cards'; syncV(); updateListAndKpis(); } }, ico('fas fa-grip'), 'بطاقات');
+  const bTable = h('button', { type: 'button', onclick: () => { viewMode = 'table'; ls.quizView = 'table'; syncV(); updateListAndKpis(); } }, ico('fas fa-table'), 'جدول');
+  const syncV = () => { bCards.classList.toggle('on', viewMode === 'cards'); bTable.classList.toggle('on', viewMode === 'table'); };
+  syncV();
+
+  const toolbar = h('div', { class: 'box filters' },
+    qInput, freeSel, sSelect,
+    h('div', { class: 'view-toggle', role: 'group', 'aria-label': 'طريقة العرض' }, bCards, bTable));
+
+  renderQuizzesSection(shown, listWrap);
+
+  currentMain.replaceChildren(
+    h('div', { class: 'head' },
+      h('h1', {}, h('span', { class: 'head-title-ico' }, ico('fas fa-clipboard-question')), 'إدارة الكويز (Quiz)'),
+      h('button', { type: 'button', onclick: () => route() }, ico('fas fa-rotate-right'), 'تحديث الكل'),
+      h('button', { type: 'button', class: 'alt', onclick: () => safeRun(() => openManyQuizDialog('create')) }, ico('fas fa-layer-group'), 'إضافة متعددة'),
+      h('button', { type: 'button', class: 'alt-2', onclick: () => safeRun(() => openManyQuizDialog('edit')) }, ico('fas fa-pen-to-square'), 'تعديل متعدد'),
+      h('button', { type: 'button', class: 'p', onclick: () => safeRun(() => openQuizDialog()) }, ico('fas fa-plus'), 'إنشاء كويز جديد')),
+    renderWarn(loadErrors.quizzes && `الكويزات: ${loadErrors.quizzes}`),
+    renderWarn(loadErrors.chapitres && `الفصول: ${loadErrors.chapitres}`),
+    kpiStrip,
+    renderFilterBar(),
+    toolbar,
+    listWrap);
+}
+
+/* ---------- Auth & Routing ---------- */
+async function route() {
+  if (!ls.token) return;
+  const n = ++seq, isLive = () => n === seq;
+  const main = h('main', {}, h('p', { class: 'skeleton' }, 'جارٍ التحميل…'));
+  $('main')?.replaceWith(main);
+  currentMain = main;
+
+  document.querySelectorAll('aside a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#quiz'));
+
+  try {
+    await fetchAll();
+    if (!isLive()) return;
+    renderCurrent();
+  } catch (e) {
+    if (!isLive()) return;
+    main.replaceChildren(h('div', { class: 'box pad' },
+      h('p', { class: 'error', role: 'alert' }, e.message),
+      h('button', { type: 'button', class: 'p', style: 'margin-top:12px', onclick: () => route() }, ico('fas fa-rotate-right'), 'أعد المحاولة')));
+  }
+}
+
+function signOut() {
+  api('POST', '/auth/logout').catch(() => {});
+  delete ls.token; location.hash = ''; boot();
+}
+
+function boot() {
+  if (!ls.token) {
+    const err = h('p', { class: 'error', role: 'alert' });
+    const go = h('button', { type: 'submit', class: 'p' }, 'دخول');
+    const f = h('form', { class: 'login box' },
+      h('h1', {}, 'أكاديمية وليد'),
+      h('p', {}, 'سجّل الدخول بحساب المشرف لإدارة الكويز.'),
+      h('label', {}, 'البريد الإلكتروني', h('input', { name: 'email', type: 'email', required: true, autocomplete: 'username', dir: 'ltr' })),
+      h('label', {}, 'كلمة المرور', h('input', { name: 'password', type: 'password', required: true, autocomplete: 'current-password', dir: 'ltr' })),
+      err, go);
+    f.onsubmit = async e => {
+      e.preventDefault(); go.disabled = true; go.textContent = 'جارٍ الدخول…'; err.textContent = '';
+      ls.device ??= 'admin-web-' + Date.now() + Math.random().toString(36).slice(2);
+      try {
+        const d = await api('POST', '/auth/login', {
+          ...Object.fromEntries(new FormData(f)),
+          type: 'admin',
+          device: { deviceId: ls.device, platform: 'web', model: 'Admin dashboard', appVersion: '2.0.0' }
+        });
+        if (!d.token) throw Error('لم يُرجع الخادم رمز الدخول.');
+        ls.token = d.token;
+        if (!location.hash) location.hash = 'quiz';
+        boot();
+      } catch (x) { err.textContent = x.message; go.disabled = false; go.textContent = 'دخول'; }
+    };
+    $('#app').replaceChildren(f);
+    return;
+  }
+  const side = h('aside', { onclick: e => { if (e.target.tagName === 'A' || e.target.closest('a')) side.classList.remove('open'); } },
+    h('b', {}, 'أكاديمية وليد'),
+    h('button', { type: 'button', class: 'menu', onclick: () => side.classList.toggle('open') }, ico('fas fa-bars'), 'القائمة'),
+    h('nav', {},
+      h('a', { href: '#quiz' }, ico('fas fa-clipboard-question'), 'الكويز'),
+      h('button', { type: 'button', onclick: signOut }, ico('fas fa-right-from-bracket'), 'تسجيل الخروج')));
+  $('#app').replaceChildren(side, h('main'));
+  route();
+}
+
+addEventListener('hashchange', route);
+boot();
+</script></body></html>

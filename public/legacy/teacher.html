@@ -1,0 +1,3841 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الأساتذة | Walid Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    :root {
+      --primary: #12715c;
+      --primary-hover: #0e5a49;
+      --primary-soft: #e6f4f0;
+      --navy: #132a46;
+      --navy-light: #1e3d63;
+      --navy-soft: #e9eef5;
+      --gold: #d99b1e;
+      --gold-bright: #f2b33d;
+      --gold-soft: #fef6e4;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --info: #0284c7;
+      --info-soft: #f0f9ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.18);
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    /* ================= Header ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #1aa083);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(18, 113, 92, 0.28);
+      flex-shrink: 0;
+    }
+
+    .title-wrap { min-width: 0; }
+
+    .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .page-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .count-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #b7e2d7;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .page-subtitle {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-bright); }
+    .conn-dot.ok { background: #10b981; }
+    .conn-dot.err { background: var(--danger); }
+
+    /* ================= Layout ================= */
+    .container {
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ================= Buttons ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(18, 113, 92, 0.22); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-indigo-outline { background: var(--indigo-soft); color: var(--indigo); border-color: #c7d2fe; }
+    .btn-indigo-outline:hover:not(:disabled) { background: #e0e7ff; }
+    .btn-outline { background: var(--surface); color: var(--navy); border-color: var(--border-strong); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--navy-light); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-warning-outline { background: var(--warning-soft); color: var(--warning); border-color: #fde68a; }
+    .btn-warning-outline:hover:not(:disabled) { background: #fef3c7; }
+    .btn-success-outline { background: var(--success-soft); color: var(--success); border-color: #a7f3d0; }
+    .btn-success-outline:hover:not(:disabled) { background: #d1fae5; }
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-alt); color: var(--navy); }
+    .btn-sm { height: 34px; padding: 0 11px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { height: 28px; padding: 0 9px; font-size: 11px; border-radius: 7px; }
+    .btn-icon { width: 38px; height: 38px; padding: 0; }
+
+    /* ================= Banners ================= */
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .banner-warning { background: var(--warning-soft); border-color: #fde68a; color: var(--warning); }
+    .banner-danger { background: var(--danger-soft); border-color: #fecaca; color: var(--danger); }
+    .banner-info { background: var(--info-soft); border-color: #bae6fd; color: var(--info); }
+
+    /* ================= KPI Overview Strip ================= */
+    .kpi-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .kpi-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    .kpi-section-title i {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    .kpi-scope-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--transition);
+    }
+
+    .kpi-scope-badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      flex-shrink: 0;
+    }
+
+    .kpi-scope-badge.is-filtered {
+      background: var(--gold-soft);
+      border-color: #f3d285;
+      color: #8a5a00;
+    }
+
+    .kpi-scope-badge.is-filtered::before {
+      background: var(--gold);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 8px 24px -14px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05), 0 18px 34px -18px rgba(15, 23, 42, 0.2);
+    }
+
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: -36px;
+      top: -42px;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0.45;
+      background: radial-gradient(circle, rgba(19, 42, 70, 0.07) 0%, transparent 70%);
+    }
+
+    .kpi-card.matiers::after {
+      background: radial-gradient(circle, rgba(79, 70, 229, 0.11) 0%, transparent 70%);
+    }
+
+    .kpi-card.content::after {
+      background: radial-gradient(circle, rgba(2, 132, 199, 0.11) 0%, transparent 70%);
+    }
+
+    .kpi-card.featured {
+      background: linear-gradient(135deg, #0d2238 0%, #10454a 55%, #12715c 100%);
+      border-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      box-shadow: 0 12px 28px -12px rgba(18, 113, 92, 0.48), 0 4px 12px rgba(13, 34, 56, 0.2);
+    }
+
+    .kpi-card.featured:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+      box-shadow: 0 18px 34px -14px rgba(18, 113, 92, 0.56), 0 8px 18px rgba(13, 34, 56, 0.26);
+    }
+
+    .kpi-card.featured::after {
+      width: 180px;
+      height: 180px;
+      inset-inline-start: -45px;
+      top: -65px;
+      opacity: 1;
+      background: radial-gradient(circle, rgba(242, 179, 61, 0.22) 0%, rgba(242, 179, 61, 0) 68%);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .kpi-icon-badge {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon-badge.navy {
+      background: linear-gradient(135deg, #edf2f8, #dfe8f3);
+      color: var(--navy);
+      box-shadow: inset 0 0 0 1px rgba(19, 42, 70, 0.08);
+    }
+
+    .kpi-icon-badge.indigo {
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      color: var(--indigo);
+      box-shadow: inset 0 0 0 1px rgba(79, 70, 229, 0.12);
+    }
+
+    .kpi-icon-badge.info {
+      background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+      color: var(--info);
+      box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.12);
+    }
+
+    .kpi-icon-badge.glass {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--gold-bright);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+    }
+
+    .kpi-label {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-card.featured .kpi-label { color: #f8fafc; }
+
+    .kpi-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+
+    .kpi-card.featured .kpi-sub { color: rgba(226, 232, 240, 0.78); }
+
+    .kpi-trend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-trend-pill.emerald { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
+    .kpi-trend-pill.indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid #c7d2fe; }
+    .kpi-trend-pill.info { background: var(--info-soft); color: var(--info); border: 1px solid #bae6fd; }
+    .kpi-trend-pill.glass {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fde68a;
+      border: 1px solid rgba(253, 230, 138, 0.28);
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .kpi-value {
+      font-size: 31px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-card.featured .kpi-value {
+      color: #ffffff;
+      font-size: clamp(23px, 2vw, 30px);
+      direction: ltr;
+      text-align: right;
+    }
+
+    .kpi-unit {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .kpi-card.featured .kpi-unit {
+      color: var(--gold-bright);
+      font-weight: 800;
+    }
+
+    .kpi-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-meter {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: #edf1f5;
+      display: flex;
+      overflow: hidden;
+      gap: 2px;
+    }
+
+    .kpi-card.featured .kpi-meter {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .kpi-seg {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      min-width: 0;
+    }
+
+    .kpi-seg.emerald { background: #10b981; }
+    .kpi-seg.amber { background: #f59e0b; }
+    .kpi-seg.red { background: #ef4444; }
+    .kpi-seg.indigo { background: var(--indigo); }
+    .kpi-seg.info { background: var(--info); }
+    .kpi-seg.navy { background: #64748b; }
+    .kpi-seg.mint { background: #34d399; }
+    .kpi-seg.gold { background: var(--gold-bright); }
+
+    .kpi-breakdown {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid #eef2f6;
+      flex-wrap: wrap;
+    }
+
+    .kpi-card.featured .kpi-breakdown {
+      border-top-color: rgba(255, 255, 255, 0.14);
+      gap: 10px;
+      flex-wrap: nowrap;
+    }
+
+    .kpi-stat-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-stat-item b {
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 12.5px;
+    }
+
+    .kpi-card.featured .kpi-split-col {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .kpi-card.featured .kpi-split-col + .kpi-split-col {
+      border-inline-start: 1px solid rgba(255, 255, 255, 0.16);
+      padding-inline-start: 10px;
+    }
+
+    .kpi-split-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.8);
+      white-space: nowrap;
+    }
+
+    .kpi-split-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #ffffff;
+      direction: ltr;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .kpi-split-val small {
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(226, 232, 240, 0.72);
+      margin-inline-start: 2px;
+    }
+
+    .kpi-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .kpi-dot.emerald { background: #10b981; }
+    .kpi-dot.amber { background: #f59e0b; }
+    .kpi-dot.red { background: #ef4444; }
+    .kpi-dot.indigo { background: var(--indigo); }
+    .kpi-dot.slate { background: #94a3b8; }
+    .kpi-dot.info { background: var(--info); }
+    .kpi-dot.navy { background: #64748b; }
+    .kpi-dot.mint { background: #34d399; }
+    .kpi-dot.gold { background: var(--gold-bright); }
+
+    /* ================= Panel & Toolbar ================= */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(220px, 1.3fr) repeat(4, minmax(140px, 1fr)) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-box i { position: absolute; right: 13px; color: var(--text-subtle); pointer-events: none; }
+    .search-box input { padding-right: 38px; padding-left: 12px; }
+
+    .control {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    select.control {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-left: 32px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 11px center;
+    }
+
+    textarea.control { height: auto; min-height: 82px; padding: 10px 12px; resize: vertical; }
+    .control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(18, 113, 92, 0.14); }
+
+    .toolbar-tools { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .view-btn:hover { color: var(--navy); }
+    .view-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(18, 113, 92, 0.25); }
+
+    .meta-bar {
+      padding: 10px 20px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .meta-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+    .per-page-select {
+      height: 32px;
+      width: auto;
+      padding: 0 28px 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* ================= Avatar ================= */
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), #254d7a);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .avatar.lg { width: 68px; height: 68px; border-radius: 16px; font-size: 24px; }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ================= Badges & Chips ================= */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-active { background: var(--success-soft); color: var(--success); border-color: #a7f3d0; }
+    .badge-disabled { background: var(--warning-soft); color: var(--warning); border-color: #fde68a; }
+    .badge-banned { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .badge-navy { background: var(--navy-soft); color: var(--navy); border-color: #cbd5e1; }
+    .badge-muted { background: #f1f5f9; color: var(--text-muted); border-color: var(--border); }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); border-color: #c7d2fe; }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: #b7e2d7; }
+    .badge-info { background: var(--info-soft); color: var(--info); border-color: #bae6fd; }
+    .badge-gold { background: var(--gold-soft); color: #9a6700; border-color: #f6d58a; }
+
+    .matier-chips { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+
+    .matier-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      background: var(--indigo-soft);
+      color: #3730a3;
+      border: 1px solid #c7d2fe;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .matier-chip:hover { background: #e0e7ff; border-color: #a5b4fc; }
+
+    .matier-chip .coef {
+      font-size: 10px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: rgba(79, 70, 229, 0.14);
+      color: #312e81;
+      font-weight: 800;
+    }
+
+    .matier-more {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--surface-alt);
+      color: var(--navy);
+      border: 1px dashed var(--border-strong);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .matier-more:hover { border-color: var(--indigo); color: var(--indigo); }
+
+    /* ================= Money Pills ================= */
+    .money-stack { display: flex; flex-direction: column; gap: 5px; min-width: 150px; }
+
+    .money-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .money-pill.course { background: var(--primary-soft); color: var(--primary); border-color: #c2e7dd; }
+    .money-pill.pack { background: var(--gold-soft); color: #9a6700; border-color: #f6d58a; }
+    .money-pill.total { background: var(--navy-soft); color: var(--navy); border-color: #cbd5e1; }
+    .money-pill .num { direction: ltr; }
+    .money-pill .unit { font-size: 10.5px; font-weight: 700; opacity: 0.9; }
+
+    /* ================= Table View ================= */
+    .table-wrapper { width: 100%; overflow-x: auto; }
+
+    table { width: 100%; min-width: 1080px; border-collapse: collapse; text-align: right; }
+
+    thead th {
+      padding: 13px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th .th-sub { display: block; font-size: 10px; font-weight: 600; color: var(--text-subtle); direction: ltr; text-align: right; }
+    tbody td { padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr.teacher-row-link { cursor: pointer; transition: background var(--transition); }
+    tbody tr.teacher-row-link:hover { background: #f3faf8; }
+    tbody tr.teacher-row-link:hover .teacher-name { color: var(--primary); }
+
+    .teacher-link { text-decoration: none; color: inherit; }
+    .teacher-link:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 8px; }
+    a.btn, a.act-btn { text-decoration: none; }
+
+    .teacher-cell { display: flex; align-items: center; gap: 12px; min-width: 220px; max-width: 300px; }
+    .teacher-name { font-weight: 800; color: var(--navy); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: color var(--transition); }
+    .teacher-meta { font-size: 11.5px; color: var(--text-muted); display: flex; align-items: center; gap: 7px; flex-wrap: wrap; margin-top: 2px; }
+
+    .actions-group { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+
+    .act-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--navy);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+      flex-shrink: 0;
+    }
+
+    .act-btn.view:hover { background: var(--info-soft); color: var(--info); border-color: #7dd3fc; }
+    .act-btn.matiers:hover { background: var(--indigo-soft); color: var(--indigo); border-color: #a5b4fc; }
+    .act-btn.edit:hover { background: var(--primary-soft); color: var(--primary); border-color: #9ad9c8; }
+    .act-btn.key:hover { background: var(--gold-soft); color: #9a6700; border-color: #f6d58a; }
+    .act-btn.security:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+    /* ================= Cards View ================= */
+    .cards-grid { padding: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 16px; }
+
+    .teacher-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .teacher-card-link { cursor: pointer; }
+    .teacher-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: #b7dfd4; }
+    .teacher-card:hover .card-name { color: var(--primary); }
+    .teacher-card.is-banned { border-color: #fecaca; }
+    .teacher-card .card-name { transition: color var(--transition); }
+
+    .card-top {
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .card-identity { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .card-name { margin: 0; font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-contact { margin-top: 2px; font-size: 12px; color: var(--text-muted); direction: ltr; text-align: right; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .card-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .card-matiers-box {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .card-matiers-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11.5px; font-weight: 800; color: var(--navy); }
+
+    .fin-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+    .fin-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 9px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .fin-box.course { background: #f2faf7; border-color: #cdebe1; }
+    .fin-box.pack { background: #fefaf0; border-color: #f6e2ad; }
+    .fin-box.total { background: #f0f4f9; border-color: #cbd5e1; }
+
+    .fin-box-title { font-size: 10.5px; font-weight: 800; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .fin-box.course .fin-box-title { color: var(--primary); }
+    .fin-box.pack .fin-box-title { color: #9a6700; }
+    .fin-box.total .fin-box-title { color: var(--navy); }
+
+    .fin-line { display: flex; align-items: baseline; justify-content: space-between; gap: 4px; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--navy); }
+    .fin-line .num { direction: ltr; }
+    .fin-line .unit { font-size: 10px; font-weight: 700; color: var(--text-muted); }
+
+    .card-footer {
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .card-footer-primary {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .card-footer-primary .btn { flex: 1; min-width: 0; }
+
+    .card-footer-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+
+    /* ================= Pagination ================= */
+    .pagination {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .page-btns { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    /* ================= States ================= */
+    .state-box {
+      padding: 60px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+
+    .state-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      color: var(--text-subtle);
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none !important; }
+
+    /* ================= Modals ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 740px;
+      max-height: calc(100vh - 32px);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(12px) scale(0.985);
+      transition: transform var(--transition);
+    }
+
+    .modal-backdrop.open .modal-dialog { transform: translateY(0) scale(1); }
+    .modal-dialog.lg { max-width: 860px; }
+    .modal-dialog.md { max-width: 580px; }
+    .modal-dialog.sm { max-width: 470px; }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+
+    .modal-form { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+    .modal-body { padding: 20px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
+
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .modal-footer-end { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-right: auto; }
+
+    /* ================= Modal Teacher Hero ================= */
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-wrap: wrap;
+    }
+
+    .profile-hero-info { flex: 1; min-width: 180px; }
+    .profile-hero-name { margin: 0; font-size: 18px; font-weight: 800; color: var(--navy); }
+
+    /* ================= Allowed Matiers Picker ================= */
+    .picker-toolbar { display: grid; grid-template-columns: minmax(190px, 1.3fr) minmax(150px, 1fr) minmax(130px, 0.8fr); gap: 10px; }
+
+    .picker-actions-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .picker-groups { display: flex; flex-direction: column; gap: 14px; }
+
+    .matier-group { border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; background: var(--surface); }
+
+    .matier-group-head {
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .matier-group-title { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13.5px; color: var(--navy); flex-wrap: wrap; }
+
+    .matier-grid { padding: 12px; display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 10px; }
+
+    .matier-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: all var(--transition);
+      user-select: none;
+    }
+
+    .matier-option:hover { border-color: var(--primary); background: #f6fcf9; }
+    .matier-option.selected { border-color: var(--primary); background: var(--primary-soft); }
+
+    .matier-option input[type="checkbox"] { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--primary); flex-shrink: 0; cursor: pointer; }
+    .matier-option-info { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .matier-option-name { font-size: 13px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+    .matier-option-meta { font-size: 11px; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .diff-pill { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 800; padding: 2px 9px; border-radius: 999px; }
+    .diff-pill.add { background: var(--success-soft); color: var(--success); border: 1px solid #a7f3d0; }
+    .diff-pill.rem { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+
+    /* ================= Security Cards ================= */
+    .sec-action-list { display: flex; flex-direction: column; gap: 12px; }
+
+    .sec-action-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sec-action-card.danger-zone { border-color: #fecaca; background: #fef8f8; }
+    .sec-action-info strong { display: block; font-size: 14px; color: var(--navy); margin-bottom: 2px; }
+    .sec-action-info span { display: block; font-size: 12px; color: var(--text-muted); line-height: 1.45; }
+
+    /* ================= Forms & Dropzone ================= */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+    .field-hint { font-size: 11.5px; color: var(--text-muted); }
+
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { padding-left: 40px; }
+
+    .pw-toggle {
+      position: absolute;
+      left: 6px;
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 6px;
+      display: grid;
+      place-items: center;
+    }
+
+    .pw-toggle:hover { background: var(--surface-alt); color: var(--navy); }
+
+    .dropzone {
+      position: relative;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .dropzone:hover, .dropzone.dragover { border-color: var(--primary); background: var(--primary-soft); }
+    .dropzone input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+
+    /* ================= Toasts ================= */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 140;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: min(400px, calc(100vw - 40px));
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 0.22s ease;
+    }
+
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+    .toast.warning { background: #92400e; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= Responsive ================= */
+    @media (max-width: 1280px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar .search-box { grid-column: 1 / -1; }
+      .toolbar-tools { grid-column: 1 / -1; justify-content: space-between; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 12px 14px; }
+      .page-subtitle, .conn-pill, .btn-text { display: none; }
+      .container { padding: 14px 14px 32px; }
+      .kpi-grid, .toolbar, .cards-grid, .fin-grid, .picker-toolbar, .form-grid { grid-template-columns: 1fr; }
+      .toolbar { padding: 14px; }
+      .cards-grid { padding: 14px; }
+    }
+  </style>
+<style id="bacmed-unified-host">
+:root { --primary:#0786a3; --primary-color:#0786a3; --accent:#0786a3; --text:#182b39; --text-color:#182b39; --muted:#647887; --border:#e5ebef; --surface:#fff; --bg:#f7f9fb; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { min-height:100%!important; height:auto!important; width:100%!important; margin:0!important; background:#f7f9fb!important; color:#182b39!important; font-family:"Cairo","Tajawal",Arial,sans-serif!important; overflow-x:hidden!important; }
+body { padding:0!important; }
+header.topbar, .topbar, #topbar, #drawer, .drawer, #drawerBackdrop, .drawer-backdrop { display:none!important; }
+.shell { display:block!important; width:100%!important; min-height:0!important; height:auto!important; padding:0!important; margin:0!important; grid-template-columns:minmax(0,1fr)!important; }
+.main-col { display:block!important; width:100%!important; min-width:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+#app { display:block!important; width:100%!important; max-width:none!important; min-height:0!important; margin:0!important; padding:18px 20px!important; }
+#app > aside, #app > nav { display:none!important; }
+main.container, .container { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; }
+main.page { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; background:transparent!important; }
+.settingsModal, #settingsModal, #settingsBtn, #errorSettingsBtn, #btnOpenLogin, #loginModalBackdrop, #connect, .connection, .conn-bar, #authAlert, .auth-alert { display:none!important; }
+#cfgBaseUrl, #cfgToken, #cfgPasswordKey, #cfgEmailOverride, #apiBase, #adminToken, #base, #token { display:none!important; }
+.login, .login-card, #loginForm { display:none!important; }
+.card, .box, .panel, .stat-card, .kpi-card, .section-card, .table-card, .table-wrap, .data-card, .surface-card {
+  border-color:#e5ebef!important; border-radius:14px!important; box-shadow:0 1px 2px rgba(16,38,52,.035)!important;
+}
+table { border-collapse:separate!important; border-spacing:0!important; }
+thead th { background:#f7fafc!important; color:#526675!important; font-weight:700!important; }
+button, input, select, textarea { font-family:"Cairo","Tajawal",Arial,sans-serif!important; }
+.btn-primary, .btn.btn-primary, button.p, .button-primary { background:#087f9b!important; border-color:#087f9b!important; }
+.btn-secondary, .btn.btn-secondary { border-color:#dfe7ec!important; }
+:focus-visible { outline-color:rgba(8,127,155,.4)!important; }
+html[data-theme="dark"] body { background:#111827!important; color:#e7edf3!important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .box, html[data-theme="dark"] .panel, html[data-theme="dark"] .table-card { background:#182536!important; border-color:#2c3d50!important; }
+.allow-email-row { display:flex; justify-content:flex-end; margin-bottom:14px; } /* RTL: end = left */
+.allow-email-btn { background:rgba(5,150,105,.11); color:#059669; border-color:transparent; }
+.allow-email-btn:hover { filter:brightness(.95); }
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    try { document.documentElement.dataset.theme = localStorage.getItem('bacmed-drawer-theme') === 'dark' ? 'dark' : 'light'; } catch(_) {}
+  }
+  syncTheme();
+  window.addEventListener('storage', function(e){ if(e.key === 'bacmed-drawer-theme') syncTheme(); });
+})();
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <div class="title-wrap">
+          <div class="title-row">
+            <h1 class="page-title">إدارة الأساتذة</h1>
+            <span id="headerCountPill" class="count-pill">0 أستاذ</span>
+          </div>
+          <p class="page-subtitle">Walid Academy — متابعة الحسابات، المواد المسموح بها، الدورات، الباقات والأرباح</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="conn-pill">
+          <span id="connDot" class="conn-dot"></span>
+          <span id="connLabel">جاري التحقق...</span>
+        </span>
+        <button id="settingsBtn" class="btn btn-outline btn-icon" type="button" title="إعدادات API و Bearer Token">
+          <i class="fa-solid fa-key"></i>
+        </button>
+        <button id="refreshBtn" class="btn btn-primary" type="button">
+          <i class="fa-solid fa-rotate"></i>
+          <span class="btn-text">تحديث</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="allow-email-row">
+      <button id="allowEmailBtn" class="btn allow-email-btn" type="button" title="السماح ببريد أستاذ">
+          <i class="fa-solid fa-user-plus"></i>
+          <span class="btn-text">السماح ببريد أستاذ</span>
+        </button>
+    </div>
+
+    <div id="authAlert" class="banner banner-warning hidden">
+      <span><i class="fa-solid fa-triangle-exclamation"></i> لم يتم تعيين بعد. أضف التوكن للاتصال بمسار </span>
+      <button id="authAlertBtn" class="btn btn-sm btn-outline" type="button">إضافة التوكن</button>
+    </div>
+
+    <!-- Summary KPIs -->
+    <section class="kpi-section" aria-label="ملخص الأساتذة والأرباح والمحتوى">
+      
+
+      <div class="kpi-grid">
+        <!-- 1. Teachers -->
+        <article class="kpi-card teachers">
+          <div class="kpi-top">
+            <div class="kpi-meta">
+              <div class="kpi-icon-badge navy"><i class="fa-solid fa-users"></i></div>
+              <div style="min-width:0;">
+                <div class="kpi-label">إجمالي الأساتذة</div>
+                <div class="kpi-sub">حالة الحسابات المسجلة</div>
+              </div>
+            </div>
+            <span id="statActiveRate" class="kpi-trend-pill emerald">0% نشط</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="statTotal" class="kpi-value">0</span>
+            <span class="kpi-unit">أستاذ</span>
+          </div>
+          <div class="kpi-footer">
+            <div class="kpi-meter" aria-hidden="true">
+              <div id="barActive" class="kpi-seg emerald" style="width:0%"></div>
+              <div id="barDisabled" class="kpi-seg amber" style="width:0%"></div>
+              <div id="barBanned" class="kpi-seg red" style="width:0%"></div>
+            </div>
+            <div class="kpi-breakdown">
+              <span class="kpi-stat-item"><i class="kpi-dot emerald"></i> نشط <b id="statActive">0</b></span>
+              <span class="kpi-stat-item"><i class="kpi-dot amber"></i> معطّل <b id="statDisabled">0</b></span>
+              <span class="kpi-stat-item"><i class="kpi-dot red"></i> محظور <b id="statBanned">0</b></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. Assigned Subjects -->
+        <article class="kpi-card matiers">
+          <div class="kpi-top">
+            <div class="kpi-meta">
+              <div class="kpi-icon-badge indigo"><i class="fa-solid fa-book-open"></i></div>
+              <div style="min-width:0;">
+                <div class="kpi-label">المواد المسندة</div>
+                <div class="kpi-sub">صلاحيات التدريس الممنوحة</div>
+              </div>
+            </div>
+            <span id="statCoverageRate" class="kpi-trend-pill indigo">0% تغطية</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="statMatierAssignments" class="kpi-value">0</span>
+            <span class="kpi-unit">إسناد</span>
+          </div>
+          <div class="kpi-footer">
+            <div class="kpi-meter" aria-hidden="true">
+              <div id="barCoverage" class="kpi-seg indigo" style="width:0%"></div>
+            </div>
+            <div class="kpi-breakdown">
+              <span class="kpi-stat-item"><i class="kpi-dot indigo"></i> مواد فريدة <b id="statUniqueMatiers">0</b></span>
+              <span class="kpi-stat-item"><i class="kpi-dot slate"></i> المتاحة <b id="statCatalogMatiers">0</b></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Educational Content -->
+        <article class="kpi-card content">
+          <div class="kpi-top">
+            <div class="kpi-meta">
+              <div class="kpi-icon-badge info"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div style="min-width:0;">
+                <div class="kpi-label">المحتوى التعليمي</div>
+                <div class="kpi-sub">الدورات والباقات المنشورة</div>
+              </div>
+            </div>
+            <span id="statContentAvg" class="kpi-trend-pill info">0 / أستاذ</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="statTotalContent" class="kpi-value">0</span>
+            <span class="kpi-unit">محتوى</span>
+          </div>
+          <div class="kpi-footer">
+            <div class="kpi-meter" aria-hidden="true">
+              <div id="barCourses" class="kpi-seg info" style="width:0%"></div>
+              <div id="barPacks" class="kpi-seg navy" style="width:0%"></div>
+            </div>
+            <div class="kpi-breakdown">
+              <span class="kpi-stat-item"><i class="kpi-dot info"></i> دورات <b id="statCourses">0</b></span>
+              <span class="kpi-stat-item"><i class="kpi-dot navy"></i> باقات <b id="statPacks">0</b></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. Profits (Featured Hero Card) -->
+        <article class="kpi-card featured">
+          <div class="kpi-top">
+            <div class="kpi-meta">
+              <div class="kpi-icon-badge glass"><i class="fa-solid fa-coins"></i></div>
+              <div style="min-width:0;">
+                <div class="kpi-label">إجمالي الأرباح</div>
+                <div class="kpi-sub">الدورات والباقات معاً</div>
+              </div>
+            </div>
+            <span id="statCourseProfitShare" class="kpi-trend-pill glass">0% دورات</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="statTotalProfits" class="kpi-value">0</span>
+            <span class="kpi-unit">دج</span>
+          </div>
+          <div class="kpi-footer">
+            <div class="kpi-meter" aria-hidden="true">
+              <div id="barCourseProfits" class="kpi-seg mint" style="width:0%"></div>
+              <div id="barPackProfits" class="kpi-seg gold" style="width:0%"></div>
+            </div>
+            <div class="kpi-breakdown">
+              <div class="kpi-split-col">
+                <span class="kpi-split-lbl"><i class="kpi-dot mint"></i> الدورات</span>
+                <span class="kpi-split-val"><span id="statCourseProfits">0</span><small>دج</small></span>
+              </div>
+              <div class="kpi-split-col">
+                <span class="kpi-split-lbl"><i class="kpi-dot gold"></i> الباقات</span>
+                <span class="kpi-split-val"><span id="statPackProfits">0</span><small>دج</small></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Main Teachers Panel -->
+    <section class="panel">
+      <div class="toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            id="searchInput"
+            class="control"
+            type="search"
+            placeholder="ابحث بالاسم، المعرّف، الهاتف، البريد أو المادة..."
+          />
+        </div>
+
+        <select id="filterStatus" class="control" aria-label="تصفية حسب الحالة">
+          <option value="">كل الحالات</option>
+          <option value="active">نشط فقط</option>
+          <option value="disabled">معطّل فقط</option>
+          <option value="banned">محظور فقط</option>
+        </select>
+
+        <select id="filterFilier" class="control" aria-label="تصفية حسب الشعبة">
+          <option value="">كل الشعب</option>
+        </select>
+
+        <select id="filterMatier" class="control" aria-label="تصفية حسب المادة">
+          <option value="">كل المواد</option>
+        </select>
+
+        <select id="sortSelect" class="control" aria-label="ترتيب الأساتذة">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="name_asc">الاسم (أ ← ي)</option>
+          <option value="total_profits_desc">الأعلى إجمالي أرباح</option>
+          <option value="course_profits_desc">أعلى أرباح دورات</option>
+          <option value="pack_profits_desc">أعلى أرباح باقات</option>
+          <option value="courses_desc">الأكثر دورات</option>
+          <option value="packs_desc">الأكثر باقات</option>
+          <option value="matiers_desc">الأكثر مواد مسموح بها</option>
+        </select>
+
+        <div class="toolbar-tools">
+          <button id="resetFiltersBtn" class="btn btn-ghost btn-sm" type="button">
+            <i class="fa-solid fa-filter-circle-xmark"></i> مسح
+          </button>
+
+          <div class="view-switch" role="group" aria-label="طريقة العرض">
+            <button id="viewTableBtn" class="view-btn active" type="button">
+              <i class="fa-solid fa-table-list"></i>
+              <span>جدول</span>
+            </button>
+            <button id="viewCardsBtn" class="view-btn" type="button">
+              <i class="fa-solid fa-grip"></i>
+              <span>بطاقات</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="meta-bar">
+        <span id="resultsCount">جاري التحميل...</span>
+        <div class="meta-right">
+          <label style="display:inline-flex;align-items:center;gap:6px;">
+            <span>لكل صفحة:</span>
+            <select id="perPageSelect" class="per-page-select control">
+              <option value="20">20</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="all">الكل</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="loadingState" class="state-box">
+        <div class="spinner"></div>
+        <div>جاري تحميل قائمة الأساتذة والمواد والأرباح...</div>
+      </div>
+
+      <div id="errorState" class="state-box hidden">
+        <div class="state-icon" style="color:var(--danger);background:var(--danger-soft);border-color:#fecaca;">
+          <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <div style="font-weight:800;color:var(--navy);font-size:15px;">تعذر تحميل بيانات الأساتذة</div>
+        <div id="errorText" style="font-size:12.5px;max-width:460px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <button id="retryBtn" class="btn btn-primary btn-sm" type="button"><i class="fa-solid fa-rotate"></i> إعادة المحاولة</button>
+          <button id="errorSettingsBtn" class="btn btn-outline btn-sm" type="button"><i class="fa-solid fa-key"></i> إعدادات التوكن</button>
+        </div>
+      </div>
+
+      <div id="emptyState" class="state-box hidden">
+        <div class="state-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+        <div style="font-weight:800;color:var(--navy);font-size:15px;">لا يوجد أساتذة مطابقون للبحث</div>
+        <div style="font-size:12.5px;">جرّب تعديل كلمات البحث أو مسح الفلاتر المطبّقة.</div>
+      </div>
+
+      <div id="tableView" class="table-wrapper hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>الأستاذ</th>
+              <th>الحالة</th>
+              <th>المواد المسموح بها <span class="th-sub">matiers</span></th>
+              <th>الدورات / الباقات <span class="th-sub">counts</span></th>
+              <th>الأرباح <span class="th-sub">courseProfits / packProfits</span></th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="teachersTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="cardsView" class="cards-grid hidden"></div>
+
+      <div id="paginationBar" class="pagination hidden">
+        <span id="paginationInfo" style="font-size:12.5px;color:var(--text-muted);font-weight:600;"></span>
+        <div class="page-btns">
+          <button id="prevPageBtn" class="btn btn-outline btn-sm" type="button"><i class="fa-solid fa-chevron-right"></i> السابق</button>
+          <span id="pageIndicator" style="font-size:12.5px;font-weight:800;color:var(--navy);padding:0 8px;"></span>
+          <button id="nextPageBtn" class="btn btn-outline btn-sm" type="button">التالي <i class="fa-solid fa-chevron-left"></i></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 1. Allowed Matiers Modal -->
+  <div id="matiersModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="matiersTitle">
+    <div class="modal-dialog lg">
+      <div class="modal-header">
+        <h2 id="matiersTitle" class="modal-title">
+          <i class="fa-solid fa-book-open-reader" style="color:var(--indigo);"></i>
+          <span>إدارة المواد المسموح بها</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="matiersModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="matiersHero"></div>
+        <div id="matiersErrorBanner" class="banner banner-danger hidden"></div>
+
+        <div class="picker-toolbar">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="matierSearchInput" class="control" type="search" placeholder="ابحث عن مادة أو شعبة..." />
+          </div>
+          <select id="matierFilierFilter" class="control" aria-label="تصفية المواد حسب الشعبة">
+            <option value="">كل الشعب</option>
+          </select>
+          <select id="matierNiveauFilter" class="control" aria-label="تصفية المواد حسب المستوى">
+            <option value="">كل المستويات</option>
+          </select>
+        </div>
+
+        <div class="picker-actions-bar">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span id="matiersSelectedBadge" class="badge badge-primary">مختار: 0 / 0</span>
+            <span id="matiersDiffBadges" style="display:inline-flex;gap:6px;flex-wrap:wrap;"></span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button id="selectVisibleMatiersBtn" class="btn btn-xs btn-outline" type="button">
+              <i class="fa-solid fa-check-double"></i> تحديد الظاهر
+            </button>
+            <button id="clearVisibleMatiersBtn" class="btn btn-xs btn-outline" type="button">
+              <i class="fa-regular fa-square"></i> إلغاء الظاهر
+            </button>
+            <button id="resetMatiersBtn" class="btn btn-xs btn-ghost" type="button">
+              <i class="fa-solid fa-rotate-left"></i> إعادة تعيين
+            </button>
+          </div>
+        </div>
+
+        <div id="matiersGroupsContainer" class="picker-groups"></div>
+      </div>
+      <div class="modal-footer">
+        <span id="matiersEndpointHint" class="field-hint" style="direction:ltr;"></span>
+        <div class="modal-footer-end">
+          <button class="btn btn-outline" type="button" data-close="matiersModal">إلغاء</button>
+          <button id="saveMatiersBtn" class="btn btn-primary" type="button">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>حفظ المواد المسموح بها</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Allow Email Modal -->
+  <div id="allowEmailModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="allowEmailTitle">
+    <div class="modal-dialog sm">
+      <div class="modal-header">
+        <h2 id="allowEmailTitle" class="modal-title">
+          <i class="fa-solid fa-user-plus" style="color:var(--indigo);"></i>
+          <span>السماح لبريد إلكتروني بالتسجيل كأستاذ</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="allowEmailModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="allowEmailForm" class="modal-form" novalidate>
+        <div class="modal-body">
+          <div id="allowEmailErrorBanner" class="banner banner-danger hidden"></div>
+          <div class="form-group">
+            <label class="form-label" for="allowEmailInput">البريد الإلكتروني (email) *</label>
+            <input
+              id="allowEmailInput"
+              class="control"
+              type="email"
+              dir="ltr"
+              placeholder="teacher@example.com"
+              required
+            />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-end">
+            <button class="btn btn-outline" type="button" data-close="allowEmailModal">إلغاء</button>
+            <button id="allowEmailSubmitBtn" class="btn btn-primary" type="submit">
+              <i class="fa-solid fa-check"></i>
+              <span>إضافة البريد</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Edit Teacher Profile Modal -->
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal-dialog md">
+      <div class="modal-header">
+        <h2 id="editTitle" class="modal-title">
+          <i class="fa-solid fa-user-pen" style="color:var(--primary);"></i>
+          <span>تعديل ملف الأستاذ</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="editModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="editForm" class="modal-form" novalidate>
+        <div class="modal-body">
+          <div id="editErrorBanner" class="banner banner-danger hidden"></div>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label">الصورة الشخصية (profileImage)</label>
+              <div id="avatarDropzone" class="dropzone">
+                <input id="editImageInput" type="file" accept="image/*" />
+                <div id="editAvatarPreview" class="avatar lg">أ</div>
+                <div>
+                  <div style="font-weight:800;color:var(--navy);font-size:13px;">اضغط لاختيار صورة أو اسحبها هنا</div>
+                  <div class="field-hint">تُرسل عبر FormData للحقل profileImage عند الحفظ.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="editName">الاسم الكامل (name)</label>
+              <input id="editName" class="control" type="text" placeholder="اسم الأستاذ" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editPhone">رقم الهاتف (phone)</label>
+              <input id="editPhone" class="control" type="tel" dir="ltr" placeholder="+213555123456" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editEmail">البريد الإلكتروني (email)</label>
+              <input id="editEmail" class="control" type="email" dir="ltr" placeholder="teacher@gmail.com" />
+              <span class="field-hint">يُرسل فقط إذا تم تغييره.</span>
+            </div>
+
+            <div class="form-group full">
+              <label class="form-label" for="editGender">الجنس (gender)</label>
+              <select id="editGender" class="control">
+                <option value="">— بدون تغيير —</option>
+                <option value="MALE">ذكر (MALE)</option>
+                <option value="FEMALE">أنثى (FEMALE)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-end">
+            <button class="btn btn-outline" type="button" data-close="editModal">إلغاء</button>
+            <button id="saveProfileBtn" class="btn btn-primary" type="submit">
+              <i class="fa-solid fa-floppy-disk"></i>
+              <span>حفظ التعديلات</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Account & Devices Security Modal -->
+  <div id="securityModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="securityTitle">
+    <div class="modal-dialog md">
+      <div class="modal-header">
+        <h2 id="securityTitle" class="modal-title">
+          <i class="fa-solid fa-shield-halved" style="color:var(--navy);"></i>
+          <span>إدارة الحساب والأجهزة</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="securityModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="securityBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <div class="modal-footer-end">
+          <button class="btn btn-outline" type="button" data-close="securityModal">إغلاق</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Change Password Modal -->
+  <div id="passwordModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="passwordTitle">
+    <div class="modal-dialog sm">
+      <div class="modal-header">
+        <h2 id="passwordTitle" class="modal-title">
+          <i class="fa-solid fa-key" style="color:var(--gold);"></i>
+          <span>تغيير كلمة المرور</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="passwordModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="passwordForm" class="modal-form" novalidate>
+        <div class="modal-body">
+          <div id="passwordHero"></div>
+          <div id="passwordErrorBanner" class="banner banner-danger hidden"></div>
+
+          <div class="form-group">
+            <label class="form-label" for="newPasswordInput">كلمة المرور الجديدة</label>
+            <div class="pw-wrap">
+              <input id="newPasswordInput" class="control" type="password" dir="ltr" minlength="6" placeholder="••••••" required />
+              <button class="pw-toggle" type="button" data-toggle-pw="newPasswordInput" aria-label="إظهار أو إخفاء كلمة المرور">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="confirmPasswordInput">تأكيد كلمة المرور</label>
+            <div class="pw-wrap">
+              <input id="confirmPasswordInput" class="control" type="password" dir="ltr" minlength="6" placeholder="••••••" required />
+              <button class="pw-toggle" type="button" data-toggle-pw="confirmPasswordInput" aria-label="إظهار أو إخفاء تأكيد كلمة المرور">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="genPasswordBtn" class="btn btn-sm btn-outline" type="button">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> توليد كلمة قوية
+            </button>
+            <button id="copyPasswordBtn" class="btn btn-sm btn-ghost" type="button">
+              <i class="fa-regular fa-copy"></i> نسخ الكلمة
+            </button>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-end">
+            <button class="btn btn-outline" type="button" data-close="passwordModal">إلغاء</button>
+            <button id="savePasswordBtn" class="btn btn-primary" type="submit">
+              <i class="fa-solid fa-check"></i> تحديث كلمة المرور
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Action Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-dialog sm">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title"></h2>
+        <button class="modal-close" type="button" data-close="confirmModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0;color:var(--text);font-weight:600;"></p>
+        <div id="confirmReasonWrap" class="form-group hidden">
+          <label class="form-label" for="confirmReason">سبب الحظر (اختياري)</label>
+          <textarea id="confirmReason" class="control" placeholder="اكتب سبب الحظر إن وُجد..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-end">
+          <button class="btn btn-outline" type="button" data-close="confirmModal">تراجع</button>
+          <button id="confirmExecuteBtn" class="btn btn-primary" type="button">تأكيد</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. API Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-dialog md">
+      <div class="modal-header">
+        <h2 id="settingsTitle" class="modal-title">
+          <i class="fa-solid fa-sliders" style="color:var(--primary);"></i>
+          <span>إعدادات الخادم والمصادقة</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="settingsModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="settingsForm" class="modal-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="cfgBaseUrl">عنوان الـ API الأساسي</label>
+            <input id="cfgBaseUrl" class="control" type="url" dir="ltr" required placeholder="http://127.0.0.1:3000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfgToken">Bearer Token</label>
+            <textarea id="cfgToken" class="control" dir="ltr" placeholder="eyJhbGciOiJIUzI1NiIs..."></textarea>
+            <span class="field-hint">يُحفظ محلياً في المتصفح (localStorage) ويُرسل في ترويسة Authorization.</span>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="cfgMatiersPath">مسار حفظ المواد المسموح بها</label>
+              <input id="cfgMatiersPath" class="control" type="text" dir="ltr" placeholder="/auth/users/{id}/profile" />
+              <span class="field-hint">استخدم <code>{id}</code> مكان معرّف الأستاذ.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgMatiersKey">اسم حقل مصفوفة المواد (JSON Key)</label>
+              <input id="cfgMatiersKey" class="control" type="text" dir="ltr" placeholder="matiereIds" />
+              <span class="field-hint">مثال: <code>matiereIds</code> أو <code>allowedModules</code> أو <code>moduleIds</code></span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfgPasswordKey">اسم حقل كلمة المرور الجديدة (JSON Key)</label>
+            <input id="cfgPasswordKey" class="control" type="text" dir="ltr" placeholder="password" />
+            <span class="field-hint">افتراضياً <code>password</code> غيّره إذا كان مسارك يطلب اسماً آخر مثل <code>newPassword</code>.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-end">
+            <button class="btn btn-outline" type="button" data-close="settingsModal">إلغاء</button>
+            <button class="btn btn-primary" type="submit">
+              <i class="fa-solid fa-check"></i> حفظ وإعادة التحميل
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const DEFAULT_BASE_URL = "http://127.0.0.1:3000";
+      const DEFAULT_MATIERS_PATH = "/auth/users/{id}/profile";
+      const DEFAULT_MATIERS_KEY = "matiereIds"; // change to "allowedModules" if your backend expects it
+      const DEFAULT_PASSWORD_KEY = "password";
+
+      const BASE_URL_KEY = "wa_base_url";
+      const BASE_URL_KEYS = ["wa_base_url", "wa_ads_base_url", "bacmed_ads_api_base", "walid_api_base_url"];
+      const VIEW_MODE_KEY = "walid_teachers_view";
+      const MATIERS_PATH_KEY = "walid_teacher_matiers_path";
+      const MATIERS_KEY_KEY = "walid_teacher_matiers_key";
+      const PASSWORD_KEY_KEY = "walid_teacher_password_key";
+      const TOKEN_KEYS = [
+        "wa_token",
+        "wa_ads_token",
+        "bacmed_ads_admin_token",
+        "walid_admin_token",
+        "token",
+        "authToken",
+        "accessToken",
+        "adminToken"
+      ];
+      const numFmt = new Intl.NumberFormat("en-US");
+
+      function readStoredBaseUrl() {
+        for (const k of BASE_URL_KEYS) {
+          const v = localStorage.getItem(k);
+          if (v && v.trim()) return v.trim().replace(/\/+$/, "");
+        }
+        return DEFAULT_BASE_URL;
+      }
+
+      const state = {
+        baseUrl: readStoredBaseUrl(),
+        matiersSavePath: (localStorage.getItem(MATIERS_PATH_KEY) || DEFAULT_MATIERS_PATH).trim(),
+        matiersPayloadKey: (localStorage.getItem(MATIERS_KEY_KEY) || DEFAULT_MATIERS_KEY).trim(),
+        passwordPayloadKey: (localStorage.getItem(PASSWORD_KEY_KEY) || DEFAULT_PASSWORD_KEY).trim(),
+
+        teachers: [],
+        filieres: [],
+        niveaux: [],
+        matiers: [],
+
+        viewMode: localStorage.getItem(VIEW_MODE_KEY) === "cards" ? "cards" : "table",
+        perPage: 20,
+        page: 1,
+
+        activeTeacher: null,
+        selectedAvatarFile: null,
+        originalMatierIds: new Set(),
+        selectedMatierIds: new Set(),
+        pendingAction: null
+      };
+
+      const el = {
+        headerCountPill: document.getElementById("headerCountPill"),
+        connDot: document.getElementById("connDot"),
+        connLabel: document.getElementById("connLabel"),
+        allowEmailBtn: document.getElementById("allowEmailBtn"),
+        settingsBtn: document.getElementById("settingsBtn"),
+        refreshBtn: document.getElementById("refreshBtn"),
+        authAlert: document.getElementById("authAlert"),
+        authAlertBtn: document.getElementById("authAlertBtn"),
+        apiBaseLabel: document.getElementById("apiBaseLabel"),
+
+        kpiScopeNote: document.getElementById("kpiScopeNote"),
+        statTotal: document.getElementById("statTotal"),
+        statActive: document.getElementById("statActive"),
+        statDisabled: document.getElementById("statDisabled"),
+        statBanned: document.getElementById("statBanned"),
+        statActiveRate: document.getElementById("statActiveRate"),
+        barActive: document.getElementById("barActive"),
+        barDisabled: document.getElementById("barDisabled"),
+        barBanned: document.getElementById("barBanned"),
+        statMatierAssignments: document.getElementById("statMatierAssignments"),
+        statUniqueMatiers: document.getElementById("statUniqueMatiers"),
+        statCatalogMatiers: document.getElementById("statCatalogMatiers"),
+        statCoverageRate: document.getElementById("statCoverageRate"),
+        barCoverage: document.getElementById("barCoverage"),
+        statTotalContent: document.getElementById("statTotalContent"),
+        statCourses: document.getElementById("statCourses"),
+        statPacks: document.getElementById("statPacks"),
+        statContentAvg: document.getElementById("statContentAvg"),
+        barCourses: document.getElementById("barCourses"),
+        barPacks: document.getElementById("barPacks"),
+        statTotalProfits: document.getElementById("statTotalProfits"),
+        statCourseProfits: document.getElementById("statCourseProfits"),
+        statPackProfits: document.getElementById("statPackProfits"),
+        statCourseProfitShare: document.getElementById("statCourseProfitShare"),
+        barCourseProfits: document.getElementById("barCourseProfits"),
+        barPackProfits: document.getElementById("barPackProfits"),
+
+        searchInput: document.getElementById("searchInput"),
+        filterStatus: document.getElementById("filterStatus"),
+        filterFilier: document.getElementById("filterFilier"),
+        filterMatier: document.getElementById("filterMatier"),
+        sortSelect: document.getElementById("sortSelect"),
+        resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+        viewTableBtn: document.getElementById("viewTableBtn"),
+        viewCardsBtn: document.getElementById("viewCardsBtn"),
+        resultsCount: document.getElementById("resultsCount"),
+        perPageSelect: document.getElementById("perPageSelect"),
+
+        loadingState: document.getElementById("loadingState"),
+        errorState: document.getElementById("errorState"),
+        errorText: document.getElementById("errorText"),
+        retryBtn: document.getElementById("retryBtn"),
+        errorSettingsBtn: document.getElementById("errorSettingsBtn"),
+        emptyState: document.getElementById("emptyState"),
+        tableView: document.getElementById("tableView"),
+        teachersTableBody: document.getElementById("teachersTableBody"),
+        cardsView: document.getElementById("cardsView"),
+        paginationBar: document.getElementById("paginationBar"),
+        paginationInfo: document.getElementById("paginationInfo"),
+        prevPageBtn: document.getElementById("prevPageBtn"),
+        pageIndicator: document.getElementById("pageIndicator"),
+        nextPageBtn: document.getElementById("nextPageBtn"),
+
+        matiersModal: document.getElementById("matiersModal"),
+        matiersHero: document.getElementById("matiersHero"),
+        matiersErrorBanner: document.getElementById("matiersErrorBanner"),
+        matierSearchInput: document.getElementById("matierSearchInput"),
+        matierFilierFilter: document.getElementById("matierFilierFilter"),
+        matierNiveauFilter: document.getElementById("matierNiveauFilter"),
+        matiersSelectedBadge: document.getElementById("matiersSelectedBadge"),
+        matiersDiffBadges: document.getElementById("matiersDiffBadges"),
+        selectVisibleMatiersBtn: document.getElementById("selectVisibleMatiersBtn"),
+        clearVisibleMatiersBtn: document.getElementById("clearVisibleMatiersBtn"),
+        resetMatiersBtn: document.getElementById("resetMatiersBtn"),
+        matiersGroupsContainer: document.getElementById("matiersGroupsContainer"),
+        matiersEndpointHint: document.getElementById("matiersEndpointHint"),
+        saveMatiersBtn: document.getElementById("saveMatiersBtn"),
+
+        allowEmailModal: document.getElementById("allowEmailModal"),
+        allowEmailForm: document.getElementById("allowEmailForm"),
+        allowEmailInput: document.getElementById("allowEmailInput"),
+        allowEmailErrorBanner: document.getElementById("allowEmailErrorBanner"),
+        allowEmailSubmitBtn: document.getElementById("allowEmailSubmitBtn"),
+
+        editModal: document.getElementById("editModal"),
+        editForm: document.getElementById("editForm"),
+        editErrorBanner: document.getElementById("editErrorBanner"),
+        avatarDropzone: document.getElementById("avatarDropzone"),
+        editImageInput: document.getElementById("editImageInput"),
+        editAvatarPreview: document.getElementById("editAvatarPreview"),
+        editName: document.getElementById("editName"),
+        editPhone: document.getElementById("editPhone"),
+        editEmail: document.getElementById("editEmail"),
+        editGender: document.getElementById("editGender"),
+        saveProfileBtn: document.getElementById("saveProfileBtn"),
+
+        securityModal: document.getElementById("securityModal"),
+        securityBody: document.getElementById("securityBody"),
+
+        passwordModal: document.getElementById("passwordModal"),
+        passwordForm: document.getElementById("passwordForm"),
+        passwordHero: document.getElementById("passwordHero"),
+        passwordErrorBanner: document.getElementById("passwordErrorBanner"),
+        newPasswordInput: document.getElementById("newPasswordInput"),
+        confirmPasswordInput: document.getElementById("confirmPasswordInput"),
+        genPasswordBtn: document.getElementById("genPasswordBtn"),
+        copyPasswordBtn: document.getElementById("copyPasswordBtn"),
+        savePasswordBtn: document.getElementById("savePasswordBtn"),
+
+        confirmModal: document.getElementById("confirmModal"),
+        confirmTitle: document.getElementById("confirmTitle"),
+        confirmMessage: document.getElementById("confirmMessage"),
+        confirmReasonWrap: document.getElementById("confirmReasonWrap"),
+        confirmReason: document.getElementById("confirmReason"),
+        confirmExecuteBtn: document.getElementById("confirmExecuteBtn"),
+
+        settingsModal: document.getElementById("settingsModal"),
+        settingsForm: document.getElementById("settingsForm"),
+        cfgBaseUrl: document.getElementById("cfgBaseUrl"),
+        cfgToken: document.getElementById("cfgToken"),
+        cfgMatiersPath: document.getElementById("cfgMatiersPath"),
+        cfgMatiersKey: document.getElementById("cfgMatiersKey"),
+        cfgPasswordKey: document.getElementById("cfgPasswordKey"),
+
+        toastContainer: document.getElementById("toastContainer")
+      };
+
+      /* ================= Helpers ================= */
+      function escapeHtml(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function toSafeNum(val) {
+        const n = Number(val);
+        return Number.isFinite(n) ? n : 0;
+      }
+
+      function formatNum(val) {
+        return numFmt.format(toSafeNum(val));
+      }
+
+      function getToken() {
+        for (const k of TOKEN_KEYS) {
+          const val = localStorage.getItem(k);
+          if (val && val.trim()) return val.trim().replace(/^Bearer\s+/i, "");
+        }
+        return "";
+      }
+
+      function safeImageUrl(raw) {
+        if (!raw || typeof raw !== "string") return "";
+        const s = raw.trim();
+        if (!s) return "";
+        if (/^https?:\/\//i.test(s) || s.startsWith("data:image/")) return s;
+        if (s.startsWith("/")) return `${state.baseUrl}${s}`;
+        return `${state.baseUrl}/${s}`;
+      }
+
+      function getInitials(name) {
+        const clean = String(name || "").trim();
+        if (!clean) return "أ";
+        const parts = clean.split(/\s+/).filter(Boolean);
+        return parts.length >= 2 ? parts[0][0] + parts[1][0] : clean.slice(0, 2);
+      }
+
+      function avatarInnerHtml(imgUrl, name) {
+        const init = escapeHtml(getInitials(name));
+        const safe = safeImageUrl(imgUrl);
+        if (!safe) return init;
+        return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(name || "أستاذ")}" data-initials="${init}" loading="lazy" onerror="this.parentElement.textContent=this.dataset.initials||'أ';" />`;
+      }
+
+      function extractList(payload) {
+        if (Array.isArray(payload)) return payload;
+        if (!payload || typeof payload !== "object") return [];
+        const keys = ["teachers", "matieres", "matiers", "modules", "data", "users", "items", "results", "rows", "filieres", "niveaux"];
+        for (const key of keys) {
+          if (Array.isArray(payload[key])) return payload[key];
+        }
+        if (payload.data && typeof payload.data === "object") {
+          for (const key of keys) {
+            if (Array.isArray(payload.data[key])) return payload.data[key];
+          }
+        }
+        return [];
+      }
+
+      function labelOf(item, prefix = "عنصر") {
+        if (!item) return "";
+        return item.name || item.title || item.label || item.name_ar || item.arName || `${prefix} #${item.id ?? ""}`;
+      }
+
+      function lookupFilierObj(id) {
+        if (id === undefined || id === null || id === "") return null;
+        return state.filieres.find((x) => String(x.id) === String(id)) || null;
+      }
+
+      function lookupFilierName(id) {
+        const f = lookupFilierObj(id);
+        return f ? labelOf(f, "شعبة") : (id !== "" && id !== null && id !== undefined ? `شعبة #${id}` : "غير محددة");
+      }
+
+      function resolveNiveauId(filierId, rawNiveauId) {
+        if (rawNiveauId !== undefined && rawNiveauId !== null && rawNiveauId !== "") {
+          return String(rawNiveauId);
+        }
+        const f = lookupFilierObj(filierId);
+        if (f && f.niveauId !== undefined && f.niveauId !== null && f.niveauId !== "") {
+          return String(f.niveauId);
+        }
+        if (f && f.niveau_id !== undefined && f.niveau_id !== null && f.niveau_id !== "") {
+          return String(f.niveau_id);
+        }
+        return "";
+      }
+
+      function lookupNiveauName(id) {
+        if (id === undefined || id === null || id === "") return "غير محدد";
+        const n = state.niveaux.find((x) => String(x.id) === String(id));
+        if (n) return labelOf(n, "مستوى");
+        return `المستوى #${id}`;
+      }
+
+      function normalizeMatier(raw) {
+        if (raw === undefined || raw === null || raw === "") return null;
+
+        // Handle primitive ID arrays (e.g. matiereIds: [1, 2, 5])
+        if (typeof raw === "number" || typeof raw === "string") {
+          const sid = String(raw).trim();
+          if (!sid) return null;
+          return {
+            raw: { id: sid },
+            id: sid,
+            name: `مادة #${sid}`,
+            coef: null,
+            filierId: "",
+            filierName: "غير محددة",
+            niveauId: "",
+            niveauName: "غير محدد"
+          };
+        }
+
+        if (typeof raw !== "object") return null;
+
+        // Unwrap nested relation shape: { matiereId, matiere: { id, name, coef, filier } }
+        const inner = raw.matiere && typeof raw.matiere === "object"
+          ? raw.matiere
+          : raw.matier && typeof raw.matier === "object"
+          ? raw.matier
+          : raw;
+
+        const id =
+          inner.id ??
+          raw.matiereId ??
+          raw.matierId ??
+          raw.matier_id ??
+          raw.moduleId ??
+          raw.id;
+        if (id === undefined || id === null || id === "") return null;
+
+        const filierObj =
+          inner.filier && typeof inner.filier === "object"
+            ? inner.filier
+            : inner.filiere && typeof inner.filiere === "object"
+            ? inner.filiere
+            : raw.filier && typeof raw.filier === "object"
+            ? raw.filier
+            : raw.filiere && typeof raw.filiere === "object"
+            ? raw.filiere
+            : null;
+
+        const filierIdRaw =
+          inner.filierId ??
+          inner.filier_id ??
+          inner.filiereId ??
+          raw.filierId ??
+          raw.filier_id ??
+          raw.filiereId ??
+          filierObj?.id ??
+          "";
+        const filierId = filierIdRaw !== null && filierIdRaw !== undefined ? String(filierIdRaw) : "";
+        const filierName =
+          (filierObj && labelOf(filierObj, "شعبة")) ||
+          inner.filierName ||
+          raw.filierName ||
+          lookupFilierName(filierId);
+
+        const niveauId = resolveNiveauId(
+          filierId,
+          filierObj?.niveauId ??
+            filierObj?.niveau_id ??
+            inner.niveauId ??
+            inner.niveau_id ??
+            raw.niveauId ??
+            raw.niveau_id ??
+            inner.niveau?.id ??
+            raw.niveau?.id
+        );
+        const niveauName =
+          (inner.niveau && labelOf(inner.niveau, "مستوى")) ||
+          (raw.niveau && labelOf(raw.niveau, "مستوى")) ||
+          lookupNiveauName(niveauId);
+
+        const coef = inner.coef ?? inner.coefficient ?? raw.coef ?? raw.coefficient ?? null;
+
+        return {
+          raw: inner,
+          id: String(id),
+          name: labelOf(inner, "مادة"),
+          coef: coef !== null && coef !== undefined && coef !== "" ? toSafeNum(coef) : null,
+          filierId,
+          filierName,
+          niveauId,
+          niveauName
+        };
+      }
+
+      function normalizeTeacher(raw) {
+        const user = raw.user && typeof raw.user === "object" ? raw.user : {};
+        const userId = raw.user_id ?? raw.userId ?? user.id ?? raw.id;
+        const teacherId = raw.id ?? raw.teacher_id ?? userId;
+        const name = raw.name ?? raw.fullName ?? raw.full_name ?? user.name ?? "";
+        const phone = raw.phone ?? raw.phoneNumber ?? user.phone ?? "";
+        const email = raw.email ?? user.email ?? "";
+        const gender = raw.gender ?? user.gender ?? "";
+        const bacMoyen = raw.bacMoyen ?? raw.bac_moyen ?? null;
+        const fac = raw.fac ?? raw.faculty ?? "";
+        const bio = raw.bio ?? "";
+        const badges = Array.isArray(raw.badges) ? raw.badges : [];
+        const createdAt = raw.createdAt ?? raw.created_at ?? user.createdAt ?? user.created_at ?? "";
+        const banReason = raw.banReason ?? raw.ban_reason ?? user.banReason ?? user.ban_reason ?? "";
+        const profileImage =
+          raw.profileImage ??
+          raw.profile_image ??
+          raw.avatar ??
+          raw.image ??
+          user.profileImage ??
+          user.avatar ??
+          "";
+
+        const statusRaw = String(raw.status ?? user.status ?? "").toUpperCase();
+        const banned = Boolean(
+          raw.banned === true ||
+            raw.isBanned === true ||
+            raw.is_banned === true ||
+            user.banned === true ||
+            user.isBanned === true ||
+            statusRaw === "BANNED"
+        );
+
+        let enabled = true;
+        if (raw.active !== undefined) enabled = Boolean(raw.active);
+        else if (raw.enabled !== undefined) enabled = Boolean(raw.enabled);
+        else if (raw.isEnabled !== undefined) enabled = Boolean(raw.isEnabled);
+        else if (raw.is_enabled !== undefined) enabled = Boolean(raw.is_enabled);
+        else if (raw.isActive !== undefined) enabled = Boolean(raw.isActive);
+        else if (user.active !== undefined) enabled = Boolean(user.active);
+        else if (user.enabled !== undefined) enabled = Boolean(user.enabled);
+        else if (statusRaw === "DISABLED" || statusRaw === "INACTIVE") enabled = false;
+
+        const status = banned ? "banned" : (!enabled ? "disabled" : "active");
+
+        const rawMatiers = Array.isArray(raw.matieres)
+          ? raw.matieres
+          : Array.isArray(raw.matiers)
+          ? raw.matiers
+          : Array.isArray(raw.allowedMatiers)
+          ? raw.allowedMatiers
+          : Array.isArray(raw.allowedMatieres)
+          ? raw.allowedMatieres
+          : Array.isArray(raw.allowedModules)
+          ? raw.allowedModules
+          : Array.isArray(raw.matiereIds)
+          ? raw.matiereIds
+          : [];
+
+        const matiers = rawMatiers.map(normalizeMatier).filter(Boolean);
+
+        const courseCounts = toSafeNum(raw.courseCounts ?? raw.coursesCount ?? raw.course_count ?? 0);
+        const packCounts = toSafeNum(raw.packCounts ?? raw.packsCount ?? raw.pack_count ?? 0);
+        const courseProfits = toSafeNum(raw.courseProfits ?? raw.course_profits ?? 0);
+        const packProfits = toSafeNum(raw.packProfits ?? raw.pack_profits ?? 0);
+
+        let explicitProfits = null;
+        if (raw.profits !== undefined && raw.profits !== null && raw.profits !== "") {
+          if (typeof raw.profits === "number" || (typeof raw.profits === "string" && Number.isFinite(Number(raw.profits)))) {
+            explicitProfits = Number(raw.profits);
+          } else if (typeof raw.profits === "object" && Number.isFinite(Number(raw.profits.total))) {
+            explicitProfits = Number(raw.profits.total);
+          }
+        }
+        const totalProfits = explicitProfits !== null && Number.isFinite(explicitProfits)
+          ? explicitProfits
+          : courseProfits + packProfits;
+
+        const sells = raw.sells !== undefined && raw.sells !== null ? raw.sells : null;
+        const jalsatCount = toSafeNum(raw.jalsatCount ?? raw.jalsasCount ?? 0);
+        const liveCount = toSafeNum(raw.liveCount ?? raw.livesCount ?? 0);
+
+        const devicesArr = Array.isArray(raw.devices)
+          ? raw.devices
+          : Array.isArray(user.devices)
+          ? user.devices
+          : null;
+        const devicesCount = devicesArr
+          ? devicesArr.length
+          : Number(raw.devicesCount ?? raw.device_count ?? user.devicesCount ?? NaN);
+
+        return {
+          raw,
+          id: teacherId,
+          userId,
+          name,
+          phone,
+          email,
+          gender,
+          bacMoyen,
+          fac,
+          bio,
+          badges,
+          createdAt,
+          banReason,
+          profileImage,
+          banned,
+          enabled,
+          status,
+          matiers,
+          courseCounts,
+          packCounts,
+          courseProfits,
+          packProfits,
+          totalProfits,
+          sells,
+          jalsatCount,
+          liveCount,
+          devicesCount: Number.isFinite(devicesCount) ? devicesCount : null
+        };
+      }
+
+      function statusBadgeHtml(status) {
+        if (status === "banned") {
+          return `<span class="badge badge-banned"><i class="fa-solid fa-ban"></i> محظور</span>`;
+        }
+        if (status === "disabled") {
+          return `<span class="badge badge-disabled"><i class="fa-solid fa-circle-pause"></i> معطّل</span>`;
+        }
+        return `<span class="badge badge-active"><i class="fa-solid fa-circle-check"></i> نشط</span>`;
+      }
+
+      function toast(message, type = "info") {
+        const node = document.createElement("div");
+        node.className = `toast ${type}`;
+        const icon =
+          type === "success" ? "fa-circle-check" :
+          type === "error" ? "fa-circle-xmark" :
+          type === "warning" ? "fa-triangle-exclamation" : "fa-circle-info";
+        node.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHtml(message)}</span>`;
+        el.toastContainer.appendChild(node);
+        setTimeout(() => {
+          node.style.opacity = "0";
+          node.style.transition = "opacity 0.25s ease";
+          setTimeout(() => node.remove(), 260);
+        }, 3800);
+      }
+
+      async function apiFetch(path, options = {}) {
+        const token = getToken();
+        const headers = new Headers(options.headers || {});
+        if (token && !headers.has("Authorization")) {
+          headers.set("Authorization", `Bearer ${token}`);
+        }
+        if (options.body && !(options.body instanceof FormData) && !headers.has("Content-Type")) {
+          headers.set("Content-Type", "application/json");
+        }
+
+        const res = await fetch(`${state.baseUrl}${path}`, { ...options, headers });
+        const ct = res.headers.get("content-type") || "";
+        const data = ct.includes("application/json")
+          ? await res.json().catch(() => ({}))
+          : await res.text().catch(() => "");
+
+        if (!res.ok) {
+          const msg =
+            (data && typeof data === "object" && (data.message || data.error || data.details)) ||
+            (typeof data === "string" && data.trim()) ||
+            `HTTP ${res.status}`;
+          throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+        }
+        return data;
+      }
+
+      async function fetchMatiersWithFallback() {
+        try {
+          return await apiFetch("/matieres");
+        } catch {
+          return await apiFetch("/matiers");
+        }
+      }
+
+      function updateAuthUI() {
+        const hasToken = Boolean(getToken());
+        el.authAlert.classList.toggle("hidden", hasToken);
+        if (el.apiBaseLabel) el.apiBaseLabel.textContent = state.baseUrl;
+        el.connDot.className = `conn-dot ${hasToken ? "ok" : ""}`;
+        el.connLabel.textContent = hasToken ? "التوكن جاهز" : "بانتظار التوكن";
+      }
+
+      /* ================= Catalog Merging ================= */
+      function rebuildCatalogs() {
+        const fMap = new Map();
+        state.filieres.forEach((f) => {
+          if (f && f.id !== undefined && f.id !== null) fMap.set(String(f.id), f);
+        });
+
+        const allRawMatiers = [...state.matiers];
+        state.teachers.forEach((t) => {
+          t.matiers.forEach((m) => {
+            if (m.raw?.filier && m.raw.filier.id !== undefined) {
+              fMap.set(String(m.raw.filier.id), m.raw.filier);
+            } else if (m.filierId && !fMap.has(m.filierId)) {
+              fMap.set(m.filierId, { id: m.filierId, name: m.filierName, niveauId: m.niveauId });
+            }
+            allRawMatiers.push(m.raw || m);
+          });
+        });
+
+        allRawMatiers.forEach((rm) => {
+          if (rm && rm.filier && rm.filier.id !== undefined && !fMap.has(String(rm.filier.id))) {
+            fMap.set(String(rm.filier.id), rm.filier);
+          }
+        });
+
+        state.filieres = Array.from(fMap.values());
+
+        const mMap = new Map();
+        allRawMatiers.forEach((rm) => {
+          const nm = normalizeMatier(rm);
+          if (nm) mMap.set(nm.id, nm);
+        });
+        state.matiers = Array.from(mMap.values()).sort((a, b) => {
+          const fc = a.filierName.localeCompare(b.filierName, "ar");
+          return fc !== 0 ? fc : a.name.localeCompare(b.name, "ar");
+        });
+
+        state.teachers.forEach((t) => {
+          t.matiers = t.matiers.map((m) => {
+            const cat = mMap.get(m.id);
+            if (cat) return { ...cat, coef: m.coef ?? cat.coef };
+            const nid = resolveNiveauId(m.filierId, m.niveauId);
+            return {
+              ...m,
+              filierName: m.filierName && !m.filierName.startsWith("شعبة #") ? m.filierName : lookupFilierName(m.filierId),
+              niveauId: nid,
+              niveauName: lookupNiveauName(nid)
+            };
+          });
+        });
+
+        const nMap = new Map();
+        state.niveaux.forEach((n) => {
+          if (n && n.id !== undefined && n.id !== null) nMap.set(String(n.id), n);
+        });
+        state.matiers.forEach((m) => {
+          if (m.niveauId && !nMap.has(m.niveauId)) {
+            nMap.set(m.niveauId, { id: m.niveauId, name: lookupNiveauName(m.niveauId) });
+          }
+        });
+        state.niveaux = Array.from(nMap.values()).sort((a, b) => toSafeNum(a.id) - toSafeNum(b.id));
+
+        const prevFilier = el.filterFilier.value;
+        const fOpts = state.filieres
+          .map((f) => `<option value="${escapeHtml(f.id)}">${escapeHtml(labelOf(f, "شعبة"))}</option>`)
+          .join("");
+        el.filterFilier.innerHTML = `<option value="">كل الشعب</option>${fOpts}`;
+        el.filterFilier.value = prevFilier;
+
+        const prevMatier = el.filterMatier.value;
+        const mOpts = state.matiers
+          .map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} — ${escapeHtml(m.filierName)}</option>`)
+          .join("");
+        el.filterMatier.innerHTML = `<option value="">كل المواد</option>${mOpts}`;
+        el.filterMatier.value = prevMatier;
+
+        el.matierFilierFilter.innerHTML = `<option value="">كل الشعب</option>${fOpts}`;
+        el.matierNiveauFilter.innerHTML =
+          `<option value="">كل المستويات</option>` +
+          state.niveaux.map((n) => `<option value="${escapeHtml(n.id)}">${escapeHtml(labelOf(n, "مستوى"))}</option>`).join("");
+      }
+
+      /* ================= Load Data ================= */
+      async function loadData() {
+        updateAuthUI();
+        el.loadingState.classList.remove("hidden");
+        el.errorState.classList.add("hidden");
+        el.emptyState.classList.add("hidden");
+        el.tableView.classList.add("hidden");
+        el.cardsView.classList.add("hidden");
+        el.paginationBar.classList.add("hidden");
+
+        try {
+          const [teachersRes, filieresRes, niveauxRes, matiersRes] = await Promise.allSettled([
+            apiFetch("/auth/teachers"),
+            apiFetch("/filieres"),
+            apiFetch("/niveaux"),
+            fetchMatiersWithFallback()
+          ]);
+
+          state.filieres = filieresRes.status === "fulfilled" ? extractList(filieresRes.value) : [];
+          state.niveaux = niveauxRes.status === "fulfilled" ? extractList(niveauxRes.value) : [];
+          state.matiers = matiersRes.status === "fulfilled" ? extractList(matiersRes.value) : [];
+
+          if (teachersRes.status !== "fulfilled") {
+            throw teachersRes.reason;
+          }
+
+          state.teachers = extractList(teachersRes.value).map(normalizeTeacher);
+          rebuildCatalogs();
+
+          el.connDot.className = "conn-dot ok";
+          el.connLabel.textContent = "متصل بالخادم";
+          el.loadingState.classList.add("hidden");
+          state.page = 1;
+          render();
+        } catch (err) {
+          el.loadingState.classList.add("hidden");
+          el.errorState.classList.remove("hidden");
+          el.errorText.textContent = err.message;
+          el.connDot.className = "conn-dot err";
+          el.connLabel.textContent = "تعذر الاتصال";
+          toast(`فشل تحميل الأساتذة: ${err.message}`, "error");
+        }
+      }
+
+      /* ================= Filter, Sort & KPIs ================= */
+      function getFilteredSortedTeachers() {
+        const q = el.searchInput.value.trim().toLowerCase();
+        const status = el.filterStatus.value;
+        const filier = el.filterFilier.value;
+        const matier = el.filterMatier.value;
+        const sort = el.sortSelect.value;
+
+        let list = state.teachers.filter((t) => {
+          if (status && t.status !== status) return false;
+          if (filier && !t.matiers.some((m) => m.filierId === filier)) return false;
+          if (matier && !t.matiers.some((m) => m.id === matier)) return false;
+          if (q) {
+            const hay = [
+              t.id, t.userId, t.name, t.phone, t.email,
+              ...t.matiers.map((m) => `${m.name} ${m.filierName}`)
+            ]
+              .map((v) => String(v ?? "").toLowerCase())
+              .join(" ");
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const sorters = {
+          name_asc: (a, b) => a.name.localeCompare(b.name, "ar"),
+          total_profits_desc: (a, b) => b.totalProfits - a.totalProfits,
+          course_profits_desc: (a, b) => b.courseProfits - a.courseProfits,
+          pack_profits_desc: (a, b) => b.packProfits - a.packProfits,
+          courses_desc: (a, b) => b.courseCounts - a.courseCounts,
+          packs_desc: (a, b) => b.packCounts - a.packCounts,
+          matiers_desc: (a, b) => b.matiers.length - a.matiers.length
+        };
+
+        if (sorters[sort]) {
+          list = [...list].sort(sorters[sort]);
+        }
+        return list;
+      }
+
+      function renderKPIs(filteredList) {
+        const isFiltered = filteredList.length !== state.teachers.length;
+        el.headerCountPill.textContent = `${formatNum(state.teachers.length)} أستاذ`;
+        if (el.kpiScopeNote) {
+          el.kpiScopeNote.textContent = isFiltered
+            ? `حسب الفلتر (${formatNum(filteredList.length)} من ${formatNum(state.teachers.length)})`
+            : "كل الأساتذة المحمّلين";
+          el.kpiScopeNote.classList.toggle("is-filtered", isFiltered);
+        }
+
+        let active = 0, disabled = 0, banned = 0;
+        let assignments = 0;
+        const uniqueMatierIds = new Set();
+        let courses = 0, packs = 0;
+        let courseProfits = 0, packProfits = 0, totalProfits = 0;
+
+        for (const t of filteredList) {
+          if (t.status === "banned") banned++;
+          else if (t.status === "disabled") disabled++;
+          else active++;
+
+          assignments += t.matiers.length;
+          t.matiers.forEach((m) => uniqueMatierIds.add(m.id));
+          courses += t.courseCounts;
+          packs += t.packCounts;
+          courseProfits += t.courseProfits;
+          packProfits += t.packProfits;
+          totalProfits += t.totalProfits;
+        }
+
+        const total = filteredList.length;
+        const pct = (val, denom) => (denom > 0 ? Math.min(100, (val / denom) * 100) : 0);
+
+        // Teachers
+        el.statTotal.textContent = formatNum(total);
+        el.statActive.textContent = formatNum(active);
+        el.statDisabled.textContent = formatNum(disabled);
+        el.statBanned.textContent = formatNum(banned);
+        el.statActiveRate.textContent = `${Math.round(pct(active, total))}% نشط`;
+        el.barActive.style.width = `${pct(active, total).toFixed(1)}%`;
+        el.barDisabled.style.width = `${pct(disabled, total).toFixed(1)}%`;
+        el.barBanned.style.width = `${pct(banned, total).toFixed(1)}%`;
+
+        // Matiers
+        const catalogCount = state.matiers.length;
+        const uniqueCount = uniqueMatierIds.size;
+        el.statMatierAssignments.textContent = formatNum(assignments);
+        el.statUniqueMatiers.textContent = formatNum(uniqueCount);
+        el.statCatalogMatiers.textContent = formatNum(catalogCount);
+        const covPct = pct(uniqueCount, catalogCount);
+        el.statCoverageRate.textContent = catalogCount > 0 ? `${Math.round(covPct)}% تغطية` : `${formatNum(uniqueCount)} مادة`;
+        el.barCoverage.style.width = `${(catalogCount > 0 ? covPct : (uniqueCount > 0 ? 100 : 0)).toFixed(1)}%`;
+
+        // Content
+        const totalContent = courses + packs;
+        el.statTotalContent.textContent = formatNum(totalContent);
+        el.statCourses.textContent = formatNum(courses);
+        el.statPacks.textContent = formatNum(packs);
+        const avgContent = total > 0 ? (totalContent / total) : 0;
+        const avgLabel = Number.isInteger(avgContent) ? String(avgContent) : avgContent.toFixed(1);
+        el.statContentAvg.textContent = `${avgLabel} / أستاذ`;
+        el.barCourses.style.width = `${pct(courses, totalContent).toFixed(1)}%`;
+        el.barPacks.style.width = `${pct(packs, totalContent).toFixed(1)}%`;
+
+        // Profits
+        el.statCourseProfits.textContent = formatNum(courseProfits);
+        el.statPackProfits.textContent = formatNum(packProfits);
+        el.statTotalProfits.textContent = formatNum(totalProfits);
+        const profitSum = courseProfits + packProfits;
+        const courseProfitPct = pct(courseProfits, profitSum);
+        const packProfitPct = pct(packProfits, profitSum);
+        el.statCourseProfitShare.textContent = profitSum > 0 ? `${Math.round(courseProfitPct)}% دورات` : "لا مداخيل";
+        el.barCourseProfits.style.width = `${courseProfitPct.toFixed(1)}%`;
+        el.barPackProfits.style.width = `${packProfitPct.toFixed(1)}%`;
+      }
+
+      function matierChipsHtml(teacher, maxShow = 3) {
+        if (!teacher.matiers.length) {
+          return `<span class="badge badge-muted" style="cursor:pointer;" data-action="matiers" data-id="${escapeHtml(teacher.userId)}">لا توجد مواد · إضافة</span>`;
+        }
+        const shown = teacher.matiers.slice(0, maxShow);
+        const rest = teacher.matiers.length - shown.length;
+        return `
+          <div class="matier-chips">
+            ${shown.map((m) => `
+              <span class="matier-chip" data-action="matiers" data-id="${escapeHtml(teacher.userId)}" title="${escapeHtml(m.filierName)}${m.niveauName ? ` · ${escapeHtml(m.niveauName)}` : ""}">
+                <span>${escapeHtml(m.name)}</span>
+                ${m.coef !== null ? `<span class="coef">م ${escapeHtml(m.coef)}</span>` : ""}
+              </span>
+            `).join("")}
+            ${rest > 0 ? `<span class="matier-more" data-action="matiers" data-id="${escapeHtml(teacher.userId)}" title="عرض وتعديل كل المواد">+${formatNum(rest)}</span>` : ""}
+          </div>
+        `;
+      }
+
+      function teacherProfileUrl(teacher) {
+        // Teacher profiles are rendered by teacher-profile.html.
+        // Use the account/user ID first; teacher.id can be a separate relation ID.
+        const id = teacher.user_id ?? teacher.userId ?? teacher.user?.id ?? "";
+        if (!id) return "#";
+        return `/legacy/teacher-profile.html?profile=1#teacher/${encodeURIComponent(id)}`;
+      }
+
+      /* ================= Render Table / Cards ================= */
+      function render() {
+        const list = getFilteredSortedTeachers();
+        renderKPIs(list);
+
+        el.viewTableBtn.classList.toggle("active", state.viewMode === "table");
+        el.viewCardsBtn.classList.toggle("active", state.viewMode === "cards");
+        el.resultsCount.textContent = `عرض ${formatNum(list.length)} من أصل ${formatNum(state.teachers.length)} أستاذ`;
+
+        if (!list.length) {
+          el.tableView.classList.add("hidden");
+          el.cardsView.classList.add("hidden");
+          el.paginationBar.classList.add("hidden");
+          el.emptyState.classList.remove("hidden");
+          return;
+        }
+
+        el.emptyState.classList.add("hidden");
+
+        const perPage = state.perPage === "all" ? list.length : Number(state.perPage);
+        const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+        if (state.page > totalPages) state.page = totalPages;
+        const start = (state.page - 1) * perPage;
+        const pageItems = list.slice(start, start + perPage);
+
+        if (state.viewMode === "table") {
+          el.cardsView.classList.add("hidden");
+          el.tableView.classList.remove("hidden");
+          el.teachersTableBody.innerHTML = pageItems
+            .map((t) => {
+              const profileUrl = teacherProfileUrl(t);
+              return `
+              <tr class="teacher-row-link" data-href="${escapeHtml(profileUrl)}">
+                <td>
+                  <a class="teacher-cell teacher-link" href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" title="فتح ملف الأستاذ في تبويب جديد">
+                    <div class="avatar">${avatarInnerHtml(t.profileImage, t.name)}</div>
+                    <div style="min-width:0;">
+                      <div class="teacher-name" title="${escapeHtml(t.name)}">${escapeHtml(t.name || "بدون اسم")}</div>
+                      <div class="teacher-meta">
+                        <span style="font-weight:700;">#${escapeHtml(t.id ?? t.userId ?? "—")}</span>
+                        ${t.phone ? `<span dir="ltr"><i class="fa-solid fa-phone" style="font-size:10px;"></i> ${escapeHtml(t.phone)}</span>` : ""}
+                      </div>
+                      ${t.email ? `<div class="teacher-meta" dir="ltr" style="justify-content:flex-end;"><span>${escapeHtml(t.email)}</span></div>` : ""}
+                    </div>
+                  </a>
+                </td>
+                <td>
+                  <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-start;">
+                    ${statusBadgeHtml(t.status)}
+                    ${t.devicesCount !== null ? `<span class="badge badge-indigo"><i class="fa-solid fa-mobile-screen"></i> ${formatNum(t.devicesCount)} أجهزة</span>` : ""}
+                  </div>
+                </td>
+                <td style="max-width:300px;">${matierChipsHtml(t, 3)}</td>
+                <td>
+                  <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-start;">
+                    <span class="badge badge-info"><i class="fa-solid fa-video"></i> ${formatNum(t.courseCounts)} دورات</span>
+                    <span class="badge badge-navy"><i class="fa-solid fa-box-open"></i> ${formatNum(t.packCounts)} باقات</span>
+                  </div>
+                </td>
+                <td>
+                  <div class="money-stack">
+                    <span class="money-pill course" title="أرباح الدورات (courseProfits)">
+                      <span class="num">${formatNum(t.courseProfits)}</span>
+                      <span class="unit">دج · دورات</span>
+                    </span>
+                    <span class="money-pill pack" title="أرباح الباقات (packProfits)">
+                      <span class="num">${formatNum(t.packProfits)}</span>
+                      <span class="unit">دج · باقات</span>
+                    </span>
+                    <span class="money-pill total" title="إجمالي الأرباح">
+                      <span class="num">${formatNum(t.totalProfits)}</span>
+                      <span class="unit">دج · إجمالي</span>
+                    </span>
+                  </div>
+                </td>
+                <td>
+                  <div class="actions-group">
+                    <button class="btn btn-sm btn-indigo-outline" type="button" data-action="matiers" data-id="${escapeHtml(t.userId)}" title="تعديل المواد المسموح بها">
+                      <i class="fa-solid fa-book-open"></i> تعديل المواد
+                    </button>
+                    <a class="act-btn view" href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" title="فتح ملف الأستاذ في تبويب جديد" aria-label="فتح ملف الأستاذ في تبويب جديد">
+                      <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                    <button class="act-btn edit" type="button" data-action="edit" data-id="${escapeHtml(t.userId)}" title="تعديل ملف الأستاذ">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button class="act-btn key" type="button" data-action="password" data-id="${escapeHtml(t.userId)}" title="تغيير كلمة المرور">
+                      <i class="fa-solid fa-key"></i>
+                    </button>
+                    <button class="act-btn security" type="button" data-action="security" data-id="${escapeHtml(t.userId)}" title="إدارة الحساب والأجهزة">
+                      <i class="fa-solid fa-shield-halved"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `;
+            })
+            .join("");
+        } else {
+          el.tableView.classList.add("hidden");
+          el.cardsView.classList.remove("hidden");
+          el.cardsView.innerHTML = pageItems
+            .map((t) => {
+              const profileUrl = teacherProfileUrl(t);
+              return `
+              <article class="teacher-card teacher-card-link ${t.banned ? "is-banned" : ""}" data-href="${escapeHtml(profileUrl)}">
+                <div class="card-top">
+                  <a class="card-identity teacher-link" href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer" title="فتح ملف الأستاذ في تبويب جديد">
+                    <div class="avatar">${avatarInnerHtml(t.profileImage, t.name)}</div>
+                    <div style="min-width:0;">
+                      <h3 class="card-name" title="${escapeHtml(t.name)}">${escapeHtml(t.name || "بدون اسم")}</h3>
+                      <div class="card-contact">${escapeHtml(t.phone || t.email || `ID: ${t.id ?? t.userId}`)}</div>
+                      ${t.phone && t.email ? `<div class="card-contact">${escapeHtml(t.email)}</div>` : ""}
+                    </div>
+                  </a>
+                  ${statusBadgeHtml(t.status)}
+                </div>
+
+                <div class="card-body">
+                  <div class="card-tags">
+                    <span class="badge badge-muted">#${escapeHtml(t.id ?? t.userId ?? "—")}</span>
+                    <span class="badge badge-info"><i class="fa-solid fa-video"></i> ${formatNum(t.courseCounts)} دورات</span>
+                    <span class="badge badge-navy"><i class="fa-solid fa-box-open"></i> ${formatNum(t.packCounts)} باقات</span>
+                    ${t.devicesCount !== null ? `<span class="badge badge-indigo"><i class="fa-solid fa-mobile-screen"></i> ${formatNum(t.devicesCount)} أجهزة</span>` : ""}
+                  </div>
+
+                  <div class="card-matiers-box">
+                    <div class="card-matiers-head">
+                      <span><i class="fa-solid fa-book-open" style="color:var(--indigo);"></i> المواد المسموح بها (${formatNum(t.matiers.length)})</span>
+                    </div>
+                    ${matierChipsHtml(t, 6)}
+                  </div>
+
+                  <div class="fin-grid" aria-label="أرباح الأستاذ">
+                    <div class="fin-box course">
+                      <div class="fin-box-title">
+                        <span>الدورات</span>
+                        <i class="fa-solid fa-video"></i>
+                      </div>
+                      <div class="fin-line">
+                        <span class="num">${formatNum(t.courseProfits)}</span>
+                        <span class="unit">دج</span>
+                      </div>
+                    </div>
+
+                    <div class="fin-box pack">
+                      <div class="fin-box-title">
+                        <span>الباقات</span>
+                        <i class="fa-solid fa-box-open"></i>
+                      </div>
+                      <div class="fin-line">
+                        <span class="num">${formatNum(t.packProfits)}</span>
+                        <span class="unit">دج</span>
+                      </div>
+                    </div>
+
+                    <div class="fin-box total">
+                      <div class="fin-box-title">
+                        <span>الإجمالي</span>
+                        <i class="fa-solid fa-coins"></i>
+                      </div>
+                      <div class="fin-line">
+                        <span class="num">${formatNum(t.totalProfits)}</span>
+                        <span class="unit">دج</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer">
+                  <div class="card-footer-primary">
+                    <a class="btn btn-sm btn-outline" href="${escapeHtml(profileUrl)}" target="_blank" rel="noopener noreferrer">
+                      <i class="fa-solid fa-arrow-up-right-from-square"></i> فتح الملف
+                    </a>
+                    <button class="btn btn-sm btn-indigo-outline" type="button" data-action="matiers" data-id="${escapeHtml(t.userId)}">
+                      <i class="fa-solid fa-book-open"></i> تعديل المواد المسموح بها
+                    </button>
+                  </div>
+                  <div class="card-footer-secondary">
+                    <div class="actions-group">
+                      <button class="act-btn edit" type="button" data-action="edit" data-id="${escapeHtml(t.userId)}" title="تعديل الملف">
+                        <i class="fa-solid fa-pen"></i>
+                      </button>
+                      <button class="act-btn key" type="button" data-action="password" data-id="${escapeHtml(t.userId)}" title="تغيير كلمة المرور">
+                        <i class="fa-solid fa-key"></i>
+                      </button>
+                    </div>
+                    <button class="btn btn-sm btn-navy" type="button" data-action="security" data-id="${escapeHtml(t.userId)}">
+                      <i class="fa-solid fa-shield-halved"></i> الحساب والأجهزة
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `;
+            })
+            .join("");
+        }
+
+        if (state.perPage === "all" || totalPages <= 1) {
+          el.paginationBar.classList.add("hidden");
+        } else {
+          el.paginationBar.classList.remove("hidden");
+          const end = Math.min(list.length, start + pageItems.length);
+          el.paginationInfo.textContent = `عرض ${formatNum(start + 1)}–${formatNum(end)} من ${formatNum(list.length)}`;
+          el.pageIndicator.textContent = `صفحة ${state.page} / ${totalPages}`;
+          el.prevPageBtn.disabled = state.page <= 1;
+          el.nextPageBtn.disabled = state.page >= totalPages;
+        }
+      }
+
+      /* ================= Modal Helpers ================= */
+      function openModal(modal) {
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(modal) {
+        modal.classList.remove("open");
+        if (!document.querySelector(".modal-backdrop.open")) {
+          document.body.style.overflow = "";
+        }
+      }
+
+      function miniHeroHtml(teacher) {
+        return `
+          <div class="profile-hero">
+            <div class="avatar">${avatarInnerHtml(teacher.profileImage, teacher.name)}</div>
+            <div class="profile-hero-info">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:15.5px;color:var(--navy);">${escapeHtml(teacher.name || "بدون اسم")}</strong>
+                ${statusBadgeHtml(teacher.status)}
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;display:flex;gap:12px;flex-wrap:wrap;">
+                <span>ID: #${escapeHtml(teacher.userId ?? "—")}</span>
+                ${teacher.phone ? `<span dir="ltr">${escapeHtml(teacher.phone)}</span>` : ""}
+                ${teacher.email ? `<span dir="ltr">${escapeHtml(teacher.email)}</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ================= 1. Allowed Matiers Modal ================= */
+      function getFilteredPickerMatiers() {
+        const q = el.matierSearchInput.value.trim().toLowerCase();
+        const fid = el.matierFilierFilter.value;
+        const nid = el.matierNiveauFilter.value;
+        return state.matiers.filter((m) => {
+          if (fid && m.filierId !== fid) return false;
+          if (nid && m.niveauId !== nid) return false;
+          if (q) {
+            const hay = `${m.id} ${m.name} ${m.filierName} ${m.niveauName} ${m.coef ?? ""}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderMatiersDiffSummary() {
+        const total = state.matiers.length;
+        const selCount = state.selectedMatierIds.size;
+        el.matiersSelectedBadge.textContent = `مختار: ${formatNum(selCount)} / ${formatNum(total)}`;
+
+        let added = 0;
+        let removed = 0;
+        state.selectedMatierIds.forEach((id) => {
+          if (!state.originalMatierIds.has(id)) added++;
+        });
+        state.originalMatierIds.forEach((id) => {
+          if (!state.selectedMatierIds.has(id)) removed++;
+        });
+
+        const parts = [];
+        if (added > 0) parts.push(`<span class="diff-pill add">+${formatNum(added)} مضافة</span>`);
+        if (removed > 0) parts.push(`<span class="diff-pill rem">-${formatNum(removed)} محذوفة</span>`);
+        el.matiersDiffBadges.innerHTML = parts.join("");
+      }
+
+      function renderMatiersPicker() {
+        renderMatiersDiffSummary();
+        const visible = getFilteredPickerMatiers();
+
+        if (!visible.length) {
+          el.matiersGroupsContainer.innerHTML = `
+            <div class="state-box" style="padding:36px 16px;">
+              <div class="state-icon"><i class="fa-solid fa-book-open"></i></div>
+              <div style="font-weight:800;color:var(--navy);">لا توجد مواد مطابقة للبحث</div>
+              <div style="font-size:12px;">جرّب تغيير الفلتر أو البحث بكلمة أخرى.</div>
+            </div>
+          `;
+          return;
+        }
+
+        const groups = new Map();
+        visible.forEach((m) => {
+          const key = m.filierId || "none";
+          if (!groups.has(key)) {
+            groups.set(key, {
+              filierId: key,
+              filierName: m.filierName || "غير مصنفة",
+              niveauName: m.niveauName || "",
+              items: []
+            });
+          }
+          groups.get(key).items.push(m);
+        });
+
+        el.matiersGroupsContainer.innerHTML = Array.from(groups.values())
+          .map((g) => {
+            const groupSelectedCount = g.items.filter((m) => state.selectedMatierIds.has(m.id)).length;
+            const allSelected = groupSelectedCount === g.items.length;
+            return `
+              <div class="matier-group">
+                <div class="matier-group-head">
+                  <div class="matier-group-title">
+                    <i class="fa-solid fa-layer-group" style="color:var(--indigo);"></i>
+                    <span>${escapeHtml(g.filierName)}</span>
+                    ${g.niveauName ? `<span class="badge badge-muted">${escapeHtml(g.niveauName)}</span>` : ""}
+                    <span class="badge ${groupSelectedCount ? "badge-primary" : "badge-muted"}">
+                      ${formatNum(groupSelectedCount)} / ${formatNum(g.items.length)}
+                    </span>
+                  </div>
+                  <button
+                    class="btn btn-xs ${allSelected ? "btn-outline" : "btn-indigo-outline"}"
+                    type="button"
+                    data-group-toggle="${escapeHtml(g.filierId)}"
+                    data-group-all="${allSelected ? "1" : "0"}"
+                  >
+                    ${allSelected ? "إلغاء الكل" : "تحديد الكل"}
+                  </button>
+                </div>
+                <div class="matier-grid">
+                  ${g.items
+                    .map((m) => {
+                      const checked = state.selectedMatierIds.has(m.id);
+                      return `
+                        <label class="matier-option ${checked ? "selected" : ""}">
+                          <input
+                            type="checkbox"
+                            value="${escapeHtml(m.id)}"
+                            ${checked ? "checked" : ""}
+                            data-matier-check="1"
+                          />
+                          <div class="matier-option-info">
+                            <span class="matier-option-name">${escapeHtml(m.name)}</span>
+                            <span class="matier-option-meta">
+                              <span>#${escapeHtml(m.id)}</span>
+                              ${m.coef !== null ? `<span class="badge badge-indigo" style="padding:1px 6px;font-size:10px;">معامل ${escapeHtml(m.coef)}</span>` : ""}
+                            </span>
+                          </div>
+                        </label>
+                      `;
+                    })
+                    .join("")}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function openMatiersModal(teacher) {
+        state.activeTeacher = teacher;
+        state.originalMatierIds = new Set(teacher.matiers.map((m) => String(m.id)));
+        state.selectedMatierIds = new Set(state.originalMatierIds);
+
+        el.matiersHero.innerHTML = miniHeroHtml(teacher);
+        el.matiersErrorBanner.classList.add("hidden");
+        el.matierSearchInput.value = "";
+        el.matierFilierFilter.value = "";
+        el.matierNiveauFilter.value = "";
+
+        const resolvedPath = state.matiersSavePath.replace("{id}", teacher.userId);
+        el.matiersEndpointHint.textContent = `POST ${resolvedPath}  { "${state.matiersPayloadKey}": [...] }`;
+
+        renderMatiersPicker();
+        openModal(el.matiersModal);
+      }
+
+      async function handleSaveMatiers() {
+        const teacher = state.activeTeacher;
+        if (!teacher) return;
+
+        const ids = Array.from(state.selectedMatierIds).map((id) => {
+          const n = Number(id);
+          return Number.isFinite(n) && String(n) === String(id) ? n : id;
+        });
+
+        const path = state.matiersSavePath.replace("{id}", encodeURIComponent(teacher.userId));
+        const body = { [state.matiersPayloadKey]: ids };
+
+        el.matiersErrorBanner.classList.add("hidden");
+        el.saveMatiersBtn.disabled = true;
+        el.saveMatiersBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...`;
+
+        try {
+          await apiFetch(path, {
+            method: "POST",
+            body: JSON.stringify(body)
+          });
+          toast("تم تحديث المواد المسموح بها بنجاح.", "success");
+          closeModal(el.matiersModal);
+          await loadData();
+        } catch (err) {
+          el.matiersErrorBanner.textContent = `فشل حفظ المواد: ${err.message} — يمكنك تعديل المسار أو اسم الحقل من إعدادات الخادم.`;
+          el.matiersErrorBanner.classList.remove("hidden");
+        } finally {
+          el.saveMatiersBtn.disabled = false;
+          el.saveMatiersBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span>حفظ المواد المسموح بها</span>`;
+        }
+      }
+
+      /* ================= 2. Allow Email Modal ================= */
+      function openAllowEmailModal() {
+        el.allowEmailErrorBanner.classList.add("hidden");
+        el.allowEmailInput.value = "";
+        openModal(el.allowEmailModal);
+        setTimeout(() => el.allowEmailInput.focus(), 50);
+      }
+
+      async function handleAllowEmailSubmit(e) {
+        e.preventDefault();
+        const email = el.allowEmailInput.value.trim();
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          el.allowEmailErrorBanner.textContent = "يرجى إدخال بريد إلكتروني صحيح.";
+          el.allowEmailErrorBanner.classList.remove("hidden");
+          el.allowEmailInput.focus();
+          return;
+        }
+
+        el.allowEmailErrorBanner.classList.add("hidden");
+        el.allowEmailSubmitBtn.disabled = true;
+        el.allowEmailSubmitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الإرسال...`;
+
+        try {
+          await apiFetch("/auth/allow/email", {
+            method: "POST",
+            body: JSON.stringify({ email, role: "teacher" })
+          });
+          toast("تمت إضافة البريد الإلكتروني بنجاح.", "success");
+          closeModal(el.allowEmailModal);
+        } catch (err) {
+          el.allowEmailErrorBanner.textContent = `فشل إضافة البريد الإلكتروني: ${err.message}`;
+          el.allowEmailErrorBanner.classList.remove("hidden");
+        } finally {
+          el.allowEmailSubmitBtn.disabled = false;
+          el.allowEmailSubmitBtn.innerHTML = `<i class="fa-solid fa-check"></i> <span>إضافة البريد</span>`;
+        }
+      }
+
+      /* ================= 3. Edit Teacher Profile Modal ================= */
+      function openEditModal(teacher) {
+        state.activeTeacher = teacher;
+        state.selectedAvatarFile = null;
+        el.editErrorBanner.classList.add("hidden");
+        el.editImageInput.value = "";
+        el.editAvatarPreview.innerHTML = avatarInnerHtml(teacher.profileImage, teacher.name);
+        el.editName.value = teacher.name || "";
+        el.editPhone.value = teacher.phone || "";
+        el.editEmail.value = teacher.email || "";
+        const gVal = String(teacher.gender || "").toUpperCase();
+        el.editGender.value = (gVal === "MALE" || gVal === "FEMALE") ? gVal : "";
+        openModal(el.editModal);
+      }
+
+      async function handleProfileSubmit(e) {
+        e.preventDefault();
+        const teacher = state.activeTeacher;
+        if (!teacher) return;
+
+        const name = el.editName.value.trim();
+        if (!name) {
+          el.editErrorBanner.textContent = "اسم الأستاذ مطلوب.";
+          el.editErrorBanner.classList.remove("hidden");
+          return;
+        }
+
+        const fd = new FormData();
+        fd.append("name", name);
+        fd.append("phone", el.editPhone.value.trim());
+
+        const newEmail = el.editEmail.value.trim();
+        if (newEmail && newEmail !== (teacher.email || "").trim()) {
+          fd.append("email", newEmail);
+        }
+        if (el.editGender.value) {
+          fd.append("gender", el.editGender.value);
+        }
+        if (state.selectedAvatarFile) {
+          fd.append("profileImage", state.selectedAvatarFile);
+        }
+
+        el.editErrorBanner.classList.add("hidden");
+        el.saveProfileBtn.disabled = true;
+        el.saveProfileBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...`;
+
+        try {
+          await apiFetch(`/auth/users/${encodeURIComponent(teacher.userId)}/profile`, {
+            method: "POST",
+            body: fd
+          });
+          toast("تم تحديث ملف الأستاذ بنجاح.", "success");
+          closeModal(el.editModal);
+          await loadData();
+        } catch (err) {
+          el.editErrorBanner.textContent = `فشل تحديث الملف: ${err.message}`;
+          el.editErrorBanner.classList.remove("hidden");
+        } finally {
+          el.saveProfileBtn.disabled = false;
+          el.saveProfileBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span>حفظ التعديلات</span>`;
+        }
+      }
+
+      /* ================= 4. Security & Devices Modal ================= */
+      function openSecurityModal(teacher) {
+        state.activeTeacher = teacher;
+        el.securityBody.innerHTML = `
+          ${miniHeroHtml(teacher)}
+          <div class="sec-action-list">
+            <div class="sec-action-card">
+              <div class="sec-action-info">
+                <strong><i class="fa-solid ${teacher.enabled ? "fa-circle-pause" : "fa-circle-check"}" style="color:${teacher.enabled ? "var(--warning)" : "var(--success)"};"></i> ${teacher.enabled ? "تعطيل الحساب مؤقتاً" : "إعادة تفعيل الحساب"}</strong>
+              </div>
+              <button
+                class="btn btn-sm ${teacher.enabled ? "btn-warning-outline" : "btn-success-outline"}"
+                type="button"
+                data-sec-action="${teacher.enabled ? "disable" : "enable"}"
+              >
+                <i class="fa-solid ${teacher.enabled ? "fa-pause" : "fa-play"}"></i>
+                ${teacher.enabled ? "تعطيل الحساب" : "تفعيل الحساب"}
+              </button>
+            </div>
+
+            <div class="sec-action-card">
+              <div class="sec-action-info">
+                <strong><i class="fa-solid fa-link-slash" style="color:var(--indigo);"></i> فك ربط جميع الأجهزة</strong>
+                <span>يسمح للأستاذ بتسجيل الدخول من جهاز جديد عبر.</span>
+              </div>
+              <button class="btn btn-sm btn-outline" type="button" data-sec-action="unlink">
+                <i class="fa-solid fa-mobile-screen"></i> فك ربط الأجهزة
+              </button>
+            </div>
+
+            <div class="sec-action-card">
+              <div class="sec-action-info">
+                <strong><i class="fa-solid fa-key" style="color:var(--gold);"></i> تغيير كلمة المرور</strong>
+                <span>إعادة تعيين كلمة المرور عبر</span>
+              </div>
+              <button class="btn btn-sm btn-outline" type="button" data-sec-action="password">
+                <i class="fa-solid fa-key"></i> تغيير الكلمة
+              </button>
+            </div>
+
+            <div class="sec-action-card danger-zone">
+              <div class="sec-action-info">
+                <strong><i class="fa-solid ${teacher.banned ? "fa-lock-open" : "fa-ban"}" style="color:${teacher.banned ? "var(--success)" : "var(--danger)"};"></i> ${teacher.banned ? "رفع الحظر عن الحساب" : "حظر الحساب بشكل صريح"}</strong>
+              
+              </div>
+              <button
+                class="btn btn-sm ${teacher.banned ? "btn-success-outline" : "btn-danger"}"
+                type="button"
+                data-sec-action="${teacher.banned ? "unban" : "ban"}"
+              >
+                <i class="fa-solid ${teacher.banned ? "fa-unlock" : "fa-ban"}"></i>
+                ${teacher.banned ? "فك الحظر" : "حظر الحساب"}
+              </button>
+            </div>
+          </div>
+        `;
+        openModal(el.securityModal);
+      }
+
+      /* ================= 5. Change Password Modal ================= */
+      function openPasswordModal(teacher) {
+        state.activeTeacher = teacher;
+        el.passwordHero.innerHTML = miniHeroHtml(teacher);
+        el.passwordErrorBanner.classList.add("hidden");
+        el.newPasswordInput.value = "";
+        el.confirmPasswordInput.value = "";
+        el.newPasswordInput.type = "password";
+        el.confirmPasswordInput.type = "password";
+        document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+          btn.innerHTML = `<i class="fa-regular fa-eye"></i>`;
+        });
+        openModal(el.passwordModal);
+      }
+
+      function generateStrongPassword(len = 12) {
+        const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%";
+        const arr = new Uint32Array(len);
+        crypto.getRandomValues(arr);
+        return Array.from(arr, (n) => chars[n % chars.length]).join("");
+      }
+
+      async function handlePasswordSubmit(e) {
+        e.preventDefault();
+        const teacher = state.activeTeacher;
+        if (!teacher) return;
+
+        const pw = el.newPasswordInput.value;
+        const confirmPw = el.confirmPasswordInput.value;
+
+        if (!pw || pw.length < 6) {
+          el.passwordErrorBanner.textContent = "كلمة المرور يجب أن تكون 6 أحرف على الأقل.";
+          el.passwordErrorBanner.classList.remove("hidden");
+          return;
+        }
+        if (pw !== confirmPw) {
+          el.passwordErrorBanner.textContent = "كلمتا المرور غير متطابقتين.";
+          el.passwordErrorBanner.classList.remove("hidden");
+          return;
+        }
+
+        el.passwordErrorBanner.classList.add("hidden");
+        el.savePasswordBtn.disabled = true;
+        el.savePasswordBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري التحديث...`;
+
+        try {
+          const payload = { [state.passwordPayloadKey]: pw };
+          await apiFetch(`/auth/users/${encodeURIComponent(teacher.userId)}/change-password`, {
+            method: "POST",
+            body: JSON.stringify(payload)
+          });
+          toast("تم تحديث كلمة مرور الأستاذ بنجاح.", "success");
+          closeModal(el.passwordModal);
+        } catch (err) {
+          el.passwordErrorBanner.textContent = `فشل تحديث كلمة المرور: ${err.message}`;
+          el.passwordErrorBanner.classList.remove("hidden");
+        } finally {
+          el.savePasswordBtn.disabled = false;
+          el.savePasswordBtn.innerHTML = `<i class="fa-solid fa-check"></i> تحديث كلمة المرور`;
+        }
+      }
+
+      /* ================= 6. Confirm Security Action ================= */
+      function promptSecurityAction(action) {
+        const t = state.activeTeacher;
+        if (!t) return;
+
+        if (action === "password") {
+          closeModal(el.securityModal);
+          openPasswordModal(t);
+          return;
+        }
+
+        const map = {
+          enable: {
+            title: `<i class="fa-solid fa-circle-check" style="color:var(--success);"></i> تأكيد تفعيل الحساب`,
+            message: `هل تريد تفعيل حساب الأستاذ «${t.name || t.userId}»؟`,
+            btnText: "تفعيل الحساب",
+            btnClass: "btn btn-primary",
+            showReason: false,
+            path: `/auth/users/${encodeURIComponent(t.userId)}/enable/true`,
+            success: "تم تفعيل حساب الأستاذ."
+          },
+          disable: {
+            title: `<i class="fa-solid fa-circle-pause" style="color:var(--warning);"></i> تأكيد تعطيل الحساب`,
+            message: `هل تريد تعطيل حساب الأستاذ «${t.name || t.userId}» مؤقتاً؟`,
+            btnText: "تعطيل الحساب",
+            btnClass: "btn btn-danger",
+            showReason: false,
+            path: `/auth/users/${encodeURIComponent(t.userId)}/enable/false`,
+            success: "تم تعطيل حساب الأستاذ."
+          },
+          unlink: {
+            title: `<i class="fa-solid fa-link-slash" style="color:var(--indigo);"></i> تأكيد فك ربط الأجهزة`,
+            message: `سيتم إلغاء ارتباط الأجهزة المسجلة للأستاذ «${t.name || t.userId}». هل تريد المتابعة؟`,
+            btnText: "فك ربط الأجهزة",
+            btnClass: "btn btn-navy",
+            showReason: false,
+            path: `/auth/users/${encodeURIComponent(t.userId)}/unlink-devices`,
+            success: "تم فك ربط أجهزة الأستاذ بنجاح."
+          },
+          ban: {
+            title: `<i class="fa-solid fa-ban" style="color:var(--danger);"></i> تأكيد حظر الحساب`,
+            message: `هل أنت متأكد من حظر الأستاذ «${t.name || t.userId}» ومنعه من الوصول للمنصة؟`,
+            btnText: "تأكيد الحظر",
+            btnClass: "btn btn-danger",
+            showReason: true,
+            path: `/auth/users/${encodeURIComponent(t.userId)}/ban`,
+            success: "تم حظر حساب الأستاذ."
+          },
+          unban: {
+            title: `<i class="fa-solid fa-unlock" style="color:var(--success);"></i> تأكيد فك الحظر`,
+            message: `هل تريد رفع الحظر عن الأستاذ «${t.name || t.userId}» والسماح له بالدخول مجدداً؟`,
+            btnText: "فك الحظر",
+            btnClass: "btn btn-primary",
+            showReason: false,
+            path: `/auth/users/${encodeURIComponent(t.userId)}/unban`,
+            success: "تم رفع الحظر عن الأستاذ بنجاح."
+          }
+        };
+
+        const cfg = map[action];
+        if (!cfg) return;
+
+        state.pendingAction = { action, cfg, userId: t.userId };
+        el.confirmTitle.innerHTML = cfg.title;
+        el.confirmMessage.textContent = cfg.message;
+        el.confirmReasonWrap.classList.toggle("hidden", !cfg.showReason);
+        el.confirmReason.value = "";
+        el.confirmExecuteBtn.className = cfg.btnClass;
+        el.confirmExecuteBtn.textContent = cfg.btnText;
+        openModal(el.confirmModal);
+      }
+
+      async function executeConfirmedAction() {
+        const pending = state.pendingAction;
+        if (!pending) return;
+
+        const origText = el.confirmExecuteBtn.textContent;
+        el.confirmExecuteBtn.disabled = true;
+        el.confirmExecuteBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري التنفيذ...`;
+
+        try {
+          const reason = el.confirmReason.value.trim();
+          const fetchOpts = { method: "POST" };
+          if (pending.action === "ban") {
+            fetchOpts.body = JSON.stringify(reason ? { reason } : {});
+          }
+          await apiFetch(pending.cfg.path, fetchOpts);
+          toast(pending.cfg.success, "success");
+          closeModal(el.confirmModal);
+          closeModal(el.securityModal);
+          state.pendingAction = null;
+          await loadData();
+        } catch (err) {
+          toast(`فشل تنفيذ العملية: ${err.message}`, "error");
+        } finally {
+          el.confirmExecuteBtn.disabled = false;
+          el.confirmExecuteBtn.textContent = origText;
+        }
+      }
+
+      /* ================= 7. Settings Modal ================= */
+      function openSettingsModal() {
+        el.cfgBaseUrl.value = state.baseUrl;
+        el.cfgToken.value = getToken();
+        el.cfgMatiersPath.value = state.matiersSavePath;
+        el.cfgMatiersKey.value = state.matiersPayloadKey;
+        el.cfgPasswordKey.value = state.passwordPayloadKey;
+        openModal(el.settingsModal);
+      }
+
+      /* ================= Event Binding ================= */
+      function setViewMode(mode) {
+        state.viewMode = mode === "cards" ? "cards" : "table";
+        localStorage.setItem(VIEW_MODE_KEY, state.viewMode);
+        render();
+      }
+
+      function findTeacherByUserId(uid) {
+        return state.teachers.find((t) => String(t.userId) === String(uid));
+      }
+
+      function handleItemAction(e) {
+        const btn = e.target.closest("[data-action]");
+        if (btn) {
+          e.stopPropagation();
+          const teacher = findTeacherByUserId(btn.dataset.id);
+          if (!teacher) return;
+          const act = btn.dataset.action;
+          if (act === "matiers") openMatiersModal(teacher);
+          else if (act === "edit") openEditModal(teacher);
+          else if (act === "password") openPasswordModal(teacher);
+          else if (act === "security") openSecurityModal(teacher);
+          return;
+        }
+
+        if (e.target.closest("a, button, input, select, textarea, label")) return;
+        const sel = window.getSelection ? String(window.getSelection()).trim() : "";
+        if (sel) return;
+
+        const targetItem = e.target.closest("[data-href]");
+        if (targetItem && targetItem.dataset.href) {
+          window.open(targetItem.dataset.href, "_blank", "noopener,noreferrer");
+        }
+      }
+
+      function bindEvents() {
+        el.allowEmailBtn.addEventListener("click", openAllowEmailModal);
+        el.allowEmailForm.addEventListener("submit", handleAllowEmailSubmit);
+        el.settingsBtn.addEventListener("click", openSettingsModal);
+        el.authAlertBtn.addEventListener("click", openSettingsModal);
+        el.errorSettingsBtn.addEventListener("click", openSettingsModal);
+        el.refreshBtn.addEventListener("click", loadData);
+        el.retryBtn.addEventListener("click", loadData);
+
+        el.searchInput.addEventListener("input", () => { state.page = 1; render(); });
+        el.filterStatus.addEventListener("change", () => { state.page = 1; render(); });
+        el.filterFilier.addEventListener("change", () => { state.page = 1; render(); });
+        el.filterMatier.addEventListener("change", () => { state.page = 1; render(); });
+        el.sortSelect.addEventListener("change", () => { state.page = 1; render(); });
+
+        el.resetFiltersBtn.addEventListener("click", () => {
+          el.searchInput.value = "";
+          el.filterStatus.value = "";
+          el.filterFilier.value = "";
+          el.filterMatier.value = "";
+          el.sortSelect.value = "default";
+          state.page = 1;
+          render();
+        });
+
+        el.viewTableBtn.addEventListener("click", () => setViewMode("table"));
+        el.viewCardsBtn.addEventListener("click", () => setViewMode("cards"));
+
+        el.perPageSelect.addEventListener("change", () => {
+          state.perPage = el.perPageSelect.value === "all" ? "all" : Number(el.perPageSelect.value);
+          state.page = 1;
+          render();
+        });
+
+        el.prevPageBtn.addEventListener("click", () => {
+          if (state.page > 1) { state.page--; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+        });
+        el.nextPageBtn.addEventListener("click", () => {
+          state.page++;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        el.teachersTableBody.addEventListener("click", handleItemAction);
+        el.cardsView.addEventListener("click", handleItemAction);
+
+        el.matierSearchInput.addEventListener("input", renderMatiersPicker);
+        el.matierFilierFilter.addEventListener("change", renderMatiersPicker);
+        el.matierNiveauFilter.addEventListener("change", renderMatiersPicker);
+
+        el.matiersGroupsContainer.addEventListener("change", (e) => {
+          const cb = e.target.closest("[data-matier-check]");
+          if (!cb) return;
+          if (cb.checked) state.selectedMatierIds.add(cb.value);
+          else state.selectedMatierIds.delete(cb.value);
+          cb.closest(".matier-option")?.classList.toggle("selected", cb.checked);
+
+          // Keep the group's count badge and select-all button synced live
+          const groupEl = cb.closest(".matier-group");
+          if (groupEl) {
+            const boxes = groupEl.querySelectorAll("[data-matier-check]");
+            const checkedCount = Array.from(boxes).filter((b) => b.checked).length;
+            const totalInGroup = boxes.length;
+            const allSel = totalInGroup > 0 && checkedCount === totalInGroup;
+            const countBadge = groupEl.querySelector(".matier-group-title .badge:last-child");
+            if (countBadge) {
+              countBadge.textContent = `${formatNum(checkedCount)} / ${formatNum(totalInGroup)}`;
+              countBadge.className = `badge ${checkedCount ? "badge-primary" : "badge-muted"}`;
+            }
+            const toggleBtn = groupEl.querySelector("[data-group-toggle]");
+            if (toggleBtn) {
+              toggleBtn.dataset.groupAll = allSel ? "1" : "0";
+              toggleBtn.className = `btn btn-xs ${allSel ? "btn-outline" : "btn-indigo-outline"}`;
+              toggleBtn.textContent = allSel ? "إلغاء الكل" : "تحديد الكل";
+            }
+          }
+          renderMatiersDiffSummary();
+        });
+
+        el.matiersGroupsContainer.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-group-toggle]");
+          if (!btn) return;
+          const fid = btn.dataset.groupToggle;
+          const uncheck = btn.dataset.groupAll === "1";
+          getFilteredPickerMatiers()
+            .filter((m) => (m.filierId || "none") === fid)
+            .forEach((m) => {
+              if (uncheck) state.selectedMatierIds.delete(m.id);
+              else state.selectedMatierIds.add(m.id);
+            });
+          renderMatiersPicker();
+        });
+
+        el.selectVisibleMatiersBtn.addEventListener("click", () => {
+          getFilteredPickerMatiers().forEach((m) => state.selectedMatierIds.add(m.id));
+          renderMatiersPicker();
+        });
+
+        el.clearVisibleMatiersBtn.addEventListener("click", () => {
+          getFilteredPickerMatiers().forEach((m) => state.selectedMatierIds.delete(m.id));
+          renderMatiersPicker();
+        });
+
+        el.resetMatiersBtn.addEventListener("click", () => {
+          state.selectedMatierIds = new Set(state.originalMatierIds);
+          renderMatiersPicker();
+        });
+
+        el.saveMatiersBtn.addEventListener("click", handleSaveMatiers);
+
+        el.securityBody.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-sec-action]");
+          if (btn) promptSecurityAction(btn.dataset.secAction);
+        });
+        el.confirmExecuteBtn.addEventListener("click", executeConfirmedAction);
+
+        el.editForm.addEventListener("submit", handleProfileSubmit);
+
+        el.editImageInput.addEventListener("change", () => {
+          const file = el.editImageInput.files[0];
+          if (!file) return;
+          state.selectedAvatarFile = file;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            el.editAvatarPreview.innerHTML = `<img src="${ev.target.result}" alt="معاينة الصورة" />`;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        ["dragenter", "dragover"].forEach((evt) => {
+          el.avatarDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            el.avatarDropzone.classList.add("dragover");
+          });
+        });
+        ["dragleave", "drop"].forEach((evt) => {
+          el.avatarDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            el.avatarDropzone.classList.remove("dragover");
+          });
+        });
+        el.avatarDropzone.addEventListener("drop", (e) => {
+          const file = e.dataTransfer?.files?.[0];
+          if (!file || !file.type.startsWith("image/")) return;
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          el.editImageInput.files = dt.files;
+          el.editImageInput.dispatchEvent(new Event("change"));
+        });
+
+        el.passwordForm.addEventListener("submit", handlePasswordSubmit);
+        el.genPasswordBtn.addEventListener("click", () => {
+          const pw = generateStrongPassword(12);
+          el.newPasswordInput.value = pw;
+          el.confirmPasswordInput.value = pw;
+          el.newPasswordInput.type = "text";
+          el.confirmPasswordInput.type = "text";
+          document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+            btn.innerHTML = `<i class="fa-regular fa-eye-slash"></i>`;
+          });
+          toast("تم توليد كلمة مرور قوية.", "info");
+        });
+        el.copyPasswordBtn.addEventListener("click", async () => {
+          const pw = el.newPasswordInput.value;
+          if (!pw) return;
+          try {
+            await navigator.clipboard.writeText(pw);
+            toast("تم نسخ كلمة المرور.", "success");
+          } catch {
+            toast("تعذر النسخ التلقائي، انسخها يدوياً.", "warning");
+          }
+        });
+        document.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const input = document.getElementById(btn.dataset.togglePw);
+            if (!input) return;
+            input.type = input.type === "password" ? "text" : "password";
+            btn.innerHTML = input.type === "password"
+              ? `<i class="fa-regular fa-eye"></i>`
+              : `<i class="fa-regular fa-eye-slash"></i>`;
+          });
+        });
+
+        el.settingsForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const base = el.cfgBaseUrl.value.trim().replace(/\/+$/, "");
+          const token = el.cfgToken.value.trim().replace(/^Bearer\s+/i, "");
+          const mPath = el.cfgMatiersPath.value.trim() || DEFAULT_MATIERS_PATH;
+          const mKey = el.cfgMatiersKey.value.trim() || DEFAULT_MATIERS_KEY;
+          const pKey = el.cfgPasswordKey.value.trim() || DEFAULT_PASSWORD_KEY;
+
+          if (base) {
+            state.baseUrl = base;
+            localStorage.setItem("wa_base_url", base);
+            localStorage.setItem("wa_ads_base_url", base);
+            localStorage.setItem("walid_api_base_url", base);
+          }
+          if (token) {
+            localStorage.setItem("wa_token", token);
+            localStorage.setItem("wa_ads_token", token);
+            localStorage.setItem("walid_admin_token", token);
+          } else {
+            TOKEN_KEYS.forEach((k) => localStorage.removeItem(k));
+          }
+
+          state.matiersSavePath = mPath;
+          state.matiersPayloadKey = mKey;
+          state.passwordPayloadKey = pKey;
+          localStorage.setItem(MATIERS_PATH_KEY, mPath);
+          localStorage.setItem(MATIERS_KEY_KEY, mKey);
+          localStorage.setItem(PASSWORD_KEY_KEY, pKey);
+
+          closeModal(el.settingsModal);
+          toast("تم حفظ الإعدادات وإعادة تحميل الأساتذة.", "success");
+          loadData();
+        });
+
+        document.querySelectorAll("[data-close]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = document.getElementById(btn.dataset.close);
+            if (target) closeModal(target);
+          });
+        });
+
+        document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+          bd.addEventListener("click", (e) => {
+            if (e.target === bd) closeModal(bd);
+          });
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+          const openModals = Array.from(document.querySelectorAll(".modal-backdrop.open"));
+          if (openModals.length) closeModal(openModals[openModals.length - 1]);
+        });
+      }
+
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,3589 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الطلاب | Walid Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #12715c;
+      --primary-hover: #0e5a49;
+      --primary-soft: #e6f4f0;
+      --navy: #132a46;
+      --navy-light: #1e3d63;
+      --navy-soft: #e9eef5;
+      --gold: #d99b1e;
+      --gold-bright: #f2b33d;
+      --gold-soft: #fef6e4;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --info: #0284c7;
+      --info-soft: #f0f9ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.18);
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* ================= Standalone Header ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #1aa083);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 4px 12px rgba(18, 113, 92, 0.28);
+      flex-shrink: 0;
+    }
+
+    .title-wrap {
+      min-width: 0;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .count-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #b7e2d7;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .page-subtitle {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .conn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-bright);
+    }
+
+    .conn-dot.ok {
+      background: #10b981;
+    }
+
+    .conn-dot.err {
+      background: var(--danger);
+    }
+
+    /* ================= Container ================= */
+    .container {
+      max-width: 1480px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ================= Buttons ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(18, 113, 92, 0.22);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-navy:hover:not(:disabled) {
+      background: var(--navy-light);
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--navy-light);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #b91c1c;
+    }
+
+    .btn-danger-outline {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: #fee2e2;
+    }
+
+    .btn-warning-outline {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: #fde68a;
+    }
+
+    .btn-warning-outline:hover:not(:disabled) {
+      background: #fef3c7;
+    }
+
+    .btn-success-outline {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #a7f3d0;
+    }
+
+    .btn-success-outline:hover:not(:disabled) {
+      background: #d1fae5;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--surface-alt);
+      color: var(--navy);
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-icon {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+    }
+
+    /* ================= Banners ================= */
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .banner-warning {
+      background: var(--warning-soft);
+      border-color: #fde68a;
+      color: var(--warning);
+    }
+
+    .banner-danger {
+      background: var(--danger-soft);
+      border-color: #fecaca;
+      color: var(--danger);
+    }
+
+    .banner-info {
+      background: var(--info-soft);
+      border-color: #bae6fd;
+      color: var(--info);
+    }
+
+    /* ================= KPI Financial Strip ================= */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 3px;
+      background: var(--navy);
+    }
+
+    .kpi-card.wallet::before {
+      background: var(--primary);
+    }
+
+    .kpi-card.spend::before {
+      background: var(--danger);
+    }
+
+    .kpi-card.deposit::before {
+      background: var(--info);
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kpi-subkey {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-subtle);
+      direction: ltr;
+    }
+
+    .kpi-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon.navy {
+      background: var(--navy-soft);
+      color: var(--navy);
+    }
+
+    .kpi-icon.primary {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .kpi-icon.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .kpi-icon.info {
+      background: var(--info-soft);
+      color: var(--info);
+    }
+
+    .kpi-main-num {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+    }
+
+    .status-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mini-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+
+    .mini-chip.active {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #a7f3d0;
+    }
+
+    .mini-chip.disabled {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: #fde68a;
+    }
+
+    .mini-chip.banned {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .kpi-money-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-money-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 10px;
+      border-radius: 9px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .kpi-money-row.dinar .val {
+      color: var(--primary);
+    }
+
+    .kpi-money-row.nojoum .val {
+      color: #9a6700;
+    }
+
+    .kpi-money-row .lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .kpi-money-row .val {
+      font-size: 16px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+    }
+
+    /* ================= Financial KPI value containers ================= */
+    .kpi-financial-values {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .kpi-financial-value {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+      min-height: 78px;
+      padding: 10px 12px;
+      border: 1px solid transparent;
+      border-radius: 13px;
+      background: var(--surface-alt);
+    }
+
+    .kpi-financial-value.dinar {
+      background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+      border-color: #bae6fd;
+    }
+
+    .kpi-financial-value.nojoum {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #fde68a;
+    }
+
+    .kpi-financial-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+
+    .kpi-financial-value.dinar .kpi-financial-label i {
+      color: #0284c7;
+      font-size: 13px;
+    }
+
+    .kpi-financial-value.nojoum .kpi-financial-label i {
+      color: #d97706;
+      font-size: 13px;
+    }
+
+    .kpi-financial-total {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      direction: ltr;
+      min-width: 0;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-financial-total span {
+      color: var(--navy);
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -.025em;
+    }
+
+    .kpi-financial-total small {
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .kpi-financial-value.nojoum .kpi-financial-total span,
+    .kpi-financial-value.nojoum .kpi-financial-total small {
+      color: #a16207;
+    }
+
+    html[data-theme="dark"] .kpi-financial-value.dinar {
+      background: rgba(2, 132, 199, .12);
+      border-color: rgba(56, 189, 248, .28);
+    }
+
+    html[data-theme="dark"] .kpi-financial-value.nojoum {
+      background: rgba(217, 119, 6, .12);
+      border-color: rgba(245, 158, 11, .28);
+    }
+
+    html[data-theme="dark"] .kpi-financial-label,
+    html[data-theme="dark"] .kpi-financial-value.dinar .kpi-financial-total span,
+    html[data-theme="dark"] .kpi-financial-value.dinar .kpi-financial-total small {
+      color: #dbeafe;
+    }
+
+    @media (max-width: 420px) {
+      .kpi-financial-values { gap: 8px; }
+      .kpi-financial-value { min-height: 72px; padding: 9px 10px; }
+      .kpi-financial-total span { font-size: 21px; }
+    }
+
+    /* ================= Main Panel & Toolbar ================= */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(150px, 1fr)) auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box i {
+      position: absolute;
+      right: 13px;
+      color: var(--text-subtle);
+      pointer-events: none;
+    }
+
+    .search-box input {
+      padding-right: 38px;
+      padding-left: 12px;
+    }
+
+    .control {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    select.control {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-left: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 12px center;
+    }
+
+    textarea.control {
+      height: auto;
+      min-height: 82px;
+      padding: 10px 12px;
+      resize: vertical;
+    }
+
+    .control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(18, 113, 92, 0.14);
+    }
+
+    .toolbar-tools {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    /* Prominent Table / Cards Switcher */
+    .view-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .view-btn:hover {
+      color: var(--navy);
+    }
+
+    .view-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(18, 113, 92, 0.25);
+    }
+
+    .meta-bar {
+      padding: 10px 20px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .per-page-select {
+      height: 32px;
+      padding: 0 28px 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    /* ================= Money Badges ================= */
+    .money-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 118px;
+    }
+
+    .money-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .money-pill.dinar {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #c2e7dd;
+    }
+
+    .money-pill.dinar-spend {
+      background: var(--danger-soft);
+      color: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    .money-pill.dinar-deposit {
+      background: var(--info-soft);
+      color: #0369a1;
+      border-color: #bae6fd;
+    }
+
+    .money-pill.nojoum {
+      background: var(--gold-soft);
+      color: #9a6700;
+      border-color: #f6d58a;
+    }
+
+    .money-pill .num {
+      direction: ltr;
+    }
+
+    .money-pill .unit {
+      font-size: 10.5px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    /* ================= Avatar ================= */
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), #254d7a);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .avatar.lg {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      font-size: 24px;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* ================= Badges ================= */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-active {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: #a7f3d0;
+    }
+
+    .badge-disabled {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: #fde68a;
+    }
+
+    .badge-banned {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .badge-navy {
+      background: var(--navy-soft);
+      color: var(--navy);
+      border-color: #cbd5e1;
+    }
+
+    .badge-muted {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      border-color: var(--border);
+    }
+
+    .badge-indigo {
+      background: var(--indigo-soft);
+      color: var(--indigo);
+      border-color: #c7d2fe;
+    }
+
+    /* ================= Table View ================= */
+    .table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      min-width: 1060px;
+      border-collapse: collapse;
+      text-align: right;
+    }
+
+    thead th {
+      padding: 13px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    thead th .th-sub {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-subtle);
+      direction: ltr;
+      text-align: right;
+    }
+
+    tbody td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #f8fafc;
+    }
+
+    .student-cell {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 220px;
+      max-width: 310px;
+    }
+
+    .student-name {
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .student-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 2px;
+    }
+
+    .actions-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .act-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--navy);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: all var(--transition);
+    }
+
+    .act-btn.view:hover {
+      background: var(--info-soft);
+      color: var(--info);
+      border-color: #7dd3fc;
+    }
+
+    .act-btn.edit:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #9ad9c8;
+    }
+
+    .act-btn.security:hover {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* ================= Cards View ================= */
+    .cards-grid {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 16px;
+    }
+
+    .student-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .student-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+      border-color: var(--border-strong);
+    }
+
+    .student-card.is-banned {
+      border-color: #fecaca;
+    }
+
+    .card-top {
+      padding: 16px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    }
+
+    .card-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .card-name {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-contact {
+      margin-top: 3px;
+      font-size: 12px;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .card-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .fin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .fin-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 9px;
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .fin-box.wallet {
+      background: #f2faf7;
+      border-color: #cdebe1;
+    }
+
+    .fin-box.spend {
+      background: #fef7f7;
+      border-color: #f9d5d5;
+    }
+
+    .fin-box.deposit {
+      background: #f2f9fe;
+      border-color: #cfe7fa;
+    }
+
+    .fin-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .fin-box.wallet .fin-box-title {
+      color: var(--primary);
+    }
+
+    .fin-box.spend .fin-box-title {
+      color: #b91c1c;
+    }
+
+    .fin-box.deposit .fin-box-title {
+      color: #0369a1;
+    }
+
+    .fin-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: var(--navy);
+    }
+
+    .fin-line .num {
+      direction: ltr;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .fin-line .unit {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .fin-line.stars {
+      color: #9a6700;
+      padding-top: 3px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.1);
+    }
+
+    .card-footer {
+      padding: 11px 14px;
+      background: var(--surface-alt);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= Pagination ================= */
+    .pagination {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .page-btns {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= States ================= */
+    .state-box {
+      padding: 60px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--text-muted);
+    }
+
+    .state-icon {
+      width: 62px;
+      height: 62px;
+      border-radius: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      color: var(--text-subtle);
+    }
+
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= Modals ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: calc(100vh - 32px);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(12px) scale(0.985);
+      transition: transform var(--transition);
+    }
+
+    .modal-backdrop.open .modal-dialog {
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-dialog.sm {
+      max-width: 460px;
+    }
+
+    .modal-dialog.md {
+      max-width: 580px;
+    }
+
+    .modal-header {
+      padding: 16px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .modal-form {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      flex: 1;
+    }
+
+    .modal-body {
+      padding: 20px 22px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .modal-footer {
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    /* ================= Details Modal Content ================= */
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      flex-wrap: wrap;
+    }
+
+    .profile-hero-info {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .profile-hero-name {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .detail-fin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .detail-fin-card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-fin-card.wallet {
+      background: #f2faf7;
+      border-color: #b7e2d7;
+    }
+
+    .detail-fin-card.spend {
+      background: #fef5f5;
+      border-color: #fecaca;
+    }
+
+    .detail-fin-card.deposit {
+      background: #f0f8ff;
+      border-color: #bae6fd;
+    }
+
+    .detail-fin-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .detail-fin-card.wallet .detail-fin-head {
+      color: var(--primary);
+    }
+
+    .detail-fin-card.spend .detail-fin-head {
+      color: var(--danger);
+    }
+
+    .detail-fin-card.deposit .detail-fin-head {
+      color: var(--info);
+    }
+
+    .detail-fin-value {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--navy);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .detail-fin-value.stars {
+      color: #9a6700;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(15, 23, 42, 0.12);
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .info-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .info-item .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .info-item .val {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-word;
+    }
+
+    /* ================= Security / Device Actions ================= */
+    .sec-action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .sec-action-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sec-action-card.danger-zone {
+      border-color: #fecaca;
+      background: #fef8f8;
+    }
+
+    .sec-action-info strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy);
+      margin-bottom: 2px;
+    }
+
+    .sec-action-info span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ================= Forms & Image Dropzone ================= */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .dropzone {
+      position: relative;
+      border: 2px dashed var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .dropzone:hover,
+    .dropzone.dragover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 120;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: min(390px, calc(100vw - 40px));
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 0.22s ease;
+    }
+
+    .toast.success {
+      background: #065f46;
+    }
+
+    .toast.error {
+      background: #991b1b;
+    }
+
+    .toast.warning {
+      background: #92400e;
+    }
+
+    @keyframes toastIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================= Responsive ================= */
+    @media (max-width: 1200px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .toolbar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .toolbar .search-box {
+        grid-column: 1 / -1;
+      }
+
+      .toolbar-tools {
+        grid-column: 1 / -1;
+        justify-content: space-between;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner {
+        padding: 12px 14px;
+      }
+
+      .page-subtitle,
+      .conn-pill {
+        display: none;
+      }
+
+      .btn-text {
+        display: none;
+      }
+
+      .container {
+        padding: 14px 14px 32px;
+      }
+
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .toolbar {
+        grid-template-columns: 1fr;
+        padding: 14px;
+      }
+
+      .cards-grid {
+        padding: 14px;
+        grid-template-columns: 1fr;
+      }
+
+      .fin-grid,
+      .detail-fin-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid,
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+<style id="bacmed-unified-host">
+:root { --primary:#0786a3; --primary-color:#0786a3; --accent:#0786a3; --text:#182b39; --text-color:#182b39; --muted:#647887; --border:#e5ebef; --surface:#fff; --bg:#f7f9fb; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { min-height:100%!important; height:auto!important; width:100%!important; margin:0!important; background:#f7f9fb!important; color:#182b39!important; font-family:"Cairo","Tajawal",Arial,sans-serif!important; overflow-x:hidden!important; }
+body { padding:0!important; }
+header.topbar, .topbar, #topbar, #drawer, .drawer, #drawerBackdrop, .drawer-backdrop { display:none!important; }
+.shell { display:block!important; width:100%!important; min-height:0!important; height:auto!important; padding:0!important; margin:0!important; grid-template-columns:minmax(0,1fr)!important; }
+.main-col { display:block!important; width:100%!important; min-width:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+#app { display:block!important; width:100%!important; max-width:none!important; min-height:0!important; margin:0!important; padding:18px 20px!important; }
+#app > aside, #app > nav { display:none!important; }
+main.container, .container { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; }
+main.page { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; background:transparent!important; }
+.settingsModal, #settingsModal, #settingsBtn, #errorSettingsBtn, #btnOpenLogin, #loginModalBackdrop, #connect, .connection, .conn-bar, #authAlert, .auth-alert { display:none!important; }
+#cfgBaseUrl, #cfgToken, #cfgPasswordKey, #cfgEmailOverride, #apiBase, #adminToken, #base, #token { display:none!important; }
+.login, .login-card, #loginForm { display:none!important; }
+.card, .box, .panel, .stat-card, .kpi-card, .section-card, .table-card, .table-wrap, .data-card, .surface-card {
+  border-color:#e5ebef!important; border-radius:14px!important; box-shadow:0 1px 2px rgba(16,38,52,.035)!important;
+}
+table { border-collapse:separate!important; border-spacing:0!important; }
+thead th { background:#f7fafc!important; color:#526675!important; font-weight:700!important; }
+button, input, select, textarea { font-family:"Cairo","Tajawal",Arial,sans-serif!important; }
+.btn-primary, .btn.btn-primary, button.p, .button-primary { background:#087f9b!important; border-color:#087f9b!important; }
+.btn-secondary, .btn.btn-secondary { border-color:#dfe7ec!important; }
+:focus-visible { outline-color:rgba(8,127,155,.4)!important; }
+html[data-theme="dark"] body { background:#111827!important; color:#e7edf3!important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .box, html[data-theme="dark"] .panel, html[data-theme="dark"] .table-card { background:#182536!important; border-color:#2c3d50!important; }
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    try { document.documentElement.dataset.theme = localStorage.getItem('bacmed-drawer-theme') === 'dark' ? 'dark' : 'light'; } catch(_) {}
+  }
+  syncTheme();
+  window.addEventListener('storage', function(e){ if(e.key === 'bacmed-drawer-theme') syncTheme(); });
+})();
+</script>
+</head>
+
+<body>
+  <!-- Standalone Header (Students Page Only) -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-icon"><i class="fa-solid fa-user-graduate"></i></div>
+        <div class="title-wrap">
+          <div class="title-row">
+            <h1 class="page-title">إدارة الطلاب</h1>
+            <span id="headerCountPill" class="count-pill">0 طالب</span>
+          </div>
+          <p class="page-subtitle">Walid Academy — متابعة الحسابات والأجهزة والأرصدة المالية (دينار / نجوم)</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="conn-pill">
+          <span id="connDot" class="conn-dot"></span>
+          <span id="connLabel">جاري التحقق...</span>
+        </span>
+        <button id="settingsBtn" class="btn btn-outline btn-icon" type="button" title="إعدادات API و Bearer Token">
+          <i class="fa-solid fa-key"></i>
+        </button>
+        <button id="refreshBtn" class="btn btn-primary" type="button">
+          <i class="fa-solid fa-rotate"></i>
+          <span class="btn-text">تحديث</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Missing Auth Alert -->
+    <div id="authAlert" class="banner banner-warning hidden">
+      <span><i class="fa-solid fa-triangle-exclamation"></i> لم يتم تعيين Bearer Token بعد. أضف التوكن للاتصال بمسار
+        <code>/auth/students</code>.</span>
+      <button id="authAlertBtn" class="btn btn-sm btn-outline" type="button">إضافة التوكن</button>
+    </div>
+
+    <!-- Summary Financial & Status KPIs -->
+    <section class="kpi-grid" aria-label="ملخص الطلاب والأرصدة المالية">
+      <article class="kpi-card">
+        <div class="kpi-top">
+          <div class="kpi-meta">
+            <div class="kpi-icon-badge navy"><i class="fa-solid fa-users"></i></div>
+            <div style="min-width:0;">
+              <div class="kpi-label">إجمالي الطلاب</div>
+              <div class="kpi-sub" id="kpiScopeNote">كل الطلاب المحمّلين</div>
+            </div>
+          </div>
+          <span id="statActiveRate" class="kpi-trend-pill emerald">0% نشط</span>
+        </div>
+        <div class="kpi-value-row">
+          <span id="statTotal" class="kpi-value">0</span>
+          <span class="kpi-unit">طالب</span>
+        </div>
+        <div class="kpi-footer">
+          <div class="kpi-meter" aria-hidden="true">
+            <div id="barActive" class="kpi-seg emerald" style="width:0%"></div>
+            <div id="barDisabled" class="kpi-seg amber" style="width:0%"></div>
+            <div id="barBanned" class="kpi-seg red" style="width:0%"></div>
+          </div>
+          <div class="kpi-breakdown">
+            <span class="kpi-stat-item"><i class="kpi-dot emerald"></i> نشط <b id="statActive">0</b></span>
+            <span class="kpi-stat-item"><i class="kpi-dot amber"></i> معطّل <b id="statDisabled">0</b></span>
+            <span class="kpi-stat-item"><i class="kpi-dot red"></i> محظور <b id="statBanned">0</b></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="kpi-card wallet">
+        <div class="kpi-top">
+          <div class="kpi-meta">
+            <div class="kpi-icon-badge indigo"><i class="fa-solid fa-wallet"></i></div>
+            <div style="min-width:0;">
+              <div class="kpi-label">إجمالي المحافظ</div>
+              <div class="kpi-sub">مجموع أرصدة الطلبة بالدينار والنجوم</div>
+            </div>
+          </div>
+          <span id="statWalletCoverageRate" class="kpi-trend-pill indigo">0% لديهم رصيد</span>
+        </div>
+        <div class="kpi-financial-values" aria-label="الرصيد بالدينار والرصيد بالنجوم">
+          <div class="kpi-financial-value dinar">
+            <div class="kpi-financial-label"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>الرصيد بالدينار</span></div>
+            <div class="kpi-financial-total"><span id="statWalletDinar">0</span><small>دج</small></div>
+          </div>
+          <div class="kpi-financial-value nojoum">
+            <div class="kpi-financial-label"><i class="fa-solid fa-star" aria-hidden="true"></i><span>الرصيد بالنجوم</span></div>
+            <div class="kpi-financial-total"><span id="statWalletNojoum">0</span><small>نجمة</small></div>
+          </div>
+        </div>
+        <div class="kpi-footer">
+          <div class="kpi-meter" aria-hidden="true">
+            <div id="barWallet" class="kpi-seg emerald" style="width:0%"></div>
+            <div id="barWalletEmpty" class="kpi-seg slate" style="width:0%"></div>
+          </div>
+          <div class="kpi-breakdown">
+            <span class="kpi-stat-item"><i class="kpi-dot emerald"></i> لديهم رصيد <b id="statWalletStudents">0</b></span>
+            <span class="kpi-stat-item"><i class="kpi-dot slate"></i> بدون رصيد <b id="statWalletEmpty">0</b></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="kpi-card spend">
+        <div class="kpi-top">
+          <div class="kpi-meta">
+            <div class="kpi-icon-badge red"><i class="fa-solid fa-bag-shopping"></i></div>
+            <div style="min-width:0;">
+              <div class="kpi-label">إجمالي الإنفاق</div>
+              <div class="kpi-sub">قيمة الإنفاق المسجّل للطلبة</div>
+            </div>
+          </div>
+          <span id="statSpendCoverageRate" class="kpi-trend-pill red">0% لديهم إنفاق</span>
+        </div>
+        <div class="kpi-financial-values" aria-label="الإنفاق بالدينار والإنفاق بالنجوم">
+          <div class="kpi-financial-value dinar">
+            <div class="kpi-financial-label"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>الإنفاق بالدينار</span></div>
+            <div class="kpi-financial-total"><span id="statSpendDinar">0</span><small>دج</small></div>
+          </div>
+          <div class="kpi-financial-value nojoum">
+            <div class="kpi-financial-label"><i class="fa-solid fa-star" aria-hidden="true"></i><span>الإنفاق بالنجوم</span></div>
+            <div class="kpi-financial-total"><span id="statSpendNojoum">0</span><small>نجمة</small></div>
+          </div>
+        </div>
+        <div class="kpi-footer">
+          <div class="kpi-meter" aria-hidden="true">
+            <div id="barSpend" class="kpi-seg red" style="width:0%"></div>
+            <div id="barSpendEmpty" class="kpi-seg slate" style="width:0%"></div>
+          </div>
+          <div class="kpi-breakdown">
+            <span class="kpi-stat-item"><i class="kpi-dot red"></i> أنفقوا <b id="statSpendStudents">0</b></span>
+            <span class="kpi-stat-item"><i class="kpi-dot slate"></i> دون إنفاق <b id="statSpendEmpty">0</b></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="kpi-card deposit">
+        <div class="kpi-top">
+          <div class="kpi-meta">
+            <div class="kpi-icon-badge info"><i class="fa-solid fa-money-bill-trend-up"></i></div>
+            <div style="min-width:0;">
+              <div class="kpi-label">إجمالي الإيداعات</div>
+              <div class="kpi-sub">قيمة الإيداعات المسجّلة للطلبة</div>
+            </div>
+          </div>
+          <span id="statDepositCoverageRate" class="kpi-trend-pill info">0% أودعوا</span>
+        </div>
+        <div class="kpi-financial-values" aria-label="الإيداعات بالدينار والإيداعات بالنجوم">
+          <div class="kpi-financial-value dinar">
+            <div class="kpi-financial-label"><i class="fa-solid fa-coins" aria-hidden="true"></i><span>الإيداعات بالدينار</span></div>
+            <div class="kpi-financial-total"><span id="statDepositDinar">0</span><small>دج</small></div>
+          </div>
+          <div class="kpi-financial-value nojoum">
+            <div class="kpi-financial-label"><i class="fa-solid fa-star" aria-hidden="true"></i><span>الإيداعات بالنجوم</span></div>
+            <div class="kpi-financial-total"><span id="statDepositNojoum">0</span><small>نجمة</small></div>
+          </div>
+        </div>
+        <div class="kpi-footer">
+          <div class="kpi-meter" aria-hidden="true">
+            <div id="barDeposit" class="kpi-seg info" style="width:0%"></div>
+            <div id="barDepositEmpty" class="kpi-seg slate" style="width:0%"></div>
+          </div>
+          <div class="kpi-breakdown">
+            <span class="kpi-stat-item"><i class="kpi-dot info"></i> أودعوا <b id="statDepositStudents">0</b></span>
+            <span class="kpi-stat-item"><i class="kpi-dot slate"></i> دون إيداع <b id="statDepositEmpty">0</b></span>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Main Students Panel -->
+    <section class="panel">
+      <!-- Search / Filter / Sort / View Mode -->
+      <div class="toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" class="control" type="search"
+            placeholder="ابحث بالاسم، المعرّف، الهاتف أو البريد..." />
+        </div>
+
+        <select id="filterStatus" class="control" aria-label="تصفية حسب حالة الحساب">
+          <option value="">كل الحالات</option>
+          <option value="active">نشط فقط</option>
+          <option value="disabled">معطّل فقط</option>
+          <option value="banned">محظور فقط</option>
+        </select>
+
+        <select id="filterFilier" class="control" aria-label="تصفية حسب الشعبة">
+          <option value="">كل الشعب</option>
+        </select>
+
+        <select id="sortSelect" class="control" aria-label="ترتيب الطلاب">
+          <option value="default">الترتيب الافتراضي</option>
+          <option value="name_asc">الاسم (أ ← ي)</option>
+          <option value="wallet_dinar_desc">أعلى محفظة (دينار)</option>
+          <option value="wallet_nojoum_desc">أعلى محفظة (نجوم)</option>
+          <option value="spend_dinar_desc">أكثر إنفاقاً (دينار)</option>
+          <option value="spend_nojoum_desc">أكثر إنفاقاً (نجوم)</option>
+          <option value="deposit_dinar_desc">أكثر إيداعاً (دينار)</option>
+          <option value="deposit_nojoum_desc">أكثر إيداعاً (نجوم)</option>
+        </select>
+
+        <div class="toolbar-tools">
+          <button id="resetFiltersBtn" class="btn btn-ghost btn-sm" type="button">
+            <i class="fa-solid fa-filter-circle-xmark"></i> مسح الفلاتر
+          </button>
+
+          <div class="view-switch" role="group" aria-label="طريقة العرض">
+            <button id="viewTableBtn" class="view-btn active" type="button">
+              <i class="fa-solid fa-table-list"></i>
+              <span>جدول</span>
+            </button>
+            <button id="viewCardsBtn" class="view-btn" type="button">
+              <i class="fa-solid fa-grip"></i>
+              <span>بطاقات</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meta Info Bar -->
+      <div class="meta-bar">
+        <span id="resultsCount">جاري التحميل...</span>
+        <div class="meta-right">
+          <label style="display:inline-flex;align-items:center;gap:6px;">
+            <span>لكل صفحة:</span>
+            <select id="perPageSelect" class="per-page-select control">
+              <option value="20">20</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="all">الكل</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div id="loadingState" class="state-box">
+        <div class="spinner"></div>
+        <div>جاري تحميل قائمة الطلاب والبيانات المالية...</div>
+      </div>
+
+      <!-- Error -->
+      <div id="errorState" class="state-box hidden">
+        <div class="state-icon" style="color:var(--danger);background:var(--danger-soft);border-color:#fecaca;">
+          <i class="fa-solid fa-circle-exclamation"></i>
+        </div>
+        <div style="font-weight:800;color:var(--navy);font-size:15px;">تعذر تحميل بيانات الطلاب</div>
+        <div id="errorText" style="font-size:12.5px;max-width:460px;"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+          <button id="retryBtn" class="btn btn-primary btn-sm" type="button"><i class="fa-solid fa-rotate"></i> إعادة
+            المحاولة</button>
+          <button id="errorSettingsBtn" class="btn btn-outline btn-sm" type="button"><i class="fa-solid fa-key"></i>
+            إعدادات التوكن</button>
+        </div>
+      </div>
+
+      <!-- Empty -->
+      <div id="emptyState" class="state-box hidden">
+        <div class="state-icon"><i class="fa-regular fa-user"></i></div>
+        <div style="font-weight:800;color:var(--navy);font-size:15px;">لا يوجد طلاب مطابقون للبحث</div>
+        <div style="font-size:12.5px;">جرّب تعديل كلمات البحث أو مسح الفلاتر المطبّقة.</div>
+      </div>
+
+      <!-- Table View -->
+      <div id="tableView" class="table-wrapper hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>الطالب</th>
+              <th>الشعبة / المستوى</th>
+              <th>الحالة</th>
+              <th>المحفظة <span class="th-sub">wallet</span></th>
+              <th>الإنفاق <span class="th-sub">spend</span></th>
+              <th>الإيداعات <span class="th-sub">deposit</span></th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="studentsTableBody"></tbody>
+        </table>
+      </div>
+
+      <!-- Cards View -->
+      <div id="cardsView" class="cards-grid hidden"></div>
+
+      <!-- Pagination -->
+      <div id="paginationBar" class="pagination hidden">
+        <span id="paginationInfo" style="font-size:12.5px;color:var(--text-muted);font-weight:600;"></span>
+        <div class="page-btns">
+          <button id="prevPageBtn" class="btn btn-outline btn-sm" type="button"><i
+              class="fa-solid fa-chevron-right"></i> السابق</button>
+          <span id="pageIndicator" style="font-size:12.5px;font-weight:800;color:var(--navy);padding:0 8px;"></span>
+          <button id="nextPageBtn" class="btn btn-outline btn-sm" type="button">التالي <i
+              class="fa-solid fa-chevron-left"></i></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Student Details Modal -->
+  <div id="detailsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="detailsTitle" class="modal-title">
+          <i class="fa-solid fa-id-card" style="color:var(--primary);"></i>
+          <span>تفاصيل ملف الطالب</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="detailsModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="detailsBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button id="detailsEditBtn" class="btn btn-outline" type="button">
+          <i class="fa-solid fa-pen"></i> تعديل الملف
+        </button>
+        <button id="detailsSecurityBtn" class="btn btn-navy" type="button">
+          <i class="fa-solid fa-shield-halved"></i> إدارة الحساب والأجهزة
+        </button>
+        <button class="btn btn-ghost" type="button" data-close="detailsModal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Student Profile Modal -->
+  <div id="editModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="editTitle" class="modal-title">
+          <i class="fa-solid fa-user-pen" style="color:var(--primary);"></i>
+          <span>تعديل ملف الطالب</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="editModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="editForm" class="modal-form" novalidate>
+        <div class="modal-body">
+          <div id="editErrorBanner" class="banner banner-danger hidden"></div>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label">الصورة الشخصية (profileImage)</label>
+              <div id="avatarDropzone" class="dropzone">
+                <input id="editImageInput" type="file" accept="image/*" />
+                <div id="editAvatarPreview" class="avatar lg">ط</div>
+                <div>
+                  <div style="font-weight:800;color:var(--navy);font-size:13px;">اضغط لاختيار صورة أو اسحبها هنا</div>
+                  <div class="field-hint">تُرسل عبر FormData للحقل profileImage عند الحفظ.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editName">الاسم الكامل (name)</label>
+              <input id="editName" class="control" type="text" placeholder="اسم الطالب" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editPhone">رقم الهاتف (phone)</label>
+              <input id="editPhone" class="control" type="tel" dir="ltr" placeholder="05xxxxxxxx" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editGender">الجنس (gender)</label>
+              <select id="editGender" class="control">
+                <option value="">غير محدد</option>
+                <option value="MALE">ذكر (MALE)</option>
+                <option value="FEMALE">أنثى (FEMALE)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editBirthDate">تاريخ الميلاد (birthDate)</label>
+              <input id="editBirthDate" class="control" type="date" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editFilier">الشعبة (filier_id)</label>
+              <select id="editFilier" class="control">
+                <option value="">اختر الشعبة...</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="editNiveauSelect">المستوى (niveau_id)</label>
+              <select id="editNiveauSelect" class="control">
+                <option value="">اختر المستوى...</option>
+              </select>
+              <input id="editNiveauManual" class="control hidden" type="text" placeholder="أدخل niveau_id" />
+              <span class="field-hint" id="niveauHint"></span>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" type="button" data-close="editModal">إلغاء</button>
+          <button id="saveProfileBtn" class="btn btn-primary" type="submit">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>حفظ التعديلات</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Specialized Account & Device Management Modal -->
+  <div id="securityModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="securityTitle">
+    <div class="modal-dialog md">
+      <div class="modal-header">
+        <h2 id="securityTitle" class="modal-title">
+          <i class="fa-solid fa-shield-halved" style="color:var(--navy);"></i>
+          <span>إدارة الحساب والأجهزة</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="securityModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="securityBody" class="modal-body"></div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" data-close="securityModal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-dialog sm">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title"></h2>
+        <button class="modal-close" type="button" data-close="confirmModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0;color:var(--text);font-weight:600;"></p>
+        <div id="confirmReasonWrap" class="form-group hidden">
+          <label class="form-label" for="confirmReason">سبب الحظر (اختياري)</label>
+          <textarea id="confirmReason" class="control" placeholder="اكتب سبب الحظر إن وُجد..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline" type="button" data-close="confirmModal">تراجع</button>
+        <button id="confirmExecuteBtn" class="btn btn-primary" type="button">تأكيد</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-dialog sm">
+      <div class="modal-header">
+        <h2 id="settingsTitle" class="modal-title">
+          <i class="fa-solid fa-sliders" style="color:var(--primary);"></i>
+          <span>إعدادات الخادم والمصادقة</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="settingsModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form id="settingsForm" class="modal-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="cfgBaseUrl">عنوان الـ API الأساسي</label>
+            <input id="cfgBaseUrl" class="control" type="url" dir="ltr" required
+              placeholder="http://127.0.0.1:3000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfgToken">Bearer Token</label>
+            <textarea id="cfgToken" class="control" dir="ltr" placeholder="eyJhbGciOiJIUzI1NiIs..."></textarea>
+            <span class="field-hint">يُحفظ محلياً في المتصفح (localStorage) ويُرسل في ترويسة Authorization.</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-outline" type="button" data-close="settingsModal">إلغاء</button>
+          <button class="btn btn-primary" type="submit">
+            <i class="fa-solid fa-check"></i> حفظ وإعادة التحميل
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const DEFAULT_BASE_URL = "http://127.0.0.1:3000";
+      const BASE_URL_KEY = "walid_api_base_url";
+      const VIEW_MODE_KEY = "walid_students_view";
+      const TOKEN_KEYS = ["walid_admin_token", "token", "authToken", "accessToken", "adminToken"];
+      const numFmt = new Intl.NumberFormat("en-US");
+
+      const state = {
+        baseUrl: (localStorage.getItem(BASE_URL_KEY) || DEFAULT_BASE_URL).replace(/\/+$/, ""),
+        students: [],
+        filieres: [],
+        niveaux: [],
+        viewMode: localStorage.getItem(VIEW_MODE_KEY) === "cards" ? "cards" : "table",
+        perPage: 20,
+        page: 1,
+        activeStudent: null,
+        selectedAvatarFile: null,
+        pendingAction: null
+      };
+
+      const el = {
+        headerCountPill: document.getElementById("headerCountPill"),
+        connDot: document.getElementById("connDot"),
+        connLabel: document.getElementById("connLabel"),
+        settingsBtn: document.getElementById("settingsBtn"),
+        refreshBtn: document.getElementById("refreshBtn"),
+        authAlert: document.getElementById("authAlert"),
+        authAlertBtn: document.getElementById("authAlertBtn"),
+        apiBaseLabel: document.getElementById("apiBaseLabel"),
+
+        kpiScopeNote: document.getElementById("kpiScopeNote"),
+        statTotal: document.getElementById("statTotal"),
+        statActive: document.getElementById("statActive"),
+        statDisabled: document.getElementById("statDisabled"),
+        statBanned: document.getElementById("statBanned"),
+        statActiveRate: document.getElementById("statActiveRate"),
+        statWalletCoverageRate: document.getElementById("statWalletCoverageRate"),
+        statWalletStudents: document.getElementById("statWalletStudents"),
+        statWalletEmpty: document.getElementById("statWalletEmpty"),
+        barWallet: document.getElementById("barWallet"),
+        barWalletEmpty: document.getElementById("barWalletEmpty"),
+        statSpendCoverageRate: document.getElementById("statSpendCoverageRate"),
+        statSpendStudents: document.getElementById("statSpendStudents"),
+        statSpendEmpty: document.getElementById("statSpendEmpty"),
+        barSpend: document.getElementById("barSpend"),
+        barSpendEmpty: document.getElementById("barSpendEmpty"),
+        statDepositCoverageRate: document.getElementById("statDepositCoverageRate"),
+        statDepositStudents: document.getElementById("statDepositStudents"),
+        statDepositEmpty: document.getElementById("statDepositEmpty"),
+        barDeposit: document.getElementById("barDeposit"),
+        barDepositEmpty: document.getElementById("barDepositEmpty"),
+        barActive: document.getElementById("barActive"),
+        barDisabled: document.getElementById("barDisabled"),
+        barBanned: document.getElementById("barBanned"),
+        statWalletDinar: document.getElementById("statWalletDinar"),
+        statWalletNojoum: document.getElementById("statWalletNojoum"),
+        statSpendDinar: document.getElementById("statSpendDinar"),
+        statSpendNojoum: document.getElementById("statSpendNojoum"),
+        statDepositDinar: document.getElementById("statDepositDinar"),
+        statDepositNojoum: document.getElementById("statDepositNojoum"),
+
+        searchInput: document.getElementById("searchInput"),
+        filterStatus: document.getElementById("filterStatus"),
+        filterFilier: document.getElementById("filterFilier"),
+        sortSelect: document.getElementById("sortSelect"),
+        resetFiltersBtn: document.getElementById("resetFiltersBtn"),
+        viewTableBtn: document.getElementById("viewTableBtn"),
+        viewCardsBtn: document.getElementById("viewCardsBtn"),
+        resultsCount: document.getElementById("resultsCount"),
+        perPageSelect: document.getElementById("perPageSelect"),
+
+        loadingState: document.getElementById("loadingState"),
+        errorState: document.getElementById("errorState"),
+        errorText: document.getElementById("errorText"),
+        retryBtn: document.getElementById("retryBtn"),
+        errorSettingsBtn: document.getElementById("errorSettingsBtn"),
+        emptyState: document.getElementById("emptyState"),
+        tableView: document.getElementById("tableView"),
+        studentsTableBody: document.getElementById("studentsTableBody"),
+        cardsView: document.getElementById("cardsView"),
+        paginationBar: document.getElementById("paginationBar"),
+        paginationInfo: document.getElementById("paginationInfo"),
+        prevPageBtn: document.getElementById("prevPageBtn"),
+        pageIndicator: document.getElementById("pageIndicator"),
+        nextPageBtn: document.getElementById("nextPageBtn"),
+
+        detailsModal: document.getElementById("detailsModal"),
+        detailsBody: document.getElementById("detailsBody"),
+        detailsEditBtn: document.getElementById("detailsEditBtn"),
+        detailsSecurityBtn: document.getElementById("detailsSecurityBtn"),
+
+        editModal: document.getElementById("editModal"),
+        editForm: document.getElementById("editForm"),
+        editErrorBanner: document.getElementById("editErrorBanner"),
+        avatarDropzone: document.getElementById("avatarDropzone"),
+        editImageInput: document.getElementById("editImageInput"),
+        editAvatarPreview: document.getElementById("editAvatarPreview"),
+        editName: document.getElementById("editName"),
+        editPhone: document.getElementById("editPhone"),
+        editGender: document.getElementById("editGender"),
+        editBirthDate: document.getElementById("editBirthDate"),
+        editFilier: document.getElementById("editFilier"),
+        editNiveauSelect: document.getElementById("editNiveauSelect"),
+        editNiveauManual: document.getElementById("editNiveauManual"),
+        niveauHint: document.getElementById("niveauHint"),
+        saveProfileBtn: document.getElementById("saveProfileBtn"),
+
+        securityModal: document.getElementById("securityModal"),
+        securityBody: document.getElementById("securityBody"),
+
+        confirmModal: document.getElementById("confirmModal"),
+        confirmTitle: document.getElementById("confirmTitle"),
+        confirmMessage: document.getElementById("confirmMessage"),
+        confirmReasonWrap: document.getElementById("confirmReasonWrap"),
+        confirmReason: document.getElementById("confirmReason"),
+        confirmExecuteBtn: document.getElementById("confirmExecuteBtn"),
+
+        settingsModal: document.getElementById("settingsModal"),
+        settingsForm: document.getElementById("settingsForm"),
+        cfgBaseUrl: document.getElementById("cfgBaseUrl"),
+        cfgToken: document.getElementById("cfgToken"),
+
+        toastContainer: document.getElementById("toastContainer")
+      };
+
+      /* ================= Helpers ================= */
+      function escapeHtml(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatNum(val) {
+        const n = Number(val);
+        return numFmt.format(Number.isFinite(n) ? n : 0);
+      }
+
+      function parseMoney(obj) {
+        if (obj && typeof obj === "object") {
+          const dinar = Number(obj.dinar ?? obj.dzd ?? obj.Dinar ?? 0);
+          const nojoum = Number(obj.nojoum ?? obj.stars ?? obj.Nojoum ?? 0);
+          return {
+            dinar: Number.isFinite(dinar) ? dinar : 0,
+            nojoum: Number.isFinite(nojoum) ? nojoum : 0
+          };
+        }
+        const n = Number(obj);
+        return {
+          dinar: Number.isFinite(n) ? n : 0,
+          nojoum: 0
+        };
+      }
+
+      function getToken() {
+        for (const k of TOKEN_KEYS) {
+          const val = localStorage.getItem(k);
+          if (val && val.trim()) return val.trim().replace(/^Bearer\s+/i, "");
+        }
+        return "";
+      }
+
+      function safeImageUrl(raw) {
+        if (!raw || typeof raw !== "string") return "";
+        const s = raw.trim();
+        if (!s) return "";
+        if (/^https?:\/\//i.test(s) || s.startsWith("data:image/")) return s;
+        if (s.startsWith("/")) return `${state.baseUrl}${s}`;
+        return `${state.baseUrl}/${s}`;
+      }
+
+      function getInitials(name) {
+        const clean = String(name || "").trim();
+        if (!clean) return "ط";
+        const parts = clean.split(/\s+/).filter(Boolean);
+        return parts.length >= 2 ? parts[0][0] + parts[1][0] : clean.slice(0, 2);
+      }
+
+      function avatarInnerHtml(imgUrl, name) {
+        const safe = safeImageUrl(imgUrl);
+        if (!safe) return escapeHtml(getInitials(name));
+        const init = escapeHtml(getInitials(name)).replace(/'/g, "\\'");
+        return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(name || "طالب")}" loading="lazy" onerror="this.parentElement.textContent='${init}';" />`;
+      }
+
+      function formatDateInput(raw) {
+        if (!raw) return "";
+        const s = String(raw).trim();
+        const match = s.match(/^(\d{4}-\d{2}-\d{2})/);
+        if (match) return match[1];
+        const d = new Date(s);
+        return Number.isNaN(d.getTime()) ? "" : d.toISOString().slice(0, 10);
+      }
+
+      function formatDateDisplay(raw) {
+        if (!raw) return "—";
+        const d = formatDateInput(raw);
+        return d || String(raw);
+      }
+
+      function extractList(payload) {
+        if (Array.isArray(payload)) return payload;
+        if (!payload || typeof payload !== "object") return [];
+        const keys = ["students", "users", "data", "items", "results", "rows", "filieres", "niveaux"];
+        for (const key of keys) {
+          if (Array.isArray(payload[key])) return payload[key];
+        }
+        if (payload.data && typeof payload.data === "object") {
+          for (const key of keys) {
+            if (Array.isArray(payload.data[key])) return payload.data[key];
+          }
+        }
+        return [];
+      }
+
+      function labelOf(item, prefix = "عنصر") {
+        if (!item) return "";
+        return item.name || item.title || item.label || item.name_ar || item.arName || `${prefix} #${item.id ?? ""}`;
+      }
+
+      function lookupFilierName(id) {
+        if (!id && id !== 0) return "";
+        const f = state.filieres.find((x) => String(x.id) === String(id));
+        return f ? labelOf(f, "شعبة") : `شعبة #${id}`;
+      }
+
+      function lookupNiveauName(id) {
+        if (!id && id !== 0) return "";
+        const n = state.niveaux.find((x) => String(x.id) === String(id));
+        return n ? labelOf(n, "مستوى") : `مستوى #${id}`;
+      }
+
+      function normalizeStudent(raw) {
+        const user = raw.user && typeof raw.user === "object" ? raw.user : {};
+        const userId = raw.user_id ?? raw.userId ?? user.id ?? raw.id;
+        const studentId = raw.id ?? raw.student_id ?? userId;
+        const name = raw.name ?? raw.fullName ?? raw.full_name ?? user.name ?? "";
+        const phone = raw.phone ?? raw.phoneNumber ?? user.phone ?? "";
+        const email = raw.email ?? user.email ?? "";
+        const profileImage = raw.profileImage ?? raw.profile_image ?? raw.avatar ?? raw.image ?? user.profileImage ?? user.avatar ?? "";
+        const gender = raw.gender ?? user.gender ?? "";
+        const birthDate = raw.birthDate ?? raw.birth_date ?? user.birthDate ?? "";
+
+        const filierObj = raw.filier || user.filier || null;
+        const filierId = raw.filier_id ?? raw.filierId ?? filierObj?.id ?? user.filier_id ?? "";
+        const filierName = (filierObj && labelOf(filierObj, "شعبة")) || raw.filierName || (filierId ? lookupFilierName(filierId) : "غير محددة");
+
+        const niveauObj = raw.niveau || filierObj?.niveau || user.niveau || null;
+        let niveauId =
+          raw.niveau_id ??
+          raw.niveauId ??
+          filierObj?.niveauId ??
+          filierObj?.niveau_id ??
+          niveauObj?.id ??
+          user.niveau_id ??
+          "";
+
+        if (niveauId === "" && filierId !== "") {
+          niveauId = String(filierId) === "1" ? "1" : "2";
+        }
+
+        const niveauName =
+          (niveauObj && labelOf(niveauObj, "مستوى")) ||
+          raw.niveauName ||
+          (niveauId ? lookupNiveauName(niveauId) : "غير محدد");
+
+
+        const statusRaw = String(raw.status ?? user.status ?? "").toUpperCase();
+        const banned = Boolean(
+          raw.banned === true || raw.isBanned === true || raw.is_banned === true ||
+          user.banned === true || user.isBanned === true || statusRaw === "BANNED"
+        );
+
+        let enabled = true;
+        if (raw.enabled !== undefined) enabled = Boolean(raw.enabled);
+        else if (raw.isEnabled !== undefined) enabled = Boolean(raw.isEnabled);
+        else if (raw.is_enabled !== undefined) enabled = Boolean(raw.is_enabled);
+        else if (raw.active !== undefined) enabled = Boolean(raw.active);
+        else if (raw.isActive !== undefined) enabled = Boolean(raw.isActive);
+        else if (user.enabled !== undefined) enabled = Boolean(user.enabled);
+        else if (user.active !== undefined) enabled = Boolean(user.active);
+        else if (statusRaw === "DISABLED" || statusRaw === "INACTIVE") enabled = false;
+
+        const status = banned ? "banned" : (!enabled ? "disabled" : "active");
+
+        const wallet = parseMoney(raw.wallet ?? user.wallet);
+        const spend = parseMoney(raw.spend ?? raw.spent ?? raw.totalSpend ?? user.spend);
+        const deposit = parseMoney(raw.deposit ?? raw.deposits ?? raw.totalDeposit ?? user.deposit);
+
+        const devicesArr = Array.isArray(raw.devices) ? raw.devices : Array.isArray(user.devices) ? user.devices : null;
+        const devicesCount = devicesArr
+          ? devicesArr.length
+          : Number(raw.devicesCount ?? raw.device_count ?? user.devicesCount ?? NaN);
+
+        const createdAt = raw.createdAt ?? raw.created_at ?? user.createdAt ?? "";
+
+        return {
+          raw,
+          id: studentId,
+          userId,
+          name,
+          phone,
+          email,
+          profileImage,
+          gender,
+          birthDate,
+          filierId: filierId !== null && filierId !== undefined ? String(filierId) : "",
+          filierName,
+          niveauId: niveauId !== null && niveauId !== undefined ? String(niveauId) : "",
+          niveauName,
+          banned,
+          enabled,
+          status,
+          wallet,
+          spend,
+          deposit,
+          devices: devicesArr,
+          devicesCount: Number.isFinite(devicesCount) ? devicesCount : null,
+          createdAt
+        };
+      }
+
+      function statusBadgeHtml(status) {
+        if (status === "banned") {
+          return `<span class="badge badge-banned"><i class="fa-solid fa-ban"></i> محظور</span>`;
+        }
+        if (status === "disabled") {
+          return `<span class="badge badge-disabled"><i class="fa-solid fa-circle-pause"></i> معطّل</span>`;
+        }
+        return `<span class="badge badge-active"><i class="fa-solid fa-circle-check"></i> نشط</span>`;
+      }
+
+      function genderLabel(g) {
+        const up = String(g || "").toUpperCase();
+        if (up === "MALE" || g === "ذكر" || up === "M") return "ذكر";
+        if (up === "FEMALE" || g === "أنثى" || up === "F") return "أنثى";
+        return g ? String(g) : "—";
+      }
+
+      function toast(message, type = "info") {
+        const node = document.createElement("div");
+        node.className = `toast ${type}`;
+        const icon =
+          type === "success" ? "fa-circle-check" :
+            type === "error" ? "fa-circle-xmark" :
+              type === "warning" ? "fa-triangle-exclamation" : "fa-circle-info";
+        node.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHtml(message)}</span>`;
+        el.toastContainer.appendChild(node);
+        setTimeout(() => {
+          node.style.opacity = "0";
+          node.style.transition = "opacity 0.25s ease";
+          setTimeout(() => node.remove(), 260);
+        }, 3800);
+      }
+
+      async function apiFetch(path, options = {}) {
+        const token = getToken();
+        const headers = new Headers(options.headers || {});
+        if (token && !headers.has("Authorization")) {
+          headers.set("Authorization", `Bearer ${token}`);
+        }
+        if (options.body && !(options.body instanceof FormData) && !headers.has("Content-Type")) {
+          headers.set("Content-Type", "application/json");
+        }
+
+        const res = await fetch(`${state.baseUrl}${path}`, { ...options, headers });
+        const ct = res.headers.get("content-type") || "";
+        const data = ct.includes("application/json")
+          ? await res.json().catch(() => ({}))
+          : await res.text().catch(() => "");
+
+        if (!res.ok) {
+          const msg =
+            (data && typeof data === "object" && (data.message || data.error || data.details)) ||
+            (typeof data === "string" && data.trim()) ||
+            `HTTP ${res.status}`;
+          throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+        }
+        return data;
+      }
+
+      function updateAuthUI() {
+        const hasToken = Boolean(getToken());
+        el.authAlert.classList.toggle("hidden", hasToken);
+        if (el.apiBaseLabel) el.apiBaseLabel.textContent = state.baseUrl;
+        el.connDot.className = `conn-dot ${hasToken ? "ok" : ""}`;
+        el.connLabel.textContent = hasToken ? "التوكن جاهز" : "بانتظار التوكن";
+      }
+
+      /* ================= Catalog Merging ================= */
+      function rebuildDropdownCatalogs() {
+        // Merge any filieres/niveaux seen inside students if catalog endpoints were partial/missing
+        const fMap = new Map(state.filieres.map((f) => [String(f.id), f]));
+        const nMap = new Map(state.niveaux.map((n) => [String(n.id), n]));
+
+        state.students.forEach((s) => {
+          if (s.filierId && !fMap.has(s.filierId)) {
+            fMap.set(s.filierId, { id: s.filierId, name: s.filierName });
+          }
+          if (s.niveauId && !nMap.has(s.niveauId)) {
+            nMap.set(s.niveauId, { id: s.niveauId, name: s.niveauName });
+          }
+        });
+
+        state.filieres = Array.from(fMap.values());
+        state.niveaux = Array.from(nMap.values());
+
+        const prevFilter = el.filterFilier.value;
+        const fOpts = state.filieres
+          .map((f) => `<option value="${escapeHtml(f.id)}">${escapeHtml(labelOf(f, "شعبة"))}</option>`)
+          .join("");
+        el.filterFilier.innerHTML = `<option value="">كل الشعب</option>${fOpts}`;
+        el.filterFilier.value = prevFilter;
+        el.editFilier.innerHTML = `<option value="">اختر الشعبة...</option>${fOpts}`;
+
+        if (state.niveaux.length) {
+          el.editNiveauSelect.classList.remove("hidden");
+          el.editNiveauManual.classList.add("hidden");
+          el.editNiveauSelect.innerHTML =
+            `<option value="">اختر المستوى...</option>` +
+            state.niveaux.map((n) => `<option value="${escapeHtml(n.id)}">${escapeHtml(labelOf(n, "مستوى"))}</option>`).join("");
+          el.niveauHint.textContent = "";
+        } else {
+          el.editNiveauSelect.classList.add("hidden");
+          el.editNiveauManual.classList.remove("hidden");
+          el.niveauHint.textContent = "أدخل معرّف المستوى يدوياً إذا لم تتوفر قائمة المستويات من الخادم.";
+        }
+      }
+
+      /* ================= Load Students ================= */
+      async function loadData() {
+        updateAuthUI();
+        el.loadingState.classList.remove("hidden");
+        el.errorState.classList.add("hidden");
+        el.emptyState.classList.add("hidden");
+        el.tableView.classList.add("hidden");
+        el.cardsView.classList.add("hidden");
+        el.paginationBar.classList.add("hidden");
+
+        try {
+          const [studentsRes, filieresRes, niveauxRes] = await Promise.allSettled([
+            apiFetch("/auth/students"),
+            apiFetch("/filieres"),
+            apiFetch("/niveaux")
+          ]);
+
+          state.filieres = filieresRes.status === "fulfilled" ? extractList(filieresRes.value) : [];
+          state.niveaux = niveauxRes.status === "fulfilled" ? extractList(niveauxRes.value) : [];
+
+          if (studentsRes.status !== "fulfilled") {
+            throw studentsRes.reason;
+          }
+
+          const rawList = extractList(studentsRes.value);
+          state.students = rawList.map(normalizeStudent);
+          rebuildDropdownCatalogs();
+
+          // Re-resolve display names after merging catalogs
+          state.students.forEach((s) => {
+            if (s.filierId && (s.filierName === "غير محددة" || s.filierName.startsWith("شعبة #"))) {
+              s.filierName = lookupFilierName(s.filierId);
+            }
+            if (s.niveauId && (s.niveauName === "غير محدد" || s.niveauName.startsWith("مستوى #"))) {
+              s.niveauName = lookupNiveauName(s.niveauId);
+            }
+          });
+
+          el.connDot.className = "conn-dot ok";
+          el.connLabel.textContent = "متصل بالخادم";
+          el.loadingState.classList.add("hidden");
+          state.page = 1;
+          render();
+        } catch (err) {
+          el.loadingState.classList.add("hidden");
+          el.errorState.classList.remove("hidden");
+          el.errorText.textContent = err.message;
+          el.connDot.className = "conn-dot err";
+          el.connLabel.textContent = "تعذر الاتصال";
+          toast(`فشل تحميل الطلاب: ${err.message}`, "error");
+        }
+      }
+
+      /* ================= Filter, Sort & KPIs ================= */
+      function getFilteredSortedStudents() {
+        const q = el.searchInput.value.trim().toLowerCase();
+        const status = el.filterStatus.value;
+        const filier = el.filterFilier.value;
+        const sort = el.sortSelect.value;
+
+        let list = state.students.filter((s) => {
+          if (status && s.status !== status) return false;
+          if (filier && s.filierId !== filier) return false;
+          if (q) {
+            const hay = [s.id, s.userId, s.name, s.phone, s.email, s.filierName, s.niveauName]
+              .map((v) => String(v ?? "").toLowerCase())
+              .join(" ");
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const sorters = {
+          name_asc: (a, b) => a.name.localeCompare(b.name, "ar"),
+          wallet_dinar_desc: (a, b) => b.wallet.dinar - a.wallet.dinar,
+          wallet_nojoum_desc: (a, b) => b.wallet.nojoum - a.wallet.nojoum,
+          spend_dinar_desc: (a, b) => b.spend.dinar - a.spend.dinar,
+          spend_nojoum_desc: (a, b) => b.spend.nojoum - a.spend.nojoum,
+          deposit_dinar_desc: (a, b) => b.deposit.dinar - a.deposit.dinar,
+          deposit_nojoum_desc: (a, b) => b.deposit.nojoum - a.deposit.nojoum
+        };
+
+        if (sorters[sort]) {
+          list = [...list].sort(sorters[sort]);
+        }
+        return list;
+      }
+
+      function renderKPIs(filteredList) {
+        const isFiltered = filteredList.length !== state.students.length;
+        el.headerCountPill.textContent = `${formatNum(state.students.length)} طالب`;
+        el.kpiScopeNote.textContent = isFiltered
+          ? `حسب الفلتر (${formatNum(filteredList.length)} من ${formatNum(state.students.length)})`
+          : "كل الطلاب المحمّلين";
+
+        let active = 0, disabled = 0, banned = 0;
+        let wDinar = 0, wNojoum = 0;
+        let sDinar = 0, sNojoum = 0;
+        let dDinar = 0, dNojoum = 0;
+        let walletStudents = 0, spendStudents = 0, depositStudents = 0;
+
+        for (const s of filteredList) {
+          if (s.status === "banned") banned++;
+          else if (s.status === "disabled") disabled++;
+          else active++;
+
+          wDinar += s.wallet.dinar;
+          wNojoum += s.wallet.nojoum;
+          sDinar += s.spend.dinar;
+          sNojoum += s.spend.nojoum;
+          dDinar += s.deposit.dinar;
+          dNojoum += s.deposit.nojoum;
+
+          if (s.wallet.dinar > 0 || s.wallet.nojoum > 0) walletStudents++;
+          if (s.spend.dinar > 0 || s.spend.nojoum > 0) spendStudents++;
+          if (s.deposit.dinar > 0 || s.deposit.nojoum > 0) depositStudents++;
+        }
+
+        el.statTotal.textContent = formatNum(filteredList.length);
+        el.statActive.textContent = formatNum(active);
+        el.statDisabled.textContent = formatNum(disabled);
+        el.statBanned.textContent = formatNum(banned);
+
+        const totalCount = filteredList.length;
+        const rate = (count) => totalCount ? (count / totalCount) * 100 : 0;
+        const activeRate = Math.round(rate(active));
+        el.statActiveRate.textContent = `${activeRate}% نشط`;
+        el.barActive.style.width = `${rate(active)}%`;
+        el.barDisabled.style.width = `${rate(disabled)}%`;
+        el.barBanned.style.width = `${rate(banned)}%`;
+
+        el.statWalletDinar.textContent = formatNum(wDinar);
+        el.statWalletNojoum.textContent = formatNum(wNojoum);
+        el.statSpendDinar.textContent = formatNum(sDinar);
+        el.statSpendNojoum.textContent = formatNum(sNojoum);
+        el.statDepositDinar.textContent = formatNum(dDinar);
+        el.statDepositNojoum.textContent = formatNum(dNojoum);
+
+        const walletEmpty = totalCount - walletStudents;
+        const spendEmpty = totalCount - spendStudents;
+        const depositEmpty = totalCount - depositStudents;
+        el.statWalletCoverageRate.textContent = `${Math.round(rate(walletStudents))}% لديهم رصيد`;
+        el.statWalletStudents.textContent = formatNum(walletStudents);
+        el.statWalletEmpty.textContent = formatNum(walletEmpty);
+        el.barWallet.style.width = `${rate(walletStudents)}%`;
+        el.barWalletEmpty.style.width = `${rate(walletEmpty)}%`;
+
+        el.statSpendCoverageRate.textContent = `${Math.round(rate(spendStudents))}% لديهم إنفاق`;
+        el.statSpendStudents.textContent = formatNum(spendStudents);
+        el.statSpendEmpty.textContent = formatNum(spendEmpty);
+        el.barSpend.style.width = `${rate(spendStudents)}%`;
+        el.barSpendEmpty.style.width = `${rate(spendEmpty)}%`;
+
+        el.statDepositCoverageRate.textContent = `${Math.round(rate(depositStudents))}% أودعوا`;
+        el.statDepositStudents.textContent = formatNum(depositStudents);
+        el.statDepositEmpty.textContent = formatNum(depositEmpty);
+        el.barDeposit.style.width = `${rate(depositStudents)}%`;
+        el.barDepositEmpty.style.width = `${rate(depositEmpty)}%`;
+      }
+
+      function moneyStackHtml(moneyObj, dinarVariant) {
+        return `
+          <div class="money-stack">
+            <span class="money-pill ${dinarVariant}">
+              <span class="num">${formatNum(moneyObj.dinar)}</span>
+              <span class="unit">دج</span>
+            </span>
+            <span class="money-pill nojoum">
+              <span class="num">${formatNum(moneyObj.nojoum)}</span>
+              <span class="unit"><i class="fa-solid fa-star"></i> نجمة</span>
+            </span>
+          </div>
+        `;
+      }
+
+      /* ================= Render View (Table / Cards) ================= */
+      function render() {
+        const list = getFilteredSortedStudents();
+        renderKPIs(list);
+
+        el.viewTableBtn.classList.toggle("active", state.viewMode === "table");
+        el.viewCardsBtn.classList.toggle("active", state.viewMode === "cards");
+
+        el.resultsCount.textContent = `عرض ${formatNum(list.length)} من أصل ${formatNum(state.students.length)} طالب`;
+
+        if (!list.length) {
+          el.tableView.classList.add("hidden");
+          el.cardsView.classList.add("hidden");
+          el.paginationBar.classList.add("hidden");
+          el.emptyState.classList.remove("hidden");
+          return;
+        }
+
+        el.emptyState.classList.add("hidden");
+
+        const perPage = state.perPage === "all" ? list.length : Number(state.perPage);
+        const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+        if (state.page > totalPages) state.page = totalPages;
+        const start = (state.page - 1) * perPage;
+        const pageItems = list.slice(start, start + perPage);
+
+        if (state.viewMode === "table") {
+          el.cardsView.classList.add("hidden");
+          el.tableView.classList.remove("hidden");
+          el.studentsTableBody.innerHTML = pageItems
+            .map((s) => `
+              <tr>
+                <td>
+                  <div class="student-cell">
+                    <div class="avatar">${avatarInnerHtml(s.profileImage, s.name)}</div>
+                    <div style="min-width:0;">
+                      <div class="student-name" title="${escapeHtml(s.name)}">${escapeHtml(s.name || "بدون اسم")}</div>
+                      <div class="student-meta">
+                        <span style="font-weight:700;">#${escapeHtml(s.id ?? s.userId ?? "—")}</span>
+                        ${s.phone ? `<span dir="ltr"><i class="fa-solid fa-phone" style="font-size:10px;"></i> ${escapeHtml(s.phone)}</span>` : ""}
+                        ${!s.phone && s.email ? `<span dir="ltr">${escapeHtml(s.email)}</span>` : ""}
+                      </div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start;">
+                    <span class="badge badge-navy">${escapeHtml(s.filierName)}</span>
+                    <span class="badge badge-muted">${escapeHtml(s.niveauName)}</span>
+                  </div>
+                </td>
+                <td>
+                  <div style="display:flex;flex-direction:column;gap:5px;align-items:flex-start;">
+                    ${statusBadgeHtml(s.status)}
+                    ${s.devicesCount !== null ? `<span class="badge badge-indigo"><i class="fa-solid fa-mobile-screen"></i> ${formatNum(s.devicesCount)} أجهزة</span>` : ""}
+                  </div>
+                </td>
+                <td>${moneyStackHtml(s.wallet, "dinar")}</td>
+                <td>${moneyStackHtml(s.spend, "dinar-spend")}</td>
+                <td>${moneyStackHtml(s.deposit, "dinar-deposit")}</td>
+                <td>
+                  <div class="actions-group">
+                    <button class="act-btn view" type="button" data-action="details" data-id="${escapeHtml(s.userId)}" title="عرض تفاصيل الطالب والأرصدة">
+                      <i class="fa-regular fa-eye"></i>
+                    </button>
+                    <button class="act-btn edit" type="button" data-action="edit" data-id="${escapeHtml(s.userId)}" title="تعديل ملف الطالب">
+                      <i class="fa-solid fa-pen"></i>
+                    </button>
+                    <button class="act-btn security" type="button" data-action="security" data-id="${escapeHtml(s.userId)}" title="إدارة الحساب والأجهزة (تفعيل/تعطيل، فك ربط، حظر)">
+                      <i class="fa-solid fa-shield-halved"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            `)
+            .join("");
+        } else {
+          el.tableView.classList.add("hidden");
+          el.cardsView.classList.remove("hidden");
+          el.cardsView.innerHTML = pageItems
+            .map((s) => `
+              <article class="student-card ${s.banned ? "is-banned" : ""}">
+                <div class="card-top">
+                  <div class="card-identity">
+                    <div class="avatar">${avatarInnerHtml(s.profileImage, s.name)}</div>
+                    <div style="min-width:0;">
+                      <h3 class="card-name" title="${escapeHtml(s.name)}">${escapeHtml(s.name || "بدون اسم")}</h3>
+                      <div class="card-contact">${escapeHtml(s.phone || s.email || `ID: ${s.id ?? s.userId}`)}</div>
+                    </div>
+                  </div>
+                  ${statusBadgeHtml(s.status)}
+                </div>
+
+                <div class="card-body">
+                  <div class="card-tags">
+                    <span class="badge badge-muted">#${escapeHtml(s.id ?? s.userId ?? "—")}</span>
+                    <span class="badge badge-navy"><i class="fa-solid fa-layer-group"></i> ${escapeHtml(s.filierName)}</span>
+                    <span class="badge badge-muted">${escapeHtml(s.niveauName)}</span>
+                    ${s.gender ? `<span class="badge badge-indigo">${escapeHtml(genderLabel(s.gender))}</span>` : ""}
+                    ${s.devicesCount !== null ? `<span class="badge badge-indigo"><i class="fa-solid fa-mobile-screen"></i> ${formatNum(s.devicesCount)}</span>` : ""}
+                  </div>
+
+                  <div class="fin-grid" aria-label="الأرصدة المالية للطالب">
+                    <div class="fin-box wallet">
+                      <div class="fin-box-title">
+                        <span>المحفظة</span>
+                        <i class="fa-solid fa-wallet"></i>
+                      </div>
+                      <div class="fin-line">
+                        <span class="num">${formatNum(s.wallet.dinar)}</span>
+                        <span class="unit">دج</span>
+                      </div>
+                      <div class="fin-line stars">
+                        <span class="num">${formatNum(s.wallet.nojoum)}</span>
+                        <span class="unit"><i class="fa-solid fa-star"></i> نجمة</span>
+                      </div>
+                    </div>
+
+                    <div class="fin-box spend">
+                      <div class="fin-box-title">
+                        <span>الإنفاق</span>
+                        <i class="fa-solid fa-bag-shopping"></i>
+                      </div>
+                      <div class="fin-line">
+                        <span class="num">${formatNum(s.spend.dinar)}</span>
+                        <span class="unit">دج</span>
+                      </div>
+                      <div class="fin-line stars">
+                        <span class="num">${formatNum(s.spend.nojoum)}</span>
+                        <span class="unit"><i class="fa-solid fa-star"></i> نجمة</span>
+                      </div>
+                    </div>
+
+                    <div class="fin-box deposit">
+                      <div class="fin-box-title">
+                        <span>الإيداعات</span>
+                        <i class="fa-solid fa-money-bill-trend-up"></i>
+                      </div>
+                      <div class="fin-line">
+                        <span class="num">${formatNum(s.deposit.dinar)}</span>
+                        <span class="unit">دج</span>
+                      </div>
+                      <div class="fin-line stars">
+                        <span class="num">${formatNum(s.deposit.nojoum)}</span>
+                        <span class="unit"><i class="fa-solid fa-star"></i> نجمة</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="card-footer">
+                  <button class="btn btn-sm btn-outline" type="button" data-action="details" data-id="${escapeHtml(s.userId)}">
+                    <i class="fa-regular fa-eye"></i> التفاصيل
+                  </button>
+                  <div class="actions-group">
+                    <button class="btn btn-sm btn-outline" type="button" data-action="edit" data-id="${escapeHtml(s.userId)}">
+                      <i class="fa-solid fa-pen"></i> تعديل
+                    </button>
+                    <button class="btn btn-sm btn-navy" type="button" data-action="security" data-id="${escapeHtml(s.userId)}">
+                      <i class="fa-solid fa-shield-halved"></i> الحساب والأجهزة
+                    </button>
+                  </div>
+                </div>
+              </article>
+            `)
+            .join("");
+        }
+
+        if (state.perPage === "all" || totalPages <= 1) {
+          el.paginationBar.classList.add("hidden");
+        } else {
+          el.paginationBar.classList.remove("hidden");
+          const end = Math.min(list.length, start + pageItems.length);
+          el.paginationInfo.textContent = `عرض ${formatNum(start + 1)}–${formatNum(end)} من ${formatNum(list.length)}`;
+          el.pageIndicator.textContent = `صفحة ${state.page} / ${totalPages}`;
+          el.prevPageBtn.disabled = state.page <= 1;
+          el.nextPageBtn.disabled = state.page >= totalPages;
+        }
+      }
+
+      /* ================= Modal Helpers ================= */
+      function openModal(modal) {
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(modal) {
+        modal.classList.remove("open");
+        if (!document.querySelector(".modal-backdrop.open")) {
+          document.body.style.overflow = "";
+        }
+      }
+
+      /* ================= Details Modal ================= */
+      function openDetailsModal(student) {
+        state.activeStudent = student;
+        const devicesHtml =
+          student.devices && student.devices.length
+            ? `<div style="display:flex;flex-direction:column;gap:6px;">
+                ${student.devices.map((d, idx) => `
+                  <div class="info-item" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                    <span class="val"><i class="fa-solid fa-mobile-screen" style="color:var(--primary);"></i> ${escapeHtml(d.name || d.model || d.deviceName || `جهاز #${idx + 1}`)}</span>
+                    <span class="lbl" style="margin:0;direction:ltr;">${escapeHtml(d.os || d.platform || d.deviceId || "")}</span>
+                  </div>
+                `).join("")}
+              </div>`
+            : student.devicesCount !== null
+              ? `<div class="info-item"><div class="val">${formatNum(student.devicesCount)} جهاز مرتبط</div></div>`
+              : `<div class="info-item"><div class="val" style="color:var(--text-muted);">لا توجد تفاصيل أجهزة مرفقة من الخادم</div></div>`;
+
+        el.detailsBody.innerHTML = `
+          <div class="profile-hero">
+            <div class="avatar lg">${avatarInnerHtml(student.profileImage, student.name)}</div>
+            <div class="profile-hero-info">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <h3 class="profile-hero-name">${escapeHtml(student.name || "بدون اسم")}</h3>
+                ${statusBadgeHtml(student.status)}
+              </div>
+              <div style="margin-top:4px;font-size:12.5px;color:var(--text-muted);display:flex;gap:12px;flex-wrap:wrap;">
+                <span><b>User ID:</b> #${escapeHtml(student.userId ?? "—")}</span>
+                ${student.phone ? `<span dir="ltr"><i class="fa-solid fa-phone"></i> ${escapeHtml(student.phone)}</span>` : ""}
+                ${student.email ? `<span dir="ltr"><i class="fa-solid fa-envelope"></i> ${escapeHtml(student.email)}</span>` : ""}
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-weight:800;color:var(--navy);font-size:13.5px;margin-bottom:10px;">
+              <i class="fa-solid fa-coins" style="color:var(--gold);"></i> الملخص المالي الكامل (دينار + نجوم)
+            </div>
+            <div class="detail-fin-grid">
+              <div class="detail-fin-card wallet">
+                <div class="detail-fin-head">
+                  <span>المحفظة (wallet)</span>
+                  <i class="fa-solid fa-wallet"></i>
+                </div>
+                <div class="detail-fin-value">
+                  <span style="direction:ltr;">${formatNum(student.wallet.dinar)}</span>
+                  <small style="font-size:11.5px;color:var(--primary);">دج</small>
+                </div>
+                <div class="detail-fin-value stars">
+                  <span style="direction:ltr;">${formatNum(student.wallet.nojoum)}</span>
+                  <small style="font-size:11.5px;"><i class="fa-solid fa-star"></i> نجمة</small>
+                </div>
+              </div>
+
+              <div class="detail-fin-card spend">
+                <div class="detail-fin-head">
+                  <span>الإنفاق (spend)</span>
+                  <i class="fa-solid fa-bag-shopping"></i>
+                </div>
+                <div class="detail-fin-value">
+                  <span style="direction:ltr;">${formatNum(student.spend.dinar)}</span>
+                  <small style="font-size:11.5px;color:var(--danger);">دج</small>
+                </div>
+                <div class="detail-fin-value stars">
+                  <span style="direction:ltr;">${formatNum(student.spend.nojoum)}</span>
+                  <small style="font-size:11.5px;"><i class="fa-solid fa-star"></i> نجمة</small>
+                </div>
+              </div>
+
+              <div class="detail-fin-card deposit">
+                <div class="detail-fin-head">
+                  <span>الإيداعات (deposit)</span>
+                  <i class="fa-solid fa-money-bill-trend-up"></i>
+                </div>
+                <div class="detail-fin-value">
+                  <span style="direction:ltr;">${formatNum(student.deposit.dinar)}</span>
+                  <small style="font-size:11.5px;color:var(--info);">دج</small>
+                </div>
+                <div class="detail-fin-value stars">
+                  <span style="direction:ltr;">${formatNum(student.deposit.nojoum)}</span>
+                  <small style="font-size:11.5px;"><i class="fa-solid fa-star"></i> نجمة</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-grid">
+            <div class="info-item">
+              <div class="lbl">الشعبة</div>
+              <div class="val">${escapeHtml(student.filierName)}</div>
+            </div>
+            <div class="info-item">
+              <div class="lbl">المستوى</div>
+              <div class="val">${escapeHtml(student.niveauName)}</div>
+            </div>
+            <div class="info-item">
+              <div class="lbl">الجنس</div>
+              <div class="val">${escapeHtml(genderLabel(student.gender))}</div>
+            </div>
+            <div class="info-item">
+              <div class="lbl">تاريخ الميلاد</div>
+              <div class="val" dir="ltr" style="text-align:right;">${escapeHtml(formatDateDisplay(student.birthDate))}</div>
+            </div>
+            <div class="info-item">
+              <div class="lbl">تاريخ التسجيل</div>
+              <div class="val" dir="ltr" style="text-align:right;">${escapeHtml(formatDateDisplay(student.createdAt))}</div>
+            </div>
+            <div class="info-item">
+              <div class="lbl">معرّف الطالب (id / user_id)</div>
+              <div class="val" dir="ltr" style="text-align:right;">${escapeHtml(student.id ?? "—")} / ${escapeHtml(student.userId ?? "—")}</div>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-weight:800;color:var(--navy);font-size:13.5px;margin-bottom:8px;">
+              <i class="fa-solid fa-mobile-screen-button" style="color:var(--indigo);"></i> الأجهزة المرتبطة
+            </div>
+            ${devicesHtml}
+          </div>
+        `;
+        openModal(el.detailsModal);
+      }
+
+      /* ================= Edit Profile Modal ================= */
+      function openEditModal(student) {
+        state.activeStudent = student;
+        state.selectedAvatarFile = null;
+        el.editErrorBanner.classList.add("hidden");
+        el.editImageInput.value = "";
+        el.editAvatarPreview.innerHTML = avatarInnerHtml(student.profileImage, student.name);
+        el.editName.value = student.name || "";
+        el.editPhone.value = student.phone || "";
+        el.editBirthDate.value = formatDateInput(student.birthDate);
+
+        // Preserve any non-standard gender value returned by backend
+        const curGender = String(student.gender || "");
+        
+        const baseOpts = [
+          { value: "", label: "غير محدد" },
+          { value: "MALE", label: "ذكر (MALE)" },
+          { value: "FEMALE", label: "أنثى (FEMALE)" }
+        ];
+        if (curGender && !baseOpts.some((o) => o.value.toUpperCase() === curGender.toUpperCase())) {
+          baseOpts.push({ value: curGender, label: `${curGender} (الحالي)` });
+        }
+        el.editGender.innerHTML = baseOpts
+          .map((o) => `<option value="${escapeHtml(o.value)}">${escapeHtml(o.label)}</option>`)
+          .join("");
+        const matchedGender = baseOpts.find((o) => o.value.toUpperCase() === curGender.toUpperCase());
+        el.editGender.value = matchedGender ? matchedGender.value : curGender;
+
+        // Filier
+        if (student.filierId && !Array.from(el.editFilier.options).some((o) => o.value === student.filierId)) {
+          el.editFilier.insertAdjacentHTML(
+            "beforeend",
+            `<option value="${escapeHtml(student.filierId)}">${escapeHtml(student.filierName)}</option>`
+          );
+        }
+        el.editFilier.value = student.filierId || "";
+
+        // Niveau
+        if (state.niveaux.length) {
+          if (student.niveauId && !Array.from(el.editNiveauSelect.options).some((o) => o.value === student.niveauId)) {
+            el.editNiveauSelect.insertAdjacentHTML(
+              "beforeend",
+              `<option value="${escapeHtml(student.niveauId)}">${escapeHtml(student.niveauName)}</option>`
+            );
+          }
+          el.editNiveauSelect.value = student.niveauId || "";
+        } else {
+          el.editNiveauManual.value = student.niveauId || "";
+        }
+
+        openModal(el.editModal);
+      }
+
+      async function handleProfileSubmit(e) {
+        e.preventDefault();
+        if (!state.activeStudent) return;
+        const name = el.editName.value.trim();
+        if (!name) {
+          el.editErrorBanner.textContent = "اسم الطالب مطلوب.";
+          el.editErrorBanner.classList.remove("hidden");
+          return;
+        }
+
+        const fd = new FormData();
+        fd.append("name", name);
+        fd.append("phone", el.editPhone.value.trim());
+        if (el.editGender.value) fd.append("gender", el.editGender.value);
+        if (el.editFilier.value) fd.append("filier_id", el.editFilier.value);
+
+        const niveauVal = state.niveaux.length ? el.editNiveauSelect.value : el.editNiveauManual.value.trim();
+        if (niveauVal) fd.append("niveau_id", niveauVal);
+        if (el.editBirthDate.value) fd.append("birthDate", el.editBirthDate.value);
+        if (state.selectedAvatarFile) fd.append("profileImage", state.selectedAvatarFile);
+
+        el.editErrorBanner.classList.add("hidden");
+        el.saveProfileBtn.disabled = true;
+        el.saveProfileBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري الحفظ...`;
+
+        try {
+          await apiFetch(`/auth/users/${encodeURIComponent(state.activeStudent.userId)}/profile`, {
+            method: "POST",
+            body: fd
+          });
+          toast("تم تحديث ملف الطالب بنجاح.", "success");
+          closeModal(el.editModal);
+          await loadData();
+        } catch (err) {
+          el.editErrorBanner.textContent = `فشل تحديث الملف: ${err.message}`;
+          el.editErrorBanner.classList.remove("hidden");
+        } finally {
+          el.saveProfileBtn.disabled = false;
+          el.saveProfileBtn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> <span>حفظ التعديلات</span>`;
+        }
+      }
+
+      /* ================= Specialized Account & Device Management ================= */
+      function openSecurityModal(student) {
+        state.activeStudent = student;
+        el.securityBody.innerHTML = `
+          <div class="profile-hero">
+            <div class="avatar">${avatarInnerHtml(student.profileImage, student.name)}</div>
+            <div class="profile-hero-info">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:15px;color:var(--navy);">${escapeHtml(student.name || "بدون اسم")}</strong>
+                ${statusBadgeHtml(student.status)}
+              </div>
+              <div style="font-size:12px;color:var(--text-muted);margin-top:2px;">
+                User ID: #${escapeHtml(student.userId ?? "—")}
+                ${student.devicesCount !== null ? ` · الأجهزة المرتبطة: <b>${formatNum(student.devicesCount)}</b>` : ""}
+              </div>
+            </div>
+          </div>
+
+          <div class="sec-action-list">
+            <div class="sec-action-card">
+              <div class="sec-action-info">
+                <strong><i class="fa-solid ${student.enabled ? "fa-circle-pause" : "fa-circle-check"}" style="color:${student.enabled ? "var(--warning)" : "var(--success)"};"></i> ${student.enabled ? "تعطيل الحساب مؤقتاً" : "إعادة تفعيل الحساب"}</strong>
+                <span>يستدعي المسار <code>POST /auth/users/${escapeHtml(student.userId)}/enable/${student.enabled ? "false" : "true"}</code> لتغيير حالة التفعيل.</span>
+              </div>
+              <button
+                class="btn btn-sm ${student.enabled ? "btn-warning-outline" : "btn-success-outline"}"
+                type="button"
+                data-sec-action="${student.enabled ? "disable" : "enable"}"
+              >
+                <i class="fa-solid ${student.enabled ? "fa-pause" : "fa-play"}"></i>
+                ${student.enabled ? "تعطيل الحساب" : "تفعيل الحساب"}
+              </button>
+            </div>
+
+            <div class="sec-action-card">
+              <div class="sec-action-info">
+                <strong><i class="fa-solid fa-link-slash" style="color:var(--indigo);"></i> فك ربط جميع الأجهزة</strong>
+                <span>يسمح للطالب بتسجيل الدخول من جهاز جديد عبر <code>POST /auth/users/${escapeHtml(student.userId)}/unlink-devices</code>.</span>
+              </div>
+              <button class="btn btn-sm btn-outline" type="button" data-sec-action="unlink">
+                <i class="fa-solid fa-mobile-screen"></i> فك ربط الأجهزة
+              </button>
+            </div>
+
+            <div class="sec-action-card danger-zone">
+              <div class="sec-action-info">
+                <strong><i class="fa-solid ${student.banned ? "fa-lock-open" : "fa-ban"}" style="color:${student.banned ? "var(--success)" : "var(--danger)"};"></i> ${student.banned ? "رفع الحظر عن الحساب" : "حظر الحساب بشكل صريح"}</strong>
+                <span>يستدعي <code>POST /auth/users/${escapeHtml(student.userId)}/${student.banned ? "unban" : "ban"}</code> ${student.banned ? "لاستعادة وصول الطالب." : "لمنع الطالب من الدخول إلى المنصة."}</span>
+              </div>
+              <button
+                class="btn btn-sm ${student.banned ? "btn-success-outline" : "btn-danger"}"
+                type="button"
+                data-sec-action="${student.banned ? "unban" : "ban"}"
+              >
+                <i class="fa-solid ${student.banned ? "fa-unlock" : "fa-ban"}"></i>
+                ${student.banned ? "فك الحظر" : "حظر الحساب"}
+              </button>
+            </div>
+          </div>
+        `;
+        openModal(el.securityModal);
+      }
+
+      function promptSecurityAction(action) {
+        const s = state.activeStudent;
+        if (!s) return;
+
+        const map = {
+          enable: {
+            title: `<i class="fa-solid fa-circle-check" style="color:var(--success);"></i> تأكيد تفعيل الحساب`,
+            message: `هل تريد تفعيل حساب الطالب «${s.name || s.userId}»؟`,
+            btnText: "تفعيل الحساب",
+            btnClass: "btn btn-primary",
+            showReason: false,
+            path: `/auth/users/${encodeURIComponent(s.userId)}/enable/true`,
+            success: "تم تفعيل حساب الطالب."
+          },
+          disable: {
+            title: `<i class="fa-solid fa-circle-pause" style="color:var(--warning);"></i> تأكيد تعطيل الحساب`,
+            message: `هل تريد تعطيل حساب الطالب «${s.name || s.userId}» مؤقتاً؟`,
+            btnText: "تعطيل الحساب",
+            btnClass: "btn btn-danger",
+            showReason: false,
+            path: `/auth/users/${encodeURIComponent(s.userId)}/enable/false`,
+            success: "تم تعطيل حساب الطالب."
+          },
+          unlink: {
+            title: `<i class="fa-solid fa-link-slash" style="color:var(--indigo);"></i> تأكيد فك ربط الأجهزة`,
+            message: `سيتم إلغاء ارتباط الأجهزة المسجلة للطالب «${s.name || s.userId}». هل تريد المتابعة؟`,
+            btnText: "فك ربط الأجهزة",
+            btnClass: "btn btn-navy",
+            showReason: false,
+            path: `/auth/users/${encodeURIComponent(s.userId)}/unlink-devices`,
+            success: "تم فك ربط أجهزة الطالب بنجاح."
+          },
+          ban: {
+            title: `<i class="fa-solid fa-ban" style="color:var(--danger);"></i> تأكيد حظر الحساب`,
+            message: `هل أنت متأكد من حظر الطالب «${s.name || s.userId}» ومنعه من الوصول للمنصة؟`,
+            btnText: "تأكيد الحظر",
+            btnClass: "btn btn-danger",
+            showReason: true,
+            path: `/auth/users/${encodeURIComponent(s.userId)}/ban`,
+            success: "تم حظر حساب الطالب."
+          },
+          unban: {
+            title: `<i class="fa-solid fa-unlock" style="color:var(--success);"></i> تأكيد فك الحظر`,
+            message: `هل تريد رفع الحظر عن الطالب «${s.name || s.userId}» والسماح له بالدخول مجدداً؟`,
+            btnText: "فك الحظر",
+            btnClass: "btn btn-primary",
+            showReason: false,
+            path: `/auth/users/${encodeURIComponent(s.userId)}/unban`,
+            success: "تم رفع الحظر عن الطالب بنجاح."
+          }
+        };
+
+        const cfg = map[action];
+        if (!cfg) return;
+
+        state.pendingAction = { action, cfg, userId: s.userId };
+        el.confirmTitle.innerHTML = cfg.title;
+        el.confirmMessage.textContent = cfg.message;
+        el.confirmReasonWrap.classList.toggle("hidden", !cfg.showReason);
+        el.confirmReason.value = "";
+        el.confirmExecuteBtn.className = cfg.btnClass;
+        el.confirmExecuteBtn.textContent = cfg.btnText;
+        openModal(el.confirmModal);
+      }
+
+      async function executeConfirmedAction() {
+        const pending = state.pendingAction;
+        if (!pending) return;
+
+        const origText = el.confirmExecuteBtn.textContent;
+        el.confirmExecuteBtn.disabled = true;
+        el.confirmExecuteBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري التنفيذ...`;
+
+        try {
+          const reason = el.confirmReason.value.trim();
+          const fetchOpts = { method: "POST" };
+          if (pending.action === "ban" && reason) {
+            fetchOpts.body = JSON.stringify({ reason });
+          }
+          await apiFetch(pending.cfg.path, fetchOpts);
+          toast(pending.cfg.success, "success");
+          closeModal(el.confirmModal);
+          closeModal(el.securityModal);
+          closeModal(el.detailsModal);
+          state.pendingAction = null;
+          await loadData();
+        } catch (err) {
+          toast(`فشل تنفيذ العملية: ${err.message}`, "error");
+        } finally {
+          el.confirmExecuteBtn.disabled = false;
+          el.confirmExecuteBtn.textContent = origText;
+        }
+      }
+
+      /* ================= Settings Modal ================= */
+      function openSettingsModal() {
+        el.cfgBaseUrl.value = state.baseUrl;
+        el.cfgToken.value = getToken();
+        openModal(el.settingsModal);
+      }
+
+      /* ================= Event Binding ================= */
+      function setViewMode(mode) {
+        state.viewMode = mode === "cards" ? "cards" : "table";
+        localStorage.setItem(VIEW_MODE_KEY, state.viewMode);
+        render();
+      }
+
+      function findStudentByUserId(uid) {
+        return state.students.find((s) => String(s.userId) === String(uid));
+      }
+
+      function handleItemAction(e) {
+        const btn = e.target.closest("[data-action]");
+        if (!btn) return;
+        const student = findStudentByUserId(btn.dataset.id);
+        if (!student) return;
+        const act = btn.dataset.action;
+        if (act === "details") openDetailsModal(student);
+        else if (act === "edit") openEditModal(student);
+        else if (act === "security") openSecurityModal(student);
+      }
+
+      function bindEvents() {
+        el.settingsBtn.addEventListener("click", openSettingsModal);
+        el.authAlertBtn.addEventListener("click", openSettingsModal);
+        el.errorSettingsBtn.addEventListener("click", openSettingsModal);
+        el.refreshBtn.addEventListener("click", loadData);
+        el.retryBtn.addEventListener("click", loadData);
+
+        el.searchInput.addEventListener("input", () => { state.page = 1; render(); });
+        el.filterStatus.addEventListener("change", () => { state.page = 1; render(); });
+        el.filterFilier.addEventListener("change", () => { state.page = 1; render(); });
+        el.sortSelect.addEventListener("change", () => { state.page = 1; render(); });
+
+        el.resetFiltersBtn.addEventListener("click", () => {
+          el.searchInput.value = "";
+          el.filterStatus.value = "";
+          el.filterFilier.value = "";
+          el.sortSelect.value = "default";
+          state.page = 1;
+          render();
+        });
+
+        el.viewTableBtn.addEventListener("click", () => setViewMode("table"));
+        el.viewCardsBtn.addEventListener("click", () => setViewMode("cards"));
+
+        el.perPageSelect.addEventListener("change", () => {
+          state.perPage = el.perPageSelect.value === "all" ? "all" : Number(el.perPageSelect.value);
+          state.page = 1;
+          render();
+        });
+
+        el.prevPageBtn.addEventListener("click", () => {
+          if (state.page > 1) { state.page--; render(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+        });
+        el.nextPageBtn.addEventListener("click", () => {
+          state.page++;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        el.studentsTableBody.addEventListener("click", handleItemAction);
+        el.cardsView.addEventListener("click", handleItemAction);
+
+        el.detailsEditBtn.addEventListener("click", () => {
+          if (!state.activeStudent) return;
+          closeModal(el.detailsModal);
+          openEditModal(state.activeStudent);
+        });
+        el.detailsSecurityBtn.addEventListener("click", () => {
+          if (!state.activeStudent) return;
+          openSecurityModal(state.activeStudent);
+        });
+
+        el.securityBody.addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-sec-action]");
+          if (btn) promptSecurityAction(btn.dataset.secAction);
+        });
+
+        el.confirmExecuteBtn.addEventListener("click", executeConfirmedAction);
+        el.editForm.addEventListener("submit", handleProfileSubmit);
+
+        el.editFilier.addEventListener("change", () => {
+          const currentNiveau = state.niveaux.length
+            ? el.editNiveauSelect.value
+            : el.editNiveauManual.value.trim();
+          if (currentNiveau) return;
+
+          const fid = el.editFilier.value;
+          if (fid === "") return;
+          const autoNiveau = String(fid) === "1" ? "1" : "2";
+
+          if (state.niveaux.length) {
+            if (!Array.from(el.editNiveauSelect.options).some((o) => o.value === autoNiveau)) {
+              el.editNiveauSelect.insertAdjacentHTML(
+                "beforeend",
+                `<option value="${escapeHtml(autoNiveau)}">${escapeHtml(lookupNiveauName(autoNiveau))}</option>`
+              );
+            }
+            el.editNiveauSelect.value = autoNiveau;
+          } else {
+            el.editNiveauManual.value = autoNiveau;
+          }
+        });
+
+        // Avatar selection + drag/drop
+        el.editImageInput.addEventListener("change", () => {
+          const file = el.editImageInput.files[0];
+          if (!file) return;
+          state.selectedAvatarFile = file;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            el.editAvatarPreview.innerHTML = `<img src="${ev.target.result}" alt="معاينة الصورة" />`;
+          };
+          reader.readAsDataURL(file);
+        });
+
+        ["dragenter", "dragover"].forEach((evt) => {
+          el.avatarDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            el.avatarDropzone.classList.add("dragover");
+          });
+        });
+        ["dragleave", "drop"].forEach((evt) => {
+          el.avatarDropzone.addEventListener(evt, (e) => {
+            e.preventDefault();
+            el.avatarDropzone.classList.remove("dragover");
+          });
+        });
+        el.avatarDropzone.addEventListener("drop", (e) => {
+          const file = e.dataTransfer?.files?.[0];
+          if (!file || !file.type.startsWith("image/")) return;
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          el.editImageInput.files = dt.files;
+          el.editImageInput.dispatchEvent(new Event("change"));
+        });
+
+        el.settingsForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const base = el.cfgBaseUrl.value.trim().replace(/\/+$/, "");
+          const token = el.cfgToken.value.trim().replace(/^Bearer\s+/i, "");
+          if (base) {
+            state.baseUrl = base;
+            localStorage.setItem(BASE_URL_KEY, base);
+          }
+          if (token) {
+            localStorage.setItem("walid_admin_token", token);
+          } else {
+            TOKEN_KEYS.forEach((k) => localStorage.removeItem(k));
+          }
+          closeModal(el.settingsModal);
+          toast("تم حفظ الإعدادات وإعادة تحميل الطلاب.", "success");
+          loadData();
+        });
+
+        // Close buttons & backdrop clicks
+        document.querySelectorAll("[data-close]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = document.getElementById(btn.dataset.close);
+            if (target) closeModal(target);
+          });
+        });
+
+        document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+          bd.addEventListener("click", (e) => {
+            if (e.target === bd) closeModal(bd);
+          });
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+          const openModals = Array.from(document.querySelectorAll(".modal-backdrop.open"));
+          if (openModals.length) closeModal(openModals[openModals.length - 1]);
+        });
+      }
+
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+
+</html>

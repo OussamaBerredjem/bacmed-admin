@@ -1,0 +1,2625 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>البطاقات التعليمية — لوحة أكاديمية وليد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#17202e;--mute:#687386;--line:#e6e9ef;--acc:#0786a3;--soft:#e0f2fe;--bad:#c0362c;--ok:#15803d;--ok-bar:#22c55e;--gold:#f2b33d;--star-ink:#c48400;--navy:#132a46;--indigo:#5b46c4;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10141a;--card:#181e27;--ink:#e9edf3;--mute:#98a3b5;--line:#2a323f;--acc:#4ac3a6;--soft:#18332e;--bad:#ff8d83;--ok:#4ade80;--ok-bar:#22c55e;--gold:#f2b33d;--star-ink:#f2b33d;--navy:#0c1726;--indigo:#7c6cf0}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif}
+#app{display:flex;min-height:100vh}
+aside{width:240px;flex:none;background:var(--navy);padding:20px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+aside b{color:#fff;font-size:20px;padding:0 12px 18px}
+aside nav{display:flex;flex-direction:column;gap:3px}
+aside a{color:#d5e0ef;text-decoration:none;padding:10px 12px;border-radius:9px;font-weight:500;display:flex;align-items:center;gap:10px}
+aside a i{width:18px;text-align:center;opacity:.9}
+aside a:hover{background:#ffffff14}
+aside a.on{background:var(--gold);color:#132a46;font-weight:700}
+aside nav button{margin-top:16px;background:transparent;color:#d5e0ef;border:1px solid #3a5273;width:100%}
+.menu{display:none}
+main{flex:1;min-width:0;padding:28px 32px 64px;max-width:1380px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 12px}
+.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.head h1{margin:0;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.head-title-ico{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-size:19px;flex:none;border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line))}
+
+/* Tabs */
+.tabs{display:inline-flex;gap:6px;padding:5px;border-radius:13px;background:var(--card);border:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.tabs button{min-height:40px;padding:7px 16px;border:0;background:transparent;color:var(--mute);border-radius:9px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;gap:8px}
+.tabs button:hover{color:var(--ink);background:var(--bg)}
+.tabs button.on{background:var(--navy);color:#fff;box-shadow:0 2px 8px #0002}
+.tab-badge{font-family:var(--mono);font-size:12px;padding:1px 8px;border-radius:99px;background:var(--line);color:var(--ink);direction:ltr;unicode-bidi:isolate}
+.tabs button.on .tab-badge{background:var(--gold);color:#132a46}
+
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 14px;min-height:44px}
+textarea{min-height:84px;resize:vertical;line-height:1.55}
+button{cursor:pointer;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover{border-color:var(--acc)}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+button.alt{background:var(--navy);border-color:#2c4669;color:#fff;font-weight:700}
+button.alt-2{background:var(--indigo);border-color:var(--indigo);color:#fff;font-weight:700}
+button.d{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+button.sm-btn,a.sm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:5px 11px;font-size:13px;border-radius:8px;white-space:nowrap;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);font-weight:500;cursor:pointer}
+button.icon-btn{min-height:40px;width:40px;padding:0;border-radius:9px;flex:none}
+button.icon-btn.sm{min-height:34px;width:34px;font-size:13px}
+button.is-armed{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+button:disabled,select:disabled,input:disabled,textarea:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:13px;direction:ltr;unicode-bidi:isolate}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:auto}.pad{padding:20px}
+.warn-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;margin-bottom:14px;background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line));color:var(--bad);font-size:14px}
+.info-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;margin-bottom:14px;background:color-mix(in srgb,var(--gold) 14%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 45%,var(--line));color:color-mix(in srgb,var(--ink) 92%,#5c3f00);font-size:14px}
+
+/* KPI strip */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.kpi.is-profit{border-color:color-mix(in srgb,var(--gold) 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 10%,var(--card)),var(--card))}
+.kpi.is-sells{border-color:color-mix(in srgb,var(--ok-bar) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--ok-bar) 9%,var(--card)),var(--card))}
+.kpi-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none;background:var(--soft);color:var(--acc)}
+.kpi-ico.gold{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--star-ink)}
+.kpi-ico.blue{background:color-mix(in srgb,#4a7dff 15%,var(--card));color:color-mix(in srgb,#2952cc 85%,var(--ink))}
+.kpi-ico.purple{background:color-mix(in srgb,#8b5cf6 15%,var(--card));color:color-mix(in srgb,#6d28d9 85%,var(--ink))}
+.kpi-ico.green{background:color-mix(in srgb,var(--ok-bar) 18%,var(--card));color:var(--ok)}
+.kpi-meta{display:grid;gap:1px;min-width:0}
+.kpi-meta small{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+.kpi-meta b{font-size:20px;line-height:1.25;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);direction:ltr;unicode-bidi:isolate;justify-self:start}
+.kpi-meta .unit{font-family:Tajawal,system-ui,sans-serif;font-size:14px;font-weight:700;color:var(--star-ink);display:inline-flex;align-items:center;gap:3px}
+
+/* Filter bar & shared cascade */
+.cascade-box{padding:16px 18px;overflow:visible}
+.cascade-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.cascade-head h2{margin:0;display:flex;align-items:center;gap:8px;font-size:16.5px}
+.cascade-grid{display:grid;grid-template-columns:1fr 1fr 1.25fr auto;gap:10px;align-items:end}
+.cascade-step{display:grid;gap:5px;min-width:0}
+.cascade-step-label{display:flex;align-items:center;justify-content:flex-start;font-size:13px;font-weight:700;color:var(--mute)}
+.cascade-step-label small{font-size:12.5px;font-weight:700;color:var(--acc)}
+.cascade-step select{width:100%;min-width:0;min-height:42px;padding:6px 10px;font-size:14px}
+.cascade-control{display:flex;gap:6px;align-items:center;min-width:0}
+.cascade-control select{flex:1;min-width:0;min-height:42px;padding:6px 10px;font-size:14px}
+.many-cascade-wrap{display:grid;gap:6px}
+.many-cascade-title{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;flex-wrap:wrap}
+
+/* tags */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--soft);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.tag.off{background:var(--line);color:var(--mute)}
+.tag.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.tag.done{background:color-mix(in srgb,var(--ok-bar) 18%,var(--card));color:var(--ok);font-weight:700}
+.tag.gold{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--star-ink);font-weight:700}
+.tag.blue{background:color-mix(in srgb,#4a7dff 14%,var(--card));color:color-mix(in srgb,#2952cc 85%,var(--ink))}
+.tag.purple{background:color-mix(in srgb,#8b5cf6 14%,var(--card));color:color-mix(in srgb,#6d28d9 85%,var(--ink))}
+.tag.mono{font-family:var(--mono);font-size:12px;direction:ltr;unicode-bidi:isolate}
+
+/* toolbar */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;margin-bottom:16px;overflow:visible}
+.filters input[type=search]{flex:2;min-width:210px;min-height:40px}
+.filters select{min-height:40px;padding:6px 12px;font-size:14px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.chk-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:13px;font-weight:500;cursor:pointer;user-select:none;min-height:38px}
+.chk-pill input{min-height:0;width:16px;height:16px;margin:0;accent-color:var(--acc)}
+.view-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--bg);border:1px solid var(--line);flex:none}
+.view-toggle button{min-height:34px;padding:4px 11px;border:0;background:transparent;color:var(--mute);border-radius:7px;font-weight:700;font-size:13.5px}
+.view-toggle button.on{background:var(--card);color:var(--acc);box-shadow:0 1px 4px #0002}
+
+/* Flashcard cards — align-items: start prevents white space inside shorter cards */
+.fc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:14px;align-items:start}
+.fc-card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .14s ease,box-shadow .14s ease}
+.fc-card:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 8px 20px #00000010}
+.fc-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 14px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--soft) 45%,var(--card));flex-wrap:wrap}
+.id-badge{padding:2px 9px;border-radius:8px;background:var(--navy);color:#fff;font-family:var(--mono);font-size:12.5px;direction:ltr;unicode-bidi:isolate}
+.fc-card-body{padding:14px;display:grid;gap:10px;align-content:start}
+.card-path{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:12.5px;color:var(--mute)}
+.card-path b{color:var(--ink);font-weight:700}
+.card-path i{font-size:10px;opacity:.65}
+.fc-faces{display:grid;gap:8px}
+.fc-face{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);display:grid;gap:7px}
+.fc-face.is-q{border-inline-start:3px solid var(--navy)}
+.fc-face.is-a{border-inline-start:3px solid var(--acc);background:color-mix(in srgb,var(--soft) 35%,var(--bg))}
+.fc-face-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;font-weight:700;color:var(--mute)}
+.fc-face.is-a .fc-face-label{color:var(--acc)}
+.fc-face-text{margin:0;font-size:14.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.fc-thumb-link{display:block;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.fc-thumb-link:hover{border-color:var(--acc)}
+.fc-thumb{width:100%;max-height:126px;object-fit:contain;display:block;background:var(--card)}
+.fc-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card));flex-wrap:wrap}
+
+/* Price tier cards */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:14px;align-items:start}
+.price-card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .14s ease,box-shadow .14s ease}
+.price-card:hover{border-color:color-mix(in srgb,var(--gold) 65%,var(--line));box-shadow:0 8px 20px #00000010}
+.price-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line);background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 12%,var(--card)),var(--card))}
+.price-star-val{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:22px;font-weight:700;color:var(--star-ink);direction:ltr;unicode-bidi:isolate}
+.price-specs{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px}
+.price-spec{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);display:grid;gap:2px}
+.price-spec small{font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.price-spec b{font-family:var(--mono);font-size:18px;direction:ltr;unicode-bidi:isolate;justify-self:start}
+.price-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card))}
+
+/* table */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12.5px;color:var(--mute);font-weight:700;white-space:nowrap}
+tr:last-child td{border:0}tbody tr:hover{background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.t-path{display:grid;gap:1px;min-width:155px;line-height:1.3}
+.t-path b{font-size:13.5px}
+.t-path small{font-size:12px;color:var(--mute)}
+.t-clip{max-width:290px;white-space:pre-wrap;word-break:break-word;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.45}
+.t-thumbs{display:flex;gap:6px;align-items:center}
+.t-mini-img{width:40px;height:40px;object-fit:cover;border-radius:7px;border:1px solid var(--line);background:var(--card);display:block}
+.star-num{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-weight:700;color:var(--star-ink);direction:ltr;unicode-bidi:isolate}
+
+/* modal */
+dialog{width:min(680px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:18px;padding:0;background:var(--card);color:var(--ink);overflow:hidden}
+dialog.dlg-wide{width:min(940px,96vw)}
+dialog::backdrop{background:#0008}
+dialog form{display:flex;flex-direction:column;max-height:92vh}
+.dlg-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(120deg,var(--soft),color-mix(in srgb,var(--navy) 6%,var(--card)));border-bottom:1px solid var(--line)}
+.dlg-icon{width:40px;height:40px;border-radius:11px;background:var(--acc);color:var(--card);display:grid;place-items:center;font-size:17px;flex:none}
+.dlg-icon.is-post{background:var(--navy);color:#fff}
+.dlg-icon.is-put{background:var(--indigo);color:#fff}
+.dlg-icon.is-price{background:var(--gold);color:#132a46}
+.dlg-icon.is-view{background:var(--navy);color:#fff}
+.dlg-head h2{margin:0;font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}
+.dlg-close{min-height:34px;width:34px;padding:0;border:0;background:transparent;color:var(--mute);border-radius:50%;font-size:20px}
+.dlg-close:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.dlg-body{padding:18px 20px;overflow-y:auto;display:grid;gap:14px;flex:1;min-height:0}
+.dlg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;border-top:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.dlg-foot-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-inline-start:auto}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.field>label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;margin-bottom:5px;flex-wrap:wrap}
+.field input[type=text],.field input[type=number],.field select,.field textarea{display:block;width:100%}
+.hint{margin:4px 0 0;color:var(--mute);font-size:12.5px;line-height:1.45}
+.hint.ok{color:var(--ok)}.hint.bad{color:var(--bad)}.hint.warn{color:var(--star-ink);font-weight:500}
+
+/* Editor face & image slot */
+.edit-face{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:14px;display:grid;gap:10px}
+.edit-face.is-q{border-top:3px solid var(--navy)}
+.edit-face.is-a{border-top:3px solid var(--acc)}
+.edit-face h3{margin:0;font-size:15px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.edit-face textarea{min-height:105px;background:var(--card)}
+.img-picker{border:1.5px dashed var(--line);border-radius:12px;background:var(--card);padding:10px;display:grid;gap:8px;justify-items:center;text-align:center}
+.img-picker.has-img{border-style:solid;border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.img-preview-box{width:100%;max-height:168px;min-height:92px;display:flex;align-items:center;justify-content:center;border-radius:8px;overflow:hidden;background:var(--bg)}
+.img-preview-box img{max-width:100%;max-height:168px;object-fit:contain;display:block}
+.img-empty{display:flex;flex-direction:column;align-items:center;gap:5px;color:var(--mute);padding:18px 10px;font-size:13px}
+.img-empty i{font-size:24px;opacity:.6}
+
+/* 3D Flip Card Viewer */
+.flip-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.flip-scene{perspective:1200px;cursor:pointer;user-select:none}
+.flip-inner{display:grid;grid-template-areas:"face";position:relative;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.flip-scene.is-flipped .flip-inner{transform:rotateY(180deg)}
+.flip-face{grid-area:face;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;border:1px solid var(--line);padding:24px 22px;min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;text-align:center;box-shadow:0 8px 26px #00000012}
+.flip-front{background:linear-gradient(155deg,var(--card),color-mix(in srgb,var(--navy) 6%,var(--card)));border-top:4px solid var(--navy)}
+.flip-back{background:linear-gradient(155deg,var(--card),color-mix(in srgb,var(--acc) 10%,var(--card)));border-top:4px solid var(--acc);transform:rotateY(180deg)}
+.flip-face-tag{position:absolute;top:14px;inset-inline-start:16px}
+.flip-face-hint{position:absolute;bottom:12px;inset-inline-end:16px;font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:5px}
+.flip-text{margin:16px 0 6px;font-size:20px;line-height:1.65;font-weight:500;white-space:pre-wrap;word-break:break-word;max-width:60ch}
+.flip-img{max-width:100%;max-height:230px;object-fit:contain;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.flip-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* bulk many modal */
+.prompt-panel{border:1px solid var(--line);border-radius:13px;background:color-mix(in srgb,var(--soft) 35%,var(--card));padding:13px 15px;display:grid;gap:10px}
+.prompt-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.prompt-panel-head b{display:inline-flex;align-items:center;gap:7px;font-size:14.5px}
+.parse-box{border:1px dashed color-mix(in srgb,var(--acc) 55%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--soft) 35%,var(--card));overflow:hidden}
+.parse-box>summary{padding:10px 14px;cursor:pointer;font-weight:700;font-size:14px;color:var(--acc);display:flex;align-items:center;gap:8px;list-style:none}
+.parse-box>summary::-webkit-details-marker{display:none}
+.parse-inner{padding:0 14px 14px;display:grid;gap:8px}
+.json-editor{font-family:var(--mono);font-size:12.5px;direction:ltr;text-align:left;min-height:240px;line-height:1.5;tab-size:2;white-space:pre}
+.val-report{border-radius:12px;padding:12px 14px;display:grid;gap:8px;font-size:13.5px;border:1px solid var(--line);background:var(--bg)}
+.val-report.is-ok{background:color-mix(in srgb,var(--ok-bar) 10%,var(--card));border-color:color-mix(in srgb,var(--ok-bar) 45%,var(--line))}
+.val-report.is-bad{background:color-mix(in srgb,var(--bad) 9%,var(--card));border-color:color-mix(in srgb,var(--bad) 40%,var(--line))}
+.val-report-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.val-report ul{margin:0;padding-inline-start:20px;display:grid;gap:4px;max-height:190px;overflow-y:auto}
+.val-report li.err{color:var(--bad)}
+.val-report li.warn{color:var(--star-ink)}
+
+.empty-state{text-align:center;padding:42px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute)}
+.empty-state i{font-size:38px;opacity:.5;color:var(--acc)}
+.empty-state p{margin:0;max-width:52ch}
+.login{margin:auto;width:min(400px,92vw);padding:32px}.login h1{margin-bottom:4px}.login p{color:var(--mute);margin:0 0 18px}.login label{display:block;margin-bottom:14px;font-weight:500}.login label input{display:block;width:100%;margin-top:6px}.login button{width:100%;display:flex}
+.error{color:var(--bad);margin:0;font-size:14px;white-space:pre-wrap}
+
+/* Toast rendered above modal <dialog> via Top Layer (popover="manual") + max z-index */
+#toast{
+  position:fixed;
+  inset-block-start:auto;
+  inset-inline-start:auto;
+  inset-block-end:18px;
+  inset-inline-end:18px;
+  margin:0;
+  border:0;
+  z-index:2147483647;
+  background:var(--ink);
+  color:var(--bg);
+  padding:11px 18px;
+  border-radius:10px;
+  max-width:min(90vw,460px);
+  box-shadow:0 10px 28px #0005;
+  font-size:14.5px;
+  line-height:1.45;
+  overflow:visible;
+}
+#toast:empty{display:none!important}
+#toast::backdrop{display:none;background:transparent}
+.skeleton{color:var(--mute);padding:24px;text-align:center}
+
+@media(max-width:1040px){
+  .cascade-grid{grid-template-columns:1fr 1fr;gap:10px}
+  .row-3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  #app{display:block}
+  aside{display:block;width:auto;height:auto;padding:10px 12px;max-height:100vh;z-index:20}
+  aside b{display:inline-block;padding:8px}
+  .menu{display:inline-flex;float:left;margin:0;background:transparent;color:#fff;border-color:#3a5273}
+  aside nav{display:none;clear:both;margin-top:8px}aside.open nav{display:flex}
+  main{padding:16px 16px 72px}
+  .cascade-grid,.row-2,.row-3,.fc-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .flip-face{padding:20px 14px;min-height:240px}
+  .flip-text{font-size:17.5px}
+  .price-specs{grid-template-columns:1fr 1fr}
+}
+</style><style id="bacmed-unified-host">
+:root { --primary:#0786a3; --primary-color:#0786a3; --accent:#0786a3; --text:#182b39; --text-color:#182b39; --muted:#647887; --border:#e5ebef; --surface:#fff; --bg:#f7f9fb; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { min-height:100%!important; height:auto!important; width:100%!important; margin:0!important; background:#f7f9fb!important; color:#182b39!important; font-family:"Cairo","Tajawal",Arial,sans-serif!important; overflow-x:hidden!important; }
+body { padding:0!important; }
+header.topbar, .topbar, #topbar, #drawer, .drawer, #drawerBackdrop, .drawer-backdrop { display:none!important; }
+.shell { display:block!important; width:100%!important; min-height:0!important; height:auto!important; padding:0!important; margin:0!important; grid-template-columns:minmax(0,1fr)!important; }
+.main-col { display:block!important; width:100%!important; min-width:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+#app { display:block!important; width:100%!important; max-width:none!important; min-height:0!important; margin:0!important; padding:18px 20px!important; }
+#app > aside, #app > nav { display:none!important; }
+main.container, .container { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; }
+main.page { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; background:transparent!important; }
+.settingsModal, #settingsModal, #settingsBtn, #errorSettingsBtn, #btnOpenLogin, #loginModalBackdrop, #connect, .connection, .conn-bar, #authAlert, .auth-alert { display:none!important; }
+#cfgBaseUrl, #cfgToken, #cfgPasswordKey, #cfgEmailOverride, #apiBase, #adminToken, #base, #token { display:none!important; }
+.login, .login-card, #loginForm { display:none!important; }
+.card, .box, .panel, .stat-card, .kpi-card, .section-card, .table-card, .table-wrap, .data-card, .surface-card {
+  border-color:#e5ebef!important; border-radius:14px!important; box-shadow:0 1px 2px rgba(16,38,52,.035)!important;
+}
+table { border-collapse:separate!important; border-spacing:0!important; }
+thead th { background:#f7fafc!important; color:#526675!important; font-weight:700!important; }
+button, input, select, textarea { font-family:"Cairo","Tajawal",Arial,sans-serif!important; }
+.btn-primary, .btn.btn-primary, button.p, .button-primary { background:#087f9b!important; border-color:#087f9b!important; }
+.btn-secondary, .btn.btn-secondary { border-color:#dfe7ec!important; }
+:focus-visible { outline-color:rgba(8,127,155,.4)!important; }
+html[data-theme="dark"] body { background:#111827!important; color:#e7edf3!important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .box, html[data-theme="dark"] .panel, html[data-theme="dark"] .table-card { background:#182536!important; border-color:#2c3d50!important; }
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    try { document.documentElement.dataset.theme = localStorage.getItem('bacmed-drawer-theme') === 'dark' ? 'dark' : 'light'; } catch(_) {}
+  }
+  syncTheme();
+  window.addEventListener('storage', function(e){ if(e.key === 'bacmed-drawer-theme') syncTheme(); });
+})();
+</script>
+</head><body><div id="app"></div><div id="toast" role="status" aria-live="polite" popover="manual"></div>
+<script>
+'use strict';
+const API = 'http://127.0.0.1:3000';
+
+const ROUTES = {
+  filieres: '/filieres',
+  matieres: '/matieres',
+  chapitres: '/chapitres',
+  flashcards: '/maystro/flashcards',
+  flashcardsMany: '/maystro/flashcards/many',
+  flashcardById: id => `/maystro/flashcards/${id}`,
+  flashcardImage: id => `/maystro/flashcards/${id}/image`,
+  flashcardsProfits: '/maystro/flashcards/profits',
+  flashcardsPrices: '/maystro/flashcards/prices',
+  flashcardsPriceById: id => `/maystro/flashcards/prices/${id}`
+};
+
+const READ_ONLY_CARD_KEYS = ['chapitre', 'matiere', 'filier', 'filiere', 'createdAt', 'updatedAt'];
+
+const $ = s => document.querySelector(s);
+let ls; try { ls = localStorage; } catch { ls = {}; }
+
+/* Runtime state */
+let filieres = [];
+let matieres = [];
+let chapitres = [];
+let flashcards = [];
+let prices = [];
+let profitsData = { profit: null, sell: null, loaded: false };
+let loadErrors = {};
+let serverRequiresChapId = false;
+let hasLoadedOnce = false;
+
+/* Active tab: 'flashcards' | 'prices' */
+let activeTab = location.hash === '#prices' ? 'prices' : 'flashcards';
+
+/* Filters (null = All) */
+let filterFiliereId = toPosInt(ls.fcFilterFiliere);
+let filterMatiereId = toPosInt(ls.fcFilterMatiere);
+let filterChapitreId = toPosInt(ls.fcFilterChapitre);
+let filterMedia = ['all', 'with_img', 'no_img', 'qst_img', 'resp_img'].includes(ls.fcFilterMedia) ? ls.fcFilterMedia : 'all';
+let viewMode = ls.fcView === 'table' ? 'table' : 'cards';
+let priceViewMode = ls.fcPriceView === 'table' ? 'table' : 'cards';
+let searchQ = '';
+let sortBy = 'img_desc';
+let priceSearchQ = '';
+let priceSortBy = 'nojoum_asc';
+let seq = 0;
+
+/* Filters out null, undefined, false, and empty string before passing to replaceChildren */
+const els = (...arr) => arr.flat(9).filter(x => x != null && x !== false && x !== '');
+
+function h(t, a = {}, ...c) {
+  const e = document.createElement(t);
+  for (const [k, v] of Object.entries(a)) {
+    if (k.startsWith('on')) e[k] = v;
+    else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...c.flat(9).filter(x => x != null && x !== false));
+  return e;
+}
+const ico = (cls, extra = '') => h('i', { class: cls + (extra ? ' ' + extra : ''), 'aria-hidden': 'true' });
+const num = x => (Number(x) || 0).toLocaleString('en-US');
+const imgCount = fc => (fc.qstImageUrl ? 1 : 0) + (fc.responseImageUrl ? 1 : 0);
+
+/* Toast promoted above open modal <dialog> via Top Layer Popover API (+ z-index fallback) */
+function ensureToastEl() {
+  let el = $('#toast');
+  if (!el) {
+    el = h('div', { id: 'toast', role: 'status', 'aria-live': 'polite', popover: 'manual' });
+    document.body.append(el);
+  }
+  return el;
+}
+
+function promoteToast() {
+  const el = ensureToastEl();
+  if (!el.textContent) return;
+  if (typeof el.showPopover === 'function') {
+    if (el.parentElement !== document.body) document.body.append(el);
+    try { if (el.matches(':popover-open')) el.hidePopover(); } catch {}
+    try { el.showPopover(); } catch {}
+  } else {
+    const openDlgs = document.querySelectorAll('dialog[open]');
+    const host = openDlgs.length ? openDlgs[openDlgs.length - 1] : document.body;
+    if (el.parentElement !== host) host.append(el);
+  }
+}
+
+function hideToast() {
+  const el = ensureToastEl();
+  el.textContent = '';
+  if (typeof el.hidePopover === 'function') {
+    try { if (el.matches(':popover-open')) el.hidePopover(); } catch {}
+  }
+  if (el.parentElement !== document.body) document.body.append(el);
+}
+
+const toast = m => {
+  const el = ensureToastEl();
+  const msg = String(m ?? '');
+  if (!msg) { hideToast(); return; }
+  el.textContent = msg;
+  promoteToast();
+  clearTimeout(toast.t);
+  toast.t = setTimeout(hideToast, 5000);
+};
+
+function safeRun(fn) {
+  try { fn(); }
+  catch (err) { console.error(err); toast('حدث خطأ: ' + (err?.message || err)); }
+}
+
+function toPosInt(v) {
+  if (v === undefined || v === null || v === '') return null;
+  const n = Number(v);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+function toFiniteNum(v) {
+  if (typeof v === 'number' && Number.isFinite(v)) return v;
+  if (typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v))) return Number(v);
+  return null;
+}
+
+function resolveMediaUrl(raw) {
+  const s = String(raw ?? '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.startsWith('//')) return 'https:' + s;
+  if (/^(javascript|vbscript|data):/i.test(s)) return '';
+  return API.replace(/\/+$/, '') + '/' + s.replace(/^\/+/, '');
+}
+
+function unwrapMediaStr(val) {
+  if (val && typeof val === 'object') {
+    return String(val.url ?? val.path ?? val.file ?? val.link ?? '').trim();
+  }
+  return String(val ?? '').trim();
+}
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.cssText = 'position:fixed;top:-9999px;opacity:0';
+  document.body.append(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  return ok;
+}
+
+async function api(method, path, bodyData) {
+  const o = { method, headers: {} };
+  if (ls.token) o.headers.Authorization = 'Bearer ' + ls.token;
+  if (bodyData instanceof FormData) {
+    o.body = bodyData;
+  } else if (bodyData !== undefined) {
+    o.headers['Content-Type'] = 'application/json';
+    o.body = JSON.stringify(bodyData);
+  }
+  let r;
+  try { r = await fetch(API + path, o); }
+  catch { throw Error('تعذّر الاتصال بالخادم على ' + API + '. إذا كنت تفتح الصفحة داخل معاينة، نزّل الملف وافتحه مباشرة في المتصفح.'); }
+  if (r.status === 204 && r.ok) return { success: true };
+  const d = await r.json().catch(() => null);
+  if (r.status === 401 && ls.token && path !== '/auth/login') { delete ls.token; boot(); }
+  if (r.ok && !d) return { success: true };
+  if (!d) {
+    const err = Error('لم يُرجع الخادم بيانات (' + r.status + ').');
+    err.status = r.status;
+    throw err;
+  }
+  if (!r.ok || d.success === false) {
+    const e = d.errors ?? d.data?.issues ?? d.data?.errors;
+    const err = Error((d.message ?? d.data?.message ?? 'فشل الطلب (' + r.status + ')') + (e ? ': ' + JSON.stringify(e.fieldErrors ?? e) : ''));
+    err.status = r.status;
+    throw err;
+  }
+  return d;
+}
+
+/* ---------- Data Extraction & Normalization ---------- */
+function extractList(res, keys = []) {
+  const root = res?.data ?? res;
+  if (Array.isArray(root?.items)) return root.items;
+  for (const k of keys) {
+    if (Array.isArray(root?.[k])) return root[k];
+    if (Array.isArray(res?.[k])) return res[k];
+  }
+  if (Array.isArray(root)) return root;
+  if (Array.isArray(res?.items)) return res.items;
+  if (Array.isArray(res)) return res;
+  return [];
+}
+
+function normalizeFiliere(raw) {
+  const id = toPosInt(raw?.id) ?? Number(raw?.id);
+  const niv = raw?.niveau && typeof raw.niveau === 'object' ? raw.niveau : null;
+  return {
+    id,
+    name: String(raw?.name ?? raw?.title ?? '').trim() || ('شعبة #' + id),
+    niveauId: toPosInt(raw?.niveauId ?? raw?.niveau_id ?? niv?.id),
+    niveauName: String(niv?.name ?? niv?.title ?? raw?.niveauName ?? '').trim()
+  };
+}
+
+function normalizeMatiere(raw) {
+  const id = toPosInt(raw?.id) ?? Number(raw?.id);
+  const filObj = raw?.filier ?? raw?.filiere ?? null;
+  const filiereId = toPosInt(
+    raw?.filierId ?? raw?.filiereId ?? raw?.filier_id ?? raw?.filiere_id ??
+    (filObj && typeof filObj === 'object' ? filObj.id : null)
+  );
+  const filiereIds = [];
+  if (Array.isArray(raw?.filieres)) {
+    raw.filieres.forEach(f => {
+      const fid = toPosInt(typeof f === 'object' ? (f?.id ?? f?.filierId ?? f?.filiereId) : f);
+      if (fid && !filiereIds.includes(fid)) filiereIds.push(fid);
+    });
+  }
+  if (filiereId && !filiereIds.includes(filiereId)) filiereIds.push(filiereId);
+  return {
+    id,
+    name: String(raw?.name ?? raw?.title ?? '').trim() || ('مادة #' + id),
+    filiereId,
+    filiereIds
+  };
+}
+
+function normalizeChapitre(raw) {
+  const id = toPosInt(raw?.id) ?? Number(raw?.id);
+  const matObj = raw?.matiere ?? raw?.matier ?? raw?.subject ?? null;
+  return {
+    id,
+    name: String(raw?.name ?? raw?.title ?? '').trim() || ('فصل #' + id),
+    matiereId: toPosInt(
+      raw?.matiereId ?? raw?.matierId ?? raw?.matiere_id ?? raw?.matier_id ??
+      (matObj && typeof matObj === 'object' ? matObj.id : null)
+    )
+  };
+}
+
+function normalizeFlashcard(raw) {
+  const chapObj = raw?.chapitre && typeof raw.chapitre === 'object' ? raw.chapitre : null;
+  const matObj = chapObj?.matiere && typeof chapObj.matiere === 'object' ? chapObj.matiere
+    : (chapObj?.matier && typeof chapObj.matier === 'object' ? chapObj.matier : null);
+  const filObj = matObj?.filier && typeof matObj.filier === 'object' ? matObj.filier
+    : (matObj?.filiere && typeof matObj.filiere === 'object' ? matObj.filiere : null);
+
+  const id = toPosInt(raw?.id) ?? raw?.id;
+  const qstImgRaw = unwrapMediaStr(raw?.qst_image ?? raw?.qstImage);
+  const respImgRaw = unwrapMediaStr(raw?.response_image ?? raw?.responseImage);
+
+  return {
+    id,
+    chapitre_id: toPosInt(raw?.chapitre_id ?? raw?.chapitreId ?? chapObj?.id),
+    chapitreName: String(chapObj?.name ?? chapObj?.title ?? '').trim(),
+    matiereId: toPosInt(chapObj?.matiereId ?? chapObj?.matierId ?? matObj?.id),
+    matiereName: String(matObj?.name ?? matObj?.title ?? '').trim(),
+    filierId: toPosInt(matObj?.filierId ?? matObj?.filiereId ?? filObj?.id),
+    filierName: String(filObj?.name ?? filObj?.title ?? '').trim(),
+    qst: String(raw?.qst ?? raw?.question ?? '').trim(),
+    response: String(raw?.response ?? raw?.answer ?? '').trim(),
+    qstImageRaw: qstImgRaw,
+    qstImageUrl: resolveMediaUrl(qstImgRaw),
+    responseImageRaw: respImgRaw,
+    responseImageUrl: resolveMediaUrl(respImgRaw)
+  };
+}
+
+function normalizePrice(raw) {
+  const id = toPosInt(raw?.id) ?? raw?.id;
+  return {
+    id,
+    number: toFiniteNum(raw?.number) ?? 0,
+    nojoum: toFiniteNum(raw?.nojoum) ?? 0,
+    try: toFiniteNum(raw?.try ?? raw?.tries) ?? 0,
+    sell: toFiniteNum(raw?.sell ?? raw?.sells ?? raw?.sales),
+    profit: toFiniteNum(raw?.profit ?? raw?.profits),
+    raw
+  };
+}
+
+function parseProfitsResponse(res) {
+  const d = res?.data ?? res ?? {};
+  return {
+    profit: toFiniteNum(d?.profit),
+    sell: toFiniteNum(d?.sell),
+    loaded: true
+  };
+}
+
+function mergeCatalogFromFlashcards(rawCards) {
+  const filMap = new Map(filieres.map(f => [f.id, f]));
+  const matMap = new Map(matieres.map(m => [m.id, m]));
+  const chapMap = new Map(chapitres.map(c => [c.id, c]));
+
+  for (const raw of rawCards) {
+    const c = raw?.chapitre;
+    if (!c || typeof c !== 'object') continue;
+    const m = c.matiere ?? c.matier;
+    const f = m?.filier ?? m?.filiere;
+
+    if (f && typeof f === 'object' && toPosInt(f.id) && !filMap.has(toPosInt(f.id))) {
+      filMap.set(toPosInt(f.id), normalizeFiliere(f));
+    }
+    if (m && typeof m === 'object' && toPosInt(m.id) && !matMap.has(toPosInt(m.id))) {
+      matMap.set(toPosInt(m.id), normalizeMatiere(m));
+    }
+    if (toPosInt(c.id) && !chapMap.has(toPosInt(c.id))) {
+      chapMap.set(toPosInt(c.id), normalizeChapitre(c));
+    }
+  }
+
+  filieres = [...filMap.values()].sort((a, b) => a.id - b.id);
+  matieres = [...matMap.values()].sort((a, b) => a.id - b.id);
+  chapitres = [...chapMap.values()].sort((a, b) => a.id - b.id);
+}
+
+function enrichFlashcardsWithCatalog() {
+  const chapMap = new Map(chapitres.map(c => [c.id, c]));
+  const matMap = new Map(matieres.map(m => [m.id, m]));
+  const filMap = new Map(filieres.map(f => [f.id, f]));
+
+  flashcards.forEach(fc => {
+    const chap = chapMap.get(fc.chapitre_id);
+    if (chap) {
+      if (!fc.chapitreName) fc.chapitreName = chap.name;
+      if (!fc.matiereId) fc.matiereId = chap.matiereId;
+    }
+    const mat = matMap.get(fc.matiereId);
+    if (mat) {
+      if (!fc.matiereName) fc.matiereName = mat.name;
+      if (!fc.filierId) fc.filierId = mat.filiereId;
+    }
+    const fil = filMap.get(fc.filierId);
+    if (fil && !fc.filierName) fc.filierName = fil.name;
+  });
+}
+
+/* ---------- Hierarchy Filter & Shared 3-Step Cascade ---------- */
+function saveFilters() {
+  if (filterFiliereId) ls.fcFilterFiliere = String(filterFiliereId); else delete ls.fcFilterFiliere;
+  if (filterMatiereId) ls.fcFilterMatiere = String(filterMatiereId); else delete ls.fcFilterMatiere;
+  if (filterChapitreId) ls.fcFilterChapitre = String(filterChapitreId); else delete ls.fcFilterChapitre;
+  ls.fcFilterMedia = filterMedia;
+}
+
+function getMatieresForFiliere(filId) {
+  if (!filId) return [];
+  return matieres.filter(m => m.filiereId === filId || m.filiereIds.includes(filId));
+}
+
+function getMatieresForFilter() {
+  if (!filterFiliereId) return matieres;
+  return getMatieresForFiliere(filterFiliereId);
+}
+
+function getChapitresForFilter() {
+  if (filterMatiereId) return chapitres.filter(c => c.matiereId === filterMatiereId);
+  if (filterFiliereId) {
+    const matIds = new Set(getMatieresForFilter().map(m => m.id));
+    return chapitres.filter(c => matIds.has(c.matiereId));
+  }
+  return chapitres;
+}
+
+function reconcileFilters() {
+  if (filterFiliereId && !filieres.some(f => f.id === filterFiliereId)) filterFiliereId = null;
+  if (filterMatiereId) {
+    const m = matieres.find(x => x.id === filterMatiereId);
+    const fitsFil = !filterFiliereId || (m && (m.filiereId === filterFiliereId || m.filiereIds.includes(filterFiliereId)));
+    if (!m || !fitsFil) filterMatiereId = null;
+  }
+  if (filterChapitreId) {
+    const c = chapitres.find(x => x.id === filterChapitreId);
+    const allowedChaps = getChapitresForFilter();
+    if (!c || !allowedChaps.some(x => x.id === c.id)) filterChapitreId = null;
+  }
+  saveFilters();
+}
+
+function resolveCascadeFromIds(filIdRaw, matIdRaw, chapIdRaw) {
+  let selChapId = toPosInt(chapIdRaw);
+  let selMatId = toPosInt(matIdRaw);
+  let selFilId = toPosInt(filIdRaw);
+
+  if (selChapId) {
+    const c = chapitres.find(x => x.id === selChapId);
+    if (c && !selMatId) selMatId = c.matiereId;
+    if (!c) selChapId = null;
+  }
+  if (selMatId) {
+    const m = matieres.find(x => x.id === selMatId);
+    if (m) {
+      const fits = selFilId && (m.filiereId === selFilId || m.filiereIds.includes(selFilId));
+      if (!fits) selFilId = m.filiereId || m.filiereIds[0] || null;
+    } else {
+      selMatId = null;
+      selChapId = null;
+    }
+  }
+  if (selFilId && !filieres.some(x => x.id === selFilId)) {
+    selFilId = null; selMatId = null; selChapId = null;
+  }
+  if (selFilId && selMatId) {
+    const m = matieres.find(x => x.id === selMatId);
+    if (!m || !(m.filiereId === selFilId || m.filiereIds.includes(selFilId))) {
+      selMatId = null; selChapId = null;
+    }
+  }
+  if (selMatId && selChapId) {
+    const c = chapitres.find(x => x.id === selChapId);
+    if (!c || c.matiereId !== selMatId) selChapId = null;
+  }
+  if (!selFilId) { selMatId = null; selChapId = null; }
+  if (!selMatId) { selChapId = null; }
+
+  return { filiereId: selFilId, matiereId: selMatId, chapitreId: selChapId };
+}
+
+function resolveInitialCascade() {
+  return resolveCascadeFromIds(filterFiliereId, filterMatiereId, filterChapitreId);
+}
+
+function createCascadeSelector({ optional = false, title = '', initial = null, onChange = null } = {}) {
+  const init = initial
+    ? resolveCascadeFromIds(initial.filiereId, initial.matiereId, initial.chapitreId)
+    : resolveInitialCascade();
+  let selFilId = init.filiereId;
+  let selMatId = init.matiereId;
+  let selChapId = init.chapitreId;
+
+  const filCountEl = h('small', { class: 'mono' }, `(${num(filieres.length)})`);
+  const matCountEl = h('small', { class: 'mono' }, '(0)');
+  const chapCountEl = h('small', { class: 'mono' }, '(0)');
+
+  const filSel = h('select', { 'aria-label': 'الشعبة (Filière)' });
+  const matSel = h('select', { 'aria-label': 'المادة (Matière)' });
+  const chapSel = h('select', { 'aria-label': 'الفصل (Chapitre)' });
+
+  const sync = () => {
+    filCountEl.textContent = `(${num(filieres.length)})`;
+    filSel.replaceChildren(
+      h('option', { value: '' }, optional ? 'كل الشعب (اختياري)' : '— اختر الشعبة —'),
+      ...filieres.map(f => h('option', { value: String(f.id) }, f.name))
+    );
+    filSel.value = selFilId ? String(selFilId) : '';
+
+    const matList = selFilId ? getMatieresForFiliere(selFilId) : [];
+    matCountEl.textContent = `(${num(matList.length)})`;
+    matSel.disabled = !selFilId || !matList.length;
+    matSel.replaceChildren(
+      h('option', { value: '' },
+        !selFilId
+          ? '— اختر الشعبة أولًا —'
+          : (!matList.length ? 'لا توجد مواد لهذه الشعبة' : (optional ? 'كل المواد (اختياري)' : '— اختر المادة —'))),
+      ...matList.map(m => h('option', { value: String(m.id) }, m.name))
+    );
+    matSel.value = selMatId ? String(selMatId) : '';
+
+    const chapList = selMatId ? chapitres.filter(c => c.matiereId === selMatId) : [];
+    chapCountEl.textContent = `(${num(chapList.length)})`;
+    chapSel.disabled = !selMatId || !chapList.length;
+    chapSel.replaceChildren(
+      h('option', { value: '' },
+        !selMatId
+          ? '— اختر المادة أولًا —'
+          : (!chapList.length ? 'لا توجد فصول لهذه المادة' : (optional ? 'كل الفصول (اختياري)' : '— اختر الفصل —'))),
+      ...chapList.map(c => h('option', { value: String(c.id) }, `${c.name} (#${c.id})`))
+    );
+    chapSel.value = selChapId ? String(selChapId) : '';
+  };
+
+  const emit = () => onChange?.({ filiereId: selFilId, matiereId: selMatId, chapitreId: selChapId });
+
+  filSel.onchange = () => {
+    selFilId = toPosInt(filSel.value);
+    selMatId = null;
+    selChapId = null;
+    sync();
+    emit();
+  };
+  matSel.onchange = () => {
+    selMatId = toPosInt(matSel.value);
+    selChapId = null;
+    sync();
+    emit();
+  };
+  chapSel.onchange = () => {
+    selChapId = toPosInt(chapSel.value);
+    emit();
+  };
+
+  sync();
+
+  const el = h('div', { class: 'many-cascade-wrap' },
+    title && h('div', { class: 'many-cascade-title' }, ico('fas fa-sitemap'), title),
+    h('div', { class: 'row-3' },
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'الشعبة (Filière) ', filCountEl)),
+        filSel),
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'المادة (Matière) ', matCountEl)),
+        matSel),
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'الفصل (Chapitre) ', chapCountEl)),
+        chapSel)));
+
+  return {
+    el,
+    filSel,
+    matSel,
+    chapSel,
+    getState: () => ({ filiereId: selFilId, matiereId: selMatId, chapitreId: selChapId })
+  };
+}
+
+function getMatiereLabel(mat) {
+  const fil = filieres.find(f => f.id === mat.filiereId);
+  return fil ? `${mat.name} — ${fil.name}` : mat.name;
+}
+
+function getChapitreLabel(chap) {
+  const mat = matieres.find(m => m.id === chap.matiereId);
+  const fil = mat ? filieres.find(f => f.id === mat.filiereId) : null;
+  const parts = [chap.name];
+  if (mat) parts.push(mat.name);
+  if (fil) parts.push(fil.name);
+  return `${parts.join(' · ')} (#${chap.id})`;
+}
+
+function getFilteredFlashcards() {
+  const q = searchQ.trim().toLowerCase();
+  const list = flashcards.filter(fc => {
+    if (filterFiliereId && fc.filierId !== filterFiliereId) return false;
+    if (filterMatiereId && fc.matiereId !== filterMatiereId) return false;
+    if (filterChapitreId && fc.chapitre_id !== filterChapitreId) return false;
+    const hasQImg = Boolean(fc.qstImageUrl);
+    const hasRImg = Boolean(fc.responseImageUrl);
+    if (filterMedia === 'with_img' && !hasQImg && !hasRImg) return false;
+    if (filterMedia === 'no_img' && (hasQImg || hasRImg)) return false;
+    if (filterMedia === 'qst_img' && !hasQImg) return false;
+    if (filterMedia === 'resp_img' && !hasRImg) return false;
+    if (q) {
+      const hay = `${fc.id} ${fc.qst} ${fc.response} ${fc.chapitreName} ${fc.matiereName} ${fc.filierName}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  list.sort((a, b) => {
+    if (sortBy === 'img_desc') {
+      return imgCount(b) - imgCount(a) || (a.chapitre_id || 0) - (b.chapitre_id || 0) || Number(b.id) - Number(a.id);
+    }
+    if (sortBy === 'id_desc') return Number(b.id) - Number(a.id);
+    if (sortBy === 'id_asc') return Number(a.id) - Number(b.id);
+    if (sortBy === 'chap_asc') return (a.chapitre_id || 0) - (b.chapitre_id || 0) || Number(a.id) - Number(b.id);
+    return (a.chapitre_id || 0) - (b.chapitre_id || 0) || Number(b.id) - Number(a.id);
+  });
+
+  return list;
+}
+
+function getFilteredPrices() {
+  const q = priceSearchQ.trim().toLowerCase();
+  const list = prices.filter(p => {
+    if (!q) return true;
+    return `#${p.id} ${p.id} ${p.number} ${p.nojoum} ${p.try}`.toLowerCase().includes(q);
+  });
+  list.sort((a, b) => {
+    if (priceSortBy === 'nojoum_desc') return b.nojoum - a.nojoum || Number(a.id) - Number(b.id);
+    if (priceSortBy === 'number_asc') return a.number - b.number || a.nojoum - b.nojoum;
+    if (priceSortBy === 'number_desc') return b.number - a.number || a.nojoum - b.nojoum;
+    if (priceSortBy === 'try_desc') return b.try - a.try || a.nojoum - b.nojoum;
+    if (priceSortBy === 'id_desc') return Number(b.id) - Number(a.id);
+    return a.nojoum - b.nojoum || Number(a.id) - Number(b.id);
+  });
+  return list;
+}
+
+/* ---------- API Loaders ---------- */
+async function fetchFlashcardsList() {
+  const qs = serverRequiresChapId && filterChapitreId
+    ? `?chapitre_id=${encodeURIComponent(filterChapitreId)}`
+    : '';
+  if (serverRequiresChapId && !filterChapitreId) {
+    flashcards = [];
+    return;
+  }
+  try {
+    const res = await api('GET', ROUTES.flashcards + qs);
+    const rawList = extractList(res, ['flashcards', 'cards', 'items']);
+    mergeCatalogFromFlashcards(rawList);
+    flashcards = rawList.map(normalizeFlashcard);
+    enrichFlashcardsWithCatalog();
+    delete loadErrors.flashcards;
+  } catch (err) {
+    const msg = String(err?.message || '');
+    if (!serverRequiresChapId && (err?.status === 400 || err?.status === 422) && /chapitre/i.test(msg)) {
+      serverRequiresChapId = true;
+      if (filterChapitreId) return fetchFlashcardsList();
+      flashcards = [];
+      delete loadErrors.flashcards;
+      return;
+    }
+    flashcards = [];
+    loadErrors.flashcards = msg || 'تعذّر جلب قائمة البطاقات التعليمية';
+  }
+}
+
+async function fetchProfits() {
+  try {
+    const res = await api('GET', ROUTES.flashcardsProfits);
+    profitsData = parseProfitsResponse(res);
+    delete loadErrors.profits;
+  } catch (err) {
+    profitsData = { profit: null, sell: null, loaded: false };
+    loadErrors.profits = err?.message || 'تعذّر جلب الأرباح والمبيعات';
+  }
+}
+
+async function fetchPricesList() {
+  try {
+    const res = await api('GET', ROUTES.flashcardsPrices);
+    const rawList = extractList(res, ['prices', 'flashcardPrices', 'items']);
+    prices = rawList.map(normalizePrice);
+    delete loadErrors.prices;
+  } catch (err) {
+    prices = [];
+    loadErrors.prices = err?.message || 'تعذّر جلب أسعار البطاقات';
+  }
+}
+
+async function fetchAll() {
+  const [fRes, mRes, cRes] = await Promise.allSettled([
+    api('GET', ROUTES.filieres),
+    api('GET', ROUTES.matieres),
+    api('GET', ROUTES.chapitres)
+  ]);
+
+  loadErrors = {};
+  if (fRes.status === 'fulfilled') filieres = extractList(fRes.value, ['filieres', 'filiers']).map(normalizeFiliere);
+  else loadErrors.filieres = fRes.reason?.message || 'تعذّر جلب الشعب';
+
+  if (mRes.status === 'fulfilled') matieres = extractList(mRes.value, ['matieres', 'matiers', 'subjects']).map(normalizeMatiere);
+  else loadErrors.matieres = mRes.reason?.message || 'تعذّر جلب المواد';
+
+  if (cRes.status === 'fulfilled') chapitres = extractList(cRes.value, ['chapitres', 'chapters']).map(normalizeChapitre);
+  else loadErrors.chapitres = cRes.reason?.message || 'تعذّر جلب الفصول';
+
+  reconcileFilters();
+  await Promise.all([fetchFlashcardsList(), fetchProfits(), fetchPricesList()]);
+  reconcileFilters();
+  hasLoadedOnce = true;
+}
+
+/* ---------- UI Primitives ---------- */
+function armDanger(text, onConfirm, opts = {}) {
+  const iconCls = opts.icon ?? 'fas fa-trash';
+  const confirmText = opts.confirmText ?? 'تأكيد';
+  let armed = false, t;
+  const b = h('button', { type: 'button', class: opts.cls ?? 'sm-btn d', title: opts.title ?? text });
+  const paint = (iCls, lbl) => {
+    const nodes = [ico(iCls)];
+    if (lbl !== '' && lbl != null && lbl !== false) nodes.push(lbl);
+    b.replaceChildren(...nodes);
+  };
+  paint(iconCls, text);
+  b.onclick = async e => {
+    e.stopPropagation();
+    if (!armed) {
+      armed = true; b.classList.add('is-armed'); paint('fas fa-triangle-exclamation', confirmText);
+      t = setTimeout(() => { armed = false; b.classList.remove('is-armed'); paint(iconCls, text); }, 4000);
+      return;
+    }
+    clearTimeout(t); b.disabled = true; b.classList.remove('is-armed');
+    try { await onConfirm(); }
+    catch (err) { toast(err.message); b.disabled = false; armed = false; paint(iconCls, text); }
+  };
+  return b;
+}
+
+function openModal({ title, icon = 'fas fa-sliders', iconClass = '', wide = false, bodyEls, footLeft = null, footEls, onSubmit, onClose }) {
+  const errEl = h('p', { class: 'error', role: 'alert', hidden: true });
+  const setErr = msg => { errEl.textContent = msg ?? ''; errEl.hidden = !msg; };
+  const close = () => d.close();
+  const head = h('div', { class: 'dlg-head' },
+    h('div', { class: 'dlg-icon' + (iconClass ? ' ' + iconClass : '') }, ico(icon)),
+    h('h2', {}, title),
+    h('button', { type: 'button', class: 'dlg-close', 'aria-label': 'إغلاق', onclick: close }, '×'));
+  const dBody = h('div', { class: 'dlg-body' }, errEl, bodyEls);
+  const dFoot = h('div', { class: 'dlg-foot' }, footLeft, h('div', { class: 'dlg-foot-btns' }, footEls));
+  const form = h('form', { novalidate: true }, head, dBody, dFoot);
+  const d = h('dialog', { class: wide ? 'dlg-wide' : '', 'aria-label': title }, form);
+  form.onsubmit = async ev => {
+    ev.preventDefault(); setErr('');
+    if (!onSubmit) return;
+    try { await onSubmit({ close, setErr }); }
+    catch (e) { setErr(e.message); }
+  };
+  d.onclose = () => {
+    const tEl = $('#toast');
+    if (tEl && d.contains(tEl)) document.body.append(tEl);
+    onClose?.();
+    d.remove();
+    if (tEl?.textContent) promoteToast();
+  };
+  document.body.append(d);
+  d.showModal();
+  if ($('#toast')?.textContent) promoteToast();
+  return { d, dBody, close, setErr };
+}
+
+/* ---------- Dialog: Add / Edit Chapitre ---------- */
+function openChapitreDialog(existing = null) {
+  const isEdit = Boolean(existing);
+  const nameEl = h('input', { type: 'text', dir: 'auto', placeholder: 'مثال: النهايات والاستمرارية' });
+  nameEl.value = existing?.name ?? '';
+
+  const init = resolveCascadeFromIds(filterFiliereId, filterMatiereId, null);
+  let selFilId = init.filiereId;
+  let selMatId = init.matiereId;
+
+  const filSelect = h('select', { 'aria-label': 'الشعبة (Filière)' });
+  const matSelect = h('select', { 'aria-label': 'المادة (Matière)' });
+
+  const syncMatieres = () => {
+    const matList = selFilId ? getMatieresForFiliere(selFilId) : [];
+    matSelect.disabled = !selFilId || !matList.length;
+    matSelect.replaceChildren(
+      h('option', { value: '' },
+        !selFilId
+          ? '— اختر الشعبة أولًا —'
+          : (!matList.length ? 'لا توجد مواد لهذه الشعبة' : '— اختر المادة —')),
+      ...matList.map(m => h('option', { value: String(m.id) }, m.name))
+    );
+    matSelect.value = selMatId ? String(selMatId) : '';
+  };
+
+  filSelect.replaceChildren(
+    h('option', { value: '' }, '— اختر الشعبة —'),
+    ...filieres.map(f => h('option', { value: String(f.id) }, f.name))
+  );
+  filSelect.value = selFilId ? String(selFilId) : '';
+
+  filSelect.onchange = () => {
+    selFilId = toPosInt(filSelect.value);
+    selMatId = null;
+    syncMatieres();
+  };
+  matSelect.onchange = () => {
+    selMatId = toPosInt(matSelect.value);
+  };
+  syncMatieres();
+
+  const submitBtn = h('button', { type: 'submit', class: 'p' },
+    ico(isEdit ? 'fas fa-check' : 'fas fa-plus'),
+    isEdit ? 'حفظ التعديلات' : 'إضافة الفصل');
+
+  let ctrl;
+  const footLeft = isEdit ? armDanger('حذف الفصل', async () => {
+    await api('DELETE', `${ROUTES.chapitres}/${existing.id}`);
+    if (filterChapitreId === existing.id) { filterChapitreId = null; saveFilters(); }
+    await fetchAll();
+    ctrl.close();
+    toast('تم حذف الفصل بنجاح');
+    renderCurrent();
+  }) : null;
+
+  ctrl = openModal({
+    title: isEdit ? `تعديل الفصل #${existing.id}` : 'إضافة فصل جديد (Chapitre)',
+    icon: isEdit ? 'fas fa-pen' : 'fas fa-layer-group',
+    bodyEls: [
+      !isEdit && h('div', { class: 'row-2' },
+        h('div', { class: 'field' }, h('label', {}, 'الشعبة (Filière) *'), filSelect),
+        h('div', { class: 'field' }, h('label', {}, 'المادة (matiereId) *'), matSelect)),
+      h('div', { class: 'field' }, h('label', {}, 'اسم الفصل (name) *'), nameEl)
+    ],
+    footLeft,
+    footEls: [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'), submitBtn],
+    onSubmit: async ({ close, setErr }) => {
+      const name = nameEl.value.trim();
+      if (!name) throw Error('اسم الفصل مطلوب.');
+      let payload;
+      if (isEdit) {
+        payload = { name, title: name };
+      } else {
+        if (!toPosInt(filSelect.value)) throw Error('يرجى اختيار الشعبة أولًا.');
+        const targetMatId = toPosInt(matSelect.value);
+        if (!targetMatId) throw Error('يرجى اختيار المادة أولًا.');
+        payload = { name, matiereId: targetMatId };
+      }
+      submitBtn.disabled = true;
+      try {
+        if (isEdit) await api('PATCH', `${ROUTES.chapitres}/${existing.id}`, payload);
+        else await api('POST', ROUTES.chapitres, payload);
+        await fetchAll();
+        close();
+        toast(isEdit ? 'تم تحديث الفصل بنجاح' : 'تمت إضافة الفصل بنجاح');
+        renderCurrent();
+      } catch (e) {
+        submitBtn.disabled = false;
+        setErr(e.message);
+      }
+    }
+  });
+}
+/* ---------- Dialog: Create / Edit / Delete Flashcard Price Tier ---------- */
+function openPriceDialog(existing = null) {
+  const isEdit = Boolean(existing);
+
+  const numberEl = h('input', {
+    type: 'number', min: '1', step: '1', inputmode: 'numeric', dir: 'ltr',
+    placeholder: 'مثال: 10'
+  });
+  numberEl.value = isEdit ? String(existing.number) : '';
+
+  const nojoumEl = h('input', {
+    type: 'number', min: '0', step: '1', inputmode: 'numeric', dir: 'ltr',
+    placeholder: 'مثال: 50'
+  });
+  nojoumEl.value = isEdit ? String(existing.nojoum) : '';
+
+  const tryEl = h('input', {
+    type: 'number', min: '0', step: '1', inputmode: 'numeric', dir: 'ltr',
+    placeholder: 'مثال: 3'
+  });
+  tryEl.value = isEdit ? String(existing.try) : '';
+
+  const submitBtn = h('button', { type: 'submit', class: 'p' },
+    ico(isEdit ? 'fas fa-floppy-disk' : 'fas fa-plus'),
+    isEdit ? 'حفظ التعديلات' : 'إضافة السعر');
+
+  let ctrl;
+  const footLeft = isEdit ? armDanger('حذف السعر', async () => {
+    await api('DELETE', ROUTES.flashcardsPriceById(existing.id));
+    await Promise.all([fetchPricesList(), fetchProfits()]);
+    ctrl.close();
+    toast(`تم حذف باقة السعر #${existing.id}`);
+    renderCurrent();
+  }) : null;
+
+  ctrl = openModal({
+    title: isEdit ? `تعديل باقة السعر #${existing.id}` : 'إضافة سعر جديد للبطاقات',
+    icon: isEdit ? 'fas fa-pen-to-square' : 'fas fa-tags',
+    iconClass: 'is-price',
+    bodyEls: [
+      h('div', { class: 'row-3' },
+        h('div', { class: 'field' },
+          h('label', {}, ico('fas fa-clone'), 'العدد (number) *'),
+          numberEl,
+          h('p', { class: 'hint' }, 'عدد البطاقات / الباقة')),
+        h('div', { class: 'field' },
+          h('label', {}, ico('fas fa-star'), 'النجوم (nojoum) *'),
+          nojoumEl,
+          h('p', { class: 'hint' }, 'السعر بالنجوم')),
+        h('div', { class: 'field' },
+          h('label', {}, ico('fas fa-rotate'), 'المحاولات (try) *'),
+          tryEl,
+          h('p', { class: 'hint' }, 'عدد المحاولات')))
+    ],
+    footLeft,
+    footEls: [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'), submitBtn],
+    onSubmit: async ({ close, setErr }) => {
+      const parseIntField = (el, label, minVal) => {
+        const raw = el.value.trim();
+        if (raw === '') throw Error(`حقل "${label}" مطلوب.`);
+        const n = Number(raw);
+        if (!Number.isInteger(n) || n < minVal) {
+          throw Error(`حقل "${label}" يجب أن يكون عددًا صحيحًا (${minVal === 0 ? '≥ 0' : '≥ 1'}).`);
+        }
+        return n;
+      };
+      const numberVal = parseIntField(numberEl, 'number', 1);
+      const nojoumVal = parseIntField(nojoumEl, 'nojoum', 0);
+      const tryVal = parseIntField(tryEl, 'try', 0);
+      const payload = { number: numberVal, nojoum: nojoumVal, try: tryVal };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = isEdit ? 'جارٍ التحديث…' : 'جارٍ الإضافة…';
+      try {
+        if (isEdit) await api('PATCH', ROUTES.flashcardsPriceById(existing.id), payload);
+        else await api('POST', ROUTES.flashcardsPrices, payload);
+        await Promise.all([fetchPricesList(), fetchProfits()]);
+        close();
+        toast(isEdit ? `تم تحديث السعر #${existing.id} بنجاح` : 'تمت إضافة السعر الجديد بنجاح');
+        renderCurrent();
+      } catch (e) {
+        submitBtn.disabled = false;
+        submitBtn.replaceChildren(
+          ico(isEdit ? 'fas fa-floppy-disk' : 'fas fa-plus'),
+          isEdit ? 'حفظ التعديلات' : 'إضافة السعر'
+        );
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- Dialog: Single Card Create / Edit ---------- */
+function createImagePickerSlot({ label, initialUrl = '', onDelete = null }) {
+  let file = null;
+  let previewUrl = '';
+  let currentUrl = initialUrl;
+  const revokePreview = () => {
+    if (previewUrl) { try { URL.revokeObjectURL(previewUrl); } catch {} previewUrl = ''; }
+  };
+
+  const wrap = h('div', { class: 'img-picker' });
+  const viewBox = h('div', { class: 'img-preview-box' });
+  const statusHint = h('span', { class: 'hint', style: 'margin:0' });
+  const fileIn = h('input', { type: 'file', accept: 'image/*', hidden: true });
+  const pickBtn = h('button', { type: 'button', class: 'sm-btn', onclick: () => fileIn.click() });
+  const clearBtn = h('button', {
+    type: 'button', class: 'sm-btn d', hidden: true,
+    onclick: () => {
+      file = null;
+      revokePreview();
+      paint();
+    }
+  }, ico('fas fa-xmark'), 'إلغاء الاختيار');
+  const delBtn = onDelete ? armDanger('حذف الصورة', async () => {
+    await onDelete();
+    currentUrl = '';
+    paint();
+  }, { confirmText: 'تأكيد الحذف' }) : null;
+
+  const paint = () => {
+    const shownUrl = previewUrl || currentUrl;
+    wrap.classList.toggle('has-img', Boolean(shownUrl));
+    if (shownUrl) {
+      const img = h('img', {
+        src: shownUrl, alt: label,
+        onerror: e => { e.currentTarget.style.display = 'none'; }
+      });
+      viewBox.replaceChildren(
+        previewUrl
+          ? img
+          : h('a', { href: shownUrl, target: '_blank', rel: 'noopener noreferrer', title: 'فتح الصورة بالحجم الكامل', style: 'display:contents' }, img));
+      pickBtn.replaceChildren(ico('fas fa-cloud-arrow-up'), 'تغيير الصورة');
+      statusHint.textContent = previewUrl ? `ملف جديد: ${file?.name || ''}` : 'الصورة الحالية على الخادم';
+      statusHint.className = previewUrl ? 'hint ok' : 'hint';
+      clearBtn.hidden = !previewUrl;
+    } else {
+      viewBox.replaceChildren(h('div', { class: 'img-empty' }, ico('far fa-image'), h('span', {}, label)));
+      pickBtn.replaceChildren(ico('fas fa-cloud-arrow-up'), 'رفع صورة (اختياري)');
+      statusHint.textContent = 'PNG / JPG / WebP';
+      statusHint.className = 'hint';
+      clearBtn.hidden = true;
+    }
+    if (delBtn) delBtn.hidden = !(currentUrl && !previewUrl);
+  };
+
+  fileIn.onchange = e => {
+    const f = e.target.files?.[0] || null;
+    e.target.value = '';
+    if (!f) return;
+    revokePreview();
+    file = f;
+    previewUrl = URL.createObjectURL(f);
+    paint();
+  };
+
+  paint();
+  wrap.append(viewBox, statusHint, h('div', { class: 'tools' }, fileIn, pickBtn, clearBtn, delBtn));
+
+  return { el: wrap, getFile: () => file, cleanup: revokePreview };
+}
+
+function openFlashcardDialog(existing = null) {
+  const isEdit = Boolean(existing);
+
+  const chapCascade = createCascadeSelector({
+    optional: false,
+    title: isEdit
+      ? 'الفصل (chapitre_id) * — اختر الشعبة ثم المادة ثم الفصل'
+      : 'تحديد الفصل (chapitre_id) * — اختر الشعبة ثم المادة ثم الفصل',
+    initial: isEdit
+      ? { filiereId: existing.filierId, matiereId: existing.matiereId, chapitreId: existing.chapitre_id }
+      : null
+  });
+
+  const qstEl = h('textarea', {
+    dir: 'auto', placeholder: 'اكتب نص السؤال أو المصطلح هنا…'
+  });
+  qstEl.value = existing?.qst ?? '';
+
+  const respEl = h('textarea', {
+    dir: 'auto', placeholder: 'اكتب الإجابة أو الشرح هنا…'
+  });
+  respEl.value = existing?.response ?? '';
+
+  const qstImgPicker = createImagePickerSlot({
+    label: 'صورة السؤال (qst_image)',
+    initialUrl: existing?.qstImageUrl || '',
+    onDelete: isEdit ? async () => {
+      await api('DELETE', ROUTES.flashcardImage(existing.id), { qst_image: true, response_image: false });
+      existing.qstImageRaw = '';
+      existing.qstImageUrl = '';
+      await fetchFlashcardsList();
+      renderCurrent();
+      toast('تم حذف صورة السؤال بنجاح');
+    } : null
+  });
+
+  const respImgPicker = createImagePickerSlot({
+    label: 'صورة الإجابة (response_image)',
+    initialUrl: existing?.responseImageUrl || '',
+    onDelete: isEdit ? async () => {
+      await api('DELETE', ROUTES.flashcardImage(existing.id), { qst_image: false, response_image: true });
+      existing.responseImageRaw = '';
+      existing.responseImageUrl = '';
+      await fetchFlashcardsList();
+      renderCurrent();
+      toast('تم حذف صورة الإجابة بنجاح');
+    } : null
+  });
+
+  const submitBtn = h('button', { type: 'submit', class: 'p' },
+    ico(isEdit ? 'fas fa-floppy-disk' : 'fas fa-plus'),
+    isEdit ? 'حفظ التعديلات' : 'إنشاء البطاقة');
+
+  let ctrl;
+  const footLeft = isEdit ? armDanger('حذف البطاقة', async () => {
+    await api('DELETE', ROUTES.flashcardById(existing.id));
+    await fetchFlashcardsList();
+    ctrl.close();
+    toast(`تم حذف البطاقة #${existing.id}`);
+    renderCurrent();
+  }) : null;
+
+  ctrl = openModal({
+    title: isEdit ? `تعديل البطاقة #${existing.id}` : 'إنشاء بطاقة تعليمية جديدة',
+    icon: isEdit ? 'fas fa-pen-to-square' : 'fas fa-circle-plus',
+    wide: true,
+    bodyEls: [
+      chapCascade.el,
+      h('div', { class: 'row-2' },
+        h('div', { class: 'edit-face is-q' },
+          h('h3', {}, h('span', {}, ico('fas fa-circle-question'), ' الوجه الأمامي — السؤال (qst) *')),
+          qstEl,
+          qstImgPicker.el),
+        h('div', { class: 'edit-face is-a' },
+          h('h3', {}, h('span', {}, ico('fas fa-lightbulb'), ' الوجه الخلفي — الإجابة (response) *')),
+          respEl,
+          respImgPicker.el))
+    ],
+    footLeft,
+    footEls: [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'), submitBtn],
+    onClose: () => {
+      qstImgPicker.cleanup();
+      respImgPicker.cleanup();
+    },
+    onSubmit: async ({ close, setErr }) => {
+      const qst = qstEl.value.trim();
+      const response = respEl.value.trim();
+      const st = chapCascade.getState();
+
+      if (!st.filiereId) throw Error('يرجى اختيار الشعبة أولًا.');
+      if (!st.matiereId) throw Error('يرجى اختيار المادة ثم الفصل.');
+      if (!st.chapitreId) throw Error('يرجى تحديد الفصل (chapitre_id).');
+      const chapId = st.chapitreId;
+
+      if (!qst) throw Error('نص السؤال (qst) مطلوب.');
+      if (!response) throw Error('نص الإجابة (response) مطلوب.');
+
+      const qFile = qstImgPicker.getFile();
+      const rFile = respImgPicker.getFile();
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = isEdit ? 'جارٍ التحديث…' : 'جارٍ الإنشاء…';
+      try {
+        if (isEdit) {
+          const fd = new FormData();
+          fd.append('chapitre_id', String(chapId));
+          fd.append('qst', qst);
+          fd.append('response', response);
+          if (qFile) fd.append('qst_image', qFile);
+          if (rFile) fd.append('response_image', rFile);
+          await api('PATCH', ROUTES.flashcardById(existing.id), fd);
+        } else if (qFile || rFile) {
+          const fd = new FormData();
+          fd.append('chapitre_id', String(chapId));
+          fd.append('qst', qst);
+          fd.append('response', response);
+          if (qFile) fd.append('qst_image', qFile);
+          if (rFile) fd.append('response_image', rFile);
+          await api('POST', ROUTES.flashcards, fd);
+        } else {
+          await api('POST', ROUTES.flashcards, { chapitre_id: chapId, qst, response });
+        }
+        await fetchFlashcardsList();
+        close();
+        toast(isEdit ? 'تم تحديث البطاقة بنجاح' : 'تم إنشاء البطاقة بنجاح');
+        renderCurrent();
+      } catch (e) {
+        submitBtn.disabled = false;
+        submitBtn.replaceChildren(
+          ico(isEdit ? 'fas fa-floppy-disk' : 'fas fa-plus'),
+          isEdit ? 'حفظ التعديلات' : 'إنشاء البطاقة'
+        );
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- Dialog: Interactive 3D Flip Card Viewer ---------- */
+function openFlipViewer(list, startIndex = 0) {
+  if (!list.length) return;
+  let idx = Math.max(0, Math.min(startIndex, list.length - 1));
+  let flipped = false;
+
+  const counterEl = h('span', { class: 'tag mono' });
+  const pathEl = h('div', { class: 'card-path' });
+  const frontText = h('p', { class: 'flip-text', dir: 'auto' });
+  const frontImg = h('img', { class: 'flip-img', alt: 'صورة السؤال', hidden: true, onerror: e => { e.currentTarget.hidden = true; } });
+  const backText = h('p', { class: 'flip-text', dir: 'auto' });
+  const backImg = h('img', { class: 'flip-img', alt: 'صورة الإجابة', hidden: true, onerror: e => { e.currentTarget.hidden = true; } });
+
+  const scene = h('div', { class: 'flip-scene', tabindex: '0', role: 'button', 'aria-label': 'اضغط لقلب البطاقة' },
+    h('div', { class: 'flip-inner' },
+      h('div', { class: 'flip-face flip-front' },
+        h('span', { class: 'tag mono flip-face-tag' }, 'السؤال (qst)'),
+        frontText,
+        frontImg,
+        h('span', { class: 'flip-face-hint' }, ico('fas fa-rotate'), 'اضغط أو Space لقلب البطاقة')),
+      h('div', { class: 'flip-face flip-back' },
+        h('span', { class: 'tag done flip-face-tag' }, 'الإجابة (response)'),
+        backText,
+        backImg,
+        h('span', { class: 'flip-face-hint' }, ico('fas fa-rotate'), 'اضغط أو Space للعودة للسؤال'))));
+
+  const prevBtn = h('button', { type: 'button', class: 'sm-btn', onclick: () => move(-1) }, ico('fas fa-arrow-right'), 'السابقة');
+  const flipBtn = h('button', { type: 'button', class: 'alt', onclick: () => toggleFlip() }, ico('fas fa-rotate'), 'قلب البطاقة');
+  const nextBtn = h('button', { type: 'button', class: 'sm-btn', onclick: () => move(1) }, 'التالية', ico('fas fa-arrow-left'));
+  const editCurrentBtn = h('button', {
+    type: 'button', class: 'sm-btn',
+    onclick: () => {
+      const target = list[idx];
+      ctrl.close();
+      openFlashcardDialog(target);
+    }
+  }, ico('fas fa-pen'), 'تعديل هذه البطاقة');
+
+  const toggleFlip = () => {
+    flipped = !flipped;
+    scene.classList.toggle('is-flipped', flipped);
+  };
+
+  const paint = () => {
+    const fc = list[idx];
+    flipped = false;
+    scene.classList.remove('is-flipped');
+    counterEl.textContent = `${idx + 1} / ${list.length} · #${fc.id}`;
+    pathEl.replaceChildren(...els(
+      ico('fas fa-sitemap'),
+      fc.filierName && [h('span', {}, fc.filierName), ico('fas fa-chevron-left')],
+      fc.matiereName && [h('span', {}, fc.matiereName), ico('fas fa-chevron-left')],
+      h('b', {}, fc.chapitreName || `فصل #${fc.chapitre_id ?? '—'}`)));
+
+    frontText.textContent = fc.qst || '—';
+    if (fc.qstImageUrl) { frontImg.src = fc.qstImageUrl; frontImg.hidden = false; }
+    else { frontImg.hidden = true; frontImg.removeAttribute('src'); }
+
+    backText.textContent = fc.response || '—';
+    if (fc.responseImageUrl) { backImg.src = fc.responseImageUrl; backImg.hidden = false; }
+    else { backImg.hidden = true; backImg.removeAttribute('src'); }
+
+    prevBtn.disabled = list.length <= 1;
+    nextBtn.disabled = list.length <= 1;
+  };
+
+  const move = delta => {
+    idx = (idx + delta + list.length) % list.length;
+    paint();
+  };
+
+  scene.onclick = toggleFlip;
+
+  const onKey = e => {
+    if (e.target.tagName === 'BUTTON') return;
+    if (e.code === 'Space' || e.key === 'Enter') { e.preventDefault(); toggleFlip(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); move(1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); move(-1); }
+  };
+
+  let ctrl;
+  ctrl = openModal({
+    title: 'معاينة البطاقات التعليمية',
+    icon: 'fas fa-clone',
+    iconClass: 'is-view',
+    wide: false,
+    bodyEls: [
+      h('div', { class: 'flip-meta' }, pathEl, counterEl),
+      scene,
+      h('div', { class: 'flip-controls' }, prevBtn, flipBtn, nextBtn)
+    ],
+    footLeft: editCurrentBtn,
+    footEls: [h('button', { type: 'button', class: 'p', onclick: () => ctrl.close() }, 'إغلاق')],
+    onClose: () => { ctrl.d.removeEventListener('keydown', onKey); }
+  });
+  ctrl.d.addEventListener('keydown', onKey);
+  paint();
+}
+
+/* ---------- Bulk Text Parser & JSON Validator / Prompt Builder ---------- */
+function parseFlashcardText(text) {
+  const raw = String(text ?? '').trim();
+  if (!raw) throw Error('أدخل بطاقة واحدة على الأقل.');
+
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  const sepLineCount = lines.filter(l => l.includes('::')).length;
+  const out = [];
+
+  if (sepLineCount > 0 && sepLineCount === lines.length) {
+    lines.forEach((line, i) => {
+      const idx = line.indexOf('::');
+      const qst = line.slice(0, idx).trim();
+      const response = line.slice(idx + 2).trim();
+      if (!qst || !response) throw Error(`السطر ${i + 1}: اكتب السؤال والإجابة مفصولين بـ ::`);
+      out.push({ qst, response });
+    });
+    return out;
+  }
+
+  const blocks = raw
+    .split(/\r?\n\s*\r?\n/)
+    .map(b => b.split(/\r?\n/).map(l => l.trim()).filter(Boolean))
+    .filter(b => b.length > 0);
+
+  blocks.forEach((b, i) => {
+    if (b.length === 1 && b[0].includes('::')) {
+      const idx = b[0].indexOf('::');
+      const qst = b[0].slice(0, idx).trim();
+      const response = b[0].slice(idx + 2).trim();
+      if (!qst || !response) throw Error(`البطاقة ${i + 1}: السؤال أو الإجابة فارغ.`);
+      out.push({ qst, response });
+    } else if (b.length >= 2) {
+      out.push({ qst: b[0], response: b.slice(1).join('\n') });
+    } else {
+      throw Error(`البطاقة ${i + 1}: أضف الإجابة في سطر جديد أو استخدم :: بين السؤال والإجابة.`);
+    }
+  });
+
+  if (!out.length) throw Error('لم يتم العثور على بطاقات صالحة.');
+  return out;
+}
+
+function buildFlashcardGroups(items, fallbackChapId = null, allowFlatEdit = false) {
+  const hasAnyChap = items.some(it => toPosInt(it._chapitre_id ?? it.chapitre_id) || toPosInt(fallbackChapId));
+  if (!hasAnyChap && allowFlatEdit) {
+    return [{
+      chapitre_id: null,
+      flashcards: items.map(({ _chapitre_id, chapitre_id, ...rest }) => rest)
+    }];
+  }
+  const groups = new Map();
+  for (const it of items) {
+    const cid = toPosInt(it._chapitre_id ?? it.chapitre_id) || toPosInt(fallbackChapId);
+    if (!cid) throw Error('يجب تحديد chapitre_id لكل مجموعة.');
+    const copy = { ...it };
+    delete copy._chapitre_id;
+    delete copy.chapitre_id;
+    if (!groups.has(cid)) groups.set(cid, []);
+    groups.get(cid).push(copy);
+  }
+  return [...groups.entries()].map(([chapitre_id, flashcards]) => ({ chapitre_id, flashcards }));
+}
+
+function validateManyFlashcardsJson(text, mode, fallbackChapId = null) {
+  const errors = [];
+  const warnings = [];
+  const items = [];
+  const cleanedItems = [];
+  let needsClean = false;
+
+  const rawText = String(text ?? '').trim();
+  if (!rawText) {
+    return { ok: false, errors: ['حقل JSON فارغ. الصق JSON أولًا.'], warnings, items, cleanedItems, needsClean };
+  }
+
+  let parsed;
+  try { parsed = JSON.parse(rawText); }
+  catch (e) {
+    const hint = /^```/.test(rawText) ? ' (يبدو أنك لصقت علامات ``` — أزلها وأعد المحاولة)' : '';
+    return { ok: false, errors: [`خطأ في صيغة JSON: ${e.message}${hint}`], warnings, items, cleanedItems, needsClean };
+  }
+
+  const isStrictInt = (v, min = 1) => typeof v === 'number' && Number.isInteger(v) && v >= min;
+  const pickList = obj => Array.isArray(obj.flashcards) ? { key: 'flashcards', arr: obj.flashcards }
+    : (Array.isArray(obj.cards) ? { key: 'cards', arr: obj.cards } : null);
+
+  if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+    const picked = pickList(parsed);
+    if (!picked) {
+      return { ok: false, errors: ['بنية الجذر غير صالحة: يجب أن تحتوي على مصفوفة "flashcards".'], warnings, items, cleanedItems, needsClean };
+    }
+    if (picked.key === 'cards') {
+      needsClean = true;
+      warnings.push('تم العثور على مفتاح "cards" — سيُحوّل إلى "flashcards" عند التنظيف.');
+    }
+    if (mode === 'create' || 'chapitre_id' in parsed) {
+      if (!isStrictInt(parsed.chapitre_id, 1)) errors.push('الجذر: حقل "chapitre_id" يجب أن يكون عددًا صحيحًا موجبًا.');
+    }
+    if (!picked.arr.length) errors.push('الجذر: مصفوفة "flashcards" فارغة.');
+    picked.arr.forEach(c => {
+      if (c && typeof c === 'object' && !Array.isArray(c)) items.push({ ...c, _chapitre_id: parsed.chapitre_id ?? fallbackChapId });
+      else items.push(c);
+    });
+  } else if (Array.isArray(parsed) && parsed.length && parsed.every(x => x && typeof x === 'object' && (Array.isArray(x.flashcards) || Array.isArray(x.cards)))) {
+    parsed.forEach((grp, gi) => {
+      const picked = pickList(grp);
+      if (picked.key === 'cards') { needsClean = true; warnings.push(`مجموعة [${gi + 1}]: سيتم تحويل "cards" إلى "flashcards".`); }
+      if (!isStrictInt(grp.chapitre_id, 1)) errors.push(`مجموعة فصل [${gi + 1}]: حقل "chapitre_id" يجب أن يكون عددًا صحيحًا موجبًا.`);
+      if (!picked.arr.length) errors.push(`مجموعة فصل [${gi + 1}]: مصفوفة "flashcards" فارغة.`);
+      picked.arr.forEach(c => {
+        if (c && typeof c === 'object' && !Array.isArray(c)) items.push({ ...c, _chapitre_id: grp.chapitre_id });
+        else items.push(c);
+      });
+    });
+  } else if (mode === 'edit' && Array.isArray(parsed) && parsed.length) {
+    warnings.push('تم لصق مصفوفة مباشرة بدون غلاف { "flashcards": [...] } — سيتم تغليفها عند التنظيف.');
+    needsClean = true;
+    parsed.forEach(c => {
+      if (c && typeof c === 'object' && !Array.isArray(c)) items.push({ ...c, _chapitre_id: c.chapitre_id ?? fallbackChapId });
+      else items.push(c);
+    });
+  } else {
+    return {
+      ok: false,
+      errors: ['بنية الجذر غير صالحة: استخدم { "chapitre_id": <id>, "flashcards": [{ "qst": "...", "response": "..." }] }.'],
+      warnings, items, cleanedItems, needsClean
+    };
+  }
+
+  const chapIds = new Set(chapitres.map(c => c.id));
+  const fcIds = new Set(flashcards.map(c => c.id));
+
+  items.forEach((item, idx) => {
+    const pfx = `بطاقة [${idx + 1}]`;
+    if (!item || typeof item !== 'object' || Array.isArray(item)) {
+      errors.push(`${pfx}: يجب أن تكون كائن JSON.`);
+      return;
+    }
+
+    const cid = toPosInt(item._chapitre_id ?? fallbackChapId);
+    if (cid && chapIds.size && !chapIds.has(cid)) {
+      warnings.push(`${pfx}: الفصل chapitre_id=${cid} غير موجود ضمن الفصول المحملة.`);
+    }
+
+    const roKeys = READ_ONLY_CARD_KEYS.filter(k => k in item);
+    if (roKeys.length) {
+      needsClean = true;
+      warnings.push(`${pfx}: الحقول (${roKeys.join(', ')}) ستُزال عند التنظيف.`);
+    }
+    if ('qst_image' in item || 'response_image' in item) {
+      needsClean = true;
+      warnings.push(`${pfx}: تعديل/رفع الصور يتم عبر البطاقة الفردية — ستُزال حقول الصور من الاستيراد الجماعي.`);
+    }
+
+    if (mode === 'create' && 'id' in item) {
+      needsClean = true;
+      warnings.push(`${pfx}: حقل "id" غير مطلوب عند الإنشاء — سيُزال عند التنظيف.`);
+    }
+
+    if (mode === 'edit') {
+      if (!isStrictInt(item.id, 1)) errors.push(`${pfx}: حقل "id" مطلوب كعدد صحيح موجب.`);
+      else if (fcIds.size && !fcIds.has(item.id)) warnings.push(`${pfx}: البطاقة #${item.id} غير موجودة ضمن البطاقات المحملة.`);
+    }
+
+    const qst = typeof item.qst === 'string' ? item.qst.trim() : '';
+    const response = typeof item.response === 'string' ? item.response.trim() : '';
+    if (!qst) errors.push(`${pfx}: حقل "qst" مطلوب ويجب أن يكون نصًا غير فارغ.`);
+    if (!response) errors.push(`${pfx}: حقل "response" مطلوب ويجب أن يكون نصًا غير فارغ.`);
+
+    const cleaned = mode === 'edit'
+      ? { _chapitre_id: cid, id: item.id, qst, response }
+      : { _chapitre_id: cid, qst, response };
+    cleanedItems.push(cleaned);
+  });
+
+  return { ok: errors.length === 0, errors, warnings, items, cleanedItems, needsClean };
+}
+
+function buildFlashcardPrompt({ mode, filiereId = null, matiereId = null, chapitreId = null, notes, embedCurrent, sourceList }) {
+  const chap = chapitreId ? (chapitres.find(c => c.id === chapitreId) || null) : null;
+  const mat = matiereId ? (matieres.find(m => m.id === matiereId) || null)
+    : (chap ? (matieres.find(m => m.id === chap.matiereId) || null) : null);
+  const fil = filiereId ? (filieres.find(f => f.id === filiereId) || null)
+    : (mat ? (filieres.find(f => f.id === mat.filiereId) || null) : null);
+
+  let chapContext;
+  if (chap) {
+    chapContext = `الفصل المستهدف: "${chap.name}" (chapitre_id: ${chap.id})${mat ? ` | المادة: "${mat.name}"` : ''}${fil ? ` | الشعبة: "${fil.name}"` : ''}.`;
+  } else {
+    let scopedChaps = chapitres;
+    let scopeNote = 'الفصول المتاحة';
+    if (mat) {
+      scopedChaps = chapitres.filter(c => c.matiereId === mat.id);
+      scopeNote = `فصول مادة "${mat.name}"${fil ? ` (${fil.name})` : ''}`;
+    } else if (fil) {
+      const matIds = new Set(getMatieresForFiliere(fil.id).map(m => m.id));
+      scopedChaps = chapitres.filter(c => matIds.has(c.matiereId));
+      scopeNote = `فصول شعبة "${fil.name}"`;
+    }
+    chapContext = scopedChaps.length
+      ? `اختر chapitre_id الصحيح من ${scopeNote}:\n${scopedChaps.slice(0, 40).map(c => `- id=${c.id}: ${getChapitreLabel(c)}`).join('\n')}`
+      : `لا توجد فصول مطابقة ضمن ${scopeNote}. حدّد chapitre_id الصحيح.`;
+  }
+
+  if (mode === 'edit') {
+    const sampleItems = (embedCurrent && sourceList.length)
+      ? sourceList.slice(0, 40).map(fc => ({ _chapitre_id: fc.chapitre_id, id: fc.id, qst: fc.qst, response: fc.response }))
+      : [{ _chapitre_id: chapitreId || 1, id: 10, qst: 'السؤال المعدّل؟', response: 'الإجابة المعدّلة' }];
+    const groups = buildFlashcardGroups(sampleItems, chapitreId || 1, true);
+    const bodyObj = groups.length === 1
+      ? (groups[0].chapitre_id ? groups[0] : { flashcards: groups[0].flashcards })
+      : groups;
+
+    return `أنت مساعد لتعديل نصوص بطاقات تعليمية (Flashcards) لمنصة تعليمية جزائرية.
+
+الخطوة 1 (مهم جدًا):
+لا تُعدّل أو تُنشئ أي JSON الآن! ابدأ بسؤالي باختصار وبالعربية عن التعديلات التي أريد تنفيذها على البطاقات (ما الذي أريد تعديله: تصحيح إملائي، تبسيط أو اختصار الإجابات، إعادة صياغة الأسئلة، تعديل بطاقات محددة بأرقامها، أو أسلوب معين).
+
+${chapContext}
+${notes ? `\nملاحظات أولية: ${notes}\n` : ''}
+الخطوة 2 (بعد إجابتي فقط):
+أعد JSON صالحًا فقط (بدون أي شرح أو نص إضافي أو علامات \`\`\`) مطابقًا تمامًا للقواعد التالية:
+1. أعد فقط كائن JSON مطابق للهيكل أدناه بدون \`\`\`json أو تعليقات.
+2. عدّل الحقول النصية فقط ("qst" و "response") وحافظ على "id" لكل بطاقة كما هو.
+3. لا تُضف حقول الصور ("qst_image", "response_image") أو حقول قراءة فقط ("chapitre").
+
+البيانات الحالية / الهيكل المطلوب:
+${JSON.stringify(bodyObj, null, 2)}`;
+  }
+
+  const createSample = {
+    chapitre_id: chapitreId,
+    flashcards: [
+      { qst: 'ما هو تعريف المشتقة؟', response: 'معدل التغير اللحظي للدالة عند نقطة معينة.' },
+      { qst: 'ما هي وحدة قياس الطاقة؟', response: 'الجول (Joule).' }
+    ]
+  };
+
+  return `أنت مساعد لإنشاء بطاقات تعليمية (Flashcards) لمنصة تعليمية جزائرية.
+
+الخطوة 1 (مهم جدًا):
+لا تُنشئ أي JSON الآن! ابدأ بسؤالي باختصار وبالعربية عن المحتوى الذي أريد إنشاءه (موضوع الدرس أو النص المصدري، عدد البطاقات المطلوب، مستوى التفصيل، وهل هناك مصطلحات أو قوانين يجب التركيز عليها).
+
+${chapContext}
+
+الخطوة 2 (بعد إجابتي فقط):
+أعد JSON صالحًا فقط (بدون أي شرح أو نص إضافي أو علامات \`\`\`) مطابقًا تمامًا للقواعد التالية:
+1. الجذر: { "chapitre_id": ${chapitreId}, "flashcards": [...] }.
+2. كل بطاقة تحتوي فقط على "qst" (السؤال/المصطلح) و"response" (الإجابة المختصرة والواضحة).
+3. لا تُضف "id" أو "qst_image" أو "response_image".
+
+الهيكل المطلوب:
+${JSON.stringify(createSample, null, 2)}`;
+}
+
+/* ---------- Dialog: Bulk Create or Bulk Text Edit ---------- */
+function openManyFlashcardsDialog(mode = 'create') {
+  const isEdit = mode === 'edit';
+  let lastValidation = null;
+  const currentFiltered = getFilteredFlashcards();
+
+  const cascade = createCascadeSelector({
+    optional: isEdit,
+    title: isEdit
+      ? 'تحديد الفصل المستهدف في البرومبت (اختياري — اختر الشعبة ثم المادة ثم الفصل)'
+      : 'تحديد الفصل المستهدف * (إلزامي قبل نسخ البرومبت)',
+    onChange: () => syncPromptState()
+  });
+
+  const notesEl = isEdit ? h('input', {
+    type: 'text', dir: 'auto',
+    placeholder: 'مثال: صحح الأخطاء الإملائية واختصر الإجابات لتكون أسهل للحفظ...'
+  }) : null;
+  const embedChk = isEdit ? h('input', { type: 'checkbox', checked: true }) : null;
+
+  const optsSection = isEdit
+    ? h('div', { class: 'row-2', style: 'align-items:end' },
+        h('div', { class: 'field' }, h('label', {}, 'التعديلات المطلوبة في البرومبت'), notesEl),
+        h('div', { style: 'padding-bottom:3px' },
+          h('label', { class: 'chk-pill' }, embedChk, 'تضمين البطاقات الحالية داخل البرومبت')))
+    : h('p', { class: 'hint', style: 'margin:0' },
+        ico('fas fa-circle-info'), ' عند لصق البرومبت، سيسألك الذكاء الاصطناعي أولًا عن الدرس وعدد البطاقات، ثم يُرجع JSON جاهزًا.');
+
+  const copyLockHint = !isEdit ? h('p', { class: 'hint warn', style: 'margin:0', hidden: true },
+    ico('fas fa-lock'), ' اختر الشعبة ثم المادة ثم الفصل أولًا لتفعيل زر نسخ البرومبت.') : null;
+
+  const jsonArea = h('textarea', {
+    class: 'json-editor',
+    spellcheck: 'false',
+    placeholder: isEdit
+      ? 'اضغط "تحميل البطاقات للتعديل" أو الصق JSON بصيغة { "chapitre_id": 1, "flashcards": [{ "id": 1, "qst": "...", "response": "..." }] }…'
+      : 'الصق JSON بصيغة { "chapitre_id": 1, "flashcards": [{ "qst": "...", "response": "..." }] }…'
+  });
+
+  const getScopedCards = () => {
+    const st = cascade.getState();
+    return st.chapitreId
+      ? flashcards.filter(fc => fc.chapitre_id === st.chapitreId)
+      : (st.matiereId
+          ? flashcards.filter(fc => fc.matiereId === st.matiereId)
+          : (st.filiereId
+              ? flashcards.filter(fc => fc.filierId === st.filiereId)
+              : currentFiltered));
+  };
+
+  const valReport = h('div', { class: 'val-report', hidden: true });
+  const submitBtn = h('button', { type: 'submit', class: isEdit ? 'alt-2' : 'p', disabled: true },
+    ico(isEdit ? 'fas fa-floppy-disk' : 'fas fa-paper-plane'),
+    isEdit ? 'حفظ التعديلات' : 'إرسال البطاقات');
+
+  const getPromptString = () => {
+    const st = cascade.getState();
+    return buildFlashcardPrompt({
+      mode: isEdit ? 'edit' : 'create',
+      filiereId: st.filiereId,
+      matiereId: st.matiereId,
+      chapitreId: st.chapitreId,
+      notes: notesEl ? notesEl.value.trim() : '',
+      embedCurrent: embedChk ? embedChk.checked : false,
+      sourceList: getScopedCards()
+    });
+  };
+
+  const copyPromptBtn = h('button', {
+    type: 'button', class: 'p',
+    onclick: async () => {
+      if (!isEdit && !cascade.getState().chapitreId) {
+        toast('يرجى اختيار الشعبة ثم المادة ثم الفصل أولًا قبل نسخ البرومبت.');
+        return;
+      }
+      const ok = await copyText(getPromptString());
+      if (ok) toast('تم نسخ البرومبت بنجاح');
+      else toast('تعذّر النسخ التلقائي — تأكد من السماح بالوصول إلى الحافظة.');
+    }
+  }, ico('fas fa-copy'), 'نسخ البرومبت');
+
+  const syncPromptState = () => {
+    const locked = !isEdit && !cascade.getState().chapitreId;
+    copyPromptBtn.disabled = locked;
+    copyPromptBtn.title = locked ? 'اختر الشعبة ثم المادة ثم الفصل أولًا لتفعيل نسخ البرومبت' : '';
+    if (copyLockHint) copyLockHint.hidden = !locked;
+  };
+
+  const resetValidation = () => {
+    lastValidation = null;
+    submitBtn.disabled = true;
+    valReport.hidden = true;
+    valReport.className = 'val-report';
+    valReport.replaceChildren();
+  };
+
+  const runValidation = () => {
+    const st = cascade.getState();
+    const res = validateManyFlashcardsJson(jsonArea.value, isEdit ? 'edit' : 'create', st.chapitreId);
+    lastValidation = res;
+    submitBtn.disabled = !res.ok;
+    valReport.hidden = false;
+    valReport.className = 'val-report ' + (res.ok ? 'is-ok' : 'is-bad');
+
+    const summaryTags = h('div', { class: 'tag-row' },
+      h('span', { class: 'tag mono' }, `${num(res.items.length)} بطاقة`));
+
+    const cleanBtn = res.needsClean
+      ? h('button', {
+          type: 'button', class: 'sm-btn',
+          onclick: () => {
+            try {
+              const grps = buildFlashcardGroups(res.cleanedItems, cascade.getState().chapitreId, isEdit);
+              const outObj = grps.length === 1 ? (grps[0].chapitre_id ? grps[0] : { flashcards: grps[0].flashcards }) : grps;
+              jsonArea.value = JSON.stringify(outObj, null, 2);
+              runValidation();
+              toast('تم تنظيف JSON وفق الهيكل المطلوب');
+            } catch (e) { toast(e.message); }
+          }
+        }, ico('fas fa-broom'), 'تنظيف وتصحيح الهيكل')
+      : null;
+
+    const headRow = h('div', { class: 'val-report-head' },
+      h('span', { style: `color:var(${res.ok ? '--ok' : '--bad'})` },
+        ico(res.ok ? 'fas fa-circle-check' : 'fas fa-circle-xmark'),
+        res.ok ? ' JSON صالح وجاهز للإرسال' : ` توجد ${num(res.errors.length)} أخطاء يجب إصلاحها`),
+      cleanBtn || summaryTags);
+
+    const kids = [headRow];
+    if (cleanBtn) kids.push(summaryTags);
+    if (res.errors.length || res.warnings.length) {
+      kids.push(h('ul', {},
+        res.errors.map(err => h('li', { class: 'err' }, err)),
+        res.warnings.map(w => h('li', { class: 'warn' }, w))));
+    }
+    valReport.replaceChildren(...kids);
+    return res;
+  };
+
+  jsonArea.addEventListener('input', () => { if (lastValidation) resetValidation(); });
+
+  /* Quick text parser drawer in Create mode */
+  let parseDetails = null;
+  if (!isEdit) {
+    const parseArea = h('textarea', {
+      dir: 'auto', style: 'min-height:110px;background:var(--card)',
+      placeholder: 'ما هي عاصمة الجزائر؟ :: الجزائر العاصمة\nما هي وحدة المقاومة؟ :: الأوم (Ω)\n\nأو افصل بين كل بطاقة بسطر فارغ (السطر 1: السؤال، السطر 2: الإجابة).'
+    });
+    const parseErr = h('p', { class: 'hint bad', hidden: true });
+    parseDetails = h('details', { class: 'parse-box' },
+      h('summary', {}, ico('fas fa-wand-magic-sparkles'), 'تحويل سريع من نص إلى JSON'),
+      h('div', { class: 'parse-inner' },
+        h('p', { class: 'hint', style: 'margin:0' }, 'اكتب كل بطاقة بصيغة: السؤال :: الإجابة — أو اكتب السؤال في سطر والإجابة تحته ثم سطر فارغ.'),
+        parseArea,
+        parseErr,
+        h('div', { class: 'tools' },
+          h('button', {
+            type: 'button', class: 'sm-btn',
+            onclick: () => {
+              parseErr.hidden = true;
+              try {
+                const st = cascade.getState();
+                if (!st.chapitreId) throw Error('اختر الشعبة ثم المادة ثم الفصل أعلاه أولًا.');
+                const parsedCards = parseFlashcardText(parseArea.value);
+                jsonArea.value = JSON.stringify({ chapitre_id: st.chapitreId, flashcards: parsedCards }, null, 2);
+                parseDetails.open = false;
+                parseArea.value = '';
+                runValidation();
+                toast(`تم تحويل ${num(parsedCards.length)} بطاقة إلى JSON`);
+              } catch (e) {
+                parseErr.textContent = e.message;
+                parseErr.hidden = false;
+              }
+            }
+          }, ico('fas fa-file-import'), 'تحويل وإدراج في JSON'))));
+  }
+
+  const loadCurrentBtn = isEdit ? h('button', {
+    type: 'button', class: 'sm-btn',
+    onclick: () => {
+      const src = getScopedCards();
+      if (!src.length) { toast('لا توجد بطاقات ضمن هذا الاختيار.'); return; }
+      const tagged = src.map(fc => ({ _chapitre_id: fc.chapitre_id, id: fc.id, qst: fc.qst, response: fc.response }));
+      const grps = buildFlashcardGroups(tagged, cascade.getState().chapitreId, true);
+      const outObj = grps.length === 1 ? (grps[0].chapitre_id ? grps[0] : { flashcards: grps[0].flashcards }) : grps;
+      jsonArea.value = JSON.stringify(outObj, null, 2);
+      resetValidation();
+      runValidation();
+      toast(grps.length > 1
+        ? `تم تحميل ${num(src.length)} بطاقة عبر ${num(grps.length)} فصول`
+        : `تم تحميل ${num(src.length)} بطاقة للتعديل`);
+    }
+  }, ico('fas fa-download'), 'تحميل البطاقات للتعديل') : null;
+
+  const validateBtn = h('button', {
+    type: 'button', class: 'alt',
+    onclick: () => {
+      const r = runValidation();
+      if (r.ok) toast('JSON صالح وجاهز للإرسال');
+    }
+  }, ico('fas fa-shield-halved'), 'التحقق من JSON');
+
+  const pasteBtn = h('button', {
+    type: 'button', class: 'sm-btn',
+    onclick: async () => {
+      try {
+        const txt = await navigator.clipboard.readText();
+        if (!txt) { toast('الحافظة فارغة.'); return; }
+        jsonArea.value = txt;
+        resetValidation();
+        runValidation();
+      } catch {
+        toast('المتصفح لم يسمح بقراءة الحافظة — استخدم Ctrl/Cmd + V.');
+      }
+    }
+  }, ico('fas fa-paste'), 'لصق');
+
+  const fmtBtn = h('button', {
+    type: 'button', class: 'sm-btn',
+    onclick: () => {
+      try { jsonArea.value = JSON.stringify(JSON.parse(jsonArea.value), null, 2); toast('تم تنسيق JSON'); }
+      catch (e) { toast('تعذّر التنسيق: ' + e.message); }
+    }
+  }, ico('fas fa-align-left'), 'تنسيق');
+
+  const clearBtn = h('button', {
+    type: 'button', class: 'sm-btn d',
+    onclick: () => { jsonArea.value = ''; resetValidation(); }
+  }, ico('fas fa-eraser'), 'مسح');
+
+  syncPromptState();
+
+  let ctrl;
+  ctrl = openModal({
+    title: isEdit ? 'تعديل متعدد للنصوص' : 'إضافة متعددة للبطاقات',
+    icon: isEdit ? 'fas fa-pen-to-square' : 'fas fa-layer-group',
+    iconClass: isEdit ? 'is-put' : 'is-post',
+    wide: true,
+    bodyEls: [
+      isEdit && h('p', { class: 'hint', style: 'margin:0' },
+        ico('fas fa-triangle-exclamation'), ' ملاحظة: التعديل المتعدد يحدّث النصوص فقط (qst و response). لتغيير الصور أو الفصل استخدم زر التعديل على البطاقة الفردية.'),
+      h('div', { class: 'prompt-panel' },
+        h('div', { class: 'prompt-panel-head' },
+          h('b', {}, ico('fas fa-wand-magic-sparkles'), isEdit ? 'برومبت التعديل (JSON فقط)' : 'برومبت الإنشاء (يسألك أولًا ثم يُرجع JSON)'),
+          h('div', { class: 'tools' }, copyPromptBtn)),
+        cascade.el,
+        copyLockHint,
+        optsSection),
+      parseDetails,
+      h('div', { class: 'field' },
+        h('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px' },
+          h('label', { style: 'margin:0;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:6px' },
+            ico('fas fa-code'), 'بيانات JSON'),
+          h('div', { class: 'tools' }, loadCurrentBtn, pasteBtn, fmtBtn, clearBtn)),
+        jsonArea,
+        h('div', { style: 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px' },
+          h('div', { class: 'tools' }, validateBtn),
+          h('span', { class: 'hint mono', style: 'margin:0' }, '{ "chapitre_id": <id>, "flashcards": [...] }'))),
+      valReport
+    ],
+    footEls: [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إغلاق'), submitBtn],
+    onSubmit: async ({ close, setErr }) => {
+      const check = lastValidation || runValidation();
+      if (!check.ok) throw Error('أصلح أخطاء التحقق من JSON قبل الإرسال.');
+
+      const groups = buildFlashcardGroups(check.cleanedItems, cascade.getState().chapitreId, isEdit);
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'جارٍ الإرسال…';
+      try {
+        if (isEdit) {
+          for (const grp of groups) {
+            const payload = grp.chapitre_id ? { chapitre_id: grp.chapitre_id, flashcards: grp.flashcards } : { flashcards: grp.flashcards };
+            await api('PUT', ROUTES.flashcardsMany, payload);
+          }
+        } else {
+          for (const grp of groups) {
+            await api('POST', ROUTES.flashcardsMany, grp);
+          }
+        }
+        await fetchFlashcardsList();
+        close();
+        toast(isEdit
+          ? `تم تحديث ${num(check.cleanedItems.length)} بطاقة بنجاح`
+          : `تم إنشاء ${num(check.cleanedItems.length)} بطاقة بنجاح`);
+        renderCurrent();
+      } catch (e) {
+        submitBtn.disabled = false;
+        submitBtn.replaceChildren(
+          ico(isEdit ? 'fas fa-floppy-disk' : 'fas fa-paper-plane'),
+          isEdit ? 'حفظ التعديلات' : 'إرسال البطاقات'
+        );
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- Page Sections ---------- */
+function renderWarn(text) {
+  if (!text) return null;
+  return h('div', { class: 'warn-bar', role: 'alert' }, ico('fas fa-triangle-exclamation'), text);
+}
+
+function hasActiveFilters() {
+  return Boolean(filterFiliereId || filterMatiereId || filterChapitreId || filterMedia !== 'all' || searchQ.trim());
+}
+
+function renderFilterBar() {
+  const matOptions = getMatieresForFilter();
+  const chapOptions = getChapitresForFilter();
+  const selChapObj = filterChapitreId ? chapitres.find(c => c.id === filterChapitreId) : null;
+
+  const filSel = h('select', {
+    'aria-label': 'تصفية حسب الشعبة',
+    onchange: async e => {
+      filterFiliereId = toPosInt(e.target.value);
+      reconcileFilters();
+      if (serverRequiresChapId) await fetchFlashcardsList();
+      renderCurrent();
+    }
+  },
+    h('option', { value: '' }, 'كل الشعب'),
+    filieres.map(f => h('option', { value: String(f.id) }, f.name)));
+  filSel.value = filterFiliereId ? String(filterFiliereId) : '';
+
+  const matSel = h('select', {
+    'aria-label': 'تصفية حسب المادة',
+    onchange: async e => {
+      filterMatiereId = toPosInt(e.target.value);
+      if (filterMatiereId) {
+        const m = matieres.find(x => x.id === filterMatiereId);
+        if (m?.filiereId && !filterFiliereId) filterFiliereId = m.filiereId;
+      }
+      reconcileFilters();
+      if (serverRequiresChapId) await fetchFlashcardsList();
+      renderCurrent();
+    }
+  },
+    h('option', { value: '' }, 'كل المواد'),
+    matOptions.map(m => h('option', { value: String(m.id) }, m.name)));
+  matSel.value = filterMatiereId ? String(filterMatiereId) : '';
+
+  const chapSel = h('select', {
+    'aria-label': 'تصفية حسب الفصل',
+    onchange: async e => {
+      filterChapitreId = toPosInt(e.target.value);
+      saveFilters();
+      if (serverRequiresChapId) await fetchFlashcardsList();
+      renderCurrent();
+    }
+  },
+    h('option', { value: '' }, 'كل الفصول'),
+    chapOptions.map(c => h('option', { value: String(c.id) }, c.name)));
+  chapSel.value = filterChapitreId ? String(filterChapitreId) : '';
+
+  const resetBtn = hasActiveFilters()
+    ? h('button', {
+        type: 'button', class: 'sm-btn',
+        onclick: async () => {
+          filterFiliereId = null;
+          filterMatiereId = null;
+          filterChapitreId = null;
+          filterMedia = 'all';
+          searchQ = '';
+          saveFilters();
+          if (serverRequiresChapId) await fetchFlashcardsList();
+          renderCurrent();
+        }
+      }, ico('fas fa-filter-circle-xmark'), 'إلغاء التصفية')
+    : null;
+
+  return h('div', { class: 'box cascade-box' },
+    h('div', { class: 'cascade-head' },
+      h('h2', {}, ico('fas fa-filter'), serverRequiresChapId ? 'اختر الفصل لعرض البطاقات' : 'تصفية حسب المسار الدراسي (اختياري)'),
+      resetBtn),
+    h('div', { class: 'cascade-grid' },
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'الشعبة (Filière) ', h('small', { class: 'mono' }, `(${num(filieres.length)})`))),
+        h('div', { class: 'cascade-control' }, filSel)),
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'المادة (Matière) ', h('small', { class: 'mono' }, `(${num(matOptions.length)})`))),
+        h('div', { class: 'cascade-control' }, matSel)),
+      h('div', { class: 'cascade-step' },
+        h('div', { class: 'cascade-step-label' },
+          h('span', {}, 'الفصل (Chapitre) ', h('small', { class: 'mono' }, `(${num(chapOptions.length)})`))),
+        h('div', { class: 'cascade-control' },
+          chapSel,
+          h('button', {
+            type: 'button', class: 'icon-btn', title: 'إضافة فصل جديد',
+            disabled: !matieres.length,
+            onclick: () => safeRun(() => openChapitreDialog())
+          }, ico('fas fa-plus')),
+          selChapObj && h('button', {
+            type: 'button', class: 'icon-btn', title: 'تعديل الفصل المحدد',
+            onclick: () => safeRun(() => openChapitreDialog(selChapObj))
+          }, ico('fas fa-pen')))),
+      h('div', { class: 'cascade-step' },
+        h('button', {
+          type: 'button', class: 'sm-btn', style: 'min-height:42px',
+          disabled: !matieres.length,
+          onclick: () => safeRun(() => openChapitreDialog())
+        }, ico('fas fa-plus'), 'إضافة فصل'))));
+}
+
+function renderFlashcardsSection(shown, listWrap) {
+  const removeCard = async fc => {
+    await api('DELETE', ROUTES.flashcardById(fc.id));
+    toast(`تم حذف البطاقة #${fc.id}`);
+    await fetchFlashcardsList();
+    renderCurrent();
+  };
+
+  if (serverRequiresChapId && !filterChapitreId) {
+    listWrap.replaceChildren(h('div', { class: 'box empty-state' },
+      ico('fas fa-sitemap'),
+      h('h2', { style: 'margin:0;color:var(--ink)' }, 'اختر فصلًا لعرض البطاقات'),
+      h('p', {}, 'يتطلب الخادم تحديد chapitre_id عند جلب البطاقات. اختر الشعبة ثم المادة ثم الفصل أعلاه، أو أضف بطاقة جديدة مباشرة.')));
+    return;
+  }
+
+  if (!flashcards.length) {
+    listWrap.replaceChildren(h('div', { class: 'box empty-state' },
+      ico('fas fa-clone'),
+      h('h2', { style: 'margin:0;color:var(--ink)' }, loadErrors.flashcards ? 'تعذّر جلب البطاقات' : 'لا توجد بطاقات تعليمية بعد'),
+      h('p', {}, loadErrors.flashcards || 'أنشئ أول بطاقة تعليمية أو استخدم زر "إضافة متعددة" لاستيراد مجموعة عبر JSON أو نص سريع.'),
+      h('div', { class: 'tools' },
+        h('button', { type: 'button', class: 'p', onclick: () => safeRun(() => openFlashcardDialog()) }, ico('fas fa-plus'), 'إنشاء بطاقة جديدة'),
+        h('button', { type: 'button', class: 'alt', onclick: () => safeRun(() => openManyFlashcardsDialog('create')) }, ico('fas fa-layer-group'), 'إضافة متعددة'))));
+    return;
+  }
+
+  if (!shown.length) {
+    listWrap.replaceChildren(h('div', { class: 'box pad', style: 'display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap' },
+      h('p', { style: 'margin:0;color:var(--mute)' }, 'لا توجد بطاقات مطابقة للفلاتر أو البحث الحالي.'),
+      h('button', {
+        type: 'button', class: 'sm-btn',
+        onclick: () => {
+          filterFiliereId = null; filterMatiereId = null; filterChapitreId = null; filterMedia = 'all'; searchQ = '';
+          saveFilters(); renderCurrent();
+        }
+      }, ico('fas fa-rotate-left'), 'عرض الكل')));
+    return;
+  }
+
+  if (viewMode === 'table') {
+    listWrap.replaceChildren(h('div', { class: 'box' }, h('table', {},
+      h('thead', {}, h('tr', {},
+        ['#', 'الفصل / المادة / الشعبة', 'السؤال (qst)', 'الإجابة (response)', 'الصور', ''].map(x => h('th', {}, x)))),
+      h('tbody', {}, shown.map((fc, idx) => h('tr', {},
+        h('td', { class: 'mono' }, '#' + fc.id),
+        h('td', {}, h('div', { class: 't-path' },
+          h('b', { dir: 'auto' }, fc.chapitreName || `فصل #${fc.chapitre_id ?? '—'}`),
+          h('small', { dir: 'auto' }, [fc.matiereName, fc.filierName].filter(Boolean).join(' · ') || '—'))),
+        h('td', {}, h('div', { class: 't-clip', dir: 'auto' }, fc.qst || '—')),
+        h('td', {}, h('div', { class: 't-clip', dir: 'auto', style: 'text-align:right' }, fc.response || '—')),
+        h('td', {}, (fc.qstImageUrl || fc.responseImageUrl)
+          ? h('div', { class: 't-thumbs' },
+              fc.qstImageUrl && h('a', { href: fc.qstImageUrl, target: '_blank', rel: 'noopener noreferrer', title: 'صورة السؤال' },
+                h('img', { src: fc.qstImageUrl, alt: 'س', class: 't-mini-img', loading: 'lazy', onerror: e => { e.currentTarget.style.display = 'none'; } })),
+              fc.responseImageUrl && h('a', { href: fc.responseImageUrl, target: '_blank', rel: 'noopener noreferrer', title: 'صورة الإجابة' },
+                h('img', { src: fc.responseImageUrl, alt: 'ج', class: 't-mini-img', loading: 'lazy', onerror: e => { e.currentTarget.style.display = 'none'; } })))
+          : h('span', { class: 'tag off' }, 'نص فقط')),
+        h('td', {}, h('div', { class: 'tools' },
+          h('button', { type: 'button', class: 'sm-btn', title: 'معاينة وقلب البطاقة', onclick: () => safeRun(() => openFlipViewer(shown, idx)) }, ico('fas fa-eye')),
+          h('button', { type: 'button', class: 'sm-btn', onclick: () => safeRun(() => openFlashcardDialog(fc)) }, ico('fas fa-pen'), 'تعديل'),
+          armDanger('', () => removeCard(fc), { cls: 'icon-btn sm d', title: 'حذف البطاقة' })))))))));
+    return;
+  }
+
+  listWrap.replaceChildren(h('div', { class: 'fc-grid' }, shown.map((fc, idx) => h('article', { class: 'fc-card' },
+    h('div', { class: 'fc-card-head' },
+      h('span', { class: 'id-badge' }, '#' + fc.id),
+      h('div', { class: 'tag-row' },
+        fc.qstImageUrl && h('span', { class: 'tag blue' }, ico('fas fa-image'), 'صورة سؤال'),
+        fc.responseImageUrl && h('span', { class: 'tag purple' }, ico('fas fa-image'), 'صورة إجابة'),
+        !fc.qstImageUrl && !fc.responseImageUrl && h('span', { class: 'tag off' }, 'نص فقط'))),
+    h('div', { class: 'fc-card-body' },
+      h('div', { class: 'card-path' },
+        ico('fas fa-sitemap'),
+        fc.filierName && [h('span', {}, fc.filierName), ico('fas fa-chevron-left')],
+        fc.matiereName && [h('span', {}, fc.matiereName), ico('fas fa-chevron-left')],
+        h('b', {}, fc.chapitreName || `فصل #${fc.chapitre_id ?? '—'}`)),
+      h('div', { class: 'fc-faces' },
+        h('div', { class: 'fc-face is-q' },
+          h('div', { class: 'fc-face-label' }, h('span', {}, ico('fas fa-circle-question'), ' السؤال (qst)')),
+          h('p', { class: 'fc-face-text', dir: 'auto' }, fc.qst || '—'),
+          fc.qstImageUrl && h('a', { href: fc.qstImageUrl, target: '_blank', rel: 'noopener noreferrer', class: 'fc-thumb-link' },
+            h('img', { src: fc.qstImageUrl, alt: 'صورة السؤال', class: 'fc-thumb', loading: 'lazy', onerror: e => { e.currentTarget.parentElement.style.display = 'none'; } }))),
+        h('div', { class: 'fc-face is-a' },
+          h('div', { class: 'fc-face-label' }, h('span', {}, ico('fas fa-lightbulb'), ' الإجابة (response)')),
+          h('p', { class: 'fc-face-text', dir: 'auto' }, fc.response || '—'),
+          fc.responseImageUrl && h('a', { href: fc.responseImageUrl, target: '_blank', rel: 'noopener noreferrer', class: 'fc-thumb-link' },
+            h('img', { src: fc.responseImageUrl, alt: 'صورة الإجابة', class: 'fc-thumb', loading: 'lazy', onerror: e => { e.currentTarget.parentElement.style.display = 'none'; } }))))),
+    h('div', { class: 'fc-card-foot' },
+      h('div', { class: 'tools' },
+        h('button', { type: 'button', class: 'sm-btn', onclick: () => safeRun(() => openFlipViewer(shown, idx)) }, ico('fas fa-rotate'), 'قلب / معاينة'),
+        h('button', { type: 'button', class: 'sm-btn', onclick: () => safeRun(() => openFlashcardDialog(fc)) }, ico('fas fa-pen'), 'تعديل')),
+      armDanger('حذف', () => removeCard(fc)))))));
+}
+
+function renderPricesSection(shown, listWrap) {
+  const removePrice = async p => {
+    await api('DELETE', ROUTES.flashcardsPriceById(p.id));
+    toast(`تم حذف باقة السعر #${p.id}`);
+    await Promise.all([fetchPricesList(), fetchProfits()]);
+    renderCurrent();
+  };
+
+  if (!prices.length) {
+    listWrap.replaceChildren(h('div', { class: 'box empty-state' },
+      ico('fas fa-tags'),
+      h('h2', { style: 'margin:0;color:var(--ink)' }, loadErrors.prices ? 'تعذّر جلب أسعار البطاقات' : 'لا توجد باقات أسعار بعد'),
+      h('p', {}, loadErrors.prices || 'أضف أول باقة سعر للبطاقات التعليمية.'),
+      h('button', { type: 'button', class: 'p', onclick: () => safeRun(() => openPriceDialog()) }, ico('fas fa-plus'), 'إضافة سعر جديد')));
+    return;
+  }
+
+  if (!shown.length) {
+    listWrap.replaceChildren(h('div', { class: 'box pad', style: 'display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap' },
+      h('p', { style: 'margin:0;color:var(--mute)' }, 'لا توجد أسعار مطابقة للبحث الحالي.'),
+      h('button', {
+        type: 'button', class: 'sm-btn',
+        onclick: () => { priceSearchQ = ''; renderCurrent(); }
+      }, ico('fas fa-rotate-left'), 'عرض الكل')));
+    return;
+  }
+
+  if (priceViewMode === 'table') {
+    const hasRowSells = shown.some(p => p.sell !== null);
+    const hasRowProfit = shown.some(p => p.profit !== null);
+    listWrap.replaceChildren(h('div', { class: 'box' }, h('table', {},
+      h('thead', {}, h('tr', {},
+        ['#', 'العدد (number)', 'السعر بالنجوم (nojoum)', 'المحاولات (try)',
+         hasRowSells ? 'المبيعات' : null,
+         hasRowProfit ? 'الأرباح' : null,
+         ''].filter(Boolean).map(x => h('th', {}, x)))),
+      h('tbody', {}, shown.map(p => h('tr', {},
+        h('td', { class: 'mono' }, '#' + p.id),
+        h('td', { class: 'mono' }, num(p.number)),
+        h('td', {}, h('span', { class: 'star-num' }, ico('fas fa-star'), num(p.nojoum))),
+        h('td', { class: 'mono' }, num(p.try)),
+        hasRowSells && h('td', { class: 'mono' }, p.sell !== null ? num(p.sell) : '—'),
+        hasRowProfit && h('td', {}, p.profit !== null ? h('span', { class: 'star-num' }, ico('fas fa-star'), num(p.profit)) : '—'),
+        h('td', {}, h('div', { class: 'tools' },
+          h('button', { type: 'button', class: 'sm-btn', onclick: () => safeRun(() => openPriceDialog(p)) }, ico('fas fa-pen'), 'تعديل'),
+          armDanger('', () => removePrice(p), { cls: 'icon-btn sm d', title: 'حذف السعر' })))))))));
+    return;
+  }
+
+  listWrap.replaceChildren(h('div', { class: 'price-grid' }, shown.map(p => h('article', { class: 'price-card' },
+    h('div', { class: 'price-card-head' },
+      h('span', { class: 'id-badge' }, '#' + p.id),
+      h('span', { class: 'price-star-val' }, ico('fas fa-star'), num(p.nojoum))),
+    h('div', { class: 'price-specs' },
+      h('div', { class: 'price-spec' },
+        h('small', {}, ico('fas fa-clone'), 'العدد (number)'),
+        h('b', {}, num(p.number))),
+      h('div', { class: 'price-spec' },
+        h('small', {}, ico('fas fa-rotate'), 'المحاولات (try)'),
+        h('b', {}, num(p.try))),
+      p.sell !== null && h('div', { class: 'price-spec' },
+        h('small', {}, ico('fas fa-bag-shopping'), 'المبيعات'),
+        h('b', {}, num(p.sell))),
+      p.profit !== null && h('div', { class: 'price-spec' },
+        h('small', {}, ico('fas fa-star'), 'الأرباح'),
+        h('b', {}, num(p.profit)))),
+    h('div', { class: 'price-card-foot' },
+      h('button', { type: 'button', class: 'sm-btn', onclick: () => safeRun(() => openPriceDialog(p)) }, ico('fas fa-pen'), 'تعديل'),
+      armDanger('حذف', () => removePrice(p)))))));
+}
+
+/* ---------- Main Page Shell ---------- */
+let currentMain = null;
+
+function setTab(tab) {
+  activeTab = tab === 'prices' ? 'prices' : 'flashcards';
+  const targetHash = '#' + activeTab;
+  if (location.hash !== targetHash) location.hash = targetHash;
+  renderCurrent();
+}
+
+function renderTabsBar() {
+  return h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'أقسام البطاقات التعليمية' },
+    h('button', {
+      type: 'button', role: 'tab', 'aria-selected': activeTab === 'flashcards' ? 'true' : 'false',
+      class: activeTab === 'flashcards' ? 'on' : '',
+      onclick: () => setTab('flashcards')
+    }, ico('fas fa-clone'), 'البطاقات التعليمية', h('span', { class: 'tab-badge' }, num(flashcards.length))),
+    h('button', {
+      type: 'button', role: 'tab', 'aria-selected': activeTab === 'prices' ? 'true' : 'false',
+      class: activeTab === 'prices' ? 'on' : '',
+      onclick: () => setTab('prices')
+    }, ico('fas fa-tags'), 'الأسعار (باقات البطاقات)', h('span', { class: 'tab-badge' }, num(prices.length))));
+}
+
+function renderCurrent() {
+  if (!currentMain) return;
+  document.querySelectorAll('aside a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#flashcards'));
+
+  const profitKpi = h('div', { class: 'kpi is-profit' },
+    h('div', { class: 'kpi-ico gold' }, ico('fas fa-star')),
+    h('div', { class: 'kpi-meta' },
+      h('small', {}, 'إجمالي الأرباح (نجوم)'),
+      h('b', { id: 'kpi-profit' }, profitsData.profit !== null
+        ? [num(profitsData.profit), h('span', { class: 'unit' }, ico('fas fa-star'))]
+        : '—')));
+
+  const sellsKpi = h('div', { class: 'kpi is-sells' },
+    h('div', { class: 'kpi-ico green' }, ico('fas fa-bag-shopping')),
+    h('div', { class: 'kpi-meta' },
+      h('small', {}, 'إجمالي المبيعات'),
+      h('b', { id: 'kpi-sells' }, profitsData.sell !== null ? num(profitsData.sell) : '—')));
+
+  if (activeTab === 'prices') {
+    const shownPrices = getFilteredPrices();
+    const minNojoum = prices.length ? Math.min(...prices.map(p => p.nojoum)) : 0;
+    const maxNojoum = prices.length ? Math.max(...prices.map(p => p.nojoum)) : 0;
+
+    const kpiStrip = h('div', { class: 'kpi-grid' },
+      profitKpi,
+      sellsKpi,
+      h('div', { class: 'kpi' },
+        h('div', { class: 'kpi-ico' }, ico('fas fa-tags')),
+        h('div', { class: 'kpi-meta' }, h('small', {}, 'عدد باقات السعر'), h('b', {}, num(prices.length)))),
+      h('div', { class: 'kpi' },
+        h('div', { class: 'kpi-ico blue' }, ico('fas fa-arrow-down-short-wide')),
+        h('div', { class: 'kpi-meta' }, h('small', {}, 'أقل سعر (نجوم)'), h('b', {}, prices.length ? [num(minNojoum), h('span', { class: 'unit' }, ico('fas fa-star'))] : '—'))),
+      h('div', { class: 'kpi' },
+        h('div', { class: 'kpi-ico purple' }, ico('fas fa-arrow-up-wide-short')),
+        h('div', { class: 'kpi-meta' }, h('small', {}, 'أعلى سعر (نجوم)'), h('b', {}, prices.length ? [num(maxNojoum), h('span', { class: 'unit' }, ico('fas fa-star'))] : '—'))));
+
+    const listWrap = h('div');
+    const updatePricesList = () => renderPricesSection(getFilteredPrices(), listWrap);
+
+    const pSearch = h('input', {
+      type: 'search', placeholder: 'ابحث برقم الباقة #id أو العدد أو النجوم أو المحاولات…', 'aria-label': 'بحث الأسعار', dir: 'auto',
+      value: priceSearchQ,
+      oninput: e => { priceSearchQ = e.target.value; updatePricesList(); }
+    });
+
+    const pSort = h('select', {
+      'aria-label': 'ترتيب الأسعار',
+      onchange: e => { priceSortBy = e.target.value; updatePricesList(); }
+    },
+      [
+        ['nojoum_asc', 'السعر (الأقل أولًا)'],
+        ['nojoum_desc', 'السعر (الأعلى أولًا)'],
+        ['number_asc', 'العدد (تصاعدي)'],
+        ['number_desc', 'العدد (تنازلي)'],
+        ['try_desc', 'المحاولات (الأكثر أولًا)'],
+        ['id_desc', 'الأحدث (id تنازلي)']
+      ].map(([v, lbl]) => h('option', { value: v }, lbl)));
+    pSort.value = priceSortBy;
+
+    const bCards = h('button', { type: 'button', onclick: () => { priceViewMode = 'cards'; ls.fcPriceView = 'cards'; syncPV(); updatePricesList(); } }, ico('fas fa-grip'), 'بطاقات');
+    const bTable = h('button', { type: 'button', onclick: () => { priceViewMode = 'table'; ls.fcPriceView = 'table'; syncPV(); updatePricesList(); } }, ico('fas fa-table'), 'جدول');
+    const syncPV = () => { bCards.classList.toggle('on', priceViewMode === 'cards'); bTable.classList.toggle('on', priceViewMode === 'table'); };
+    syncPV();
+
+    renderPricesSection(shownPrices, listWrap);
+
+    currentMain.replaceChildren(...els(
+      h('div', { class: 'head' },
+        h('h1', {}, h('span', { class: 'head-title-ico' }, ico('fas fa-tags')), 'البطاقات التعليمية — الأسعار'),
+        h('button', { type: 'button', onclick: () => route(true) }, ico('fas fa-rotate-right'), 'تحديث الكل'),
+        h('button', { type: 'button', class: 'p', onclick: () => safeRun(() => openPriceDialog()) }, ico('fas fa-plus'), 'إضافة سعر جديد')),
+      renderTabsBar(),
+      renderWarn(loadErrors.profits && `الأرباح والمبيعات: ${loadErrors.profits}`),
+      renderWarn(loadErrors.prices && `الأسعار: ${loadErrors.prices}`),
+      kpiStrip,
+      h('div', { class: 'box filters' },
+        pSearch, pSort,
+        h('div', { class: 'view-toggle', role: 'group', 'aria-label': 'طريقة عرض الأسعار' }, bCards, bTable)),
+      listWrap));
+    return;
+  }
+
+  /* Flashcards tab */
+  const shown = getFilteredFlashcards();
+  const isFiltered = hasActiveFilters();
+
+  const withImgCount = list => list.filter(fc => fc.qstImageUrl || fc.responseImageUrl).length;
+  const textOnlyCount = list => list.filter(fc => !fc.qstImageUrl && !fc.responseImageUrl).length;
+
+  const kpiStrip = h('div', { class: 'kpi-grid' },
+    profitKpi,
+    sellsKpi,
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico' }, ico('fas fa-clone')),
+      h('div', { class: 'kpi-meta' },
+        h('small', {}, isFiltered ? `البطاقات (من ${num(flashcards.length)})` : 'إجمالي البطاقات'),
+        h('b', { id: 'kpi-cards' }, num(shown.length)))),
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico blue' }, ico('fas fa-images')),
+      h('div', { class: 'kpi-meta' }, h('small', {}, 'تحتوي صورًا'), h('b', { id: 'kpi-img' }, num(withImgCount(shown))))),
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico' }, ico('fas fa-align-right')),
+      h('div', { class: 'kpi-meta' }, h('small', {}, 'نصية فقط'), h('b', { id: 'kpi-text' }, num(textOnlyCount(shown))))));
+
+  const listWrap = h('div');
+  const studyBtn = h('button', { type: 'button', class: 'sm-btn', disabled: !shown.length }, ico('fas fa-play'), 'مراجعة الكل (قلب)');
+
+  const updateListAndKpis = () => {
+    const cur = getFilteredFlashcards();
+    const kc = $('#kpi-cards'); if (kc) kc.textContent = num(cur.length);
+    const ki = $('#kpi-img'); if (ki) ki.textContent = num(withImgCount(cur));
+    const kt = $('#kpi-text'); if (kt) kt.textContent = num(textOnlyCount(cur));
+    studyBtn.disabled = !cur.length;
+    renderFlashcardsSection(cur, listWrap);
+  };
+
+  studyBtn.onclick = () => safeRun(() => openFlipViewer(getFilteredFlashcards(), 0));
+
+  const qInput = h('input', {
+    type: 'search', placeholder: 'ابحث بالسؤال، الإجابة، الفصل، المادة، الشعبة أو #id…', 'aria-label': 'بحث', dir: 'auto',
+    value: searchQ,
+    oninput: e => { searchQ = e.target.value; updateListAndKpis(); }
+  });
+
+  const mediaSel = h('select', {
+    'aria-label': 'تصفية حسب الصور',
+    onchange: e => { filterMedia = e.target.value; saveFilters(); updateListAndKpis(); }
+  },
+    [
+      ['all', 'كل البطاقات (صور + نص)'],
+      ['with_img', 'تحتوي صورة'],
+      ['no_img', 'نص فقط (بدون صور)'],
+      ['qst_img', 'صورة في السؤال'],
+      ['resp_img', 'صورة في الإجابة']
+    ].map(([v, lbl]) => h('option', { value: v }, lbl)));
+  mediaSel.value = filterMedia;
+
+  const sSelect = h('select', {
+    'aria-label': 'الترتيب',
+    onchange: e => { sortBy = e.target.value; updateListAndKpis(); }
+  },
+    [
+      ['img_desc', 'الصور أولًا (صورتان ← صورة ← نص)'],
+      ['chap_newest', 'الفصل ثم الأحدث'],
+      ['id_desc', 'الأحدث (id تنازلي)'],
+      ['id_asc', 'الأقدم (id تصاعدي)'],
+      ['chap_asc', 'الفصل ثم الأقدم']
+    ].map(([v, lbl]) => h('option', { value: v }, lbl)));
+  sSelect.value = sortBy;
+
+  const bCards = h('button', { type: 'button', onclick: () => { viewMode = 'cards'; ls.fcView = 'cards'; syncV(); updateListAndKpis(); } }, ico('fas fa-grip'), 'بطاقات');
+  const bTable = h('button', { type: 'button', onclick: () => { viewMode = 'table'; ls.fcView = 'table'; syncV(); updateListAndKpis(); } }, ico('fas fa-table'), 'جدول');
+  const syncV = () => { bCards.classList.toggle('on', viewMode === 'cards'); bTable.classList.toggle('on', viewMode === 'table'); };
+  syncV();
+
+  const toolbar = h('div', { class: 'box filters' },
+    qInput, mediaSel, sSelect, studyBtn,
+    h('div', { class: 'view-toggle', role: 'group', 'aria-label': 'طريقة العرض' }, bCards, bTable));
+
+  renderFlashcardsSection(shown, listWrap);
+
+  currentMain.replaceChildren(...els(
+    h('div', { class: 'head' },
+      h('h1', {}, h('span', { class: 'head-title-ico' }, ico('fas fa-clone')), 'البطاقات التعليمية'),
+      h('button', { type: 'button', onclick: () => route(true) }, ico('fas fa-rotate-right'), 'تحديث الكل'),
+      h('button', { type: 'button', class: 'alt', onclick: () => safeRun(() => openManyFlashcardsDialog('create')) }, ico('fas fa-layer-group'), 'إضافة متعددة'),
+      h('button', { type: 'button', class: 'alt-2', onclick: () => safeRun(() => openManyFlashcardsDialog('edit')) }, ico('fas fa-pen-to-square'), 'تعديل متعدد'),
+      h('button', { type: 'button', class: 'p', onclick: () => safeRun(() => openFlashcardDialog()) }, ico('fas fa-plus'), 'إنشاء بطاقة جديدة')),
+    renderTabsBar(),
+    renderWarn(loadErrors.profits && `الأرباح والمبيعات: ${loadErrors.profits}`),
+    renderWarn(loadErrors.flashcards && `البطاقات: ${loadErrors.flashcards}`),
+    renderWarn(loadErrors.chapitres && `الفصول: ${loadErrors.chapitres}`),
+    serverRequiresChapId && !filterChapitreId && h('div', { class: 'info-bar' },
+      ico('fas fa-circle-info'), 'الخادم يطلب تحديد الفصل (chapitre_id) عند جلب البطاقات. اختر الشعبة والمادة والفصل لعرض البطاقات.'),
+    kpiStrip,
+    renderFilterBar(),
+    toolbar,
+    listWrap));
+}
+
+/* ---------- Auth & Routing ---------- */
+async function route(forceReload = false) {
+  if (!ls.token) return;
+  activeTab = location.hash === '#prices' ? 'prices' : 'flashcards';
+  if (hasLoadedOnce && !forceReload && currentMain) {
+    renderCurrent();
+    return;
+  }
+
+  const n = ++seq, isLive = () => n === seq;
+  const main = h('main', {}, h('p', { class: 'skeleton' }, 'جارٍ التحميل…'));
+  $('main')?.replaceWith(main);
+  currentMain = main;
+
+  document.querySelectorAll('aside a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#flashcards'));
+
+  try {
+    await fetchAll();
+    if (!isLive()) return;
+    renderCurrent();
+  } catch (e) {
+    if (!isLive()) return;
+    main.replaceChildren(h('div', { class: 'box pad' },
+      h('p', { class: 'error', role: 'alert' }, e.message),
+      h('button', { type: 'button', class: 'p', style: 'margin-top:12px', onclick: () => route(true) }, ico('fas fa-rotate-right'), 'أعد المحاولة')));
+  }
+}
+
+function signOut() {
+  api('POST', '/auth/logout').catch(() => {});
+  hasLoadedOnce = false;
+  delete ls.token; location.hash = ''; boot();
+}
+
+function boot() {
+  if (!ls.token) {
+    const err = h('p', { class: 'error', role: 'alert' });
+    const go = h('button', { type: 'submit', class: 'p' }, 'دخول');
+    const f = h('form', { class: 'login box' },
+      h('h1', {}, 'أكاديمية وليد'),
+      h('p', {}, 'سجّل الدخول بحساب المشرف لإدارة البطاقات التعليمية.'),
+      h('label', {}, 'البريد الإلكتروني', h('input', { name: 'email', type: 'email', required: true, autocomplete: 'username', dir: 'ltr' })),
+      h('label', {}, 'كلمة المرور', h('input', { name: 'password', type: 'password', required: true, autocomplete: 'current-password', dir: 'ltr' })),
+      err, go);
+    f.onsubmit = async e => {
+      e.preventDefault(); go.disabled = true; go.textContent = 'جارٍ الدخول…'; err.textContent = '';
+      ls.device ??= 'admin-web-' + Date.now() + Math.random().toString(36).slice(2);
+      try {
+        const d = await api('POST', '/auth/login', {
+          ...Object.fromEntries(new FormData(f)),
+          type: 'admin',
+          device: { deviceId: ls.device, platform: 'web', model: 'Admin dashboard', appVersion: '2.0.0' }
+        });
+        if (!d.token) throw Error('لم يُرجع الخادم رمز الدخول.');
+        ls.token = d.token;
+        if (!location.hash) location.hash = 'flashcards';
+        boot();
+      } catch (x) { err.textContent = x.message; go.disabled = false; go.textContent = 'دخول'; }
+    };
+    $('#app').replaceChildren(f);
+    return;
+  }
+  const side = h('aside', { onclick: e => { if (e.target.tagName === 'A' || e.target.closest('a')) side.classList.remove('open'); } },
+    h('b', {}, 'أكاديمية وليد'),
+    h('button', { type: 'button', class: 'menu', onclick: () => side.classList.toggle('open') }, ico('fas fa-bars'), 'القائمة'),
+    h('nav', {},
+      h('a', { href: '#flashcards', class: 'on' }, ico('fas fa-clone'), 'البطاقات التعليمية'),
+      h('button', { type: 'button', onclick: signOut }, ico('fas fa-right-from-bracket'), 'تسجيل الخروج')));
+  $('#app').replaceChildren(side, h('main'));
+  route(true);
+}
+
+addEventListener('hashchange', () => route(false));
+boot();
+</script></body></html>

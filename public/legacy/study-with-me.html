@@ -1,0 +1,1748 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>أجواء الدراسة — لوحة أكاديمية وليد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#17202e;--mute:#687386;--line:#e6e9ef;--acc:#0786a3;--soft:#e0f2fe;--bad:#c0362c;--ok:#15803d;--ok-bar:#22c55e;--gold:#f2b33d;--star-ink:#c48400;--navy:#132a46;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10141a;--card:#181e27;--ink:#e9edf3;--mute:#98a3b5;--line:#2a323f;--acc:#4ac3a6;--soft:#18332e;--bad:#ff8d83;--ok:#4ade80;--ok-bar:#22c55e;--gold:#f2b33d;--star-ink:#f2b33d;--navy:#0c1726}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif}
+#app{display:flex;min-height:100vh}
+aside{width:240px;flex:none;background:var(--navy);padding:20px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+aside b{color:#fff;font-size:20px;padding:0 12px 18px}
+aside nav{display:flex;flex-direction:column;gap:3px}
+aside a{color:#d5e0ef;text-decoration:none;padding:10px 12px;border-radius:9px;font-weight:500;display:flex;align-items:center;gap:10px}
+aside a i{width:18px;text-align:center;opacity:.9}
+aside a:hover{background:#ffffff14}
+aside a.on{background:var(--gold);color:#132a46;font-weight:700}
+aside nav button{margin-top:16px;background:transparent;color:#d5e0ef;border:1px solid #3a5273;width:100%}
+.menu{display:none}
+main{flex:1;min-width:0;padding:28px 32px 64px;max-width:1360px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 12px}
+.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.head h1{margin:0;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.head-title-ico{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-size:19px;flex:none;border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line))}
+.head-cnt{font-family:var(--mono);font-size:13px;background:var(--soft);color:var(--acc);padding:2px 10px;border-radius:99px;direction:ltr;unicode-bidi:isolate}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 14px;min-height:44px}
+button{cursor:pointer;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover{border-color:var(--acc)}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+button.d{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+button.sm-btn,a.sm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:5px 11px;font-size:13px;border-radius:8px;white-space:nowrap;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);font-weight:500;cursor:pointer}
+a.sm-btn:hover{border-color:var(--acc)}
+button.is-armed{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+button:disabled,select:disabled,input:disabled{opacity:.5;cursor:not-allowed}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:13px;direction:ltr;unicode-bidi:isolate}
+.star-ico{color:var(--star-ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:auto}.pad{padding:20px}
+.warn-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 16px;border-radius:12px;margin-bottom:14px;background:color-mix(in srgb,var(--bad) 10%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 30%,var(--line));color:var(--bad);font-size:14px}
+
+/* KPI strip */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.kpi-ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:none;background:var(--soft);color:var(--acc)}
+.kpi-ico.gold{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:var(--star-ink)}
+.kpi-ico.blue{background:color-mix(in srgb,#4a7dff 15%,var(--card));color:color-mix(in srgb,#2952cc 85%,var(--ink))}
+.kpi-ico.purple{background:color-mix(in srgb,#8b5cf6 15%,var(--card));color:color-mix(in srgb,#6d28d9 85%,var(--ink))}
+.kpi-meta{display:grid;gap:1px;min-width:0}
+.kpi-meta small{font-size:12.5px;color:var(--mute);overflow-wrap:anywhere}
+.kpi-meta b{font-size:20px;line-height:1.25;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);direction:ltr;unicode-bidi:isolate;justify-self:start}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:6px;margin-bottom:16px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.tab-btn{flex:1;min-width:140px;min-height:42px;border:0;background:transparent;color:var(--mute);border-radius:10px;font-weight:700;font-size:14.5px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.tab-btn:hover{background:var(--bg);color:var(--ink)}
+.tab-btn.on{background:var(--soft);color:var(--acc)}
+.tab-cnt{font-family:var(--mono);font-size:12px;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,var(--ink) 8%,transparent);direction:ltr;unicode-bidi:isolate}
+.tab-btn.on .tab-cnt{background:var(--acc);color:var(--card)}
+
+/* tags */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--soft);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.tag.off{background:var(--line);color:var(--mute)}
+.tag.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.tag.gold{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:color-mix(in srgb,var(--ink) 92%,#5c3f00);font-weight:700}
+.tag.gold i{color:var(--star-ink)}
+.tag.blue{background:color-mix(in srgb,#4a7dff 14%,var(--card));color:color-mix(in srgb,#2952cc 85%,var(--ink))}
+.tag.time{background:color-mix(in srgb,var(--navy) 7%,var(--card));border:1px solid var(--line);color:var(--ink);font-weight:700}
+.tag.active{background:var(--soft);color:var(--acc);font-weight:700}
+.tag.grace{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:color-mix(in srgb,#92400e 85%,var(--ink));font-weight:700}
+.tag.done{background:color-mix(in srgb,var(--ok-bar) 18%,var(--card));color:var(--ok);font-weight:700}
+.tag.mono{font-family:var(--mono);font-size:12px;direction:ltr;unicode-bidi:isolate}
+
+/* toolbar */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;margin-bottom:16px;overflow:visible}
+.filters input[type=search]{flex:2;min-width:210px;min-height:40px}
+.filters select{min-height:40px;padding:6px 12px;font-size:14px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.view-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--bg);border:1px solid var(--line);flex:none}
+.view-toggle button{min-height:34px;padding:4px 11px;border:0;background:transparent;color:var(--mute);border-radius:7px;font-weight:700;font-size:13.5px}
+.view-toggle button.on{background:var(--card);color:var(--acc);box-shadow:0 1px 4px #0002}
+
+/* free minutes inline bar */
+.free-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px;background:linear-gradient(120deg,var(--soft),color-mix(in srgb,var(--card) 92%,var(--gold)))}
+.free-bar-info{flex:1;min-width:220px;display:grid;gap:2px}
+.free-bar-info b{display:flex;align-items:center;gap:8px;font-size:16px}
+.free-bar-info small{color:var(--mute);font-size:13px}
+.free-bar-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.free-bar-form input{width:130px;min-height:40px;padding:6px 12px;direction:ltr;text-align:left}
+
+/* overview & live students */
+.sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.sec-head h2{margin:0;display:flex;align-items:center;gap:8px;font-size:18px;flex-wrap:wrap}
+.prog{height:9px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog>span{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .5s linear}
+.prog.grace>span{background:var(--gold)}
+.prog.done>span{background:var(--ok-bar)}
+.prog-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--mute);margin-bottom:5px;gap:8px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent);display:inline-block}
+.student-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px 16px;display:grid;gap:10px;transition:border-color .2s ease,background .2s ease}
+.student-card.is-grace{border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+.student-card.is-complete{border-color:color-mix(in srgb,var(--ok-bar) 45%,var(--line));background:color-mix(in srgb,var(--ok-bar) 5%,var(--card))}
+.student-top{display:flex;align-items:center;gap:11px}
+.avatar-link{display:inline-flex;flex:none;border-radius:50%;text-decoration:none}
+.avatar-link:hover .avatar{border-color:var(--acc)}
+.avatar{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:var(--soft);display:grid;place-items:center;color:var(--acc);font-weight:700;font-size:18px;flex:none;transition:border-color .14s ease}
+.t-avatar{width:38px;height:38px;font-size:15px;border-width:1px}
+.student-meta{display:grid;line-height:1.3;min-width:0;flex:1}
+.student-meta b{overflow-wrap:anywhere;font-size:16px}
+.student-meta small{color:var(--mute);font-size:12.5px}
+.stu-cell{display:flex;align-items:center;gap:10px;min-width:160px}
+.stu-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 10px;border-radius:11px;background:var(--bg);border:1px solid var(--line);text-align:center}
+.stu-stat{display:grid;gap:1px;min-width:0}
+.stu-stat small{font-size:11.5px;color:var(--mute)}
+.stu-stat b{font-family:var(--mono);font-size:13.5px;direction:ltr;unicode-bidi:isolate}
+.t-prog-cell{min-width:120px}
+tr.is-complete td{background:color-mix(in srgb,var(--ok-bar) 4%,transparent)}
+tr.is-grace td{background:color-mix(in srgb,var(--gold) 5%,transparent)}
+
+/* cards */
+.s-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.m-card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .14s ease,box-shadow .14s ease}
+.m-card:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 8px 20px #00000010}
+.m-thumb{height:170px;background:var(--bg);border-bottom:1px solid var(--line);position:relative;display:grid;place-items:center;overflow:hidden;text-decoration:none;color:var(--mute)}
+.m-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s ease}
+a.m-thumb:hover img{transform:scale(1.03)}
+.m-thumb .big-ico{font-size:38px;opacity:.55;color:var(--acc)}
+.m-id-badge{position:absolute;top:10px;inset-inline-start:10px;background:color-mix(in srgb,var(--navy) 86%,transparent);color:#fff;border-radius:99px;padding:2px 9px;font-size:12px;font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.m-card-body{padding:14px 16px;display:grid;gap:10px;flex:1;align-content:start}
+.m-title{margin:0;font-size:16.5px;line-height:1.4;overflow-wrap:anywhere}
+.m-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card));flex-wrap:wrap}
+.swm-audio{width:100%;height:38px;display:block;border-radius:8px}
+.price-big{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.price-val{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:20px;font-weight:700;direction:ltr;unicode-bidi:isolate}
+
+/* table */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}
+tr:last-child td{border:0}tbody tr:hover{background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.t-thumb{width:64px;height:46px;border-radius:8px;object-fit:cover;display:block;border:1px solid var(--line);background:var(--bg)}
+.t-thumb-empty{width:64px;height:46px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);background:var(--bg);color:var(--mute)}
+.t-audio{width:220px;max-width:100%;height:34px;display:block}
+.metric-val{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:13.5px;font-weight:700;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+
+/* profits kv grid */
+.kv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.kv{padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line);display:grid;gap:2px}
+.kv small{font-size:12px;color:var(--mute);overflow-wrap:anywhere}
+.kv b{font-size:18px;display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);direction:ltr;unicode-bidi:isolate;justify-self:start}
+
+/* modal */
+dialog{width:min(640px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:18px;padding:0;background:var(--card);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:#0008}
+dialog form{display:flex;flex-direction:column;max-height:92vh}
+.dlg-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(120deg,var(--soft),color-mix(in srgb,var(--navy) 6%,var(--card)));border-bottom:1px solid var(--line)}
+.dlg-icon{width:40px;height:40px;border-radius:11px;background:var(--acc);color:var(--card);display:grid;place-items:center;font-size:17px;flex:none}
+.dlg-head h2{margin:0;font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}
+.dlg-close{min-height:34px;width:34px;padding:0;border:0;background:transparent;color:var(--mute);border-radius:50%;font-size:20px}
+.dlg-close:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.dlg-body{padding:18px 20px;overflow-y:auto;display:grid;gap:14px}
+.dlg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;border-top:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.dlg-foot-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-inline-start:auto}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field>label{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;margin-bottom:6px;flex-wrap:wrap}
+.field input[type=text],.field input[type=number],.field select{display:block;width:100%}
+.input-ico-wrap{position:relative}
+.input-ico-wrap>i{position:absolute;inset-inline-start:13px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:15px}
+.input-ico-wrap>input{padding-inline-start:38px}
+.hint{margin:4px 0 0;color:var(--mute);font-size:13px;line-height:1.45}
+.hint.ok{color:var(--acc)}
+.hint.bad{color:var(--bad)}
+.drop-zone{border:2px dashed var(--line);border-radius:12px;padding:14px;text-align:center;background:var(--bg);display:grid;gap:9px;justify-items:center}
+.drop-zone.has-file{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));background:color-mix(in srgb,var(--soft) 45%,var(--bg))}
+.drop-zone input[type=file]{max-width:100%;width:100%;min-height:0;padding:8px;background:var(--card);font-size:13.5px}
+.preview-img{max-width:100%;max-height:200px;border-radius:10px;border:1px solid var(--line);display:block;margin:auto;object-fit:contain;background:var(--card)}
+
+.empty-state{text-align:center;padding:40px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute)}
+.empty-state i{font-size:36px;opacity:.5;color:var(--acc)}
+.empty-state p{margin:0;max-width:48ch}
+.login{margin:auto;width:min(400px,92vw);padding:32px}.login h1{margin-bottom:4px}.login p{color:var(--mute);margin:0 0 18px}.login label{display:block;margin-bottom:14px;font-weight:500}.login label input{display:block;width:100%;margin-top:6px}.login button{width:100%;display:flex}
+.error{color:var(--bad);margin:0;font-size:14px;white-space:pre-wrap}
+#toast{position:fixed;bottom:18px;inset-inline-end:18px;z-index:50;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;max-width:90vw;box-shadow:0 6px 20px #0003}#toast:empty{display:none}
+.skeleton{color:var(--mute);padding:24px;text-align:center}
+
+@media(max-width:860px){
+  #app{display:block}
+  aside{display:block;width:auto;height:auto;padding:10px 12px;max-height:100vh;z-index:20}
+  aside b{display:inline-block;padding:8px}
+  .menu{display:inline-flex;float:left;margin:0;background:transparent;color:#fff;border-color:#3a5273}
+  aside nav{display:none;clear:both;margin-top:8px}aside.open nav{display:flex}
+  main{padding:16px 16px 64px}
+  .row-2{grid-template-columns:1fr}
+  .tab-btn{min-width:calc(50% - 6px)}
+}
+</style><style id="bacmed-unified-host">
+:root { --primary:#0786a3; --primary-color:#0786a3; --accent:#0786a3; --text:#182b39; --text-color:#182b39; --muted:#647887; --border:#e5ebef; --surface:#fff; --bg:#f7f9fb; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { min-height:100%!important; height:auto!important; width:100%!important; margin:0!important; background:#f7f9fb!important; color:#182b39!important; font-family:"Cairo","Tajawal",Arial,sans-serif!important; overflow-x:hidden!important; }
+body { padding:0!important; }
+header.topbar, .topbar, #topbar, #drawer, .drawer, #drawerBackdrop, .drawer-backdrop { display:none!important; }
+.shell { display:block!important; width:100%!important; min-height:0!important; height:auto!important; padding:0!important; margin:0!important; grid-template-columns:minmax(0,1fr)!important; }
+.main-col { display:block!important; width:100%!important; min-width:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+#app { display:block!important; width:100%!important; max-width:none!important; min-height:0!important; margin:0!important; padding:18px 20px!important; }
+#app > aside, #app > nav { display:none!important; }
+main.container, .container { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; }
+main.page { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; background:transparent!important; }
+.settingsModal, #settingsModal, #settingsBtn, #errorSettingsBtn, #btnOpenLogin, #loginModalBackdrop, #connect, .connection, .conn-bar, #authAlert, .auth-alert { display:none!important; }
+#cfgBaseUrl, #cfgToken, #cfgPasswordKey, #cfgEmailOverride, #apiBase, #adminToken, #base, #token { display:none!important; }
+.login, .login-card, #loginForm { display:none!important; }
+.card, .box, .panel, .stat-card, .kpi-card, .section-card, .table-card, .table-wrap, .data-card, .surface-card {
+  border-color:#e5ebef!important; border-radius:14px!important; box-shadow:0 1px 2px rgba(16,38,52,.035)!important;
+}
+table { border-collapse:separate!important; border-spacing:0!important; }
+thead th { background:#f7fafc!important; color:#526675!important; font-weight:700!important; }
+button, input, select, textarea { font-family:"Cairo","Tajawal",Arial,sans-serif!important; }
+.btn-primary, .btn.btn-primary, button.p, .button-primary { background:#087f9b!important; border-color:#087f9b!important; }
+.btn-secondary, .btn.btn-secondary { border-color:#dfe7ec!important; }
+:focus-visible { outline-color:rgba(8,127,155,.4)!important; }
+html[data-theme="dark"] body { background:#111827!important; color:#e7edf3!important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .box, html[data-theme="dark"] .panel, html[data-theme="dark"] .table-card { background:#182536!important; border-color:#2c3d50!important; }
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    try { document.documentElement.dataset.theme = localStorage.getItem('bacmed-drawer-theme') === 'dark' ? 'dark' : 'light'; } catch(_) {}
+  }
+  syncTheme();
+  window.addEventListener('storage', function(e){ if(e.key === 'bacmed-drawer-theme') syncTheme(); });
+})();
+</script>
+</head><body><div id="app"></div><div id="toast" role="status"></div>
+<script>
+'use strict';
+const API = 'http://127.0.0.1:3000';
+const BASE = '/maystro/study-with-me';
+const GRACE_MS = 5 * 60 * 1000;
+const $ = s => document.querySelector(s);
+let ls; try { ls = localStorage; } catch { ls = {}; }
+
+/* Runtime state */
+let prices = [];
+let sounds = [];
+let images = [];
+let students = [];
+let profitsRaw = null;
+let loadErrors = {};
+let activeTab = ['overview', 'prices', 'sounds', 'images'].includes(ls.swmTab) ? ls.swmTab : 'overview';
+let viewMode = ls.swmView === 'table' ? 'table' : 'cards';
+let stuViewMode = ls.swmStuView === 'table' ? 'table' : 'cards';
+let searchQ = '';
+let sortBy = 'default';
+let seq = 0;
+let stuTickTimer = null;
+
+function h(t, a = {}, ...c) {
+  const e = document.createElement(t);
+  for (const [k, v] of Object.entries(a)) {
+    if (k.startsWith('on')) e[k] = v;
+    else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...c.flat(9).filter(x => x != null && x !== false));
+  return e;
+}
+const ico = (cls, extra = '') => h('i', { class: cls + (extra ? ' ' + extra : ''), 'aria-hidden': 'true' });
+const starIco = () => ico('fas fa-star', 'star-ico');
+const toast = m => { $('#toast').textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => $('#toast').textContent = '', 5000); };
+const num = x => (Number(x) || 0).toLocaleString('en-US');
+
+function toPosInt(v) {
+  if (v === undefined || v === null || v === '') return null;
+  const n = Number(v);
+  return Number.isInteger(n) && n > 0 ? n : null;
+}
+
+function toNonNegNum(v) {
+  if (v === undefined || v === null || v === '') return 0;
+  const n = Number(String(v).replace(',', '.'));
+  return Number.isFinite(n) && n >= 0 ? n : 0;
+}
+
+async function api(method, path, bodyData) {
+  const o = { method, headers: {} };
+  if (ls.token) o.headers.Authorization = 'Bearer ' + ls.token;
+  if (bodyData instanceof FormData) {
+    o.body = bodyData;
+  } else if (bodyData !== undefined) {
+    o.headers['Content-Type'] = 'application/json';
+    o.body = JSON.stringify(bodyData);
+  }
+  let r;
+  try { r = await fetch(API + path, o); }
+  catch { throw Error('تعذّر الاتصال بالخادم على ' + API + '. إذا كنت تفتح الصفحة داخل معاينة، نزّل الملف وافتحه مباشرة في المتصفح.'); }
+  const d = await r.json().catch(() => null);
+  if (r.status === 401 && ls.token && path !== '/auth/login') { delete ls.token; boot(); }
+  if (!d) throw Error('لم يُرجع الخادم بيانات (' + r.status + ').');
+  if (!r.ok || d.success === false) {
+    const e = d.errors ?? d.data?.issues;
+    throw Error((d.message ?? d.data?.message ?? 'فشل الطلب (' + r.status + ')') + (e ? ': ' + JSON.stringify(e.fieldErrors ?? e) : ''));
+  }
+  return d;
+}
+
+/* ---------- Media, Validation & Time Formatting ---------- */
+function resolveMediaUrl(raw) {
+  const s = String(raw ?? '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.startsWith('//')) return 'https:' + s;
+  if (/^(javascript|vbscript|data):/i.test(s)) return '';
+  return API.replace(/\/+$/, '') + '/' + s.replace(/^\/+/, '');
+}
+
+function isImageFile(file) {
+  if (!file) return false;
+  const mime = String(file.type || '').toLowerCase();
+  if (mime.startsWith('image/')) return true;
+  return /\.(png|jpe?g|webp|gif|svg|bmp|avif)$/i.test(file.name || '');
+}
+
+function isAudioFile(file) {
+  if (!file) return false;
+  const mime = String(file.type || '').toLowerCase();
+  if (mime.startsWith('audio/')) return true;
+  return /\.(mp3|wav|ogg|oga|m4a|aac|flac|webm|opus)$/i.test(file.name || '');
+}
+
+function formatDuration(mins) {
+  const n = Number(mins);
+  if (!Number.isFinite(n) || n < 0) return '—';
+  const total = Math.round(n * 100) / 100;
+  if (total < 60) return `${total} د`;
+  const hrs = Math.floor(total / 60);
+  const rem = Math.round((total - hrs * 60) * 100) / 100;
+  return rem > 0 ? `${total} د (${hrs} سا ${rem} د)` : `${total} د (${hrs} سا)`;
+}
+
+function formatMMSS(ms) {
+  const totalSec = Math.max(0, Math.floor(ms / 1000));
+  const hrs = Math.floor(totalSec / 3600);
+  const mins = Math.floor((totalSec % 3600) / 60);
+  const secs = totalSec % 60;
+  const pad = n => String(n).padStart(2, '0');
+  return hrs > 0 ? `${hrs}:${pad(mins)}:${pad(secs)}` : `${pad(mins)}:${pad(secs)}`;
+}
+
+function parseDateMs(raw) {
+  if (raw == null || raw === '') return null;
+  if (typeof raw === 'number' && Number.isFinite(raw)) {
+    return raw < 1e12 ? raw * 1000 : raw;
+  }
+  const s = String(raw).trim();
+  if (!s) return null;
+  if (/^\d{10,13}$/.test(s)) {
+    const n = Number(s);
+    return n < 1e12 ? n * 1000 : n;
+  }
+  const normalized = /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(s) ? s.replace(' ', 'T') : s;
+  const dt = new Date(normalized);
+  if (!Number.isNaN(dt.getTime())) return dt.getTime();
+  const hm = s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);
+  if (hm) {
+    const d = new Date();
+    d.setHours(Number(hm[1]), Number(hm[2]), Number(hm[3] || 0), 0);
+    return d.getTime();
+  }
+  return null;
+}
+
+function formatHourFromMs(ms) {
+  if (ms == null) return { label: '—', full: '' };
+  const dt = new Date(ms);
+  const label = dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+  const full = dt.toLocaleString('en-GB', {
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
+  });
+  return { label, full };
+}
+
+function formatFileSize(bytes) {
+  const n = Number(bytes) || 0;
+  if (n >= 1024 * 1024) return (n / (1024 * 1024)).toFixed(2) + ' MB';
+  return Math.max(1, Math.round(n / 1024)) + ' KB';
+}
+
+function pauseOtherAudios(current) {
+  document.querySelectorAll('audio').forEach(a => { if (a !== current && !a.paused) a.pause(); });
+}
+
+function makeAvatar(url, name, cls = 'avatar') {
+  const initial = (name || '?').trim().slice(0, 1) || '?';
+  const fallback = () => h('div', { class: cls }, initial);
+  if (!url) return fallback();
+  let link;
+  const img = h('img', {
+    class: cls, src: url, alt: name, loading: 'lazy',
+    onerror: () => { if (link) link.replaceWith(fallback()); }
+  });
+  link = h('a', {
+    class: 'avatar-link', href: url, target: '_blank', rel: 'noopener noreferrer',
+    title: `فتح صورة ${name} في تبويب جديد`
+  }, img);
+  return link;
+}
+
+/* ---------- Data Extraction & Normalization ---------- */
+function extractList(res, keys = []) {
+  const root = res?.data ?? res;
+  if (Array.isArray(root?.items)) return root.items;
+  for (const k of keys) {
+    if (Array.isArray(root?.[k])) return root[k];
+    if (Array.isArray(res?.[k])) return res[k];
+  }
+  if (Array.isArray(root)) return root;
+  if (Array.isArray(res?.items)) return res.items;
+  if (Array.isArray(res)) return res;
+  return [];
+}
+
+function unwrapMediaStr(val) {
+  if (val && typeof val === 'object') {
+    return String(val.url ?? val.path ?? val.file ?? val.link ?? '').trim();
+  }
+  return String(val ?? '').trim();
+}
+
+function normalizePrice(raw) {
+  return {
+    id: toPosInt(raw?.id) ?? Number(raw?.id),
+    duration: toNonNegNum(raw?.duration ?? raw?.minutes ?? raw?.time ?? 0),
+    nojoum: toNonNegNum(raw?.nojoum ?? raw?.price ?? raw?.stars ?? 0)
+  };
+}
+
+function normalizeSound(raw) {
+  const id = toPosInt(raw?.id) ?? Number(raw?.id);
+  const imgRaw = unwrapMediaStr(raw?.image ?? raw?.imageUrl ?? raw?.image_url ?? raw?.cover);
+  const audRaw = unwrapMediaStr(raw?.audio ?? raw?.audioUrl ?? raw?.audio_url ?? raw?.sound ?? raw?.file);
+  return {
+    id,
+    title: String(raw?.title ?? raw?.name ?? '').trim() || ('صوت #' + id),
+    imageRaw: imgRaw,
+    imageUrl: resolveMediaUrl(imgRaw),
+    audioRaw: audRaw,
+    audioUrl: resolveMediaUrl(audRaw)
+  };
+}
+
+function normalizeImage(raw) {
+  const id = toPosInt(raw?.id) ?? Number(raw?.id);
+  const imgRaw = unwrapMediaStr(raw?.image ?? raw?.imageUrl ?? raw?.image_url ?? raw?.url);
+  return {
+    id,
+    title: String(raw?.title ?? raw?.name ?? '').trim() || ('صورة #' + id),
+    imageRaw: imgRaw,
+    imageUrl: resolveMediaUrl(imgRaw)
+  };
+}
+
+function normalizeStudent(raw, idx) {
+  const stu = raw?.student ?? raw?.user ?? null;
+  const rawId = toPosInt(raw?.id) ?? raw?.id ?? (idx + 1);
+  const studentId = toPosInt(raw?.studentId ?? raw?.student_id ?? stu?.id);
+
+  const joinedName = stu
+    ? [stu.firstName ?? stu.first_name, stu.lastName ?? stu.last_name].filter(Boolean).join(' ').trim()
+    : '';
+  const name = [
+    raw?.studentName,
+    raw?.student_name,
+    stu?.fullName,
+    stu?.full_name,
+    stu?.name,
+    joinedName,
+    raw?.name
+  ].map(x => String(x ?? '').trim()).find(Boolean) || ('طالب #' + (studentId ?? rawId));
+
+  const matObj = raw?.matier ?? raw?.matiere ?? raw?.subject ?? null;
+  const matName = [
+    typeof matObj === 'object' && matObj ? (matObj.name ?? matObj.title) : null,
+    raw?.matierName,
+    raw?.matiereName,
+    raw?.matier_name,
+    raw?.matiere_name
+  ].map(x => String(x ?? '').trim()).find(Boolean) || '';
+
+  const avatarUrl = [
+    raw?.profileImage,
+    raw?.profile_image,
+    stu?.profileImage,
+    stu?.profile_image,
+    stu?.avatar,
+    stu?.photo,
+    stu?.image,
+    raw?.avatar,
+    raw?.photo
+  ].map(x => resolveMediaUrl(unwrapMediaStr(x))).find(Boolean) || '';
+
+  const duration = raw?.duration != null && raw?.duration !== '' && Number.isFinite(Number(raw.duration))
+    ? Number(raw.duration) : null;
+  const totalTime = raw?.time != null && raw?.time !== '' && Number.isFinite(Number(raw.time))
+    ? Number(raw.time) : null;
+  const remainingRaw = raw?.remainingTime ?? raw?.remaining_time ?? raw?.remaining ?? null;
+  const remainingNum = remainingRaw != null && remainingRaw !== '' && Number.isFinite(Number(remainingRaw))
+    ? Number(remainingRaw) : null;
+
+  const startAtRaw = [
+    raw?.startAt,
+    raw?.startedAt,
+    raw?.start_at,
+    raw?.started_at,
+    raw?.startTime,
+    raw?.start_time,
+    raw?.beginAt,
+    raw?.session?.startAt,
+    raw?.session?.startedAt,
+    raw?.createdAt,
+    raw?.created_at
+  ].find(x => x != null && String(x).trim() !== '') ?? null;
+
+  const startMs = parseDateMs(startAtRaw);
+  const startInfo = startMs != null
+    ? formatHourFromMs(startMs)
+    : { label: startAtRaw != null ? String(startAtRaw) : '—', full: startAtRaw != null ? String(startAtRaw) : '' };
+
+  return {
+    id: rawId,
+    studentId,
+    name,
+    sub: String(stu?.email ?? stu?.phone ?? stu?.username ?? '').trim(),
+    matName,
+    avatarUrl,
+    duration,
+    totalTime,
+    remainingNum,
+    startMs,
+    startHour: startInfo.label,
+    startFull: startInfo.full
+  };
+}
+
+
+function getStudentSessionState(st, nowMs = Date.now()) {
+  const plannedMin = (st.totalTime != null && st.totalTime > 0)
+    ? st.totalTime
+    : (st.duration != null && st.duration > 0 ? st.duration : 0);
+
+  const elapsedMin = st.duration != null ? Math.max(0, st.duration) : null;
+  const remainingMin = st.remainingNum != null ? Math.max(0, st.remainingNum) : null;
+
+  const restMin = remainingMin != null
+    ? Math.max(0, remainingMin - (elapsedMin ?? 0))
+    : null;
+  const elapsedText = elapsedMin != null ? formatDuration(elapsedMin) : '—';
+  const remainingText = restMin != null ? formatDuration(restMin) : '—';
+
+  const isCompleted =
+    elapsedMin != null &&
+    remainingMin != null &&
+    (elapsedMin - remainingMin) === 0;
+
+  let pct = null;
+  if (elapsedMin != null && remainingMin != null && remainingMin > 0) {
+    pct = Math.max(0, Math.min(100, Math.trunc((elapsedMin * 100) / remainingMin)));
+  } else if (isCompleted) {
+    pct = 100;
+  }
+
+  let endHour = '—';
+  let endFull = '';
+  let isGrace = false;
+  if (st.startMs != null && plannedMin > 0) {
+    const endMs = st.startMs + plannedMin * 60 * 1000;
+    const endInfo = formatHourFromMs(endMs);
+    endHour = endInfo.label;
+    endFull = endInfo.full;
+    isGrace = !isCompleted && nowMs >= endMs;
+  }
+
+  const hasDuration = plannedMin > 0 || (remainingMin != null && remainingMin > 0);
+  const status = isCompleted ? 'completed' : (isGrace ? 'grace' : 'active');
+  const statusLabel = isCompleted
+    ? 'مكتملة'
+    : (isGrace ? 'غير مكتملة' : (hasDuration ? 'جارية الآن' : 'بدون مدة'));
+  const statusIcon = isCompleted
+    ? 'fas fa-circle-check'
+    : (isGrace ? 'fas fa-hourglass-end' : (hasDuration ? 'fas fa-play' : 'fas fa-clock'));
+  const badgeCls = isCompleted
+    ? 'tag done'
+    : (isGrace ? 'tag grace' : (hasDuration ? 'tag active' : 'tag off'));
+
+  return {
+    status,
+    statusLabel,
+    statusIcon,
+    badgeCls,
+    plannedMin,
+    endHour,
+    endFull,
+    elapsedText,
+    remainingText,
+    pct,
+    isCompleted
+  };
+}
+const PROFIT_KEY_LABELS = {
+  profit: 'إجمالي الأرباح',
+  profits: 'إجمالي الأرباح',
+  totalProfit: 'إجمالي الأرباح',
+  total_profit: 'إجمالي الأرباح',
+  totalProfits: 'إجمالي الأرباح',
+  total_profits: 'إجمالي الأرباح',
+  nojoum: 'إجمالي النجوم',
+  totalNojoum: 'إجمالي النجوم',
+  total_nojoum: 'إجمالي النجوم',
+  sell: 'إجمالي المبيعات',
+  sells: 'إجمالي المبيعات',
+  sales: 'إجمالي المبيعات',
+  totalSales: 'إجمالي المبيعات',
+  totalSells: 'إجمالي المبيعات',
+  total_sales: 'إجمالي المبيعات',
+  total_sells: 'إجمالي المبيعات',
+  sessions: 'عدد الجلسات',
+  totalSessions: 'عدد الجلسات',
+  total_sessions: 'عدد الجلسات',
+  students: 'عدد الطلبة',
+  totalStudents: 'عدد الطلبة',
+  total_students: 'عدد الطلبة',
+  minutes: 'إجمالي الدقائق',
+  totalMinutes: 'إجمالي الدقائق',
+  total_minutes: 'إجمالي الدقائق',
+  freeMinutes: 'الدقائق المجانية',
+  free_minutes: 'الدقائق المجانية',
+  paidMinutes: 'الدقائق المدفوعة',
+  paid_minutes: 'الدقائق المدفوعة',
+  todayProfit: 'أرباح اليوم',
+  monthProfit: 'أرباح الشهر'
+};
+
+function isStarMetricKey(k) {
+  return /profit|nojoum|star|revenue|earning/i.test(String(k));
+}
+
+function parseProfitsSummary(res) {
+  if (!res) return { headlineStar: 0, entries: [], rows: [] };
+  const root = res?.data ?? res;
+  if (typeof root === 'number' || (typeof root === 'string' && /^-?\d+(\.\d+)?$/.test(root.trim()))) {
+    const val = Number(root);
+    return { headlineStar: val, entries: [{ key: 'totalProfit', label: 'إجمالي الأرباح (نجوم)', value: val, isStar: true }], rows: [] };
+  }
+  const entries = [];
+  let rows = [];
+  let headlineStar = null;
+
+  if (root && typeof root === 'object' && !Array.isArray(root)) {
+    for (const [k, v] of Object.entries(root)) {
+      if (Array.isArray(v)) {
+        if (!rows.length && v.length && typeof v[0] === 'object') rows = v;
+        continue;
+      }
+      if (v && typeof v === 'object') {
+        for (const [sk, sv] of Object.entries(v)) {
+          if (typeof sv === 'number' || (typeof sv === 'string' && sv.trim() !== '')) {
+            entries.push({
+              key: `${k}.${sk}`,
+              label: PROFIT_KEY_LABELS[sk] ?? `${k} / ${sk}`,
+              value: Number.isFinite(Number(sv)) && sv !== '' ? Number(sv) : String(sv),
+              isStar: isStarMetricKey(sk) || isStarMetricKey(k)
+            });
+          }
+        }
+        continue;
+      }
+      if (typeof v === 'number' || (typeof v === 'string' && v.trim() !== '') || typeof v === 'boolean') {
+        const isNum = typeof v === 'number' || (/^-?\d+(\.\d+)?$/.test(String(v).trim()));
+        const val = isNum ? Number(v) : String(v);
+        const isStar = isStarMetricKey(k);
+        if (headlineStar === null && isNum && /profit|nojoum/i.test(k)) headlineStar = val;
+        entries.push({ key: k, label: PROFIT_KEY_LABELS[k] ?? k, value: val, isStar });
+      }
+    }
+  } else if (Array.isArray(root)) {
+    rows = root;
+  }
+
+  if (headlineStar === null) {
+    const starEntry = entries.find(e => e.isStar && typeof e.value === 'number');
+    headlineStar = starEntry ? starEntry.value : 0;
+  }
+  return { headlineStar, entries, rows };
+}
+
+async function fetchAll() {
+  const [pRes, sRes, iRes, stRes, prRes] = await Promise.allSettled([
+    api('GET', `${BASE}/prices`),
+    api('GET', `${BASE}/sounds`),
+    api('GET', `${BASE}/images`),
+    api('GET', `${BASE}/currently-students`),
+    api('GET', `${BASE}/profits`)
+  ]);
+
+  loadErrors = {};
+
+  if (pRes.status === 'fulfilled') prices = extractList(pRes.value, ['prices']).map(normalizePrice);
+  else loadErrors.prices = pRes.reason?.message || 'تعذّر جلب أسعار الوقت';
+
+  if (sRes.status === 'fulfilled') sounds = extractList(sRes.value, ['sounds', 'backgroundSounds']).map(normalizeSound);
+  else loadErrors.sounds = sRes.reason?.message || 'تعذّر جلب الأصوات';
+
+  if (iRes.status === 'fulfilled') images = extractList(iRes.value, ['images', 'backgroundImages']).map(normalizeImage);
+  else loadErrors.images = iRes.reason?.message || 'تعذّر جلب الصور';
+
+  if (stRes.status === 'fulfilled') {
+    students = extractList(stRes.value, ['students', 'currentlyStudents', 'sessions', 'data']).map(normalizeStudent);
+  } else loadErrors.students = stRes.reason?.message || 'تعذّر جلب الطلبة النشطين حاليًا';
+
+  if (prRes.status === 'fulfilled') profitsRaw = prRes.value;
+  else { profitsRaw = null; loadErrors.profits = prRes.reason?.message || 'تعذّر جلب الأرباح'; }
+}
+
+/* ---------- Live Ticker for Student Progress ---------- */
+function stopStudentTicker() {
+  if (stuTickTimer) {
+    clearInterval(stuTickTimer);
+    stuTickTimer = null;
+  }
+}
+
+function tickStudentsUI() {
+  const nowMs = Date.now();
+  let activeCount = 0;
+  let doneCount = 0;
+
+  students.forEach((st, idx) => {
+    const state = getStudentSessionState(st, nowMs);
+    if (state.isCompleted) doneCount++;
+    else activeCount++;
+
+    const host = document.querySelector(`[data-stu-idx="${idx}"]`);
+    if (!host) return;
+
+    host.classList.toggle('is-complete', state.isCompleted);
+    host.classList.toggle('is-grace', state.status === 'grace');
+
+    const badge = host.querySelector('[data-stu-role="status-badge"]');
+    if (badge) {
+      badge.className = state.badgeCls;
+      badge.replaceChildren(ico(state.statusIcon), state.statusLabel);
+    }
+    const elapsedEl = host.querySelector('[data-stu-role="elapsed"]');
+    if (elapsedEl) elapsedEl.textContent = state.elapsedText;
+
+    const remainingEl = host.querySelector('[data-stu-role="remaining"]');
+    if (remainingEl) remainingEl.textContent = state.remainingText;
+
+    const pctEl = host.querySelector('[data-stu-role="pct-text"]');
+    if (pctEl) pctEl.textContent = state.pct != null ? `${state.pct}%` : '—';
+
+    const progWrap = host.querySelector('[data-stu-role="prog-wrap"]');
+    if (progWrap) {
+      progWrap.className = 'prog' + (state.isCompleted ? ' done' : (state.status === 'grace' ? ' grace' : ''));
+      progWrap.title = state.pct != null ? `${state.pct}% مكتمل` : '';
+    }
+    const progFill = host.querySelector('[data-stu-role="prog-fill"]');
+    if (progFill && state.pct != null) {
+      progFill.style.width = `${state.pct}%`;
+    }
+  });
+
+  const activeSum = document.querySelector('[data-stu-summary="active"]');
+  if (activeSum) activeSum.textContent = `${num(activeCount)} جارية`;
+  const doneSum = document.querySelector('[data-stu-summary="completed"]');
+  if (doneSum) {
+    doneSum.textContent = `${num(doneCount)} مكتملة`;
+    doneSum.hidden = doneCount === 0;
+  }
+}
+
+function startStudentTicker() {
+  stopStudentTicker();
+  if (activeTab !== 'overview' || !students.length) return;
+  stuTickTimer = setInterval(() => {
+    if (activeTab !== 'overview' || !document.querySelector('[data-stu-idx]')) {
+      stopStudentTicker();
+      return;
+    }
+    tickStudentsUI();
+  }, 1000);
+}
+
+/* ---------- UI Primitives: Confirm & Modal ---------- */
+function armDanger(text, onConfirm, opts = {}) {
+  const iconCls = opts.icon ?? 'fas fa-trash';
+  const confirmText = opts.confirmText ?? 'اضغط للتأكيد';
+  let armed = false, t;
+  const b = h('button', { type: 'button', class: 'sm-btn d', title: opts.title ?? text });
+  const paint = (iCls, lbl) => { b.replaceChildren(ico(iCls), lbl || false); };
+  paint(iconCls, text);
+  b.onclick = async e => {
+    e.stopPropagation();
+    if (!armed) {
+      armed = true; b.classList.add('is-armed'); paint('fas fa-triangle-exclamation', confirmText);
+      t = setTimeout(() => { armed = false; b.classList.remove('is-armed'); paint(iconCls, text); }, 4000);
+      return;
+    }
+    clearTimeout(t); b.disabled = true; b.classList.remove('is-armed');
+    try { await onConfirm(); }
+    catch (err) { toast(err.message); b.disabled = false; armed = false; paint(iconCls, text); }
+  };
+  return b;
+}
+
+function openModal({ title, icon = 'fas fa-sliders', bodyEls, footLeft = null, footEls, onSubmit, onClose }) {
+  const errEl = h('p', { class: 'error', role: 'alert', hidden: true });
+  const setErr = msg => { errEl.textContent = msg ?? ''; errEl.hidden = !msg; };
+  const close = () => d.close();
+  const head = h('div', { class: 'dlg-head' },
+    h('div', { class: 'dlg-icon' }, ico(icon)),
+    h('h2', {}, title),
+    h('button', { type: 'button', class: 'dlg-close', 'aria-label': 'إغلاق', onclick: close }, '×'));
+  const dBody = h('div', { class: 'dlg-body' }, errEl, bodyEls);
+  const dFoot = h('div', { class: 'dlg-foot' }, footLeft, h('div', { class: 'dlg-foot-btns' }, footEls));
+  const form = h('form', { novalidate: true }, head, dBody, dFoot);
+  const d = h('dialog', { 'aria-label': title }, form);
+  form.onsubmit = async ev => {
+    ev.preventDefault(); setErr('');
+    try { await onSubmit({ close, setErr }); }
+    catch (e) { setErr(e.message); }
+  };
+  d.onclose = () => { onClose?.(); d.remove(); };
+  document.body.append(d);
+  d.showModal();
+  return { d, close, setErr };
+}
+
+/* ---------- Dialog 1: Add / Edit Price ---------- */
+function openPriceDialog(existing = null) {
+  const isEdit = Boolean(existing);
+  const durEl = h('input', { type: 'number', min: '1', step: '1', dir: 'ltr', style: 'text-align:left', placeholder: 'مثال: 60' });
+  durEl.value = isEdit ? String(existing.duration) : '';
+
+  const durHint = h('p', { class: 'hint' });
+  const syncDur = () => {
+    const v = Number(String(durEl.value ?? '').trim());
+    durHint.textContent = Number.isFinite(v) && v > 0 ? `المدة: ${formatDuration(v)}` : 'عدد الدقائق التي يحصل عليها الطالب.';
+  };
+  durEl.oninput = syncDur;
+  syncDur();
+
+  const nojoumEl = h('input', { type: 'number', min: '0', step: '1', dir: 'ltr', style: 'text-align:left', placeholder: 'مثال: 15' });
+  nojoumEl.value = isEdit ? String(existing.nojoum) : '';
+
+  const submitBtn = h('button', { type: 'submit', class: 'p' },
+    ico(isEdit ? 'fas fa-check' : 'fas fa-plus'),
+    isEdit ? 'حفظ التعديلات' : 'إضافة باقة وقت');
+
+  let ctrl;
+  ctrl = openModal({
+    title: isEdit ? `تعديل سعر الوقت #${existing.id}` : 'إضافة سعر وقت جديد',
+    icon: isEdit ? 'fas fa-pen' : 'fas fa-clock',
+    bodyEls: [
+      h('div', { class: 'row-2' },
+        h('div', { class: 'field' }, h('label', {}, ico('fas fa-hourglass-half'), 'المدة بالدقائق (duration) *'), durEl, durHint),
+        h('div', { class: 'field' },
+          h('label', {}, starIco(), 'السعر بالنجوم (nojoum) *'),
+          h('div', { class: 'input-ico-wrap' }, starIco(), nojoumEl),
+          h('p', { class: 'hint' }, 'عدد النجوم المطلوب لشراء هذه المدة.')))
+    ],
+    footEls: [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'), submitBtn],
+    onSubmit: async ({ close, setErr }) => {
+      const rawDur = String(durEl.value ?? '').trim();
+      const durVal = Number(rawDur);
+      if (rawDur === '' || !Number.isInteger(durVal) || durVal <= 0) {
+        throw Error('المدة (duration) يجب أن تكون عددًا صحيحًا موجبًا بالدقائق');
+      }
+      const rawNoj = String(nojoumEl.value ?? '').trim();
+      const nojVal = Number(rawNoj);
+      if (rawNoj === '' || !Number.isInteger(nojVal) || nojVal < 0) {
+        throw Error('السعر بالنجوم (nojoum) يجب أن يكون عددًا صحيحًا (0 أو أكثر)');
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = isEdit ? 'جارٍ الحفظ…' : 'جارٍ الإضافة…';
+      try {
+        const payload = { duration: durVal, nojoum: nojVal };
+        if (isEdit) await api('PATCH', `${BASE}/prices/${existing.id}`, payload);
+        else await api('POST', `${BASE}/prices`, payload);
+        await fetchAll();
+        close();
+        toast(isEdit ? 'تم تحديث سعر الوقت بنجاح' : 'تمت إضافة سعر الوقت بنجاح');
+        renderCurrent();
+      } catch (e) {
+        submitBtn.disabled = false;
+        submitBtn.replaceChildren(ico(isEdit ? 'fas fa-check' : 'fas fa-plus'), isEdit ? 'حفظ التعديلات' : 'إضافة باقة وقت');
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- Dialog 2: Add / Edit Background Sound ---------- */
+function openSoundDialog(existing = null) {
+  const isEdit = Boolean(existing);
+  let imgBlob = null, audBlob = null;
+
+  const titleEl = h('input', { type: 'text', dir: 'auto', placeholder: 'مثال: صوت المطر الهادئ' });
+  titleEl.value = existing?.title ?? '';
+
+  const imgInput = h('input', { type: 'file', accept: 'image/*' });
+  const prevImg = h('img', { class: 'preview-img', alt: 'معاينة الصورة', hidden: !existing?.imageUrl, src: existing?.imageUrl || '' });
+  const prevImgWrap = existing?.imageUrl
+    ? h('a', { href: existing.imageUrl, target: '_blank', rel: 'noopener noreferrer', title: 'فتح الصورة الحالية في تبويب جديد' }, prevImg)
+    : prevImg;
+  const imgHint = h('p', { class: 'hint', style: 'margin:0' },
+    isEdit && existing?.imageUrl ? 'الصورة الحالية محفوظة — اختر صورة جديدة فقط للاستبدال.' : 'يُسمح برفع الصور فقط (PNG / JPG / WebP…).');
+
+  imgInput.onchange = () => {
+    if (imgBlob) { URL.revokeObjectURL(imgBlob); imgBlob = null; }
+    const f = imgInput.files?.[0];
+    if (!f) {
+      prevImg.hidden = !existing?.imageUrl;
+      prevImg.src = existing?.imageUrl || '';
+      imgHint.className = 'hint';
+      imgHint.textContent = isEdit && existing?.imageUrl ? 'الصورة الحالية محفوظة — اختر صورة جديدة فقط للاستبدال.' : 'يُسمح برفع الصور فقط (PNG / JPG / WebP…).';
+      return;
+    }
+    if (!isImageFile(f)) {
+      imgInput.value = '';
+      prevImg.hidden = !existing?.imageUrl;
+      prevImg.src = existing?.imageUrl || '';
+      imgHint.className = 'hint bad';
+      const msg = 'نوع الملف غير مدعوم — يُسمح بالصور فقط.';
+      imgHint.textContent = msg; toast(msg); return;
+    }
+    imgBlob = URL.createObjectURL(f);
+    prevImg.src = imgBlob;
+    prevImg.hidden = false;
+    imgHint.className = 'hint ok';
+    imgHint.textContent = `الصورة: ${f.name} (${formatFileSize(f.size)})`;
+  };
+
+  const audInput = h('input', { type: 'file', accept: 'audio/*,.mp3,.wav,.ogg,.m4a,.aac,.flac,.webm' });
+  const prevAud = h('audio', {
+    class: 'swm-audio', controls: true, preload: 'none',
+    hidden: !existing?.audioUrl, src: existing?.audioUrl || '',
+    onplay: e => pauseOtherAudios(e.target)
+  });
+  const audHint = h('p', { class: 'hint', style: 'margin:0' },
+    isEdit && existing?.audioUrl ? 'ملف الصوت الحالي محفوظ — اختر ملفًا جديدًا فقط للاستبدال.' : 'يُسمح برفع ملفات الصوت فقط (MP3 / WAV / OGG / M4A…).');
+  const audExtLink = existing?.audioUrl
+    ? h('a', { href: existing.audioUrl, target: '_blank', rel: 'noopener noreferrer', class: 'sm-btn' },
+        ico('fas fa-arrow-up-right-from-square'), 'فتح الصوت الحالي')
+    : null;
+
+  audInput.onchange = () => {
+    if (audBlob) { URL.revokeObjectURL(audBlob); audBlob = null; }
+    const f = audInput.files?.[0];
+    if (!f) {
+      prevAud.hidden = !existing?.audioUrl;
+      prevAud.src = existing?.audioUrl || '';
+      audHint.className = 'hint';
+      audHint.textContent = isEdit && existing?.audioUrl ? 'ملف الصوت الحالي محفوظ — اختر ملفًا جديدًا فقط للاستبدال.' : 'يُسمح برفع ملفات الصوت فقط (MP3 / WAV / OGG / M4A…).';
+      return;
+    }
+    if (!isAudioFile(f)) {
+      audInput.value = '';
+      prevAud.hidden = !existing?.audioUrl;
+      prevAud.src = existing?.audioUrl || '';
+      audHint.className = 'hint bad';
+      const msg = 'نوع الملف غير مدعوم — يُسمح بملفات الصوت فقط.';
+      audHint.textContent = msg; toast(msg); return;
+    }
+    audBlob = URL.createObjectURL(f);
+    prevAud.src = audBlob;
+    prevAud.hidden = false;
+    audHint.className = 'hint ok';
+    audHint.textContent = `الصوت: ${f.name} (${formatFileSize(f.size)})`;
+  };
+
+  const submitBtn = h('button', { type: 'submit', class: 'p' },
+    ico(isEdit ? 'fas fa-check' : 'fas fa-plus'),
+    isEdit ? 'حفظ التعديلات' : 'إضافة الصوت');
+
+  let ctrl;
+  ctrl = openModal({
+    title: isEdit ? `تعديل الصوت #${existing.id}` : 'إضافة صوت جديد لأجواء الدراسة',
+    icon: isEdit ? 'fas fa-pen' : 'fas fa-volume-high',
+    onClose: () => {
+      if (imgBlob) URL.revokeObjectURL(imgBlob);
+      if (audBlob) URL.revokeObjectURL(audBlob);
+    },
+    bodyEls: [
+      h('div', { class: 'field' }, h('label', {}, 'عنوان الصوت (title) *'), titleEl),
+      h('div', { class: 'field' },
+        h('label', {}, ico('fas fa-image'), isEdit ? 'صورة الغلاف (image) — اختياري للاستبدال' : 'صورة الغلاف (image) *'),
+        h('div', { class: 'drop-zone' }, imgInput, prevImgWrap, imgHint)),
+      h('div', { class: 'field' },
+        h('label', {}, ico('fas fa-music'), isEdit ? 'ملف الصوت (audio) — اختياري للاستبدال' : 'ملف الصوت (audio) *'),
+        h('div', { class: 'drop-zone' }, audInput, prevAud, audExtLink, audHint))
+    ],
+    footEls: [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'), submitBtn],
+    onSubmit: async ({ close, setErr }) => {
+      const cleanTitle = titleEl.value.trim();
+      if (!cleanTitle) throw Error('عنوان الصوت (title) مطلوب');
+
+      const imgFile = imgInput.files?.[0] ?? null;
+      const audFile = audInput.files?.[0] ?? null;
+      if (!isEdit && !imgFile) throw Error('يرجى رفع صورة غلاف للصوت');
+      if (!isEdit && !audFile) throw Error('يرجى رفع ملف الصوت');
+      if (imgFile && !isImageFile(imgFile)) throw Error('ملف الصورة يجب أن يكون صورة صالحة');
+      if (audFile && !isAudioFile(audFile)) throw Error('ملف الصوت يجب أن يكون بصيغة صوتية صالحة');
+
+      const fd = new FormData();
+      fd.append('title', cleanTitle);
+      if (imgFile) fd.append('image', imgFile);
+      if (audFile) fd.append('audio', audFile);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = isEdit ? 'جارٍ الحفظ…' : 'جارٍ الرفع…';
+      try {
+        if (isEdit) await api('PATCH', `${BASE}/sounds/${existing.id}`, fd);
+        else await api('POST', `${BASE}/sounds`, fd);
+        await fetchAll();
+        close();
+        toast(isEdit ? 'تم تحديث الصوت بنجاح' : 'تمت إضافة الصوت بنجاح');
+        renderCurrent();
+      } catch (e) {
+        submitBtn.disabled = false;
+        submitBtn.replaceChildren(ico(isEdit ? 'fas fa-check' : 'fas fa-plus'), isEdit ? 'حفظ التعديلات' : 'إضافة الصوت');
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- Dialog 3: Add / Edit Background Image ---------- */
+function openImageDialog(existing = null) {
+  const isEdit = Boolean(existing);
+  let blobUrl = null;
+
+  const titleEl = h('input', { type: 'text', dir: 'auto', placeholder: 'مثال: مكتبة هادئة ليلاً' });
+  titleEl.value = existing?.title ?? '';
+
+  const imgInput = h('input', { type: 'file', accept: 'image/*' });
+  const prevImg = h('img', { class: 'preview-img', alt: 'معاينة الصورة', hidden: !existing?.imageUrl, src: existing?.imageUrl || '' });
+  const prevWrap = existing?.imageUrl
+    ? h('a', { href: existing.imageUrl, target: '_blank', rel: 'noopener noreferrer', title: 'فتح الصورة الحالية في تبويب جديد' }, prevImg)
+    : prevImg;
+  const imgHint = h('p', { class: 'hint', style: 'margin:0' },
+    isEdit && existing?.imageUrl ? 'الصورة الحالية محفوظة — اختر صورة جديدة فقط للاستبدال.' : 'يُسمح برفع الصور فقط (PNG / JPG / WebP…).');
+
+  imgInput.onchange = () => {
+    if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+    const f = imgInput.files?.[0];
+    if (!f) {
+      prevImg.hidden = !existing?.imageUrl;
+      prevImg.src = existing?.imageUrl || '';
+      imgHint.className = 'hint';
+      imgHint.textContent = isEdit && existing?.imageUrl ? 'الصورة الحالية محفوظة — اختر صورة جديدة فقط للاستبدال.' : 'يُسمح برفع الصور فقط (PNG / JPG / WebP…).';
+      return;
+    }
+    if (!isImageFile(f)) {
+      imgInput.value = '';
+      prevImg.hidden = !existing?.imageUrl;
+      prevImg.src = existing?.imageUrl || '';
+      imgHint.className = 'hint bad';
+      const msg = 'نوع الملف غير مدعوم — يُسمح بالصور فقط.';
+      imgHint.textContent = msg; toast(msg); return;
+    }
+    blobUrl = URL.createObjectURL(f);
+    prevImg.src = blobUrl;
+    prevImg.hidden = false;
+    imgHint.className = 'hint ok';
+    imgHint.textContent = `الصورة المختارة: ${f.name} (${formatFileSize(f.size)})`;
+  };
+
+  const submitBtn = h('button', { type: 'submit', class: 'p' },
+    ico(isEdit ? 'fas fa-check' : 'fas fa-plus'),
+    isEdit ? 'حفظ التعديلات' : 'إضافة الصورة');
+
+  let ctrl;
+  ctrl = openModal({
+    title: isEdit ? `تعديل الصورة #${existing.id}` : 'إضافة صورة خلفية جديدة',
+    icon: isEdit ? 'fas fa-pen' : 'fas fa-image',
+    onClose: () => { if (blobUrl) URL.revokeObjectURL(blobUrl); },
+    bodyEls: [
+      h('div', { class: 'field' }, h('label', {}, 'عنوان الصورة (title) *'), titleEl),
+      h('div', { class: 'field' },
+        h('label', {}, ico('fas fa-image'), isEdit ? 'ملف الصورة (image) — اختياري للاستبدال' : 'ملف الصورة (image) *'),
+        h('div', { class: 'drop-zone' }, imgInput, prevWrap, imgHint))
+    ],
+    footEls: [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'), submitBtn],
+    onSubmit: async ({ close, setErr }) => {
+      const cleanTitle = titleEl.value.trim();
+      if (!cleanTitle) throw Error('عنوان الصورة (title) مطلوب');
+      const imgFile = imgInput.files?.[0] ?? null;
+      if (!isEdit && !imgFile) throw Error('يرجى رفع ملف الصورة');
+      if (imgFile && !isImageFile(imgFile)) throw Error('ملف الصورة يجب أن يكون صورة صالحة');
+
+      const fd = new FormData();
+      fd.append('title', cleanTitle);
+      if (imgFile) fd.append('image', imgFile);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = isEdit ? 'جارٍ الحفظ…' : 'جارٍ الرفع…';
+      try {
+        if (isEdit) await api('PATCH', `${BASE}/images/${existing.id}`, fd);
+        else await api('POST', `${BASE}/images`, fd);
+        await fetchAll();
+        close();
+        toast(isEdit ? 'تم تحديث الصورة بنجاح' : 'تمت إضافة الصورة بنجاح');
+        renderCurrent();
+      } catch (e) {
+        submitBtn.disabled = false;
+        submitBtn.replaceChildren(ico(isEdit ? 'fas fa-check' : 'fas fa-plus'), isEdit ? 'حفظ التعديلات' : 'إضافة الصورة');
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- Inline Free Minutes Widget ---------- */
+function buildFreeMinutesBar() {
+  const input = h('input', { type: 'number', min: '0', step: '1', placeholder: 'مثال: 30', 'aria-label': 'الدقائق المجانية' });
+  const btn = h('button', { type: 'submit', class: 'p' }, ico('fas fa-gift'), 'إرسال دقائق مجانية');
+  return h('form', {
+    class: 'box free-bar', novalidate: true,
+    onsubmit: async e => {
+      e.preventDefault();
+      const raw = String(input.value ?? '').trim();
+      const val = Number(raw);
+      if (raw === '' || !Number.isInteger(val) || val < 0) {
+        toast('أدخل عددًا صحيحًا للدقائق (0 أو أكثر).');
+        input.focus();
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = 'جارٍ الإرسال…';
+      try {
+        await api('POST', `${BASE}/free-minutes`, { duration: val });
+        toast(`تم إرسال / تحديث الدقائق المجانية (${num(val)} د) بنجاح`);
+        input.value = '';
+        await fetchAll();
+        renderCurrent();
+      } catch (err) {
+        toast(err.message);
+      } finally {
+        btn.disabled = false;
+        btn.replaceChildren(ico('fas fa-gift'), 'إرسال دقائق مجانية');
+      }
+    }
+  },
+    h('div', { class: 'free-bar-info' },
+      h('b', {}, ico('fas fa-gift'), 'الدقائق المجانية'),
+      ),
+    h('div', { class: 'free-bar-form' }, input, h('span', { class: 'hint', style: 'margin:0' }, 'دقيقة'), btn));
+}
+
+/* ---------- Section Renderers ---------- */
+function renderWarn(errKey, label) {
+  if (!loadErrors[errKey]) return null;
+  return h('div', { class: 'warn-bar', role: 'alert' },
+    ico('fas fa-triangle-exclamation'),
+    `${label}: ${loadErrors[errKey]}`);
+}
+
+function renderStudentsBox() {
+  const body = h('div');
+  const activeSum = h('span', { class: 'tag active mono', 'data-stu-summary': 'active' }, '0 جارية');
+  const doneSum = h('span', { class: 'tag done mono', 'data-stu-summary': 'completed', hidden: true }, '0 مكتملة');
+
+  const bCards = h('button', { type: 'button', onclick: () => { stuViewMode = 'cards'; ls.swmStuView = 'cards'; syncV(); paint(); startStudentTicker(); } }, ico('fas fa-grip'), 'بطاقات');
+  const bTable = h('button', { type: 'button', onclick: () => { stuViewMode = 'table'; ls.swmStuView = 'table'; syncV(); paint(); startStudentTicker(); } }, ico('fas fa-table'), 'جدول');
+  const syncV = () => { bCards.classList.toggle('on', stuViewMode === 'cards'); bTable.classList.toggle('on', stuViewMode === 'table'); };
+  syncV();
+
+  const paint = () => {
+    const nowMs = Date.now();
+    if (!students.length) {
+      body.replaceChildren(h('div', { class: 'empty-state', style: 'padding:28px 10px' },
+        ico('fas fa-user-clock'),
+        h('p', {}, loadErrors.students ? 'تعذّر جلب الطلبة النشطين.' : 'لا يوجد طلبة في جلسة دراسة حاليًا.')));
+      activeSum.textContent = '0 جارية';
+      doneSum.hidden = true;
+      return;
+    }
+
+    let activeCount = 0, doneCount = 0;
+
+    if (stuViewMode === 'table') {
+      const rows = students.map((st, idx) => {
+        const s = getStudentSessionState(st, nowMs);
+        if (s.isCompleted) doneCount++; else activeCount++;
+        const timeTitle = [st.startFull ? `بدأ: ${st.startFull}` : '', s.endFull ? `ينتهي: ${s.endFull}` : ''].filter(Boolean).join(' | ');
+        return h('tr', {
+          'data-stu-idx': String(idx),
+          class: s.isCompleted ? 'is-complete' : (s.status === 'grace' ? 'is-grace' : '')
+        },
+          h('td', {}, h('div', { class: 'stu-cell' },
+            makeAvatar(st.avatarUrl, st.name, 'avatar t-avatar'),
+            h('div', { class: 'student-meta' },
+              h('b', { dir: 'auto', style: 'font-size:14.5px' }, st.name),
+              st.studentId != null && h('small', { class: 'mono' }, `طالب #${st.studentId}`)))),
+          h('td', {}, st.matName ? h('span', { class: 'tag blue' }, ico('fas fa-book-open'), st.matName) : h('span', { class: 'tag off' }, '—')),
+          h('td', {}, h('span', { class: 'tag time mono', title: timeTitle },
+            ico('fas fa-clock'),
+            s.endHour !== '—' ? `${st.startHour} → ${s.endHour}` : st.startHour)),
+          h('td', { class: 'mono' }, s.plannedMin > 0 ? formatDuration(s.plannedMin) : '—'),
+          h('td', { class: 'mono', 'data-stu-role': 'elapsed' }, s.elapsedText),
+          h('td', {}, h('span', { class: 'tag gold mono', 'data-stu-role': 'remaining' }, s.remainingText)),
+          h('td', { class: 't-prog-cell' }, s.pct != null
+            ? h('div', {},
+                h('div', { class: 'prog-meta', style: 'margin-bottom:3px' }, h('span', { class: 'mono', 'data-stu-role': 'pct-text' }, `${s.pct}%`)),
+                h('div', {
+                  class: 'prog' + (s.isCompleted ? ' done' : (s.status === 'grace' ? ' grace' : '')),
+                  'data-stu-role': 'prog-wrap',
+                  title: `${s.pct}% مكتمل`
+                }, h('span', { 'data-stu-role': 'prog-fill', style: `width:${s.pct}%` })))
+            : '—'),
+          h('td', {}, h('span', { class: s.badgeCls, 'data-stu-role': 'status-badge' }, ico(s.statusIcon), s.statusLabel)),
+          h('td', { class: 'mono' }, '#' + st.id));
+      });
+      body.replaceChildren(h('div', { style: 'overflow:auto' }, h('table', {},
+        h('thead', {}, h('tr', {}, ['الطالب', 'المادة', 'وقت الجلسة', 'المدة', 'المنقضي', 'المتبقي', 'التقدم', 'الحالة', 'الجلسة'].map(x => h('th', {}, x)))),
+        h('tbody', {}, rows))));
+    } else {
+      const cards = students.map((st, idx) => {
+        const s = getStudentSessionState(st, nowMs);
+        if (s.isCompleted) doneCount++; else activeCount++;
+        const timeTitle = [st.startFull ? `بدأ: ${st.startFull}` : '', s.endFull ? `ينتهي: ${s.endFull}` : ''].filter(Boolean).join(' | ');
+        return h('article', {
+          'data-stu-idx': String(idx),
+          class: 'student-card' + (s.isCompleted ? ' is-complete' : (s.status === 'grace' ? ' is-grace' : ''))
+        },
+          h('div', { class: 'student-top' },
+            makeAvatar(st.avatarUrl, st.name, 'avatar'),
+            h('div', { class: 'student-meta' },
+              h('b', { dir: 'auto' }, st.name),
+              h('small', {}, st.studentId != null ? `معرّف الطالب: #${st.studentId} · جلسة #${st.id}` : (st.sub || `جلسة #${st.id}`))),
+            h('span', { class: s.badgeCls, 'data-stu-role': 'status-badge' }, ico(s.statusIcon), s.statusLabel)),
+          h('div', { class: 'tag-row' },
+            st.matName && h('span', { class: 'tag blue' }, ico('fas fa-book-open'), st.matName),
+            h('span', { class: 'tag time', title: timeTitle },
+              ico('fas fa-clock'),
+              'بدأ ',
+              h('span', { class: 'mono' }, st.startHour),
+              s.endHour !== '—' && [' → ', h('span', { class: 'mono' }, s.endHour)])),
+          h('div', { class: 'stu-stats' },
+            h('div', { class: 'stu-stat' }, h('small', {}, 'مدة الجلسة'), h('b', {}, s.plannedMin > 0 ? formatDuration(s.plannedMin) : '—')),
+            h('div', { class: 'stu-stat' }, h('small', {}, 'المنقضي'), h('b', { 'data-stu-role': 'elapsed' }, s.elapsedText)),
+            h('div', { class: 'stu-stat' }, h('small', {}, 'المتبقي'), h('b', { 'data-stu-role': 'remaining' }, s.remainingText))),
+          s.pct != null && h('div', {},
+            h('div', { class: 'prog-meta' },
+              h('span', {}, 'تقدم الجلسة'),
+              h('span', { class: 'mono', 'data-stu-role': 'pct-text' }, `${s.pct}%`)),
+            h('div', {
+              class: 'prog' + (s.isCompleted ? ' done' : (s.status === 'grace' ? ' grace' : '')),
+              'data-stu-role': 'prog-wrap',
+              title: `${s.pct}% مكتمل`
+            }, h('span', { 'data-stu-role': 'prog-fill', style: `width:${s.pct}%` }))));
+      });
+      body.replaceChildren(h('div', { class: 's-grid' }, cards));
+    }
+
+    activeSum.textContent = `${num(activeCount)} جارية`;
+    doneSum.textContent = `${num(doneCount)} مكتملة`;
+    doneSum.hidden = doneCount === 0;
+  };
+
+  paint();
+  return h('div', { class: 'box pad' },
+    h('div', { class: 'sec-head' },
+      h('h2', {}, h('span', { class: 'live-dot' }), 'الطلبة يدرسون الآن', h('span', { class: 'head-cnt' }, num(students.length)), activeSum, doneSum),
+      h('div', { class: 'tools' },
+        h('div', { class: 'view-toggle', role: 'group', 'aria-label': 'عرض الطلبة' }, bCards, bTable),
+        h('button', { type: 'button', class: 'sm-btn', onclick: async () => { await fetchAll(); renderCurrent(); } },
+          ico('fas fa-rotate-right'), 'تحديث القائمة'))),
+    body);
+}
+
+function renderOverviewTab() {
+  const profitInfo = parseProfitsSummary(profitsRaw);
+  const frag = document.createDocumentFragment();
+
+  const prWarn = renderWarn('profits', 'الأرباح');
+  const stWarn = renderWarn('students', 'الطلبة النشطون');
+  if (prWarn) frag.append(prWarn);
+  if (stWarn) frag.append(stWarn);
+
+  frag.append(buildFreeMinutesBar());
+
+  const profitBox = h('div', { class: 'box pad' },
+    h('div', { class: 'sec-head' },
+      h('h2', {}, starIco(), 'ملخص الأرباح والإحصائيات')),
+    profitInfo.entries.length
+      ? h('div', { class: 'kv-grid' }, profitInfo.entries.map(en =>
+          h('div', { class: 'kv' },
+            h('small', {}, en.label),
+            h('b', {}, en.isStar && starIco(), typeof en.value === 'number' ? num(en.value) : String(en.value)))))
+      : h('p', { class: 'hint', style: 'margin:0' },
+          loadErrors.profits ? 'تعذّر عرض بيانات الأرباح حاليًا.' : 'لا توجد أرقام أرباح مسجلة بعد.'));
+
+  if (profitInfo.rows.length) {
+    const cols = [...new Set(profitInfo.rows.slice(0, 20).flatMap(r => Object.keys(r)))].slice(0, 8);
+    profitBox.append(h('div', { style: 'overflow:auto;margin-top:14px' },
+      h('table', {},
+        h('thead', {}, h('tr', {}, cols.map(c => h('th', {}, PROFIT_KEY_LABELS[c] ?? c)))),
+        h('tbody', {}, profitInfo.rows.map(row => h('tr', {}, cols.map(c => {
+          const val = row[c];
+          const txt = val && typeof val === 'object' ? (val.name ?? val.title ?? JSON.stringify(val)) : (val ?? '—');
+          return h('td', {}, isStarMetricKey(c) && typeof val === 'number'
+            ? h('span', { class: 'metric-val' }, starIco(), num(val))
+            : String(txt));
+        })))))));
+  }
+
+  frag.append(profitBox, renderStudentsBox());
+  return frag;
+}
+
+function buildToolbar({ searchPlaceholder, sortOptions, onAdd, addLabel, addIcon }) {
+  const qInput = h('input', {
+    type: 'search', placeholder: searchPlaceholder, 'aria-label': 'بحث', dir: 'auto',
+    value: searchQ,
+    oninput: e => { searchQ = e.target.value; paintList(); }
+  });
+  const sSelect = h('select', { 'aria-label': 'الترتيب', onchange: e => { sortBy = e.target.value; paintList(); } },
+    sortOptions.map(([v, lbl]) => h('option', { value: v }, lbl)));
+  if (!sortOptions.some(([v]) => v === sortBy)) sortBy = sortOptions[0][0];
+  sSelect.value = sortBy;
+
+  const bCards = h('button', { type: 'button', onclick: () => { viewMode = 'cards'; ls.swmView = 'cards'; syncV(); paintList(); } }, ico('fas fa-grip'), 'بطاقات');
+  const bTable = h('button', { type: 'button', onclick: () => { viewMode = 'table'; ls.swmView = 'table'; syncV(); paintList(); } }, ico('fas fa-table'), 'جدول');
+  const syncV = () => { bCards.classList.toggle('on', viewMode === 'cards'); bTable.classList.toggle('on', viewMode === 'table'); };
+  syncV();
+
+  let paintList = () => {};
+  const setPaint = fn => { paintList = fn; };
+
+  const bar = h('div', { class: 'box filters' },
+    qInput, sSelect,
+    h('div', { class: 'view-toggle', role: 'group', 'aria-label': 'طريقة العرض' }, bCards, bTable),
+    h('button', { type: 'button', class: 'p', onclick: onAdd }, ico(addIcon), addLabel));
+
+  return { bar, setPaint, resetSearch: () => { searchQ = ''; qInput.value = ''; } };
+}
+
+function renderPricesTab() {
+  const frag = document.createDocumentFragment();
+  const w = renderWarn('prices', 'أسعار الوقت');
+  if (w) frag.append(w);
+  frag.append(buildFreeMinutesBar());
+
+  const listWrap = h('div');
+  const removePrice = async item => {
+    await api('DELETE', `${BASE}/prices/${item.id}`);
+    await fetchAll(); toast('تم حذف سعر الوقت بنجاح'); renderCurrent();
+  };
+
+  const tb = buildToolbar({
+    searchPlaceholder: 'ابحث بالمعرّف، المدة أو عدد النجوم…',
+    sortOptions: [
+      ['default', 'الأحدث (id تنازلي)'],
+      ['dur_asc', 'المدة: الأقصر'],
+      ['dur_desc', 'المدة: الأطول'],
+      ['noj_asc', 'السعر: الأقل نجومًا'],
+      ['noj_desc', 'السعر: الأكثر نجومًا']
+    ],
+    onAdd: () => openPriceDialog(),
+    addLabel: 'إضافة سعر وقت',
+    addIcon: 'fas fa-plus'
+  });
+
+  const paint = () => {
+    const q = searchQ.trim().toLowerCase();
+    const shown = prices.filter(p => !q || `${p.id} ${p.duration} ${p.nojoum}`.toLowerCase().includes(q));
+    shown.sort((a, b) => {
+      if (sortBy === 'dur_asc') return a.duration - b.duration;
+      if (sortBy === 'dur_desc') return b.duration - a.duration;
+      if (sortBy === 'noj_asc') return a.nojoum - b.nojoum;
+      if (sortBy === 'noj_desc') return b.nojoum - a.nojoum;
+      return b.id - a.id;
+    });
+
+    if (!prices.length) {
+      listWrap.replaceChildren(h('div', { class: 'box empty-state' },
+        ico('fas fa-clock'),
+        h('h2', { style: 'margin:0;color:var(--ink)' }, 'لا توجد باقات وقت بعد'),
+        h('p', {}, 'أضف أول باقة زمنية محددة بالدقائق وسعرها بالنجوم.'),
+        h('button', { type: 'button', class: 'p', onclick: () => openPriceDialog() }, ico('fas fa-plus'), 'إضافة سعر وقت')));
+      return;
+    }
+    if (!shown.length) {
+      listWrap.replaceChildren(h('div', { class: 'box pad', style: 'display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap' },
+        h('p', { style: 'margin:0;color:var(--mute)' }, 'لا توجد نتائج مطابقة.'),
+        h('button', { type: 'button', class: 'sm-btn', onclick: () => { tb.resetSearch(); paint(); } }, ico('fas fa-rotate-left'), 'إعادة ضبط')));
+      return;
+    }
+    if (viewMode === 'table') {
+      listWrap.replaceChildren(h('div', { class: 'box' }, h('table', {},
+        h('thead', {}, h('tr', {}, ['#', 'المدة (duration)', 'السعر (nojoum)', 'تكلفة الدقيقة', ''].map(x => h('th', {}, x)))),
+        h('tbody', {}, shown.map(p => h('tr', {},
+          h('td', { class: 'mono' }, '#' + p.id),
+          h('td', {}, h('span', { class: 'tag blue' }, ico('fas fa-hourglass-half'), formatDuration(p.duration))),
+          h('td', {}, h('span', { class: 'tag gold mono' }, starIco(), num(p.nojoum))),
+          h('td', { class: 'mono', style: 'color:var(--mute)' }, p.duration > 0 ? (p.nojoum / p.duration).toFixed(2) + ' / د' : '—'),
+          h('td', {}, h('div', { class: 'tools' },
+            h('button', { type: 'button', class: 'sm-btn', onclick: () => openPriceDialog(p) }, ico('fas fa-pen'), 'تعديل'),
+            armDanger('حذف', () => removePrice(p))))))))));
+      return;
+    }
+    listWrap.replaceChildren(h('div', { class: 'p-grid' }, shown.map(p => h('article', { class: 'm-card' },
+      h('div', { class: 'm-card-body' },
+        h('div', { class: 'tag-row' },
+          h('span', { class: 'tag mono' }, '#' + p.id),
+          h('span', { class: 'tag blue' }, ico('fas fa-hourglass-half'), formatDuration(p.duration))),
+        h('div', { class: 'price-big' },
+          h('span', { style: 'font-size:13.5px;color:var(--mute)' }, 'السعر'),
+          h('span', { class: 'price-val' }, starIco(), num(p.nojoum))),
+        p.duration > 0 && h('small', { style: 'color:var(--mute)', class: 'mono' }, `${(p.nojoum / p.duration).toFixed(2)} نجوم/دقيقة`)),
+      h('div', { class: 'm-card-foot' },
+        h('button', { type: 'button', class: 'sm-btn', onclick: () => openPriceDialog(p) }, ico('fas fa-pen'), 'تعديل'),
+        armDanger('حذف', () => removePrice(p)))))));
+  };
+
+  tb.setPaint(paint);
+  paint();
+  frag.append(tb.bar, listWrap);
+  return frag;
+}
+
+function renderSoundsTab() {
+  const frag = document.createDocumentFragment();
+  const w = renderWarn('sounds', 'أصوات أجواء الدراسة');
+  if (w) frag.append(w);
+
+  const listWrap = h('div');
+  const removeSound = async item => {
+    await api('DELETE', `${BASE}/sounds/${item.id}`);
+    await fetchAll(); toast('تم حذف الصوت بنجاح'); renderCurrent();
+  };
+
+  const tb = buildToolbar({
+    searchPlaceholder: 'ابحث بالمعرّف أو عنوان الصوت…',
+    sortOptions: [
+      ['default', 'الأحدث (id تنازلي)'],
+      ['oldest', 'الأقدم (id تصاعدي)'],
+      ['title_asc', 'العنوان (أ-ي)']
+    ],
+    onAdd: () => openSoundDialog(),
+    addLabel: 'إضافة صوت',
+    addIcon: 'fas fa-plus'
+  });
+
+  const paint = () => {
+    const q = searchQ.trim().toLowerCase();
+    const shown = sounds.filter(s => !q || `${s.id} ${s.title}`.toLowerCase().includes(q));
+    shown.sort((a, b) => {
+      if (sortBy === 'oldest') return a.id - b.id;
+      if (sortBy === 'title_asc') return a.title.localeCompare(b.title, 'ar');
+      return b.id - a.id;
+    });
+
+    if (!sounds.length) {
+      listWrap.replaceChildren(h('div', { class: 'box empty-state' },
+        ico('fas fa-volume-high'),
+        h('h2', { style: 'margin:0;color:var(--ink)' }, 'لا توجد أصوات بعد'),
+        h('p', {}, 'أضف أول صوت أجواء دراسة مع صورة الغلاف وملف الصوت.'),
+        h('button', { type: 'button', class: 'p', onclick: () => openSoundDialog() }, ico('fas fa-plus'), 'إضافة صوت')));
+      return;
+    }
+    if (!shown.length) {
+      listWrap.replaceChildren(h('div', { class: 'box pad', style: 'display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap' },
+        h('p', { style: 'margin:0;color:var(--mute)' }, 'لا توجد أصوات مطابقة.'),
+        h('button', { type: 'button', class: 'sm-btn', onclick: () => { tb.resetSearch(); paint(); } }, ico('fas fa-rotate-left'), 'إعادة ضبط')));
+      return;
+    }
+    if (viewMode === 'table') {
+      listWrap.replaceChildren(h('div', { class: 'box' }, h('table', {},
+        h('thead', {}, h('tr', {}, ['الصورة', '#', 'العنوان', 'تشغيل الصوت', ''].map(x => h('th', {}, x)))),
+        h('tbody', {}, shown.map(s => h('tr', {},
+          h('td', {}, s.imageUrl
+            ? h('a', { href: s.imageUrl, target: '_blank', rel: 'noopener noreferrer', title: 'فتح الصورة في تبويب جديد' },
+                h('img', { class: 't-thumb', src: s.imageUrl, alt: s.title, loading: 'lazy' }))
+            : h('div', { class: 't-thumb-empty' }, ico('fas fa-image'))),
+          h('td', { class: 'mono' }, '#' + s.id),
+          h('td', { style: 'font-weight:700', dir: 'auto' }, s.title),
+          h('td', {}, s.audioUrl
+            ? h('div', { class: 'tools' },
+                h('audio', { class: 't-audio', controls: true, preload: 'none', src: s.audioUrl, onplay: e => pauseOtherAudios(e.target) }),
+                h('a', { href: s.audioUrl, target: '_blank', rel: 'noopener noreferrer', class: 'sm-btn', title: 'فتح ملف الصوت في تبويب جديد' }, ico('fas fa-arrow-up-right-from-square'), 'ملف'))
+            : h('span', { class: 'tag off' }, 'بدون ملف')),
+          h('td', {}, h('div', { class: 'tools' },
+            h('button', { type: 'button', class: 'sm-btn', onclick: () => openSoundDialog(s) }, ico('fas fa-pen'), 'تعديل'),
+            armDanger('حذف', () => removeSound(s))))))))));
+      return;
+    }
+    listWrap.replaceChildren(h('div', { class: 's-grid' }, shown.map(s => {
+      const thumbInner = [
+        s.imageUrl ? h('img', { src: s.imageUrl, alt: s.title, loading: 'lazy' }) : ico('fas fa-volume-high', 'big-ico'),
+        h('span', { class: 'm-id-badge' }, '#' + s.id)
+      ];
+      return h('article', { class: 'm-card' },
+        s.imageUrl
+          ? h('a', { class: 'm-thumb', href: s.imageUrl, target: '_blank', rel: 'noopener noreferrer', title: 'فتح الصورة في تبويب جديد' }, thumbInner)
+          : h('div', { class: 'm-thumb' }, thumbInner),
+        h('div', { class: 'm-card-body' },
+          h('h3', { class: 'm-title', dir: 'auto' }, s.title),
+          s.audioUrl
+            ? h('audio', { class: 'swm-audio', controls: true, preload: 'none', src: s.audioUrl, onplay: e => pauseOtherAudios(e.target) })
+            : h('span', { class: 'tag off' }, 'لا يوجد ملف صوتي')),
+        h('div', { class: 'm-card-foot' },
+          h('div', { class: 'tools' },
+            s.audioUrl && h('a', { href: s.audioUrl, target: '_blank', rel: 'noopener noreferrer', class: 'sm-btn', title: 'فتح ملف الصوت في تبويب جديد' }, ico('fas fa-arrow-up-right-from-square'), 'فتح'),
+            h('button', { type: 'button', class: 'sm-btn', onclick: () => openSoundDialog(s) }, ico('fas fa-pen'), 'تعديل')),
+          armDanger('حذف', () => removeSound(s))));
+    })));
+  };
+
+  tb.setPaint(paint);
+  paint();
+  frag.append(tb.bar, listWrap);
+  return frag;
+}
+
+function renderImagesTab() {
+  const frag = document.createDocumentFragment();
+  const w = renderWarn('images', 'صور أجواء الدراسة');
+  if (w) frag.append(w);
+
+  const listWrap = h('div');
+  const removeImage = async item => {
+    await api('DELETE', `${BASE}/images/${item.id}`);
+    await fetchAll(); toast('تم حذف الصورة بنجاح'); renderCurrent();
+  };
+
+  const tb = buildToolbar({
+    searchPlaceholder: 'ابحث بالمعرّف أو عنوان الصورة…',
+    sortOptions: [
+      ['default', 'الأحدث (id تنازلي)'],
+      ['oldest', 'الأقدم (id تصاعدي)'],
+      ['title_asc', 'العنوان (أ-ي)']
+    ],
+    onAdd: () => openImageDialog(),
+    addLabel: 'إضافة صورة',
+    addIcon: 'fas fa-plus'
+  });
+
+  const paint = () => {
+    const q = searchQ.trim().toLowerCase();
+    const shown = images.filter(img => !q || `${img.id} ${img.title}`.toLowerCase().includes(q));
+    shown.sort((a, b) => {
+      if (sortBy === 'oldest') return a.id - b.id;
+      if (sortBy === 'title_asc') return a.title.localeCompare(b.title, 'ar');
+      return b.id - a.id;
+    });
+
+    if (!images.length) {
+      listWrap.replaceChildren(h('div', { class: 'box empty-state' },
+        ico('fas fa-image'),
+        h('h2', { style: 'margin:0;color:var(--ink)' }, 'لا توجد صور خلفية بعد'),
+        h('p', {}, 'أضف أول صورة خلفية لأجواء الدراسة.'),
+        h('button', { type: 'button', class: 'p', onclick: () => openImageDialog() }, ico('fas fa-plus'), 'إضافة صورة')));
+      return;
+    }
+    if (!shown.length) {
+      listWrap.replaceChildren(h('div', { class: 'box pad', style: 'display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap' },
+        h('p', { style: 'margin:0;color:var(--mute)' }, 'لا توجد صور مطابقة.'),
+        h('button', { type: 'button', class: 'sm-btn', onclick: () => { tb.resetSearch(); paint(); } }, ico('fas fa-rotate-left'), 'إعادة ضبط')));
+      return;
+    }
+    if (viewMode === 'table') {
+      listWrap.replaceChildren(h('div', { class: 'box' }, h('table', {},
+        h('thead', {}, h('tr', {}, ['الصورة', '#', 'العنوان', 'الرابط', ''].map(x => h('th', {}, x)))),
+        h('tbody', {}, shown.map(img => h('tr', {},
+          h('td', {}, img.imageUrl
+            ? h('a', { href: img.imageUrl, target: '_blank', rel: 'noopener noreferrer', title: 'فتح الصورة في تبويب جديد' },
+                h('img', { class: 't-thumb', src: img.imageUrl, alt: img.title, loading: 'lazy' }))
+            : h('div', { class: 't-thumb-empty' }, ico('fas fa-image'))),
+          h('td', { class: 'mono' }, '#' + img.id),
+          h('td', { style: 'font-weight:700', dir: 'auto' }, img.title),
+          h('td', {}, img.imageUrl
+            ? h('a', { href: img.imageUrl, target: '_blank', rel: 'noopener noreferrer', class: 'sm-btn' }, ico('fas fa-arrow-up-right-from-square'), 'فتح الصورة')
+            : h('span', { class: 'tag off' }, '—')),
+          h('td', {}, h('div', { class: 'tools' },
+            h('button', { type: 'button', class: 'sm-btn', onclick: () => openImageDialog(img) }, ico('fas fa-pen'), 'تعديل'),
+            armDanger('حذف', () => removeImage(img))))))))));
+      return;
+    }
+    listWrap.replaceChildren(h('div', { class: 's-grid' }, shown.map(img => {
+      const thumbInner = [
+        img.imageUrl ? h('img', { src: img.imageUrl, alt: img.title, loading: 'lazy' }) : ico('fas fa-image', 'big-ico'),
+        h('span', { class: 'm-id-badge' }, '#' + img.id)
+      ];
+      return h('article', { class: 'm-card' },
+        img.imageUrl
+          ? h('a', { class: 'm-thumb', href: img.imageUrl, target: '_blank', rel: 'noopener noreferrer', title: 'فتح الصورة في تبويب جديد' }, thumbInner)
+          : h('div', { class: 'm-thumb' }, thumbInner),
+        h('div', { class: 'm-card-body' },
+          h('h3', { class: 'm-title', dir: 'auto' }, img.title)),
+        h('div', { class: 'm-card-foot' },
+          h('div', { class: 'tools' },
+            img.imageUrl && h('a', { href: img.imageUrl, target: '_blank', rel: 'noopener noreferrer', class: 'sm-btn', title: 'فتح الصورة في تبويب جديد' }, ico('fas fa-arrow-up-right-from-square'), 'فتح'),
+            h('button', { type: 'button', class: 'sm-btn', onclick: () => openImageDialog(img) }, ico('fas fa-pen'), 'تعديل')),
+          armDanger('حذف', () => removeImage(img))));
+    })));
+  };
+
+  tb.setPaint(paint);
+  paint();
+  frag.append(tb.bar, listWrap);
+  return frag;
+}
+
+/* ---------- Main Page Shell ---------- */
+let currentMain = null;
+
+function renderCurrent() {
+  if (!currentMain) return;
+  stopStudentTicker();
+  const profitInfo = parseProfitsSummary(profitsRaw);
+
+  const kpiStrip = h('div', { class: 'kpi-grid' },
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico' }, ico('fas fa-user-clock')),
+      h('div', { class: 'kpi-meta' }, h('small', {}, 'يدرسون الآن'), h('b', {}, num(students.length)))),
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico gold' }, starIco()),
+      h('div', { class: 'kpi-meta' }, h('small', {}, 'الأرباح (نجوم)'), h('b', {}, starIco(), num(profitInfo.headlineStar)))),
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico blue' }, ico('fas fa-clock')),
+      h('div', { class: 'kpi-meta' }, h('small', {}, 'أسعار الوقت'), h('b', {}, num(prices.length)))),
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico purple' }, ico('fas fa-volume-high')),
+      h('div', { class: 'kpi-meta' }, h('small', {}, 'أصوات الأجواء'), h('b', {}, num(sounds.length)))),
+    h('div', { class: 'kpi' },
+      h('div', { class: 'kpi-ico' }, ico('fas fa-image')),
+      h('div', { class: 'kpi-meta' }, h('small', {}, 'صور الخلفية'), h('b', {}, num(images.length)))));
+
+  const tabDefs = [
+    ['overview', 'نظرة عامة والطلبة', 'fas fa-chart-line', students.length],
+    ['prices', 'أسعار الوقت', 'fas fa-clock', prices.length],
+    ['sounds', 'أصوات أجواء الدراسة', 'fas fa-volume-high', sounds.length],
+    ['images', 'صور أجواء الدراسة', 'fas fa-image', images.length]
+  ];
+
+  const tabBar = h('div', { class: 'tabs', role: 'tablist' }, tabDefs.map(([id, label, ic, cnt]) =>
+    h('button', {
+      type: 'button', role: 'tab', 'aria-selected': activeTab === id ? 'true' : 'false',
+      class: 'tab-btn' + (activeTab === id ? ' on' : ''),
+      onclick: () => {
+        activeTab = id; ls.swmTab = id;
+        searchQ = ''; sortBy = 'default';
+        renderCurrent();
+      }
+    }, ico(ic), label, h('span', { class: 'tab-cnt' }, num(cnt)))));
+
+  const content = activeTab === 'prices' ? renderPricesTab()
+    : activeTab === 'sounds' ? renderSoundsTab()
+    : activeTab === 'images' ? renderImagesTab()
+    : renderOverviewTab();
+
+  currentMain.replaceChildren(
+    h('div', { class: 'head' },
+      h('h1', {}, h('span', { class: 'head-title-ico' }, ico('fas fa-headphones')), 'أجواء الدراسة (Study With Me)'),
+      h('button', { type: 'button', onclick: () => route() }, ico('fas fa-rotate-right'), 'تحديث الكل'),
+      activeTab === 'prices' && h('button', { type: 'button', class: 'p', onclick: () => openPriceDialog() }, ico('fas fa-plus'), 'إضافة سعر وقت'),
+      activeTab === 'sounds' && h('button', { type: 'button', class: 'p', onclick: () => openSoundDialog() }, ico('fas fa-plus'), 'إضافة صوت'),
+      activeTab === 'images' && h('button', { type: 'button', class: 'p', onclick: () => openImageDialog() }, ico('fas fa-plus'), 'إضافة صورة')),
+    kpiStrip,
+    tabBar,
+    content);
+
+  if (activeTab === 'overview') startStudentTicker();
+}
+
+/* ---------- Shell, Auth & Routing ---------- */
+async function route() {
+  if (!ls.token) return;
+  stopStudentTicker();
+  const n = ++seq, isLive = () => n === seq;
+  const main = h('main', {}, h('p', { class: 'skeleton' }, 'جارٍ التحميل…'));
+  $('main')?.replaceWith(main);
+  currentMain = main;
+
+  document.querySelectorAll('aside a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#study-with-me'));
+
+  try {
+    await fetchAll();
+    if (!isLive()) return;
+    renderCurrent();
+  } catch (e) {
+    if (!isLive()) return;
+    main.replaceChildren(h('div', { class: 'box pad' },
+      h('p', { class: 'error', role: 'alert' }, e.message),
+      h('button', { type: 'button', class: 'p', style: 'margin-top:12px', onclick: () => route() }, ico('fas fa-rotate-right'), 'أعد المحاولة')));
+  }
+}
+
+function signOut() {
+  stopStudentTicker();
+  api('POST', '/auth/logout').catch(() => {});
+  delete ls.token; location.hash = ''; boot();
+}
+
+function boot() {
+  if (!ls.token) {
+    stopStudentTicker();
+    const err = h('p', { class: 'error', role: 'alert' });
+    const go = h('button', { type: 'submit', class: 'p' }, 'دخول');
+    const f = h('form', { class: 'login box' },
+      h('h1', {}, 'أكاديمية وليد'),
+      h('p', {}, 'سجّل الدخول بحساب المشرف لإدارة أجواء الدراسة.'),
+      h('label', {}, 'البريد الإلكتروني', h('input', { name: 'email', type: 'email', required: true, autocomplete: 'username', dir: 'ltr' })),
+      h('label', {}, 'كلمة المرور', h('input', { name: 'password', type: 'password', required: true, autocomplete: 'current-password', dir: 'ltr' })),
+      err, go);
+    f.onsubmit = async e => {
+      e.preventDefault(); go.disabled = true; go.textContent = 'جارٍ الدخول…'; err.textContent = '';
+      ls.device ??= 'admin-web-' + Date.now() + Math.random().toString(36).slice(2);
+      try {
+        const d = await api('POST', '/auth/login', {
+          ...Object.fromEntries(new FormData(f)),
+          type: 'admin',
+          device: { deviceId: ls.device, platform: 'web', model: 'Admin dashboard', appVersion: '2.0.0' }
+        });
+        if (!d.token) throw Error('لم يُرجع الخادم رمز الدخول.');
+        ls.token = d.token;
+        if (!location.hash) location.hash = 'study-with-me';
+        boot();
+      } catch (x) { err.textContent = x.message; go.disabled = false; go.textContent = 'دخول'; }
+    };
+    $('#app').replaceChildren(f);
+    return;
+  }
+  const side = h('aside', { onclick: e => { if (e.target.tagName === 'A' || e.target.closest('a')) side.classList.remove('open'); } },
+    h('b', {}, 'أكاديمية وليد'),
+    h('button', { type: 'button', class: 'menu', onclick: () => side.classList.toggle('open') }, ico('fas fa-bars'), 'القائمة'),
+    h('nav', {},
+      h('a', { href: '#study-with-me' }, ico('fas fa-headphones'), 'أجواء الدراسة'),
+      h('button', { type: 'button', onclick: signOut }, ico('fas fa-right-from-bracket'), 'تسجيل الخروج')));
+  $('#app').replaceChildren(side, h('main'));
+  route();
+}
+
+addEventListener('hashchange', route);
+boot();
+</script></body></html>

@@ -1,0 +1,1956 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>إدارة الإشعارات | لوحة التحكم</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7fb;
+      --surface: #fff;
+      --surface-soft: #fafaff;
+      --text: #202238;
+      --muted: #85899f;
+      --line: #ececf4;
+      --primary: #6652df;
+      --primary-dark: #5540ca;
+      --primary-soft: #f0edff;
+      --cyan: #15a9bd;
+      --cyan-soft: #e8f9fb;
+      --green: #15966b;
+      --green-soft: #e8f8f1;
+      --red: #d94c65;
+      --red-soft: #fff0f2;
+      --amber: #b67a1b;
+      --shadow: 0 12px 34px rgba(39, 34, 91, .06);
+      font-family: Inter, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.65
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer
+    }
+
+    button:disabled {
+      opacity: .55;
+      cursor: not-allowed
+    }
+
+    .page {
+      width: min(1440px, 100%);
+      margin: auto;
+      padding: 28px clamp(14px, 3vw, 38px) 48px
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 24px
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0
+    }
+
+    .brand-mark {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      color: #fff;
+      background: linear-gradient(145deg, #806df2, #5743cf);
+      box-shadow: 0 9px 20px #6652df38;
+      flex: none
+    }
+
+    .brand-mark svg {
+      width: 23px;
+      height: 23px
+    }
+
+    .brand-copy h1 {
+      font-size: clamp(20px, 2vw, 26px);
+      line-height: 1.25;
+      margin: 0 0 4px;
+      font-weight: 800;
+      letter-spacing: -.5px
+    }
+
+    .brand-copy p {
+      color: var(--muted);
+      margin: 0;
+      font-size: 12px
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: none
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #c1c4d1
+    }
+
+    .status-pill.connected {
+      color: var(--green);
+      background: var(--green-soft);
+      border-color: #d5f0e4
+    }
+
+    .status-pill.connected .status-dot {
+      background: var(--green);
+      box-shadow: 0 0 0 4px #15966b18
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      box-shadow: var(--shadow)
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px
+    }
+
+    .section-heading h2 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: 800
+    }
+
+    .section-heading p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 12px
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .section-icon {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      flex: none
+    }
+
+    .section-icon svg {
+      width: 17px;
+      height: 17px
+    }
+
+    .connection {
+      padding: 19px 20px;
+      margin-bottom: 20px
+    }
+
+    .connection-grid {
+      display: grid;
+      grid-template-columns: minmax(220px, 1fr) minmax(260px, 1.4fr) auto;
+      align-items: end;
+      gap: 13px
+    }
+
+    .field {
+      min-width: 0
+    }
+
+    .field label {
+      display: block;
+      font-weight: 700;
+      color: #555970;
+      font-size: 12px;
+      margin: 0 0 7px
+    }
+
+    .input-wrap {
+      position: relative
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-width: 0;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid #e6e7f0;
+      border-radius: 11px;
+      outline: none;
+      padding: 11px 12px;
+      transition: border-color .18s, box-shadow .18s, background .18s
+    }
+
+    input,
+    select {
+      height: 44px
+    }
+
+    textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.8
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: #a69af4;
+      box-shadow: 0 0 0 4px #6652df12
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: #b0b3c2
+    }
+
+    input[dir="ltr"],
+    #url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px
+    }
+
+    .token-input {
+      padding-left: 44px
+    }
+
+    .icon-button {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: #8d90a4;
+      position: absolute;
+      left: 5px;
+      top: 5px
+    }
+
+    .icon-button:hover {
+      background: #f1f0fb;
+      color: var(--primary)
+    }
+
+    .icon-button svg {
+      width: 17px;
+      height: 17px
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-weight: 800;
+      transition: transform .15s, background .15s, border-color .15s;
+      white-space: nowrap
+    }
+
+    .btn:active {
+      transform: translateY(1px)
+    }
+
+    .btn svg {
+      width: 17px;
+      height: 17px
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 14px #6652df24
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-dark)
+    }
+
+    .btn-soft {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #e9e4ff
+    }
+
+    .btn-soft:hover:not(:disabled) {
+      background: #e8e3ff
+    }
+
+    .btn-plain {
+      background: #fff;
+      color: #656980;
+      border-color: var(--line)
+    }
+
+    .btn-plain:hover:not(:disabled) {
+      background: #fafaff;
+      border-color: #dcd9f5
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      color: var(--red);
+      border-color: #ffdee4
+    }
+
+    .btn-sm {
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 9px
+    }
+
+    .connection .btn {
+      height: 44px;
+      min-width: 118px
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 20px
+    }
+
+    .stat-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 17px 18px;
+      min-height: 106px
+    }
+
+    .stat-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      flex: none
+    }
+
+    .stat-icon svg {
+      width: 20px;
+      height: 20px
+    }
+
+    .stat-icon.purple {
+      background: var(--primary-soft);
+      color: var(--primary)
+    }
+
+    .stat-icon.cyan {
+      background: var(--cyan-soft);
+      color: var(--cyan)
+    }
+
+    .stat-icon.green {
+      background: var(--green-soft);
+      color: var(--green)
+    }
+
+    .stat-icon.orange {
+      background: #fff5e8;
+      color: #d18a27
+    }
+
+    .stat-copy {
+      min-width: 0
+    }
+
+    .stat-copy span {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      margin-bottom: 2px
+    }
+
+    .stat-copy strong {
+      display: block;
+      font-size: 25px;
+      line-height: 1.2;
+      font-weight: 850;
+      letter-spacing: -.5px;
+      font-variant-numeric: tabular-nums
+    }
+
+    .stat-copy small {
+      color: #a2a5b4;
+      font-size: 10px
+    }
+
+    .compose {
+      padding: 22px
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px
+    }
+
+    .form-grid .field.full {
+      grid-column: 1/-1
+    }
+
+    .form-grid .field[hidden] {
+      display: none !important
+    }
+
+    .recipient-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding: 13px 14px;
+      border: 1px solid #e9e6ff;
+      border-radius: 13px;
+      background: linear-gradient(110deg, #f8f6ff, #fbfaff);
+      margin: 17px 0
+    }
+
+    .recipient-icon {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: #ebe7ff;
+      color: var(--primary);
+      flex: none
+    }
+
+    .recipient-icon svg {
+      width: 17px;
+      height: 17px
+    }
+
+    .recipient-copy {
+      min-width: 0
+    }
+
+    .recipient-copy strong {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 2px
+    }
+
+    .recipient-copy span {
+      color: #777b93;
+      font-size: 12px
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 4px
+    }
+
+    .form-hint {
+      font-size: 11px;
+      color: var(--muted)
+    }
+
+    .form-footer .btn {
+      min-width: 155px
+    }
+
+    .history-card {
+      padding: 22px
+    }
+
+    .history-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-wrap: wrap
+    }
+
+    .search-box {
+      position: relative;
+      min-width: min(270px, 100%);
+      flex: 1
+    }
+
+    .search-box svg {
+      position: absolute;
+      right: 12px;
+      top: 13px;
+      width: 16px;
+      height: 16px;
+      color: #a0a3b3;
+      pointer-events: none
+    }
+
+    .search-box input {
+      padding-right: 37px;
+      height: 40px
+    }
+
+    .history-toolbar select {
+      width: auto;
+      min-width: 135px;
+      height: 40px;
+      padding-top: 8px;
+      padding-bottom: 8px;
+      font-size: 12px
+    }
+
+    .history-list {
+      display: grid;
+      gap: 10px;
+      margin-top: 17px
+    }
+
+    .history-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border: 1px solid #f0f0f5;
+      border-radius: 13px;
+      transition: border-color .18s, background .18s
+    }
+
+    .history-item:hover {
+      border-color: #ded9ff;
+      background: #fdfcff
+    }
+
+    .history-main {
+      min-width: 0
+    }
+
+    .history-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap
+    }
+
+    .history-body {
+      font-size: 11px;
+      color: #81859a;
+      margin: 0 0 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 1;
+      -webkit-box-orient: vertical;
+      overflow: hidden
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 7px;
+      background: #f4f4f9;
+      color: #777b8f;
+      font-size: 10px;
+      font-weight: 700
+    }
+
+    .meta-chip.primary {
+      color: var(--primary);
+      background: var(--primary-soft)
+    }
+
+    .history-side {
+      display: flex;
+      align-items: center;
+      gap: 12px
+    }
+
+    .history-date {
+      font-size: 10px;
+      color: #a0a3b2;
+      white-space: nowrap;
+      text-align: left
+    }
+
+    .empty-state {
+      padding: 38px 15px;
+      text-align: center;
+      color: var(--muted)
+    }
+
+    .empty-state .empty-icon {
+      width: 49px;
+      height: 49px;
+      margin: 0 auto 10px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: #f4f2ff;
+      color: var(--primary)
+    }
+
+    .empty-state svg {
+      width: 23px;
+      height: 23px
+    }
+
+    .empty-state strong {
+      display: block;
+      color: #555970;
+      font-size: 13px;
+      margin-bottom: 3px
+    }
+
+    .empty-state span {
+      font-size: 11px
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #a7a9b7;
+      font-size: 10px;
+      margin-top: 20px
+    }
+
+    .spinner {
+      width: 15px;
+      height: 15px;
+      border: 2px solid #ffffff70;
+      border-top-color: #fff;
+      border-radius: 50%;
+      display: inline-block;
+      animation: spin .7s linear infinite
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    /* Create notification modal */
+    .create-dialog {
+      width: min(780px, calc(100% - 28px));
+      max-height: min(90vh, 860px);
+      padding: 0;
+      overflow: hidden
+    }
+
+    .create-dialog[open] {
+      display: flex;
+      flex-direction: column
+    }
+
+    .create-dialog-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .97);
+      flex: none
+    }
+
+    .create-dialog-head h2 {
+      font-size: 17px;
+      line-height: 1.3;
+      margin: 0 0 4px;
+      font-weight: 850
+    }
+
+    .create-dialog-head p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0
+    }
+
+    .create-dialog-head .section-icon {
+      width: 40px;
+      height: 40px
+    }
+
+    .dialog-close {
+      position: static;
+      flex: none;
+      background: #f6f6fb;
+      color: #777b90
+    }
+
+    .dialog-close:hover {
+      background: var(--primary-soft);
+      color: var(--primary)
+    }
+
+    .create-compose {
+      padding: 22px 24px 24px;
+      overflow-y: auto;
+      min-height: 0
+    }
+
+    .create-compose .form-grid {
+      gap: 15px
+    }
+
+    .create-compose .form-footer {
+      padding-top: 6px
+    }
+
+    .create-compose .form-footer .btn {
+      min-width: 180px
+    }
+
+    /* Dialogs */
+    dialog {
+      width: min(460px, calc(100% - 28px));
+      max-height: min(84vh, 720px);
+      padding: 0;
+      border: 1px solid #ecebf4;
+      border-radius: 20px;
+      background: #fff;
+      color: var(--text);
+      box-shadow: 0 24px 80px #17152e30;
+      overflow: auto
+    }
+
+    dialog::backdrop {
+      background: #17152e70;
+      backdrop-filter: blur(4px)
+    }
+
+    .dialog-content {
+      padding: 24px
+    }
+
+    .dialog-icon {
+      width: 48px;
+      height: 48px;
+      display: grid;
+      place-items: center;
+      border-radius: 15px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      margin-bottom: 15px
+    }
+
+    .dialog-icon.success {
+      background: var(--green-soft);
+      color: var(--green)
+    }
+
+    .dialog-icon.error {
+      background: var(--red-soft);
+      color: var(--red)
+    }
+
+    .dialog-icon svg {
+      width: 23px;
+      height: 23px
+    }
+
+    .dialog-content h3 {
+      font-size: 17px;
+      margin: 0 0 6px
+    }
+
+    .dialog-content>p {
+      margin: 0;
+      color: #777b90;
+      font-size: 12px;
+      line-height: 1.8
+    }
+
+    .dialog-summary {
+      background: #f8f8fc;
+      border: 1px solid #eeeeF5;
+      border-radius: 12px;
+      padding: 12px;
+      margin: 16px 0;
+      font-size: 12px;
+      color: #666a80
+    }
+
+    .dialog-actions {
+      display: flex;
+      justify-content: flex-start;
+      gap: 9px;
+      margin-top: 20px
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 100px minmax(0, 1fr);
+      gap: 9px 12px;
+      margin-top: 18px;
+      font-size: 12px
+    }
+
+    .detail-grid dt {
+      color: #9699a9
+    }
+
+    .detail-grid dd {
+      margin: 0;
+      color: #42465d;
+      overflow-wrap: anywhere;
+      font-weight: 600
+    }
+
+    .detail-body {
+      white-space: pre-wrap;
+      line-height: 1.9;
+      background: #fafaff;
+      border: 1px solid #eeeeF5;
+      border-radius: 11px;
+      padding: 12px;
+      margin-top: 15px;
+      font-size: 12px;
+      color: #555970
+    }
+
+    @media(max-width:1000px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr))
+      }
+    }
+
+    @media(max-width:760px) {
+      .page {
+        padding-top: 18px
+      }
+
+      .topbar {
+        align-items: flex-start
+      }
+
+      .top-actions {
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+        justify-content: flex-end
+      }
+
+      .connection-grid {
+        grid-template-columns: 1fr 1fr
+      }
+
+      .connection-grid .connect-action {
+        grid-column: 1/-1
+      }
+
+      .connection-grid .btn {
+        width: 100%
+      }
+
+      .history-card,
+      .compose {
+        padding: 17px
+      }
+    }
+
+    @media(max-width:520px) {
+      .topbar {
+        gap: 10px
+      }
+
+      .top-actions {
+        gap: 7px
+      }
+
+      .top-actions .btn {
+        padding: 8px 10px;
+        font-size: 11px
+      }
+
+      .status-pill {
+        max-width: 125px
+      }
+
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px
+      }
+
+      .brand-copy p {
+        font-size: 10px
+      }
+
+      .status-pill {
+        padding: 7px 9px;
+        font-size: 10px
+      }
+
+      .connection {
+        padding: 16px
+      }
+
+      .connection-grid {
+        grid-template-columns: 1fr
+      }
+
+      .connection-grid .connect-action {
+        grid-column: auto
+      }
+
+      .stats-grid {
+        gap: 9px
+      }
+
+      .stat-card {
+        padding: 13px;
+        gap: 9px;
+        min-height: 88px
+      }
+
+      .stat-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 11px
+      }
+
+      .stat-copy strong {
+        font-size: 21px
+      }
+
+      .stat-copy span {
+        font-size: 10px
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px
+      }
+
+      .create-dialog-head {
+        padding: 16px
+      }
+
+      .create-compose {
+        padding: 17px
+      }
+
+      .create-compose .form-footer .btn {
+        width: 100%
+      }
+
+      .form-grid .field.full {
+        grid-column: auto
+      }
+
+      .form-footer {
+        align-items: stretch;
+        flex-direction: column
+      }
+
+      .form-footer .btn {
+        width: 100%
+      }
+
+      .history-toolbar {
+        align-items: stretch
+      }
+
+      .search-box {
+        min-width: 100%
+      }
+
+      .history-toolbar select {
+        flex: 1;
+        min-width: 0
+      }
+
+      .history-item {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px
+      }
+
+      .history-side {
+        justify-content: space-between
+      }
+
+      .history-date {
+        text-align: right
+      }
+
+      .detail-grid {
+        grid-template-columns: 85px minmax(0, 1fr)
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important
+      }
+    }
+  </style>
+<style id="bacmed-unified-host">
+:root { --primary:#0786a3; --primary-color:#0786a3; --accent:#0786a3; --text:#182b39; --text-color:#182b39; --muted:#647887; --border:#e5ebef; --surface:#fff; --bg:#f7f9fb; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { min-height:100%!important; height:auto!important; width:100%!important; margin:0!important; background:#f7f9fb!important; color:#182b39!important; font-family:"Cairo","Tajawal",Arial,sans-serif!important; overflow-x:hidden!important; }
+body { padding:0!important; }
+header.topbar, .topbar, #topbar, #drawer, .drawer, #drawerBackdrop, .drawer-backdrop { display:none!important; }
+.shell { display:block!important; width:100%!important; min-height:0!important; height:auto!important; padding:0!important; margin:0!important; grid-template-columns:minmax(0,1fr)!important; }
+.main-col { display:block!important; width:100%!important; min-width:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+#app { display:block!important; width:100%!important; max-width:none!important; min-height:0!important; margin:0!important; padding:18px 20px!important; }
+#app > aside, #app > nav { display:none!important; }
+main.container, .container { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; }
+main.page { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; background:transparent!important; }
+.settingsModal, #settingsModal, #settingsBtn, #errorSettingsBtn, #btnOpenLogin, #loginModalBackdrop, #connect, .connection, .conn-bar, #authAlert, .auth-alert { display:none!important; }
+#cfgBaseUrl, #cfgToken, #cfgPasswordKey, #cfgEmailOverride, #apiBase, #adminToken, #base, #token { display:none!important; }
+.login, .login-card, #loginForm { display:none!important; }
+.card, .box, .panel, .stat-card, .kpi-card, .section-card, .table-card, .table-wrap, .data-card, .surface-card {
+  border-color:#e5ebef!important; border-radius:14px!important; box-shadow:0 1px 2px rgba(16,38,52,.035)!important;
+}
+table { border-collapse:separate!important; border-spacing:0!important; }
+thead th { background:#f7fafc!important; color:#526675!important; font-weight:700!important; }
+button, input, select, textarea { font-family:"Cairo","Tajawal",Arial,sans-serif!important; }
+.btn-primary, .btn.btn-primary, button.p, .button-primary { background:#087f9b!important; border-color:#087f9b!important; }
+.btn-secondary, .btn.btn-secondary { border-color:#dfe7ec!important; }
+:focus-visible { outline-color:rgba(8,127,155,.4)!important; }
+html[data-theme="dark"] body { background:#111827!important; color:#e7edf3!important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .box, html[data-theme="dark"] .panel, html[data-theme="dark"] .table-card { background:#182536!important; border-color:#2c3d50!important; }
+</style>
+<style>
+/* Top-left actions; reload looks like the one on the courses page */
+.page-actions { display:flex; justify-content:flex-end; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px; }
+.page-actions button { min-height:44px; }
+.reload-btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:9px 14px; border:1px solid #e5ebef; border-radius:9px; background:#fff; color:#182b39; font-size:16px; font-weight:500; }
+.reload-btn:hover:not(:disabled) { border-color:#0786a3; }
+.reload-btn svg { width:17px; height:17px; }
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    try { document.documentElement.dataset.theme = localStorage.getItem('bacmed-drawer-theme') === 'dark' ? 'dark' : 'light'; } catch(_) {}
+  }
+  syncTheme();
+  window.addEventListener('storage', function(e){ if(e.key === 'bacmed-drawer-theme') syncTheme(); });
+})();
+</script>
+</head>
+
+<body>
+  <main class="page">
+    <div class="page-actions">
+      <button class="reload-btn" id="refreshHistory" type="button"><svg viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 7v5h-5" />
+            <path d="M4 17v-5h5" />
+            <path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3" />
+          </svg> تحديث</button>
+      <button class="btn btn-primary" id="openCreate" type="button" aria-haspopup="dialog"
+          aria-controls="createDialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+          <span>إشعار جديد</span>
+        </button>
+    </div>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+            <path d="M10 21h4" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>إدارة الإشعارات</h1>
+          <p>لوحة التحكم · إرسال ومتابعة الإشعارات</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="status-pill" id="connectionStatus"><i class="status-dot"></i><span id="connectionLabel">غير
+            متصل</span></span>
+      </div>
+    </header>
+
+    <section class="card connection" aria-labelledby="connectionTitle">
+      <div class="section-heading">
+        <div class="section-title">
+          <span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg></span>
+          <div>
+            <h2 id="connectionTitle">الاتصال بالخادم</h2>
+            <p>أدخل بيانات الخادم وحساب المشرف للوصول إلى الإشعارات.</p>
+          </div>
+        </div>
+      </div>
+      <div class="connection-grid">
+        <div class="field"><label for="base">رابط الخادم</label><input id="base" type="url" dir="ltr"
+            placeholder="https://api.example.com" autocomplete="url"></div>
+        <div class="field"><label for="token">رمز المشرف (JWT)</label>
+          <div class="input-wrap"><input class="token-input" id="token" type="password" dir="ltr"
+              placeholder="Bearer token" autocomplete="off"><button class="icon-button" id="toggleToken" type="button"
+              aria-label="إظهار الرمز" title="إظهار أو إخفاء الرمز"><svg id="eyeIcon" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg></button></div>
+        </div>
+        <div class="connect-action"><button class="btn btn-primary" id="connect" type="button"><svg viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 7v5h-5" />
+              <path d="M4 17v-5h5" />
+              <path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3" />
+            </svg><span>اتصال</span></button></div>
+      </div>
+    </section>
+
+    <section class="stats-grid" aria-label="إحصائيات الإشعارات">
+      <article class="card stat-card">
+        <div class="stat-icon purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+            <path d="M10 21h4" />
+          </svg></div>
+        <div class="stat-copy"><span>إجمالي الإشعارات</span><strong id="statTotal">—</strong><small>وفق السجلات
+            المسترجعة</small></div>
+      </article>
+      <article class="card stat-card">
+        <div class="stat-icon cyan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="4" />
+            <path d="M5 21v-2a7 7 0 0 1 14 0v2" />
+            <path d="M19 8h3M20.5 6.5v3" />
+          </svg></div>
+        <div class="stat-copy"><span>إشعارات عامة</span><strong id="statGeneral">—</strong><small>موجهة إلى
+            الجميع</small></div>
+      </article>
+      <article class="card stat-card">
+        <div class="stat-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg></div>
+        <div class="stat-copy"><span>إشعارات مستهدفة</span><strong id="statTargeted">—</strong><small>حسب الشعبة أو
+            المحتوى</small></div>
+      </article>
+      <article class="card stat-card">
+        <div class="stat-icon orange"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19V5M4 19h17" />
+            <path d="m7 15 4-4 3 2 6-7" />
+          </svg></div>
+        <div class="stat-copy"><span>أنواع الوجهات</span><strong id="statTargets">—</strong><small>وجهات مختلفة
+            مستخدمة</small></div>
+      </article>
+    </section>
+
+    <section class="card history-card" aria-labelledby="historyTitle">
+      <div class="section-heading">
+        <div class="section-title"><span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M12 7v5l3 2" />
+            </svg></span>
+          <div>
+            <h2 id="historyTitle">سجل الإشعارات</h2>
+            <p>راجع الإشعارات السابقة وتفاصيل كل عملية.</p>
+          </div>
+        </div>
+      </div>
+      <div class="history-toolbar">
+        <div class="search-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-4-4" />
+          </svg><input id="historySearch" type="search" placeholder="ابحث بالعنوان أو النص أو الشعبة..."></div>
+        <select id="historyTarget" aria-label="تصفية حسب الوجهة">
+          <option value="">كل الوجهات</option>
+        </select>
+        <select id="historyScope" aria-label="تصفية حسب الجمهور">
+          <option value="">كل الجماهير</option>
+          <option value="all">إشعارات عامة</option>
+          <option value="targeted">إشعارات مستهدفة</option>
+        </select>
+      </div>
+      <div class="history-list" id="history">
+        <div class="empty-state">
+          <div class="empty-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+              <path d="M10 21h4" />
+            </svg></div><strong>لا توجد بيانات بعد</strong><span>اتصل بالخادم لتحميل سجل الإشعارات.</span>
+        </div>
+      </div>
+    </section>
+    <p class="footer-note">لوحة إدارة الإشعارات · Bacmed</p>
+  </main>
+
+  <dialog id="createDialog" class="create-dialog" aria-labelledby="composeTitle">
+    <div class="create-dialog-head">
+      <div class="section-title">
+        <span class="section-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" />
+          </svg></span>
+        <div>
+          <h2 id="composeTitle">إنشاء إشعار جديد</h2>
+          <p>حدّد الجمهور والمحتوى قبل الإرسال.</p>
+        </div>
+      </div>
+      <button class="icon-button dialog-close" data-close="createDialog" type="button"
+        aria-label="إغلاق نافذة إنشاء الإشعار" title="إغلاق">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="m18 6-12 12M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <section class="compose create-compose" aria-labelledby="composeTitle">
+      <div class="form-grid">
+        <div class="field"><label for="type">نوع الإشعار</label><select id="type"></select></div>
+        <div class="field"><label for="target">الوجهة</label><select id="target"></select></div>
+        <div class="field" id="filierBox"><label for="filier">الشعبة</label><select id="filier"></select></div>
+        <div class="field" id="itemBox"><label for="item">العنصر</label><select id="item"></select></div>
+        <div class="field full" id="urlBox" hidden><label for="url">الرابط</label><input id="url" type="url" dir="ltr"
+            placeholder="https://"></div>
+        <div class="field full"><label for="title">عنوان الإشعار</label><input id="title" maxlength="180"
+            placeholder="اكتب عنوانًا واضحًا للإشعار"></div>
+        <div class="field full"><label for="body">نص الإشعار</label><textarea id="body" rows="4" maxlength="2000"
+            placeholder="اكتب التفاصيل التي ستظهر للمستخدمين..."></textarea></div>
+      </div>
+      <div class="recipient-box"><span class="recipient-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg></span>
+        <div class="recipient-copy"><strong>الجمهور المستهدف</strong><span id="who">اختر الوجهة ونوع الإشعار لعرض
+            الجمهور.</span></div>
+      </div>
+      <div class="form-footer"><span class="form-hint" id="formMessage" role="status">تأكد من صحة المعلومات قبل
+          الإرسال.</span><button class="btn btn-primary" id="send" type="button" disabled><svg viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m22 2-7 20-4-9-9-4Z" />
+            <path d="M22 2 11 13" />
+          </svg><span>مراجعة وإرسال</span></button></div>
+    </section>
+
+
+  </dialog>
+
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle">
+    <div class="dialog-content">
+      <div class="dialog-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+          <path d="M10 21h4" />
+        </svg></div>
+      <h3 id="confirmTitle">تأكيد إرسال الإشعار</h3>
+      <p>يرجى مراجعة تفاصيل الإشعار والجمهور المستهدف قبل المتابعة.</p>
+      <div class="dialog-summary" id="confirmSummary"></div>
+      <div class="dialog-actions"><button class="btn btn-primary" id="confirmSend" type="button">تأكيد
+          الإرسال</button><button class="btn btn-plain" data-close="confirmDialog" type="button">إلغاء</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="feedbackDialog" aria-labelledby="feedbackTitle">
+    <div class="dialog-content">
+      <div class="dialog-icon success" id="feedbackIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m5 12 4 4L19 6" />
+        </svg></div>
+      <h3 id="feedbackTitle">تمت العملية</h3>
+      <p id="feedbackText"></p>
+      <div class="dialog-actions"><button class="btn btn-primary" data-close="feedbackDialog"
+          type="button">حسنًا</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="detailsDialog" aria-labelledby="detailsTitle">
+    <div class="dialog-content">
+      <div class="section-heading">
+        <div>
+          <h3 id="detailsTitle">تفاصيل الإشعار</h3>
+          <p>معلومات الإشعار المحدد من السجل.</p>
+        </div><button class="icon-button" style="position:static" data-close="detailsDialog" type="button"
+          aria-label="إغلاق"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round">
+            <path d="m18 6-12 12M6 6l12 12" />
+          </svg></button>
+      </div>
+      <dl class="detail-grid" id="detailGrid"></dl>
+      <div class="detail-body" id="detailBody"></div>
+      <div class="dialog-actions"><button class="btn btn-plain" data-close="detailsDialog" type="button">إغلاق</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const AR = {
+      COURSE: 'درس', EXAM: 'امتحان', QUIZ: 'اختبار قصير', PACK: 'باقة', MOTABAA: 'متابعة', JALSA: 'جلسة', TEACHER: 'أستاذ',
+      FLASHCARD: 'بطاقات', STUDYWITHME: 'ادرس معي', KHATEM_SOLAYMAN: 'خاتم سليمان', ZOBDA: 'زبدة التجارب', VIDEO: 'فيديو', LINK: 'رابط', NONE: 'بدون',
+      NEW: 'جديد', FREE: 'مجاني', NEWCHILD: 'محتوى جديد', LIVE_STARTING: 'بدء المباشر', FILIER: 'الشعبة', GENERAL: 'عام'
+    };
+    const TYPES = {
+      COURSE: ['NEW', 'FREE', 'NEWCHILD', 'LIVE_STARTING'], EXAM: ['NEW', 'FREE'], QUIZ: ['NEW', 'NEWCHILD', 'FREE'],
+      PACK: ['NEW', 'FREE'], MOTABAA: ['NEW', 'FREE', 'NEWCHILD', 'LIVE_STARTING'], JALSA: ['FREE', 'LIVE_STARTING'], TEACHER: ['NEW', 'LIVE_STARTING']
+    };
+    const TARGETS = [...Object.keys(TYPES), 'FLASHCARD', 'STUDYWITHME', 'KHATEM_SOLAYMAN', 'ZOBDA', 'VIDEO', 'LINK', 'NONE'];
+    let items = [], run = 0, busy = false, connected = false, historyItems = [];
+
+    async function api(path, body) {
+      const base = $('base').value.trim().replace(/\/+$/, '');
+      if (!base) throw Error('أدخل رابط الخادم أولًا');
+      const response = await fetch(base + path, {
+        method: body ? 'POST' : 'GET',
+        headers: { Authorization: 'Bearer ' + $('token').value.trim(), ...(body && { 'Content-Type': 'application/json' }) },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      const raw = await response.text();
+      let json = null;
+      try { json = raw ? JSON.parse(raw) : null; } catch { }
+      if (!response.ok) throw Error(json?.data?.message || json?.message || json?.error || 'HTTP ' + response.status);
+      return json;
+    }
+    const arr = result => Array.isArray(result) ? result :
+      ['data', 'items', 'courses', 'packs', 'module', 'notifications', 'filieres', 'teachers'].map(key => result?.[key] ?? result?.data?.[key]).find(Array.isArray) || [];
+    const options = (element, list, first) => element.replaceChildren(
+      ...(first !== undefined ? [new Option(first, '')] : []),
+      ...list.map(([value, label]) => new Option(label, value))
+    );
+    const needsItem = () => !!TYPES[$('target').value] && !['GENERAL', 'FILIER'].includes($('type').value);
+    const labelOf = value => AR[value] || value || '—';
+
+    const TARGET_ROUTES = {
+      COURSE: '/courses',
+      EXAM: '/exams',
+      QUIZ: '/quizzes',
+      PACK: '/packs',
+      MOTABAA: '/motabaa',
+      JALSA: '/jalsas',
+      TEACHER: '/teachers',
+      FLASHCARD: '/flashcards',
+      STUDYWITHME: '/studywithme',
+      KHATEM_SOLAYMAN: '/khatemsolayman',
+      ZOBDA: '/zobda'
+    };
+
+    function openNotificationTarget(notification) {
+      const target = notification.target;
+      const type = notification.type;
+
+      let data = notification.data || {};
+
+      if (typeof data === 'string') {
+        try {
+          data = JSON.parse(data);
+        } catch {
+          data = {};
+        }
+      }
+
+      // VIDEO و LINK: فتح الرابط مباشرة
+      if (target === 'VIDEO' || target === 'LINK') {
+        const url = data.url;
+
+        if (typeof url === 'string' && /^https?:\/\//i.test(url.trim())) {
+          window.open(url.trim(), '_blank', 'noopener,noreferrer');
+        }
+
+        return;
+      }
+
+      const baseRoute = TARGET_ROUTES[target];
+
+      if (!baseRoute) {
+        console.warn('مسار غير معروف للوجهة:', target);
+        return;
+      }
+
+      // هذه الأنواع تفتح القسم دون ID
+      const openSectionOnly = [
+        'FLASHCARD',
+        'ZOBDA',
+        'KHATEM_SOLAYMAN',
+        'STUDYWITHME'
+      ].includes(target) || ['FILIER', 'GENERAL'].includes(type);
+
+      let path = baseRoute;
+
+      if (!openSectionOnly) {
+        const targetId =
+          notification.targetId ??
+          notification.target_id ??
+          data.id ??
+          data.course_id ??
+          data.pack_id ??
+          data.live_id ??
+          data.teacher_id;
+
+        if (targetId == null || targetId === '') {
+          console.warn('معرّف الهدف غير متوفر:', notification);
+          return;
+        }
+
+        path += '/' + encodeURIComponent(targetId);
+      }
+
+      window.open(
+        new URL(path, window.location.origin).href,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    }
+
+    function setConnectionState(isConnected, label) {
+      connected = isConnected;
+      $('connectionStatus').classList.toggle('connected', isConnected);
+      $('connectionLabel').textContent = label || (isConnected ? 'متصل بالخادم' : 'غير متصل');
+    }
+    function setFormMessage(message, isError = false) {
+      $('formMessage').textContent = message;
+      $('formMessage').style.color = isError ? 'var(--red)' : '';
+    }
+    function openDialog(id) {
+      const dialog = $(id);
+      if (typeof dialog.showModal === 'function') dialog.showModal();
+      else dialog.setAttribute('open', '');
+    }
+    function closeDialog(id) {
+      const dialog = $(id);
+      if (typeof dialog.close === 'function') dialog.close();
+      else dialog.removeAttribute('open');
+    }
+    function showFeedback(title, message, success = true) {
+      $('feedbackTitle').textContent = title;
+      $('feedbackText').textContent = message;
+      $('feedbackIcon').className = 'dialog-icon ' + (success ? 'success' : 'error');
+      $('feedbackIcon').innerHTML = success
+        ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4L19 6"/></svg>'
+        : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>';
+      openDialog('feedbackDialog');
+    }
+    function targetChanged() {
+      const target = $('target').value;
+      const typeOptions = [...(TYPES[target] || []), 'FILIER', 'GENERAL'];
+      options($('type'), typeOptions.map(value => [value, labelOf(value)]));
+      $('urlBox').hidden = !['LINK', 'VIDEO'].includes(target);
+      loadItems();
+    }
+    async function loadItems() {
+      const mine = ++run;
+      const target = $('target').value, type = $('type').value, filier = $('filier').value;
+      if (type === 'GENERAL') $('filier').value = '';
+      $('filier').disabled = type === 'GENERAL';
+      $('itemBox').hidden = !needsItem();
+      items = [];
+      options($('item'), [], filier ? 'جارٍ تحميل العناصر…' : 'اختر الشعبة أولًا');
+      check();
+      if (!needsItem() || !filier) return;
+      setFormMessage('جارٍ تحميل العناصر المناسبة…');
+      try {
+        let list = await LOAD[target](filier);
+        if (type === 'FREE') list = list.filter(item => item.free);
+        if (type === 'LIVE_STARTING' && target === 'COURSE') list = list.filter(item => item.live);
+        if (mine !== run) return;
+        items = list;
+        options($('item'), list.map(item => [item.id, item.name]), list.length ? 'اختر العنصر…' : 'لا توجد عناصر مناسبة');
+        setFormMessage(list.length ? 'اختر العنصر المطلوب لإكمال الإشعار.' : 'لا توجد عناصر مطابقة لهذا الاختيار.', !list.length);
+        check();
+      } catch (error) {
+        if (mine === run) {
+          options($('item'), [], 'تعذر تحميل العناصر');
+          setFormMessage(error.message, true);
+          check();
+        }
+      }
+    }
+
+    /* Each entry: {id, name, free, data (keys read by the app)} */
+    const LOAD = {
+      COURSE: async filier => arr(await api('/courses/filier/' + filier)).flatMap(entry => entry.courses || [entry]).map(course => ({
+        id: course.id, name: course.title, free: course.free, live: course.live,
+        data: { id: course.id, course_id: course.id, ...(course.live && { live_id: course.live.id, teacher_id: course.live.teacher_id, starts_at: course.live.startAt }) }
+      })),
+      EXAM: async filier => arr(await api('/maystro/exam')).filter(exam => exam.matier?.filierId == filier).map(exam => ({
+        id: exam.id, name: exam.name, free: exam.free, data: { id: exam.id, matiere_id: exam.matiere_id ?? exam.matier?.id }
+      })),
+      QUIZ: async filier => arr(await api('/maystro/quiz')).filter(quiz => quiz.chapitre?.matiere?.filierId == filier).map(quiz => ({
+        id: quiz.id, name: (quiz.chapitre?.name || 'فصل') + ' — مستوى ' + quiz.level, free: quiz.nojoum === 0,
+        data: { id: quiz.id, chapitre_id: quiz.chapitre_id ?? quiz.chapitre?.id, chapitre: quiz.chapitre }
+      })),
+      PACK: async filier => arr(await api('/packs/filier/' + filier)).map(pack => ({
+        id: pack.id, name: pack.title, free: Number(pack.price) === 0, data: { id: pack.id, pack_id: pack.id }
+      })),
+      MOTABAA: async filier => arr(await api('/maystro/motabaa')).filter(motabaa => motabaa.filier_id == filier).map(motabaa => ({
+        id: motabaa.id, name: motabaa.title, free: motabaa.free,
+        data: { id: motabaa.id, motabaa_id: motabaa.id, motabbaa_pack_id: motabaa.motabaa_pack_id ?? motabaa.motabbaa_pack_id }
+      })),
+      JALSA: async filier => {
+        const sessions = arr(await api('/jalsas/admin')).filter(session => (session.modules || []).some(module => module.filier_id == filier));
+        return (await Promise.all(sessions.map(async session => arr(await api('/jalsas/' + session.id + '/lives')).map(live => ({
+          id: live.id, name: session.title + ' — ' + (live.title || '#' + live.id), free: live.free, data: { id: live.id, live_id: live.id, jalsa_id: session.id }
+        }))))).flat();
+      },
+      TEACHER: async filier => {
+        const teachers = arr(await api('/auth/teachers'))
+          .filter(teacher =>
+            (teacher.matiers || []).some(
+              matiere =>
+                (matiere.filierId ?? matiere.filier?.id) == filier
+            )
+          );
+
+        return Promise.all(
+          teachers.map(async teacher => {
+            const live = arr(
+              await api('/teachers/' + teacher.id + '/lives')
+            )[0];
+
+            return {
+              id: teacher.id,
+              name: teacher.name,
+              free: live?.free,
+              liveId: live?.id
+            };
+          })
+        );
+      }
+    };
+
+
+    function check() {
+      const target = $('target').value, type = $('type').value;
+      const item = items.find(entry => entry.id == $('item').value);
+      let error = '';
+      if (type === 'FILIER' && !$('filier').value) error = 'اختر الشعبة';
+      else if (needsItem() && !item) error = 'اختر الشعبة ثم العنصر';
+      else if (!$('title').value.trim() || !$('body').value.trim()) error = 'أدخل عنوان الإشعار ونصه';
+      $('send').disabled = busy || !connected || !!error;
+      $('who').textContent = getAudience(item);
+      if (error) setFormMessage(error, true);
+      else if (!busy && connected) setFormMessage('المعلومات جاهزة للمراجعة والإرسال.');
+      else if (!connected) setFormMessage('اتصل بالخادم أولًا لإرسال الإشعار.');
+      return !error && connected;
+    }
+    function prepareSend() {
+      if (!check()) return;
+      $('confirmSummary').replaceChildren();
+      const values = [
+        ['العنوان', $('title').value.trim()], ['الوجهة', labelOf($('target').value)],
+        ['النوع', labelOf($('type').value)], ['الجمهور', getAudience(items.find(entry => entry.id == $('item').value))]
+      ];
+      if ($('filier').value && $('type').value !== 'GENERAL') values.push(['الشعبة', $('filier').selectedOptions[0]?.textContent || '']);
+      if (needsItem()) values.push(['العنصر', $('item').selectedOptions[0]?.textContent || '']);
+      for (const [label, value] of values) {
+        const row = document.createElement('div');
+        row.style.marginBottom = '5px';
+        const strong = document.createElement('strong'); strong.textContent = label + ': ';
+        const text = document.createElement('span'); text.textContent = value;
+        row.append(strong, text); $('confirmSummary').append(row);
+      }
+      openDialog('confirmDialog');
+    }
+    async function send() {
+      if (busy || !check()) return;
+      const target = $('target').value, type = $('type').value;
+      busy = true; $('send').disabled = true;
+      $('send').innerHTML = '<span class="spinner" aria-hidden="true"></span><span>جارٍ الإرسال…</span>';
+      try {
+        const item = items.find(entry => entry.id == $('item').value);
+        let targetId = needsItem() ? item.id : null;
+        let data = needsItem() ? item.data : null;
+        if (needsItem() && target === 'TEACHER') {
+          const live = arr(await api('/teachers/' + item.id + '/lives'))[0];
+          if (!live) throw Error('ليس لهذا الأستاذ حصة مباشرة');
+          targetId = live.id;
+          data = { id: item.id, teacher_id: item.id, live_id: live.id };
+        }
+        if (['LINK', 'VIDEO'].includes(target) && $('url').value.trim()) data = { url: $('url').value.trim() };
+        const response = await api('/notifications/send', {
+          title: $('title').value.trim(), body: $('body').value.trim(), type, target: target, targetId,
+          filier_id: Number($('filier').value) || null, data, all: type === 'GENERAL'
+        });
+        const sent = (response?.data ?? response)?.sent;
+        closeDialog('confirmDialog');
+        if (sent) {
+          closeDialog('createDialog');
+          $('title').value = '';
+          $('body').value = '';
+          setFormMessage('تم إرسال الإشعار بنجاح.');
+          showFeedback('تم إرسال الإشعار', 'تمت عملية الإرسال بنجاح.', true);
+        } else {
+          closeDialog('createDialog');
+          showFeedback('لم يتم إرسال الإشعار', 'لا يوجد مشتركون مستهدفون، لذلك لم يُرسل أي إشعار.', false);
+        }
+        await history_();
+      } catch (error) {
+        closeDialog('confirmDialog');
+        setFormMessage(error.message, true);
+        showFeedback('تعذر إرسال الإشعار', error.message, false);
+      } finally {
+        busy = false;
+        $('send').innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg><span>مراجعة وإرسال</span>';
+        check();
+      }
+    }
+    function formatDate(value) {
+      if (!value) return 'تاريخ غير متوفر';
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return String(value);
+      return new Intl.DateTimeFormat('ar-DZ', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+    }
+    function updateStats() {
+      const total = historyItems.length;
+      const general = historyItems.filter(item => item.all === true).length;
+      const targets = new Set(historyItems.map(item => item.target).filter(Boolean));
+      $('statTotal').textContent = total.toLocaleString('ar-DZ');
+      $('statGeneral').textContent = general.toLocaleString('ar-DZ');
+      $('statTargeted').textContent = (total - general).toLocaleString('ar-DZ');
+      $('statTargets').textContent = targets.size.toLocaleString('ar-DZ');
+
+    }
+    function renderHistory() {
+      const search = $('historySearch').value.trim().toLocaleLowerCase('ar');
+      const target = $('historyTarget').value, scope = $('historyScope').value;
+      const filtered = historyItems.filter(item => {
+        const haystack = [item.title, item.body, item.filier?.name, labelOf(item.target), labelOf(item.type)].join(' ').toLocaleLowerCase('ar');
+        if (search && !haystack.includes(search)) return false;
+        if (target && item.target !== target) return false;
+        if (scope === 'all' && item.all !== true) return false;
+        if (scope === 'targeted' && item.all === true) return false;
+        return true;
+      }).slice(0, 40);
+      const root = $('history'); root.replaceChildren();
+      if (!filtered.length) {
+        const empty = document.createElement('div'); empty.className = 'empty-state';
+        const icon = document.createElement('div'); icon.className = 'empty-icon'; icon.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
+        const title = document.createElement('strong'); title.textContent = historyItems.length ? 'لا توجد نتائج مطابقة' : 'لا توجد إشعارات سابقة';
+        const text = document.createElement('span'); text.textContent = historyItems.length ? 'جرّب تغيير كلمات البحث أو عوامل التصفية.' : 'ستظهر الإشعارات السابقة هنا بعد الاتصال بالخادم.';
+        empty.append(icon, title, text); root.append(empty); return;
+      }
+      filtered.forEach(notification => {
+        const article = document.createElement('article'); article.className = 'history-item';
+        const main = document.createElement('div'); main.className = 'history-main';
+        const title = document.createElement('h3'); title.className = 'history-title'; title.textContent = notification.title || 'بدون عنوان';
+        const body = document.createElement('p'); body.className = 'history-body'; body.textContent = notification.body || '';
+        const meta = document.createElement('div'); meta.className = 'meta-row';
+        [[labelOf(notification.target), 'primary'], [labelOf(notification.type), ''], [notification.filier?.name || 'كل الشعب', ''], [notification.all === true ? 'للجميع' : (notification.users?.length ?? 0) + ' مشترك', '']].forEach(([text, kind]) => {
+          const chip = document.createElement('span'); chip.className = 'meta-chip ' + kind; chip.textContent = text; meta.append(chip);
+        });
+        main.append(title, body, meta);
+        const side = document.createElement('div'); side.className = 'history-side';
+        const date = document.createElement('time'); date.className = 'history-date'; date.textContent = formatDate(notification.createdAt || notification.created_at || notification.date);
+        const openTarget = document.createElement('button');
+        openTarget.className = 'btn btn-primary btn-sm';
+        openTarget.type = 'button';
+        openTarget.textContent = 'فتح الهدف';
+        openTarget.addEventListener('click', () => {
+          openNotificationTarget(notification);
+        });
+
+        const view = document.createElement('button');
+        view.className = 'btn btn-soft btn-sm';
+        view.type = 'button';
+        view.textContent = 'التفاصيل';
+        view.addEventListener('click', () => showDetails(notification));
+        side.append(date,view); 
+
+        side.append(date, openTarget, view);
+        article.append(main, side); 
+        root.append(article);
+      });
+      if (historyItems.length > filtered.length && !search && !target && !scope) {
+        const note = document.createElement('div'); note.className = 'form-hint'; note.style.textAlign = 'center'; note.textContent = 'يتم عرض أحدث 40 إشعارًا في القائمة.'; root.append(note);
+      }
+    }
+
+
+    function showDetails(notification) {
+      const audience = getAudience(
+        {
+          free: notification.data?.free ?? notification.free
+        },
+        {
+          target: notification.target,
+          type: notification.type,
+          filierName: notification.filier?.name
+        }
+      );
+
+      const rows = [
+        ['المعرّف', notification.id],
+        ['الوجهة', labelOf(notification.target)],
+        ['النوع', labelOf(notification.type)],
+        ['الشعبة', notification.filier?.name || 'كل الشعب'],
+        ['الجمهور', audience],
+        ['عدد المستلمين', notification.users?.length ?? 0],
+        [
+          'التاريخ',
+          formatDate(
+            notification.createdAt ||
+            notification.created_at ||
+            notification.date
+          )
+        ]
+      ];
+
+      const grid = $('detailGrid');
+      grid.replaceChildren();
+
+      rows.forEach(([label, value]) => {
+        const dt = document.createElement('dt');
+        dt.textContent = label;
+
+        const dd = document.createElement('dd');
+        dd.textContent = value == null ? '—' : String(value);
+
+        grid.append(dt, dd);
+      });
+
+      $('detailBody').textContent =
+        notification.body || 'لا يوجد نص للإشعار.';
+
+      openDialog('detailsDialog');
+    }
+
+    async function history_() {
+      try {
+        const result = await api('/notifications');
+        historyItems = arr(result).slice().sort((a, b) => Number(new Date(b.createdAt || b.created_at || b.date || 0)) - Number(new Date(a.createdAt || a.created_at || a.date || 0)));
+        updateStats(); renderHistory();
+      } catch (error) {
+        $('history').textContent = error.message;
+        throw error;
+      }
+    }
+    async function connect() {
+      const button = $('connect');
+      button.disabled = true; button.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>جارٍ الاتصال…</span>';
+      setConnectionState(false, 'جارٍ الاتصال…');
+      try {
+        localStorage.setItem('bacmed_ads_api_base', $('base').value);
+        localStorage.setItem('bacmed_ads_admin_token', $('token').value);
+      } catch { }
+      try {
+        const filieres = arr(await api('/filieres'));
+        options($('filier'), filieres.map(filier => [filier.id, filier.name]), 'كل الشعب');
+        setConnectionState(true, 'متصل بالخادم');
+        await loadItems();
+        await history_();
+        setFormMessage('تم الاتصال بنجاح. يمكنك إنشاء إشعار جديد.');
+      } catch (error) {
+        setConnectionState(false, 'فشل الاتصال');
+        setFormMessage(error.message, true);
+        showFeedback('تعذر الاتصال بالخادم', error.message, false);
+      } finally {
+        button.disabled = false;
+        button.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 6M4 12l2 6a7 7 0 0 0 12.4-3"/></svg><span>اتصال</span>';
+        check();
+      }
+    }
+
+    // Events
+    $('connect').addEventListener('click', connect);
+    $('openCreate').addEventListener('click', () => { check(); openDialog('createDialog'); });
+    $('send').addEventListener('click', prepareSend);
+    $('confirmSend').addEventListener('click', send);
+    $('target').addEventListener('change', targetChanged);
+    $('type').addEventListener('change', loadItems);
+    $('filier').addEventListener('change', loadItems);
+    $('item').addEventListener('change', check);
+    $('title').addEventListener('input', check);
+    $('body').addEventListener('input', check);
+    $('historySearch').addEventListener('input', renderHistory);
+    $('historyTarget').addEventListener('change', renderHistory);
+    $('historyScope').addEventListener('change', renderHistory);
+    $('refreshHistory').addEventListener('click', async () => {
+      $('refreshHistory').disabled = true;
+      try { await history_(); }
+      catch (error) { showFeedback('تعذر تحديث السجل', error.message, false); }
+      finally { $('refreshHistory').disabled = false; }
+    });
+    $('toggleToken').addEventListener('click', () => {
+      const visible = $('token').type === 'text';
+      $('token').type = visible ? 'password' : 'text';
+      $('toggleToken').setAttribute('aria-label', visible ? 'إظهار الرمز' : 'إخفاء الرمز');
+    });
+    document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => closeDialog(button.dataset.close)));
+    document.querySelectorAll('dialog').forEach(dialog => dialog.addEventListener('click', event => {
+      if (event.target === dialog) closeDialog(dialog.id);
+    }));
+
+
+
+
+
+    function getAudience(item, context = {}) {
+      // Use notification data when viewing history,
+      // otherwise use the create form.
+      const target = context.target ?? $('target').value;
+      const type = context.type ?? $('type').value;
+
+      const rawFilierName = Object.prototype.hasOwnProperty.call(context, 'filierName')
+        ? context.filierName
+        : ($('filier').value
+          ? $('filier').selectedOptions[0]?.textContent
+          : '');
+
+      // Normalize filier name to avoid "كل الشعب"
+      // and duplicated "شعبة" prefixes.
+      const filierName = String(rawFilierName || '')
+        .trim()
+        .replace(/^كل الشعب$/u, '')
+        .replace(/^(?:شعبة\s*)+/u, '')
+        .trim();
+
+      const allFilier = filierName
+        ? `جميع تلاميذ شعبة ${filierName}`
+        : 'جميع تلاميذ الشعبة';
+
+      const targets = {
+        COURSE: { name: 'الدرس', subscribers: 'الدرس' },
+        EXAM: { name: 'الامتحان', subscribers: 'الامتحان' },
+        QUIZ: { name: 'الاختبار', subscribers: 'الاختبار' },
+        PACK: { name: 'الباقة', subscribers: 'الباقة' },
+        MOTABAA: { name: 'المتابعة', subscribers: 'المتابعة' },
+        JALSA: { name: 'الحصة', subscribers: 'الحصة' },
+        TEACHER: {
+          name: 'حصة الأستاذ',
+          subscribers: 'حصص الأستاذ'
+        }
+      };
+
+      const targetInfo = targets[target] || {
+        name: 'العنصر',
+        subscribers: 'العنصر'
+      };
+
+      if (type === 'GENERAL') {
+        return 'جميع مستخدمي التطبيق';
+      }
+
+      if (type === 'FILIER') {
+        return allFilier;
+      }
+
+      if (type === 'FREE') {
+        return `${allFilier} المرتبطة بـ${targetInfo.name}`;
+      }
+
+      if (type === 'NEW') {
+        return `${allFilier} + المشتركون في ${targetInfo.subscribers}`;
+      }
+
+      if (['NEWCHILD', 'LIVE_STARTING'].includes(type)) {
+        const isFree = item?.free ?? context.free;
+
+        if (isFree === true) {
+          return allFilier;
+        }
+
+        if (isFree === false) {
+          return `المشتركون في ${targetInfo.subscribers} فقط`;
+        }
+
+        return `المشتركون في ${targetInfo.subscribers} فقط`;
+      }
+
+      return allFilier;
+    }
+
+    // Initial state and saved connection settings
+    try {
+      $('base').value = localStorage.getItem('bacmed_ads_api_base') || 'http://localhost:3000';
+      $('token').value = localStorage.getItem('bacmed_ads_admin_token') || '';
+    } catch { $('base').value = 'http://localhost:3000'; }
+    options($('target'), TARGETS.map(value => [value, labelOf(value)]));
+    options($('filier'), [], 'كل الشعب');
+    options($('historyTarget'), TARGETS.map(value => [value, labelOf(value)]), 'كل الوجهات');
+    targetChanged();
+    if ($('token').value.trim()) connect();
+  </script>
+</body>
+
+</html>

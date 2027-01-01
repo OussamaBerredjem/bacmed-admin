@@ -1,0 +1,1929 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>الدروس — لوحة أكاديمية وليد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#17202e;--mute:#687386;--line:#e6e9ef;--acc:#0786a3;--soft:rgba(7,134,163,.10);--bad:#c0362c;--gold:#f2b33d;--navy:#132a46}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10141a;--card:#181e27;--ink:#e9edf3;--mute:#98a3b5;--line:#2a323f;--acc:#0786a3;--soft:rgba(7,134,163,.16);--bad:#ff8d83;--gold:#f2b33d;--navy:#0c1726}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif}
+#app{display:flex;min-height:100vh}
+aside{width:240px;flex:none;background:var(--navy);padding:20px 12px;display:flex;flex-direction:column;gap:0;position:sticky;top:0;height:100vh;overflow:auto}
+aside b{color:#fff;font-size:20px;padding:0 12px 18px}
+aside nav{display:flex;flex-direction:column;gap:3px}
+aside a{color:#d5e0ef;text-decoration:none;padding:10px 12px;border-radius:9px;font-weight:500;display:flex;align-items:center;gap:10px}
+aside a i{width:18px;text-align:center;opacity:.9}
+aside a:hover{background:#ffffff14}
+aside a.on{background:var(--gold);color:#132a46;font-weight:700}
+aside nav button{margin-top:16px;background:transparent;color:#d5e0ef;border:1px solid #3a5273;width:100%}
+.menu{display:none}
+main{flex:1;min-width:0;padding:28px 32px;max-width:1360px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.head{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.head h1{margin:0;margin-inline-end:auto}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 14px;min-height:44px}
+button{cursor:pointer;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover{border-color:var(--acc)}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+button.d{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+button.is-armed{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+button.toggle-btn.is-on{color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--soft);font-weight:700}
+button.toggle-btn.is-off{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 40%,var(--line));background:color-mix(in srgb,var(--bad) 10%,var(--card));font-weight:700}
+button.toggle-btn i{font-size:1.18em}
+button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=checkbox]{min-height:auto;width:18px;height:18px;padding:0;margin:0;accent-color:var(--acc);flex:none}
+.back{display:inline-flex;align-items:center;gap:7px;margin-bottom:12px;color:var(--acc);cursor:pointer;background:none;border:0;padding:0;min-height:auto;font-weight:700}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:auto}.pad,.tree{padding:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
+.kpi{background:#fff;border:1px solid #e5ebef;border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 1px 3px rgba(15,23,42,.06),0 1px 2px rgba(15,23,42,.04)}
+.kpi-ic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:18px;flex:0 0 auto}
+.kpi-ic.indigo{background:rgba(79,70,229,.10);color:#0786a3}.kpi-ic.info{background:rgba(2,132,199,.11);color:#0284c7}
+.kpi-ic.warn{background:rgba(217,119,6,.12);color:#d97706}.kpi-ic.ok{background:rgba(5,150,105,.11);color:#059669}
+.kpi-val{font-size:21px;font-weight:800;line-height:1.2}.kpi-lbl{font-size:12px;color:#647887;font-weight:600}
+html[data-theme="dark"] .kpi{background:#182536;border-color:#2c3d50}
+@media(max-width:960px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.kpis{grid-template-columns:1fr}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;margin-bottom:16px;overflow:visible}
+.filters input[type=search]{flex:2;min-width:200px}
+.filters select{flex:1;min-width:138px}
+.view-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--bg);border:1px solid var(--line);flex:none}
+.view-toggle button{min-height:36px;padding:4px 12px;border:0;background:transparent;color:var(--mute);border-radius:7px;font-weight:700}
+.view-toggle button.on{background:var(--card);color:var(--acc);box-shadow:0 1px 4px #0002}
+
+/* cards grid */
+.course-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(295px,1fr));gap:16px}
+.course-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .14s ease,box-shadow .14s ease,border-color .14s ease}
+.course-card:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 10px 28px #00000014}
+.cover{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,var(--soft),color-mix(in srgb,var(--navy) 12%,var(--card)));display:grid;place-items:center;overflow:hidden}
+.cover.pack-cover{background:linear-gradient(135deg,color-mix(in srgb,var(--gold) 24%,var(--card)),color-mix(in srgb,var(--navy) 14%,var(--card)))}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .cover-av{font-size:44px;font-weight:700;color:var(--acc);opacity:.85}
+.cover.pack-cover .cover-av{color:var(--navy)}
+@media(prefers-color-scheme:dark){.cover.pack-cover .cover-av{color:var(--gold)}}
+.price-pill{position:absolute;top:10px;inset-inline-start:10px;padding:4px 12px;border-radius:99px;font-size:13.5px;font-weight:700;background:#132a46dd;color:#fff;backdrop-filter:blur(4px);display:inline-flex;align-items:center;gap:6px}
+.price-pill.free{background:var(--acc)}
+.count-pill{position:absolute;top:10px;inset-inline-end:10px;padding:4px 10px;border-radius:99px;font-size:12.5px;font-weight:700;background:#000000a6;color:#fff;backdrop-filter:blur(4px)}
+.card-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-title{margin:0;font-size:17px;font-weight:700;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-desc{margin:0;color:var(--mute);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tag-row{display:flex;flex-wrap:wrap;gap:5px}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--soft);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:500}
+.tag.off{background:var(--line);color:var(--mute)}
+.tag.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.tag.gold{background:color-mix(in srgb,var(--gold) 22%,var(--card));color:color-mix(in srgb,var(--ink) 88%,#5c3f00)}
+.tag.blue{background:color-mix(in srgb,#4a7dff 14%,var(--card));color:color-mix(in srgb,#2952cc 85%,var(--ink))}
+.teacher-chip{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:var(--bg);margin-top:auto;text-decoration:none;color:inherit;border:1px solid transparent}
+.teacher-chip:hover{border-color:color-mix(in srgb,var(--acc) 35%,var(--line));background:var(--soft)}
+.teacher-chip small{display:block;color:var(--mute);font-size:12.5px;line-height:1.2}
+.teacher-chip .t-name{font-weight:700;font-size:14.5px;line-height:1.25}
+.card-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,var(--card))}
+.card-metrics>div{min-width:0}
+.card-metrics small{display:block;color:var(--mute);font-size:12px;line-height:1.2}
+.card-metrics strong{display:block;font-size:14.5px;font-weight:700;line-height:1.35;overflow-wrap:anywhere}
+.card-metrics .is-profit strong{color:var(--acc)}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 45%,var(--card));flex-wrap:wrap}
+.card-foot .date-note{color:var(--mute);font-size:12.5px}
+.card-foot .tools{margin:0}
+
+/* table */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}
+tr:last-child td{border:0}tbody tr{cursor:pointer}tbody tr:hover{background:var(--soft)}
+td.profit-cell{color:var(--acc);font-weight:700;white-space:nowrap}
+td.num-cell{font-weight:500;white-space:nowrap}
+.who{display:flex;gap:11px;align-items:center}.who small{display:block;color:var(--mute);font-size:13px}
+img.sm,.av{width:40px;height:40px;border-radius:10px;object-fit:cover;flex:none}
+.av{display:grid;place-items:center;background:var(--soft);color:var(--acc);font-weight:700;font-size:16px}
+.av.round,img.round{border-radius:50%}
+
+/* profile action buttons & allowed matieres manager */
+.tools button{padding:5px 10px;min-height:34px;font-size:13px;white-space:nowrap;border-radius:8px}
+.profile-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px;padding-top:12px;border-top:1px solid var(--line);width:100%}
+.profile-actions button{min-height:40px;padding:7px 14px;font-size:14px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.section-head h2{margin:0;display:flex;align-items:center;gap:8px}
+.allowed-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.allowed-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-radius:13px;background:var(--bg);border:1px solid var(--line)}
+.allowed-item .a-meta{min-width:0;display:flex;flex-direction:column;gap:4px}
+.allowed-item .a-meta b{font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.allowed-item button{min-height:34px;padding:4px 10px;font-size:13px;flex:none}
+.profile-filter-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;margin-bottom:16px}
+.profile-filter-bar label{display:flex;align-items:center;gap:10px;font-weight:700;margin:0;flex-wrap:wrap}
+.profile-filter-bar select{min-width:220px}
+
+/* detail hero & teacher card */
+.hero{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:22px;align-items:start;padding:22px;background:linear-gradient(120deg,var(--soft),var(--card) 70%)}
+.hero.pack-hero{background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 20%,var(--card)),var(--card) 70%)}
+.hero-cover{aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:var(--bg);border:1px solid var(--line);display:grid;place-items:center}
+.hero-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-cover .cover-av{font-size:52px;font-weight:700;color:var(--acc)}
+.intro{min-width:0;display:flex;flex-direction:column;gap:10px}
+.intro h1{font-size:25px;margin:0;line-height:1.3}
+.prose{margin:0;max-width:72ch;white-space:pre-wrap;color:var(--ink)}
+.hero .bar{margin:4px 0 0}
+
+.teacher-card{padding:20px;border-inline-start:5px solid var(--gold);display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}
+.face{width:82px;height:82px;border-radius:22px;object-fit:cover;flex:none;font-size:32px}
+.t-info{flex:1;min-width:230px;display:flex;flex-direction:column;gap:8px}
+.t-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.t-head h2{margin:0;font-size:20px}
+.contact-row{display:flex;flex-wrap:wrap;gap:8px}
+.contact-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:inherit;text-decoration:none;font-size:14px}
+.contact-chip:hover{border-color:var(--acc);color:var(--acc)}
+.teacher-card .t-actions{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+
+/* tiles & definition list */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.tiles>div{padding:14px 18px;border-radius:15px;background:var(--soft)}
+.tiles>div:nth-child(3n+2){background:color-mix(in srgb,#f0a020 15%,var(--card))}
+.tiles>div:nth-child(3n){background:color-mix(in srgb,#4a7dff 12%,var(--card))}
+.tiles>div.profit-tile{background:linear-gradient(135deg,var(--soft),color-mix(in srgb,var(--acc) 18%,var(--card)));border:1px solid color-mix(in srgb,var(--acc) 30%,transparent)}
+.tiles>div.profit-tile strong{color:var(--acc)}
+.tiles strong{display:block;font-size:24px;line-height:1.2}
+.tiles span{color:var(--mute);font-size:13.5px}
+.tiles small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
+dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px;margin:0}
+dt{color:var(--mute);font-size:13px}dd{margin:3px 0 0;overflow-wrap:anywhere}
+.stack{display:grid;gap:18px}.stack>*{min-width:0}
+.gallery{display:flex;gap:14px;flex-wrap:wrap}figure{margin:0}figcaption{color:var(--mute);font-size:13px}
+img.shot{width:auto;max-width:100%;height:160px;border-radius:14px;display:block;object-fit:cover}
+.empty{color:var(--mute);margin:0;padding:8px 0}
+
+/* tabbed content */
+.task-tabbar{display:flex;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:18px}
+.task-tabbar [role=tab]{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;min-height:42px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--mute);font-weight:700}
+.task-tabbar [role=tab]:hover{background:var(--soft);color:var(--acc)}
+.task-tabbar [role=tab].on{background:var(--acc);border-color:var(--acc);color:var(--card)}
+.task-tabbar [role=tab] .tag{margin:0;padding:0 8px;font-size:12.5px}
+.task-tabbar [role=tab].on .tag{background:color-mix(in srgb,var(--card) 24%,transparent);color:var(--card)}
+.tab-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.tab-head h3{margin:0;font-size:17px}
+
+/* sources, video preview, QCM cards */
+.file{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--line);margin-bottom:10px}
+.file b{flex:1;min-width:150px;overflow-wrap:anywhere}
+.video-wrap{width:100%;margin-top:8px}
+.video-frame{position:relative;aspect-ratio:16/9;max-width:680px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#000}
+.video-frame iframe,.video-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.open{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;min-height:36px;border-radius:10px;background:var(--soft);color:var(--acc);text-decoration:none;font-weight:700;font-size:14px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.quest,.mini,.set{border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;background:var(--card)}
+.set summary{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:16px;cursor:pointer;font-weight:700}
+.set-title{min-width:0;overflow-wrap:anywhere}
+.set summary .tools{margin-inline-start:auto;flex:none}
+.set[open] summary{margin-bottom:14px}
+.quest h4,.mini h4{margin:0 0 10px;font-size:16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--card);font-size:13px;font-weight:700}
+.quest.req-img{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));scroll-margin-block:90px}
+.quest.req-img-active{outline:2px solid var(--bad);outline-offset:2px}
+.req-badge{display:inline-flex;align-items:center;background:var(--bad);color:var(--card);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;white-space:nowrap;flex:none;margin-inline-start:auto}
+.quest ul{list-style:none;margin:10px 0;padding:0;display:grid;gap:8px}
+.quest li{display:flex;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--bg)}
+.quest li.right{background:var(--soft)}
+.quest li>b{color:var(--mute)}.quest li.right>b{color:var(--acc)}
+.quest li>div:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.quest li small{display:block;color:var(--mute);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.mini{margin:0}.line{display:flex;justify-content:space-between;gap:12px;padding:3px 0}.line>span:first-child{color:var(--mute)}
+
+/* course multi-picker inside pack dialog */
+.course-picker{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px;display:grid;gap:8px}
+.picker-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.picker-search{width:100%;min-height:38px;padding:6px 12px;font-size:14px}
+.picker-list{max-height:210px;overflow:auto;display:grid;gap:6px;padding-inline-end:2px}
+.picker-row{display:flex!important;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:var(--card);border:1px solid var(--line);cursor:pointer;font-weight:500;margin:0}
+.picker-row:hover{border-color:var(--acc)}
+.picker-row.on{background:var(--soft);border-color:color-mix(in srgb,var(--acc) 45%,var(--line))}
+.picker-row .p-meta{flex:1;min-width:0}
+.picker-row .p-meta b{display:block;font-size:14px;line-height:1.25}
+.picker-row .p-meta small{display:block;color:var(--mute);font-size:12.5px}
+.hint{margin:2px 0 0;color:var(--mute);font-size:13px}
+
+/* password reveal field */
+.pw-wrap{position:relative;display:flex;align-items:center;margin-top:6px}
+.pw-wrap input{width:100%;margin-top:0!important;padding-inline-end:46px}
+.pw-wrap button{position:absolute;inset-inline-end:4px;min-height:36px;width:36px;padding:0;border:0;background:transparent;color:var(--mute)}
+.pw-wrap button:hover{color:var(--acc)}
+
+/* floating required-image navigator */
+#req-img-nav{position:fixed;bottom:16px;left:16px;z-index:20;display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:99px;background:var(--card);border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line));box-shadow:0 8px 28px #0003;max-width:calc(100vw - 32px)}
+#req-img-nav .req-badge{margin:0}
+#req-img-nav b{min-width:44px;text-align:center;font-size:14px;white-space:nowrap}
+#req-img-nav button{min-height:36px;padding:4px 12px;border-radius:99px;font-size:13.5px;white-space:nowrap}
+body.has-req-nav #toast{bottom:78px}
+
+/* login, toast, dialog */
+.login{margin:auto;width:min(400px,92vw);padding:32px}.login h1{margin-bottom:4px}.login p{color:var(--mute);margin:0 0 18px}.login label{display:block;margin-bottom:14px;font-weight:500}.login label input{display:block;width:100%;margin-top:6px}.login button{width:100%;display:flex}
+.error{color:var(--bad)}
+#toast{position:fixed;bottom:16px;inset-inline-end:16px;z-index:30;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;max-width:90vw;box-shadow:0 6px 20px #0003}#toast:empty{display:none}
+dialog{width:min(620px,95vw);max-height:92vh;border:1px solid var(--line);border-radius:18px;padding:22px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}dialog h2{margin:0;display:flex;align-items:center;gap:8px}
+.edit-form{display:grid;gap:14px;margin-top:14px}
+.edit-form>label,.edit-form .two-col>label,.edit-form>div>label{display:block;margin:0;font-weight:500}
+.edit-form label>:not([type=checkbox]):not(.pw-wrap){display:block;width:100%;margin-top:6px;font-weight:400}
+.edit-form textarea{min-height:88px;resize:vertical}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+.price-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+.chk{display:flex!important;align-items:center;gap:8px;cursor:pointer;font-weight:500}.dialog-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:4px}
+.cur-file{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 0;color:var(--mute);font-size:13.5px}
+.q-thumb{max-height:130px;width:auto;border-radius:10px;display:block;margin-top:6px}
+.skeleton{color:var(--mute);padding:24px;text-align:center}
+
+/* teacher edit dialog (matching TeacherEditDialog, without email) */
+dialog.teacher-dialog{padding:0;overflow:hidden;width:min(580px,95vw);max-height:92vh}
+dialog.teacher-dialog form{display:flex;flex-direction:column;max-height:92vh}
+.td-head{display:flex;align-items:center;gap:12px;padding:18px 20px;background:linear-gradient(120deg,var(--soft),color-mix(in srgb,#4a89d6 8%,var(--card)));border-bottom:1px solid var(--line)}
+.td-icon{width:42px;height:42px;border-radius:12px;background:var(--acc);color:var(--card);display:grid;place-items:center;font-size:18px;flex:none}
+.td-title{flex:1;min-width:0}
+.td-title b{display:block;font-size:17px;line-height:1.25}
+.td-title small{display:block;color:var(--mute);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-close{min-height:34px;width:34px;padding:0;border:0;background:transparent;color:var(--mute);border-radius:50%;font-size:18px;flex:none}
+.td-close:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.td-body{padding:20px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.td-alert{padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--bad) 12%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 35%,transparent);color:var(--bad);font-size:14px;font-weight:500;white-space:pre-wrap}
+.td-avatar-row{display:flex;align-items:center;gap:16px}
+.td-avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;flex:none;display:grid;place-items:center;background:var(--soft);color:var(--acc);font-size:26px;font-weight:700;border:1px solid var(--line)}
+.td-avatar-meta{flex:1;min-width:0}
+.td-avatar-meta>span{display:block;font-size:14px;font-weight:700;color:var(--mute);margin-bottom:7px}
+.td-avatar-btns{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.file-btn{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;min-height:36px;border-radius:9px;border:1px dashed var(--acc);color:var(--acc);background:var(--card);cursor:pointer;font-size:13.5px;font-weight:700}
+.file-btn:hover{background:var(--soft)}
+.td-clear-img{min-height:36px;padding:6px 12px;font-size:13.5px;border-color:transparent;background:transparent;color:var(--mute)}
+.td-clear-img:hover{color:var(--ink);border-color:var(--line)}
+.td-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.td-grid .full{grid-column:1 / -1}
+.td-field{display:block;font-weight:500;font-size:14.5px;margin:0}
+.td-field>input,.td-field>select{display:block;width:100%;margin-top:6px;min-height:42px;padding:8px 12px;font-weight:400}
+.td-foot{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:14px 20px;border-top:1px solid var(--line);background:var(--card)}
+.td-foot button{min-height:40px;padding:8px 18px}
+
+/* multi-select autocomplete for assigned matieres */
+.ac-wrap{margin-top:6px}
+.ac-control{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:6px 10px;min-height:44px;border:1px solid var(--line);border-radius:9px;background:var(--card);cursor:text}
+.ac-control:focus-within{border-color:var(--acc);outline:2px solid color-mix(in srgb,var(--acc) 22%,transparent)}
+.ac-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px 2px 4px;border-radius:99px;border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--soft);color:var(--acc);font-size:13px;font-weight:500;max-width:100%}
+.ac-chip-x{min-height:20px;width:20px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--acc);font-size:15px;line-height:1}
+.ac-chip-x:hover{background:color-mix(in srgb,var(--acc) 18%,transparent);border-color:transparent}
+.ac-input{flex:1;min-width:130px;border:0!important;outline:0!important;background:transparent!important;padding:4px 2px!important;min-height:28px!important;font-size:14.5px}
+.ac-toggle{min-height:28px;width:28px;padding:0;border:0;background:transparent;color:var(--mute);flex:none}
+.ac-toggle:hover{color:var(--acc)}
+.ac-list{margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card);max-height:190px;overflow-y:auto;padding:4px;box-shadow:0 8px 24px #00000018}
+.ac-option{width:100%;justify-content:space-between;text-align:start;border:0;border-radius:8px;min-height:38px;padding:7px 12px;background:transparent;font-size:14px;font-weight:400}
+.ac-option:hover{background:var(--soft)}
+.ac-option.on{background:var(--soft);color:var(--acc);font-weight:700}
+.ac-empty{margin:0;padding:10px 12px;color:var(--mute);font-size:13.5px;text-align:center}
+
+@media(max-width:860px){
+  #app{display:block}
+  aside{display:block;width:auto;height:auto;padding:10px 12px;max-height:100vh;z-index:10}
+  aside b{display:inline-block;padding:8px}
+  .menu{display:inline-flex;float:left;margin:0;background:transparent;color:#fff;border-color:#3a5273}
+  aside nav{display:none;clear:both;margin-top:8px}aside.open nav{display:flex}
+  main{padding:18px}
+  .hero{grid-template-columns:1fr}
+  .two-col,.td-grid{grid-template-columns:1fr}
+  .td-avatar-row{flex-direction:column;text-align:center}
+  .td-avatar-btns{justify-content:center}
+  .teacher-card .t-actions{flex-direction:row;width:100%}
+  #req-img-nav{bottom:12px;left:12px;padding:6px 10px;gap:6px;max-width:calc(100vw - 24px)}
+  #req-img-nav button{padding:4px 10px;font-size:13px}
+  body.has-req-nav #toast{bottom:72px}
+}
+
+/* Standalone profile tab: keep the profile content only. */
+body.profile-tab #app { display:block!important; width:100%!important; max-width:none!important; min-height:100vh!important; margin:0!important; padding:22px!important; }
+body.profile-tab #app > aside, body.profile-tab aside, body.profile-tab .menu { display:none!important; }
+body.profile-tab main { width:100%!important; max-width:1320px!important; margin:0 auto!important; padding:0!important; }
+</style><style id="bacmed-unified-host">
+:root { --primary:#0786a3; --primary-color:#0786a3; --accent:#0786a3; --text:#182b39; --text-color:#182b39; --muted:#647887; --border:#e5ebef; --surface:#fff; --bg:#f7f9fb; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { min-height:100%!important; height:auto!important; width:100%!important; margin:0!important; background:#f7f9fb!important; color:#182b39!important; font-family:"Cairo","Tajawal",Arial,sans-serif!important; overflow-x:hidden!important; }
+body { padding:0!important; }
+header.topbar, .topbar, #topbar, #drawer, .drawer, #drawerBackdrop, .drawer-backdrop { display:none!important; }
+.shell { display:block!important; width:100%!important; min-height:0!important; height:auto!important; padding:0!important; margin:0!important; grid-template-columns:minmax(0,1fr)!important; }
+.main-col { display:block!important; width:100%!important; min-width:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+#app { display:block!important; width:100%!important; max-width:none!important; min-height:0!important; margin:0!important; padding:18px 20px!important; }
+#app > aside, #app > nav { display:none!important; }
+main.container, .container { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; }
+main.page { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; background:transparent!important; }
+.settingsModal, #settingsModal, #settingsBtn, #errorSettingsBtn, #btnOpenLogin, #loginModalBackdrop, #connect, .connection, .conn-bar, #authAlert, .auth-alert { display:none!important; }
+#cfgBaseUrl, #cfgToken, #cfgPasswordKey, #cfgEmailOverride, #apiBase, #adminToken, #base, #token { display:none!important; }
+.login, .login-card, #loginForm { display:none!important; }
+.card, .box, .panel, .stat-card, .kpi-card, .section-card, .table-card, .table-wrap, .data-card, .surface-card {
+  border-color:#e5ebef!important; border-radius:14px!important; box-shadow:0 1px 2px rgba(16,38,52,.035)!important;
+}
+table { border-collapse:separate!important; border-spacing:0!important; }
+thead th { background:#f7fafc!important; color:#526675!important; font-weight:700!important; }
+button, input, select, textarea { font-family:"Cairo","Tajawal",Arial,sans-serif!important; }
+.btn-primary, .btn.btn-primary, button.p, .button-primary { background:#087f9b!important; border-color:#087f9b!important; }
+.btn-secondary, .btn.btn-secondary { border-color:#dfe7ec!important; }
+:focus-visible { outline-color:rgba(8,127,155,.4)!important; }
+html[data-theme="dark"] body { background:#111827!important; color:#e7edf3!important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .box, html[data-theme="dark"] .panel, html[data-theme="dark"] .table-card { background:#182536!important; border-color:#2c3d50!important; }
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    try { document.documentElement.dataset.theme = localStorage.getItem('bacmed-drawer-theme') === 'dark' ? 'dark' : 'light'; } catch(_) {}
+  }
+  syncTheme();
+  window.addEventListener('storage', function(e){ if(e.key === 'bacmed-drawer-theme') syncTheme(); });
+})();
+</script>
+</head><body><div id="app"></div><div id="toast" role="status"></div>
+<script>
+'use strict';
+/* Server address. Change this one line if your API moves. */
+const API = 'http://127.0.0.1:3000';
+const BASE = API;
+const $ = s => document.querySelector(s);
+let ls; try { ls = localStorage; } catch { ls = {}; }
+let cache = {};
+let coursesView = ls.coursesView === 'table' ? 'table' : 'cards';
+let packsView = ls.packsView === 'table' ? 'table' : 'cards';
+const courseTabs = {}, packTabs = {}, teacherFilierState = {};
+const profileTab = new URLSearchParams(location.search).get('profile') === '1';
+if (profileTab) document.body.classList.add('profile-tab');
+function closeProfileTab() { if (window.opener || window.history.length <= 1) window.close(); else history.back(); }
+const filters = { filier: 'all', matier: 'all', teacher: 'all', pricing: 'all', sort: 'default', q: '' };
+const pFilters = { filier: 'all', teacher: 'all', pricing: 'all', sort: 'default', q: '' };
+
+function h(t, a = {}, ...c) {
+  const e = document.createElement(t);
+  for (const [k, v] of Object.entries(a)) {
+    if (k.startsWith('on')) e[k] = v;
+    else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...c.flat(9).filter(x => x != null && x !== false));
+  return e;
+}
+const ico = (cls, extra = '') => h('i', { class: cls + (extra ? ' ' + extra : ''), 'aria-hidden': 'true' });
+const toast = m => { $('#toast').textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => $('#toast').textContent = '', 5000); };
+
+async function api(method, path, bodyData) {
+  const o = { method, headers: {} };
+  if (ls.token) o.headers.Authorization = 'Bearer ' + ls.token;
+  if (bodyData instanceof FormData) o.body = bodyData;
+  else if (bodyData !== undefined) { o.headers['Content-Type'] = 'application/json'; o.body = JSON.stringify(bodyData); }
+  let r;
+  try { r = await fetch(BASE + path, o); }
+  catch { throw Error('تعذّر الاتصال بالخادم على ' + BASE + '. إذا كنت تفتح الصفحة داخل معاينة، نزّل الملف وافتحه مباشرة في المتصفح.'); }
+  const d = await r.json().catch(() => null);
+  if (r.status === 401 && ls.token && path !== '/auth/login') { delete ls.token; boot(); }
+  if (!d) throw Error('لم يُرجع الخادم بيانات (' + r.status + ').');
+  if (!r.ok || d.success === false) {
+    const e = d.errors || d.data?.issues;
+    throw Error((d.message || d.data?.message || 'فشل الطلب (' + r.status + ')') + (e ? ': ' + JSON.stringify(e.fieldErrors || e) : ''));
+  }
+  return d;
+}
+
+const body = d => d?.data ?? d?.items ?? d?.item ?? d;
+const list = d => { const b = body(d); if (Array.isArray(b)) return b; return Object.values(b || {}).find(Array.isArray) || []; };
+const uid = r => r?.user_id ?? r?.userId ?? r?.user?.id ?? r?.id;
+const num = x => (Number(x) || 0).toLocaleString('en-US');
+const money = x => num(x) + '\u00a0دج';
+const MONEY_KEY = /^(price|total_?profit|profits?|courses?_?profits?|packs?_?profits?|total_?revenue|revenue|earnings?|amount)$/i;
+const hasVal = v => v !== undefined && v !== null && v !== '';
+const media = s => !s ? '' : /^(https?:|data:|blob:)/.test(s) ? s : BASE + '/' + String(s).replace(/^\//, '');
+const fd = o => {
+  const f = new FormData();
+  for (const [k, v] of Object.entries(o)) {
+    if (v === undefined || v === null) continue;
+    f.append(k, v instanceof File ? v : Array.isArray(v) ? v.join(',') : typeof v === 'object' ? JSON.stringify(v) : String(v));
+  }
+  return f;
+};
+const numField = (obj, keys) => {
+  for (const k of keys) {
+    const raw = obj?.[k];
+    if (hasVal(raw) && Number.isFinite(Number(raw))) return Number(raw);
+  }
+  return null;
+};
+
+/* ---------- active/enabled boolean parser (handles true/false, 1/0, "1"/"0", "true"/"false") ---------- */
+const parseActive = v => {
+  if (v === true || v === 1 || v === '1' || v === 'true') return true;
+  if (v === false || v === 0 || v === '0' || v === 'false') return false;
+  if (typeof v === 'string') {
+    const s = v.trim().toLowerCase();
+    if (s === 'true' || s === '1') return true;
+    if (s === 'false' || s === '0') return false;
+  }
+  return null;
+};
+
+/* ---------- pricing, sales & profit helpers ---------- */
+const countSells = x => {
+  if (Array.isArray(x)) return typeof x[0] === 'boolean' ? x.filter(Boolean).length : x.length;
+  if (!hasVal(x)) return null;
+  const n = Number(x);
+  return Number.isFinite(n) ? n : null;
+};
+const getSales = item => {
+  for (const k of ['totalSales', 'total_sales', 'sales', 'salesCount']) {
+    const v = countSells(item?.[k]);
+    if (v !== null) return v;
+  }
+  const s = countSells(item?.sells);
+  if (s !== null) return s;
+  for (const k of ['studentsCount', 'purchasesCount']) {
+    const v = countSells(item?.[k]);
+    if (v !== null) return v;
+  }
+  if (item?._count?.students != null) return Number(item._count.students);
+  if (item?._count?.sells != null) return Number(item._count.sells);
+  if (item?._count?.purchases != null) return Number(item._count.purchases);
+  return null;
+};
+const getProfit = item => numField(item, ['totalProfit', 'total_profit', 'profit', 'profits', 'totalRevenue', 'revenue', 'earnings']);
+const getCoursesCount = p => {
+  const n = numField(p, ['coursesCount', 'courses_count', 'courseCounts', 'course_counts']);
+  if (n !== null) return n;
+  if (p?._count?.courses != null) return Number(p._count.courses);
+  if (Array.isArray(p?.courses)) return p.courses.length;
+  return 0;
+};
+const priceNumText = item => {
+  if (hasVal(item?.price) && Number.isFinite(Number(item.price))) return money(item.price);
+  if (item?.free === true) return money(0);
+  return '—';
+};
+const pricePillText = item => {
+  const p = hasVal(item?.price) && Number.isFinite(Number(item.price)) ? money(item.price) : (item?.free === true ? money(0) : null);
+  if (item?.free === true) return `مجاني · ${p ?? money(0)}`;
+  return p ?? 'غير محدد';
+};
+const sortItems = (rows, mode) => {
+  if (mode === 'default') return rows;
+  const copy = [...rows];
+  if (mode === 'profit_desc') copy.sort((a, b) => (getProfit(b) ?? -1) - (getProfit(a) ?? -1));
+  else if (mode === 'sales_desc') copy.sort((a, b) => (getSales(b) ?? -1) - (getSales(a) ?? -1));
+  else if (mode === 'price_desc') copy.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+  else if (mode === 'price_asc') copy.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+  return copy;
+};
+const SORT_OPTIONS = [
+  ['default', 'الترتيب الافتراضي'],
+  ['profit_desc', 'الأعلى ربحًا'],
+  ['sales_desc', 'الأكثر مبيعًا'],
+  ['price_desc', 'الأعلى سعرًا'],
+  ['price_asc', 'الأقل سعرًا']
+];
+
+/* ---------- labels & formatting ---------- */
+const LABELS = {
+  sells: 'المبيعات', sales: 'المبيعات', totalSales: 'إجمالي المبيعات', total_sales: 'إجمالي المبيعات',
+  profit: 'الأرباح', profits: 'الأرباح', totalProfit: 'إجمالي الأرباح', total_profit: 'إجمالي الأرباح',
+  courseProfits: 'أرباح الدروس', packProfits: 'أرباح الباقات',
+  courseCounts: 'عدد الدروس', packCounts: 'عدد الباقات',
+  revenue: 'الإيرادات', totalRevenue: 'إجمالي الإيرادات', earnings: 'الأرباح',
+  studentsCount: 'الطلاب', coursesCount: 'الدروس', courses_count: 'الدروس', packsCount: 'الباقات', jalsatCount: 'الجلسات',
+  liveCount: 'الحصص المباشرة', sourcesCount: 'المصادر', qcmsCount: 'عدد QCM', qcmCount: 'عدد QCM',
+  questionsCount: 'الأسئلة', price: 'السعر', free: 'مجاني', nojoum: 'النجوم', duration: 'المدة',
+  active: 'الحالة', gender: 'الجنس', birthDate: 'تاريخ الميلاد', bacMoyen: 'معدل البكالوريا',
+  bacInfo: 'معلومات البكالوريا', fac: 'الكلية / الجامعة', bio: 'نبذة', badges: 'الأوسمة',
+  email: 'البريد الإلكتروني', phone: 'الهاتف', name: 'الاسم', title: 'العنوان', description: 'الوصف',
+  matier: 'المادة', matiere: 'المادة', matiers: 'المواد', matieres: 'المواد', subjects: 'المواد',
+  allowedMatiers: 'المواد المسموح بها', allowedMatieres: 'المواد المسموح بها', allowedModules: 'المواد المسموح بها',
+  filier: 'الشعبة', filiere: 'الشعبة', niveau: 'المستوى', chapitre: 'الفصل', createdAt: 'تاريخ الإنشاء',
+  updatedAt: 'آخر تحديث', rating: 'التقييم', views: 'المشاهدات', status: 'الحالة',
+  purchasedAt: 'تاريخ الشراء', progress: 'التقدم', amount: 'المبلغ', level: 'المستوى',
+  language: 'اللغة', pack: 'الباقة', packs: 'الباقات', students: 'الطلاب'
+};
+const TR = { male: 'ذكر', female: 'أنثى', pdf: 'PDF', video: 'فيديو', ressource: 'مورد', resource: 'مورد', morning: 'صباحية', night: 'مسائية' };
+const nice = k => LABELS[k] || k.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2');
+const fmtDate = v => {
+  if (!v || isNaN(Date.parse(v))) return String(v ?? '-');
+  return new Date(v).toLocaleDateString('ar-DZ', { day: 'numeric', month: 'long', year: 'numeric' });
+};
+const nameOf = x => {
+  if (!x) return '';
+  if (typeof x === 'string') return x;
+  return x.name ?? x.title ?? (typeof x.matier === 'object' ? (x.matier?.name ?? x.matier?.matier) : x.matier) ?? x.matiere?.name ?? x.filier?.name ?? x.filiere?.name ?? x.niveau?.name ?? x.user?.name ?? x.moduleName ?? x.filierName ?? x.email ?? '';
+};
+const isYouTubeUrl = raw => {
+  if (typeof raw !== 'string') return false;
+  let u; try { u = new URL(raw.trim()); } catch { return false; }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') return false;
+  const host = u.hostname.toLowerCase().replace(/^(www|m)\./, '');
+  if (host === 'youtu.be') return u.pathname.replace(/^\/+/, '').length > 0;
+  if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    if (u.pathname === '/watch') return !!u.searchParams.get('v');
+    return /^\/(embed|shorts|live|v)\/[^/?#]+/.test(u.pathname);
+  }
+  return false;
+};
+const youTubeEmbed = raw => {
+  let u; try { u = new URL(raw.trim()); } catch { return null; }
+  const host = u.hostname.toLowerCase().replace(/^(www|m)\./, '');
+  let id = null;
+  if (host === 'youtu.be') id = u.pathname.replace(/^\/+/, '').split('/')[0];
+  else if (host === 'youtube.com' || host === 'youtube-nocookie.com') {
+    if (u.pathname === '/watch') id = u.searchParams.get('v');
+    else { const m = u.pathname.match(/^\/(embed|shorts|live|v)\/([^/?#]+)/); id = m ? m[2] : null; }
+  }
+  return id ? 'https://www.youtube.com/embed/' + encodeURIComponent(id) : null;
+};
+const isImgUrl = (k, v) => typeof v === 'string' && v && !isYouTubeUrl(v) && (/image|avatar|photo|thumb|cover/i.test(k) || /\.(png|jpe?g|webp|gif|svg|avif)(\?|$)/i.test(v));
+const isVideoFile = v => typeof v === 'string' && /\.(mp4|webm|mov|m4v)(\?|$)/i.test(v);
+const isList = x => Array.isArray(x) && x.length > 0 && typeof x[0] === 'object';
+const isReqImg = q => q?.require_image === true || q?.require_image === 'true';
+const sourceUrl = it => it?.url || it?.file || it?.link || Object.entries(it || {}).find(([a, b]) => typeof b === 'string' && /^(https?:\/\/|\/?uploads\/)/.test(b))?.[1] || '';
+
+function imgEl(src, cls, fallbackText = '?', alt = '', avCls = 'av') {
+  const url = media(src);
+  const fallback = () => h('span', { class: avCls, 'aria-hidden': 'true' }, String(fallbackText || '?').trim()[0] || '?');
+  if (!url) return fallback();
+  const img = h('img', { class: cls, src: url, alt, loading: 'lazy' });
+  img.onerror = () => img.replaceWith(fallback());
+  return img;
+}
+
+/* ---------- cached reference loaders ---------- */
+const load = (k, fn) => (cache[k] ??= fn().catch(e => { delete cache[k]; throw e; }));
+const getFilieres = () => load('filieres', async () => list(await api('GET', '/filieres')));
+const getMatieres = () => load('matieres', async () => list(await api('GET', '/matieres')));
+const getTeachers = () => load('teachers', async () => list(await api('GET', '/auth/teachers')));
+const getTeacherDetail = id => load('teacher:' + id, async () => {
+  const raw = await api('GET', '/auth/teachers/' + id);
+  const d = body(raw);
+  const obj = d?.profile ?? d?.teacher ?? d;
+  return { raw, data: obj };
+});
+
+/* Teacher account & allowed-matier API actions */
+const setTeacherEnabled = (tUid, enabled) => api('POST', `/auth/users/${tUid}/enable/${enabled ? 'true' : 'false'}`);
+const unlinkTeacherDevices = tUid => api('POST', `/auth/users/${tUid}/unlink-devices`); const changeTeacherPassword = (tUid, password) => api('POST', `/auth/users/${tUid}/change-password`, { password });
+const setTeacherAllowedMatiers = (tUid, matiereIds) => api('POST', `/auth/users/${tUid}/profile`, { matiereIds });  const getTeacherActive = t => { const candidates = [t?.user?.active, t?.user?.isActive, t?.user?.enabled, t?.active, t?.isActive, t?.enabled]; for (const c of candidates) { const parsed = parseActive(c); if (parsed !== null) return parsed; } return null; };  const SENSITIVE_KEYS = new Set(['password', 'passwordHash', 'fcmToken', 'token', 'devices']);  function normalizeTeacher(...sources) { const merged = {}; const mergedUser = {}; let resolvedActive = null; const applyObj = (target, obj) => { if (!obj ?? typeof obj !== 'object') return; for (const [k, v] of Object.entries(obj)) { if (k === 'user' ?? SENSITIVE_KEYS.has(k)) continue; if (v !== undefined && v !== null && v !== '') target[k] = v; } }; for (const raw of sources) { if (!raw ?? typeof raw !== 'object') continue; let srcActive = null; if (raw.user && typeof raw.user === 'object') { applyObj(mergedUser, raw.user); applyObj(merged, raw.user); if (raw.user.id != null && merged.user_id == null) merged.user_id = raw.user.id; srcActive = parseActive(raw.user.active) ?? parseActive(raw.user.isActive) ?? parseActive(raw.user.enabled); } applyObj(merged, raw); if (srcActive === null) { srcActive = parseActive(raw.active) ?? parseActive(raw.isActive) ?? parseActive(raw.enabled); } if (srcActive !== null) resolvedActive = srcActive; } if (resolvedActive !== null) { merged.active = resolvedActive; mergedUser.active = resolvedActive; } if (Object.keys(mergedUser).length) merged.user = mergedUser; if (!merged.id && merged.user_id) merged.id = merged.user_id; return Object.keys(merged).length ? merged : null; }  function findTeacherInList(teachers, entity) { const t = entity?.teacher; const targets = [entity?.teacher_id, entity?.teacherId, uid(t), t?.id, t?.user_id].filter(v => hasVal(v)).map(String); if (!targets.length) return null; return teachers.find(x => targets.includes(String(uid(x))) ?? targets.includes(String(x.id)) ?? targets.includes(String(x.user_id))) ?? null; }  const ALLOWED_KEYS = ['subjects', 'allowedMatiers', 'allowedMatieres', 'allowed_matiers', 'allowed_matieres', 'allowedSubjects', 'allowedModules', 'allowed_modules', 'teacherMatieres', 'modules', 'matiers', 'matieres'];  function getTeacherAllowedMatiers(teacher, allMatieres = [], filieres = []) { if (!teacher ?? typeof teacher !== 'object') return []; let rawArr = null; for (const k of ALLOWED_KEYS) { if (Array.isArray(teacher[k])) { rawArr = teacher[k]; break; } } if (!rawArr) return []; const matById = new Map(allMatieres.map(m => [String(m.id), m])); const filById = new Map(filieres.map(f => [String(f.id), f])); const out = new Map(); for (const entry of rawArr) { if (entry == null) continue; const inner = typeof entry === 'object' ? (entry.matier ?? entry.matiere ?? entry.subject ?? entry.module ?? entry) : { id: entry }; const idRaw = inner?.id ?? entry?.matier_id ?? entry?.matiere_id ?? entry?.subject_id ?? entry?.module_id ?? entry?.moduleId ?? (typeof entry !== 'object' ? entry : null); const idNum = Number(idRaw); if (!Number.isFinite(idNum) ?? idNum <= 0) continue; const ref = matById.get(String(idNum)); const filId = inner?.filier_id ?? inner?.filiere_id ?? inner?.filier?.id ?? inner?.filiere?.id ?? entry?.filier_id ?? ref?.filier_id ?? ref?.filiere_id ?? ref?.filier?.id ?? ref?.filiere?.id ?? null; const filObj = inner?.filier ?? inner?.filiere ?? ref?.filier ?? ref?.filiere ?? (filId != null ? filById.get(String(filId)) : null) ?? null; const nivName = nameOf(filObj?.niveau ?? inner?.niveau ?? ref?.niveau); const name = nameOf(inner) ?? nameOf(ref) ?? ('مادة #' + idNum); if (!out.has(String(idNum))) { out.set(String(idNum), { id: idNum, name, filier_id: filId != null ? String(filId) : (filObj?.id != null ? String(filObj.id) : null), filierName: nameOf(filObj) ?? '', niveauName: nivName ?? '' }); } } return [...out.values()]; }  function getInitialSubjectIds(teacher, currentAllowedMatiers = []) { const ids = new Set(); const pushArr = arr => { if (!Array.isArray(arr)) return; for (const x of arr) { const raw = typeof x === 'object' ? (x?.matier?.id ?? x?.matiere?.id ?? x?.subject?.id ?? x?.matier_id ?? x?.matiere_id ?? x?.subject_id ?? x?.id) : x; const n = Number(raw); if (Number.isInteger(n) && n > 0) ids.add(n); } }; pushArr(currentAllowedMatiers); pushArr(teacher?.subjects); pushArr(teacher?.matieres); pushArr(teacher?.matiers); pushArr(teacher?.allowedMatiers); pushArr(teacher?.allowedMatieres); pushArr(teacher?.allowedModules); return [...ids]; }  function getItemFilierIds(item, allMatieres = []) { const ids = new Set(); const add = v => { if (hasVal(v)) ids.add(String(v)); }; add(item?.filier_id); add(item?.filiere_id); add(item?.filier?.id); add(item?.filiere?.id); if (Array.isArray(item?._filiers)) item._filiers.forEach(f => add(f?.id)); add(item?.matier?.filier_id); add(item?.matier?.filiere_id); add(item?.matier?.filier?.id); add(item?.matier?.filiere?.id); add(item?.matiere?.filier_id); add(item?.matiere?.filiere_id); add(item?.matiere?.filier?.id); add(item?.matiere?.filiere?.id); if (!ids.size) { const mid = item?.matier_id ?? item?.matiere_id ?? item?.matier?.id ?? item?.matiere?.id; if (hasVal(mid)) { const m = allMatieres.find(x => String(x.id) === String(mid)); if (m) { add(m.filier_id ?? m.filiere_id ?? m.filier?.id ?? m.filiere?.id); } } } return ids; }  function matchTeacherOwner(item, tUid, tRowId) { const ids = [item?.teacher_id, item?.teacherId, uid(item?.teacher), item?.teacher?.id].filter(hasVal).map(String); return (hasVal(tUid) && ids.includes(String(tUid))) ?? (hasVal(tRowId) && ids.includes(String(tRowId))); }  function computeTeacherStats(teacher, allCourses, allPacks, allMatieres, filieres, filierId = 'all') { const tUid = uid(teacher); const tRowId = teacher?.id; const ownCoursesAll = allCourses.filter(c => matchTeacherOwner(c, tUid, tRowId)); const ownPacksAll = allPacks.filter(p => matchTeacherOwner(p, tUid, tRowId)); const allowedMatiers = getTeacherAllowedMatiers(teacher, allMatieres, filieres);  const fKey = String(filierId ?? 'all'); const isFiltered = fKey !== 'all'; const ownCourses = isFiltered ? ownCoursesAll.filter(c => getItemFilierIds(c, allMatieres).has(fKey)) : ownCoursesAll; const ownPacks = isFiltered ? ownPacksAll.filter(p => getItemFilierIds(p, allMatieres).has(fKey)) : ownPacksAll;  const anyCourseSales = ownCourses.some(c => getSales(c) !== null); const anyPackSales = ownPacks.some(p => getSales(p) !== null); const anyCourseProfit = ownCourses.some(c => getProfit(c) !== null); const anyPackProfit = ownPacks.some(p => getProfit(p) !== null);  const sumCourseSales = ownCourses.reduce((a, c) => a + (getSales(c) ?? 0), 0); const sumPackSales = ownPacks.reduce((a, p) => a + (getSales(p) ?? 0), 0); const sumCourseProfit = ownCourses.reduce((a, c) => a + (getProfit(c) ?? 0), 0); const sumPackProfit = ownPacks.reduce((a, p) => a + (getProfit(p) ?? 0), 0);  const directCourseCount = numField(teacher, ['courseCounts', 'course_counts', 'coursesCount', 'courses_count']); const directPackCount = numField(teacher, ['packCounts', 'pack_counts', 'packsCount', 'packs_count']); const directCourseProfit = numField(teacher, ['courseProfits', 'course_profits', 'coursesProfit', 'courses_profit']); const directPackProfit = numField(teacher, ['packProfits', 'pack_profits', 'packsProfit', 'packs_profit']); const directSales = getSales(teacher); const directProfit = getProfit(teacher);  const courseCount = isFiltered ? ownCourses.length : Math.max(directCourseCount ?? 0, ownCourses.length); const packCount = isFiltered ? ownPacks.length : Math.max(directPackCount ?? 0, ownPacks.length);  const hasCourseSales = anyCourseSales; const hasPackSales = anyPackSales; const hasCourseProfit = isFiltered ? anyCourseProfit : (directCourseProfit !== null ?? anyCourseProfit); const hasPackProfit = isFiltered ? anyPackProfit : (directPackProfit !== null ?? anyPackProfit);  const coursesSales = sumCourseSales; const packsSales = sumPackSales; const coursesProfit = isFiltered ? sumCourseProfit : (directCourseProfit ?? sumCourseProfit); const packsProfit = isFiltered ? sumPackProfit : (directPackProfit ?? sumPackProfit);  const sumSales = (hasCourseSales ?? hasPackSales) ? (coursesSales + packsSales) : null; const sumProfit = (hasCourseProfit ?? hasPackProfit) ? (coursesProfit + packsProfit) : null;  const totalSales = isFiltered ? sumSales : (directSales ?? sumSales); const totalProfit = isFiltered ? sumProfit : (directProfit ?? sumProfit);  const tFilierIds = new Set(); if (hasVal(teacher?.filier_id ?? teacher?.filier?.id ?? teacher?.filiere?.id)) { tFilierIds.add(String(teacher.filier_id ?? teacher.filier?.id ?? teacher.filiere?.id)); } allowedMatiers.forEach(m => { if (m.filier_id) tFilierIds.add(String(m.filier_id)); }); ownCoursesAll.forEach(c => getItemFilierIds(c, allMatieres).forEach(id => tFilierIds.add(id))); ownPacksAll.forEach(p => getItemFilierIds(p, allMatieres).forEach(id => tFilierIds.add(id)));  return { ownCourses, ownPacks, ownCoursesAll, ownPacksAll, courseCount, packCount, allowedMatiers, tFilierIds, coursesSales, packsSales, coursesProfit, packsProfit, hasCourseSales, hasPackSales, hasCourseProfit, hasPackProfit, directSales, directProfit, totalSales, totalProfit }; }  function normalizeCourse(raw, parentCtx = {}, teachers = []) { const matier = raw.matier ?? raw.matiere ?? (parentCtx.matier ?? null); const filier = raw.filier ?? raw.filiere ?? matier?.filier ?? matier?.filiere ?? (parentCtx.filier ?? null); const niveau = raw.niveau ?? filier?.niveau ?? matier?.niveau ?? null; const teacher = normalizeTeacher(findTeacherInList(teachers, raw), raw.teacher); return { ...raw, matier, filier, niveau, teacher }; }  function normalizePack(raw, parentCtx = {}, teachers = []) { const filier = raw.filier ?? raw.filiere ?? (parentCtx.filier ?? null); const niveau = raw.niveau ?? filier?.niveau ?? null; const teacher = normalizeTeacher(findTeacherInList(teachers, raw), raw.teacher); return { ...raw, filier, niveau, teacher }; }  async function fetchCoursesByFiliere(filierId) { const filieres = await getFilieres().catch(() => []); const teachers = await getTeachers().catch(() => []); const targetFilieres = filierId && filierId !== 'all' ? filieres.filter(f => String(f.id) === String(filierId)) : filieres; if (!targetFilieres.length && filierId && filierId !== 'all') targetFilieres.push({ id: filierId, name: '' });  const results = await Promise.allSettled(targetFilieres.map(async f => { const raw = list(await api('GET', '/courses/filier/' + f.id)); return raw.flatMap(entry => { if (Array.isArray(entry?.courses)) { const parentMatier = entry.name ?? entry.title ? { id: entry.id, name: entry.name ?? entry.title, ...entry } : null; if (parentMatier) delete parentMatier.courses; return entry.courses.map(c => normalizeCourse(c, { filier: f, matier: parentMatier }, teachers)); } return [normalizeCourse(entry, { filier: f }, teachers)]; }); }));  const map = new Map(); for (const res of results) { if (res.status !== 'fulfilled') continue; for (const c of res.value) { if (c?.id == null) continue; if (!map.has(c.id)) map.set(c.id, { ...c, _filiers: c.filier ? [c.filier] : [] }); else if (c.filier && !map.get(c.id)._filiers.some(x => String(x.id) === String(c.filier.id))) { map.get(c.id)._filiers.push(c.filier); } } } return [...map.values()]; }  async function fetchPacksByFiliere(filierId) { const filieres = await getFilieres().catch(() => []); const teachers = await getTeachers().catch(() => []); const targetFilieres = filierId && filierId !== 'all' ? filieres.filter(f => String(f.id) === String(filierId)) : filieres; if (!targetFilieres.length && filierId && filierId !== 'all') targetFilieres.push({ id: filierId, name: '' });  const results = await Promise.allSettled(targetFilieres.map(async f => { const raw = list(await api('GET', '/packs/filier/' + f.id)); return raw.flatMap(entry => { if (Array.isArray(entry?.packs)) return entry.packs.map(p => normalizePack(p, { filier: f }, teachers)); return [normalizePack(entry, { filier: f }, teachers)]; }); }));  const map = new Map(); for (const res of results) { if (res.status !== 'fulfilled') continue; for (const p of res.value) { if (p?.id == null) continue; if (!map.has(p.id)) map.set(p.id, { ...p, _filiers: p.filier ? [p.filier] : [] }); else if (p.filier && !map.get(p.id)._filiers.some(x => String(x.id) === String(p.filier.id))) { map.get(p.id)._filiers.push(p.filier); } } } return [...map.values()]; }  function unwrapCourseDetail(raw) { const b = body(raw) ?? {}; if (b.course && typeof b.course === 'object' && !Array.isArray(b.course)) { const rest = Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'course')); return { ...b.course, ...rest }; } return b; }  function unwrapPackDetail(raw) { const b = body(raw) ?? {}; if (b.pack && typeof b.pack === 'object' && !Array.isArray(b.pack)) { const rest = Object.fromEntries(Object.entries(b).filter(([k]) => k !== 'pack')); return { ...b.pack, ...rest }; } return b; }  function extractCourseContent(c) { const pdf = [], video = [], ressource = []; const seenSrc = new Set(); const pushSrc = (item, fallbackType) => { if (!item ?? typeof item !== 'object') return; const key = item.id != null ? 'id:' + item.id : 'u:' + sourceUrl(item) + ':' + (item.name ?? item.title ?? ''); if (seenSrc.has(key)) return; seenSrc.add(key); const url = sourceUrl(item); let t = String(item.type ?? fallbackType ?? '').toLowerCase(); if (!['pdf', 'video', 'ressource', 'resource'].includes(t)) { if (/\.pdf(\?\vert{}$)/i.test(url)) t = 'pdf'; else if (isYouTubeUrl(url) ?? isVideoFile(url)) t = 'video'; else t = 'ressource'; } const norm = { ...item, type: t === 'resource' ? 'ressource' : t }; if (norm.type === 'pdf') pdf.push(norm); else if (norm.type === 'video') video.push(norm); else ressource.push(norm); }; for (const x of (Array.isArray(c.pdf) ? c.pdf : [])) pushSrc(x, 'pdf'); for (const x of (Array.isArray(c.video) ? c.video : [])) pushSrc(x, 'video'); for (const x of (Array.isArray(c.ressource) ? c.ressource : [])) pushSrc(x, 'ressource'); for (const x of (Array.isArray(c.resource) ? c.resource : [])) pushSrc(x, 'ressource'); for (const x of (Array.isArray(c.sources) ? c.sources : [])) pushSrc(x, '');  let qcms = []; if (Array.isArray(c.qcms)) qcms = c.qcms; else if (Array.isArray(c.qcm)) qcms = c.qcm; else if (c.qcm && typeof c.qcm === 'object') qcms = [c.qcm]; return { pdf, video, ressource, qcms }; }  /* ---------- shared generic renderers ---------- */ const HIDE = /^(_count\vert{}counts\vert{}_filiers\vert{}id\vert{}updatedAt\vert{}mutilple\vert{}multiple\vert{}require_image\vert{}priority\vert{}password\vert{}passwordHash\vert{}fcmToken\vert{}success\vert{}token\vert{}devices\vert{}user)$\vert{}(_id\vert{}Id\vert{}Ids)$/; const METRIC_KEYS = ['totalProfit', 'total_profit', 'profit', 'profits', 'totalRevenue', 'revenue', 'earnings', 'totalSales', 'total_sales', 'sales', 'salesCount', 'sells', 'studentsCount', 'purchasesCount', 'courseProfits', 'packProfits', 'courseCounts', 'packCounts'];  function cell(k, v) { if (v == null ?? v === '') return '-'; if (k === 'type' && TR[v]) return h('span', { class: 'tag' }, TR[v]); if (typeof v === 'boolean') return h('span', { class: v ? 'tag' : 'tag off' }, k === 'active' ? (v ? 'مفعّل' : 'معطّل') : k === 'free' ? (v ? 'مجاني' : 'مدفوع') : v ? 'نعم' : 'لا'); if (isImgUrl(k, v)) return h('a', { href: media(v), target: '_blank', rel: 'noopener' }, imgEl(v, 'shot', nice(k), nice(k))); if (typeof v === 'number') return MONEY_KEY.test(k) ? money(v) : v.toLocaleString('en-US'); if (Array.isArray(v)) { if (!v.length) return '-'; return h('div', { class: 'tag-row' }, v.slice(0, 15).map(x => h('span', { class: 'tag', dir: 'auto' }, String(typeof x === 'object' ? (nameOf(x) ?? JSON.stringify(x)) : x))), v.length > 15 && h('span', { class: 'tag off' }, '+' + (v.length - 15))); } if (typeof v === 'object') { const nm = nameOf(v); if (nm) return h('span', { dir: 'auto' }, nm); return h('div', { class: 'tag-row' }, Object.entries(v).filter(([a, b]) => !HIDE.test(a) && typeof b !== 'object' && b != null && b !== '').map(([a, b]) => h('span', { class: 'tag off' }, nice(a) + ': ' + b))); } if (/At$\vert{}date$/i.test(k) && !isNaN(Date.parse(v))) return fmtDate(v); if (/^https?:\/\//i.test(v)) return h('a', { class: 'open', href: v, target: '_blank', rel: 'noopener', dir: 'ltr' }, 'فتح الرابط'); return h('span', { dir: /email\vert{}phone/i.test(k) ? 'ltr' : 'auto' }, String(v)); }  function tree(v) { if (Array.isArray(v)) { if (!v.length) return h('p', { class: 'empty' }, 'لا يوجد شيء بعد.'); if (typeof v[0] !== 'object') return cell('', v); return h('div', { class: 'grid' }, v.map(it => h('article', { class: 'mini' }, h('h4', { dir: 'auto' }, nameOf(it) ?? 'عنصر'), Object.entries(it).filter(([a, b]) => !HIDE.test(a) && !['name', 'title'].includes(a) && b != null && b !== '' && !isList(b)).slice(0, 8).map(([a, b]) => h('div', { class: 'line' }, h('span', {}, nice(a)), cell(a, b)))))); } if (!v ?? typeof v !== 'object') return h('p', {}, cell('', v)); const tiles = [], info = [], texts = [], pics = [], blocks = []; for (const [k, x] of Object.entries(v)) { if (HIDE.test(k) ?? x == null ?? x === '' ?? (Array.isArray(x) && !x.length)) continue; if (isList(x)) blocks.push(h('section', {}, h('h3', {}, nice(k), h('span', { class: 'tag' }, x.length)), tree(x))); else if (typeof x === 'object' && !Array.isArray(x)) { if (nameOf(x)) info.push([k, x]); else blocks.push(h('section', {}, h('h3', {}, nice(k)), tree(x))); } else if (isImgUrl(k, x)) pics.push(h('figure', {}, h('a', { href: media(x), target: '_blank', rel: 'noopener' }, imgEl(x, 'shot', nice(k))), h('figcaption', {}, nice(k)))); else if (typeof x === 'number') tiles.push([k, x]); else if (typeof x === 'string' && (x.length > 70 ?? /description\vert{}bio/i.test(k))) texts.push([k, x]); else info.push([k, x]); } const out = [ tiles.length && h('div', { class: 'tiles' }, tiles.map(([k, x]) => h('div', {}, h('strong', {}, MONEY_KEY.test(k) ? money(x) : num(x)), h('span', {}, nice(k))))), info.length && h('dl', {}, info.map(([k, x]) => h('div', {}, h('dt', {}, nice(k)), h('dd', {}, cell(k, x))))), ...texts.map(([k, x]) => h('section', {}, h('h3', {}, nice(k)), h('p', { class: 'prose', dir: 'auto' }, x))), pics.length && h('div', { class: 'gallery' }, pics), ...blocks ].filter(Boolean); return out.length ? h('div', { class: 'stack' }, out) : h('p', { class: 'empty' }, 'لا توجد تفاصيل إضافية.'); }  function studentsListView(rows) { if (!rows.length) return h('p', { class: 'empty' }, 'لا يوجد طلاب مسجلون بعد.'); const qEl = h('input', { type: 'search', placeholder: 'ابحث عن طالب…', 'aria-label': 'بحث عن طالب', dir: 'auto', style: 'width:min(340px,100\%);margin-bottom:12px' }); const tblWrap = h('div'); const extraKeys = Object.keys(rows[0]).filter(k => !HIDE.test(k) && !['user', 'etudiant', 'name', 'email', 'phone', 'profileImage', 'image', 'active'].includes(k) && typeof rows[0][k] !== 'object').slice(0, 4); const drawStudents = () => { const q = qEl.value.trim().toLowerCase(); const found = q ? rows.filter(r => JSON.stringify(r).toLowerCase().includes(q)) : rows; tblWrap.replaceChildren(found.length ? h('div', { class: 'box', style: 'margin:0' }, h('table', {}, h('thead', {}, h('tr', {}, ['الطالب', 'الهاتف', 'الحالة', ...extraKeys.map(nice)].map(x => h('th', {}, x)))), h('tbody', {}, found.map(r => { const u = r.user ?? r; const stActive = parseActive(u.active) ?? parseActive(r.active); return h('tr', { style: 'cursor:default' }, h('td', {}, h('div', { class: 'who' }, imgEl(u.profileImage ?? r.profileImage, 'sm round', nameOf(u), '', 'av round'), h('div', {}, h('b', { dir: 'auto' }, nameOf(u) ?? '-'), u.email && h('small', { dir: 'ltr' }, u.email)))), h('td', { dir: 'ltr' }, u.phone ?? r.phone ?? '-'), h('td', {}, stActive !== null ? cell('active', stActive) : '-'), ...extraKeys.map(k => h('td', {}, cell(k, r[k])))); })))) : h('p', { class: 'empty' }, 'لا توجد نتائج مطابقة.')); }; qEl.oninput = drawStudents; drawStudents(); return h('div', {}, qEl, tblWrap); }  /* ---------- floating required-image navigator (QCM tab only) ---------- */ function updateReqImgNavVisibility() { const nav = $('#req-img-nav'); if (!nav) return; const main = $('main'); const taskView = main?.querySelector('.task-tabs'); const show = taskView ? !!main.querySelector('.tab-panel[data-tab-panel="qcm"]:not([hidden]) .quest.req-img') : true; nav.hidden = !show; document.body.classList.toggle('has-req-nav', show); } function syncReqImgNav(root) { $('#req-img-nav')?.remove(); document.body.classList.remove('has-req-nav'); if (!root) return; const reqQs = [...root.querySelectorAll('.quest.req-img')]; if (!reqQs.length) return; let idx = -1; const counter = h('b', { dir: 'ltr', 'aria-live': 'polite' }, '0 / ' + reqQs.length); const go = step => { idx = idx < 0 ? (step > 0 ? 0 : reqQs.length - 1) : (idx + step + reqQs.length) % reqQs.length; reqQs.forEach((el, i) => el.classList.toggle('req-img-active', i === idx)); const target = reqQs[idx]; let p = target.parentElement; while (p) { if (p.tagName === 'DETAILS') p.open = true; if (p.dataset?.tabPanel) { const tb = p.closest('.task-tabs')?.querySelector(`[role="tab"][data-tab="${p.dataset.tabPanel}"]`);
+        if (tb && tb.getAttribute('aria-selected') !== 'true') tb.click();
+      }
+      p = p.parentElement;
+    }
+    counter.textContent = (idx + 1) + ' / ' + reqQs.length;
+    requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }));
+  };
+  const nav = h('div', { id: 'req-img-nav', role: 'region', 'aria-label': 'التنقل بين الأسئلة التي تتطلب صورة' },
+    h('span', { class: 'req-badge' }, 'مطلوب صورة'),
+    counter,
+    h('button', { type: 'button', 'aria-label': 'السؤال السابق المطلوب له صورة', onclick: () => go(-1) }, '▲ السابق'),
+    h('button', { type: 'button', 'aria-label': 'السؤال التالي المطلوب له صورة', onclick: () => go(1) }, '▼ التالي'));
+  document.body.append(nav);
+  updateReqImgNavVisibility();
+}
+
+/* ---------- confirm button & modal dialogs ---------- */
+function armDanger(text, onConfirm, opts = {}) {
+  const cls = typeof opts === 'string' ? opts : (opts.cls ?? 'd');
+  const iconCls = typeof opts === 'object' ? opts.icon : null;
+  const confirmText = (typeof opts === 'object' && opts.confirmText) || 'اضغط للتأكيد';
+  const title = typeof opts === 'object' ? opts.title : null;
+  let armed = false, t;
+  const b = h('button', { type: 'button', class: cls, title, 'aria-label': title || text });
+  const paint = (iCls, lbl) => { b.replaceChildren(...[iCls && ico(iCls), lbl].filter(Boolean)); };
+  paint(iconCls, text);
+  b.onclick = async e => {
+    e.stopPropagation();
+    if (!armed) {
+      armed = true; b.classList.add('is-armed');
+      paint('fas fa-triangle-exclamation', confirmText);
+      t = setTimeout(() => { armed = false; b.classList.remove('is-armed'); paint(iconCls, text); }, 4000);
+      return;
+    }
+    clearTimeout(t); b.disabled = true; b.classList.remove('is-armed');
+    try { await onConfirm(); }
+    catch (err) { toast(err.message); b.disabled = false; armed = false; paint(iconCls, text); }
+  };
+  return b;
+}
+
+function fieldDialog(title, content, onSave, saveLabel = 'حفظ التعديلات', onCloseExtra, titleIcon = null) {
+  const err = h('p', { class: 'error', role: 'alert', style: 'margin:0;white-space:pre-wrap' });
+  const save = h('button', { type: 'submit', class: 'p' }, saveLabel);
+  const cancel = h('button', { type: 'button', onclick: () => d.close() }, 'إلغاء');
+  const form = h('form', { class: 'edit-form', novalidate: true }, content, err, h('div', { class: 'dialog-bar' }, save, cancel));
+  const d = h('dialog', { 'aria-label': title }, h('h2', {}, titleIcon && ico(titleIcon), title), form);
+  form.onsubmit = async ev => {
+    ev.preventDefault(); err.textContent = ''; save.disabled = true;
+    const prev = save.textContent; save.textContent = 'جارٍ الحفظ…';
+    try {
+      const res = await onSave();
+      cache = {}; d.close();
+      toast(res === 'unchanged' ? 'لا يوجد أي تغيير' : (res?.message || 'تم الحفظ'));
+      if (res && typeof res === 'object' && res.redirect) location.hash = res.redirect;
+      else if (res !== 'unchanged') route();
+    } catch (e) { err.textContent = e.message; save.disabled = false; save.textContent = prev; }
+  };
+  d.onclose = () => { onCloseExtra?.(); d.remove(); };
+  document.body.append(d); d.showModal();
+  const first = form.querySelector('input:not([type=checkbox]),textarea,select');
+  if (first) first.focus();
+}
+
+function makeImagePreviewInput(existingUrl) {
+  const input = h('input', { type: 'file', accept: 'image/*' });
+  const previewWrap = h('div');
+  let objUrl = null;
+  const render = (src, note) => {
+    previewWrap.replaceChildren(...(src ? [h('figure', {}, h('img', { class: 'q-thumb', src, alt: 'معاينة الصورة' }), note && h('figcaption', { class: 'cur-file' }, note))] : []));
+  };
+  if (existingUrl) render(media(existingUrl), 'اترك الحقل فارغًا للإبقاء على الصورة الحالية');
+  input.onchange = () => {
+    if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = null; }
+    const f = input.files[0];
+    if (f) { objUrl = URL.createObjectURL(f); render(objUrl, f.name); }
+    else if (existingUrl) render(media(existingUrl), 'اترك الحقل فارغًا للإبقاء على الصورة الحالية');
+    else previewWrap.replaceChildren();
+  };
+  return { input, previewWrap, cleanup: () => { if (objUrl) URL.revokeObjectURL(objUrl); } };
+}
+
+function makePasswordInput(placeholder = '••••••••') {
+  const inp = h('input', { type: 'password', autocomplete: 'new-password', dir: 'ltr', placeholder });
+  const eyeBtn = h('button', { type: 'button', 'aria-label': 'إظهار كلمة المرور', title: 'إظهار / إخفاء', onclick: () => {
+    const show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    eyeBtn.replaceChildren(ico(show ? 'fas fa-eye-slash' : 'fas fa-eye'));
+  } }, ico('fas fa-eye'));
+  return { input: inp, wrap: h('div', { class: 'pw-wrap' }, inp, eyeBtn) };
+}
+
+/* ---------- teacher action helpers & dialogs ---------- */
+function makeTeacherToggleBtn(teacher) {
+  const tUid = uid(teacher);
+  const activeVal = getTeacherActive(teacher);
+  const isActive = activeVal !== false;
+  const btn = h('button', {
+    type: 'button',
+    class: 'toggle-btn ' + (isActive ? 'is-on' : 'is-off'),
+    title: isActive ? 'تعطيل حساب الأستاذ' : 'تفعيل حساب الأستاذ',
+    onclick: async e => {
+      e.stopPropagation();
+      if (!tUid) { toast('معرّف المستخدم غير متوفر'); return; }
+      const nextEnabled = !isActive;
+      btn.disabled = true;
+      btn.replaceChildren(ico('fas fa-spinner fa-spin'), 'جارٍ التحديث…');
+      try {
+        await setTeacherEnabled(tUid, nextEnabled);
+        cache = {};
+        toast(nextEnabled ? 'تم تفعيل حساب الأستاذ' : 'تم تعطيل حساب الأستاذ');
+        route();
+      } catch (err) {
+        toast(err.message);
+        btn.disabled = false;
+        btn.replaceChildren(ico(isActive ? 'fas fa-toggle-on' : 'fas fa-toggle-off'), isActive ? 'تعطيل الحساب' : 'تفعيل الحساب');
+      }
+    }
+  }, ico(isActive ? 'fas fa-toggle-on' : 'fas fa-toggle-off'), isActive ? 'تعطيل الحساب' : 'تفعيل الحساب');
+  return btn;
+}
+
+function makeUnlinkDevicesBtn(teacher) {
+  const tUid = uid(teacher);
+  return armDanger('فك ربط الأجهزة', async () => {
+    await unlinkTeacherDevices(tUid);
+    cache = {}; toast('تم فك ربط جميع أجهزة الأستاذ'); route();
+  }, {
+    cls: 'd',
+    icon: 'fas fa-unlink',
+    confirmText: 'اضغط لتأكيد فك الربط',
+    title: 'فك ربط أجهزة الأستاذ'
+  });
+}
+
+/* Exact TeacherEditDialog mirror (without email field) */
+function openEditTeacherProfile(teacher, currentAllowedMatiers = []) {
+  const tUid = uid(teacher);
+  if (!tUid) { toast('معرّف الأستاذ غير متوفر'); return; }
+
+  const initName = teacher?.name ?? nameOf(teacher) ?? '';
+  const initPhone = teacher?.phone ?? '';
+  const initGender = teacher?.gender ?? '';
+  const existingAvatar = teacher?.profileImage ?? teacher?.image ?? teacher?.avatar ?? '';
+  let selectedFile = null;
+  let objUrl = null;
+  let selectedIds = getInitialSubjectIds(teacher, currentAllowedMatiers);
+  let matieres = [];
+  let loadingMatieres = true;
+  let acOpen = false;
+  let saving = false;
+
+  const alertEl = h('div', { class: 'td-alert', role: 'alert', hidden: true });
+  const setErr = msg => { alertEl.textContent = msg || ''; alertEl.hidden = !msg; };
+
+  /* Avatar row */
+  const avatarWrap = h('div');
+  const fileBtnLabel = h('span', {}, 'اختيار صورة جديدة');
+  const fileInput = h('input', { type: 'file', accept: 'image/*', hidden: true });
+  const clearImgBtn = h('button', { type: 'button', class: 'td-clear-img', hidden: true }, 'إلغاء الصورة');
+
+  const renderAvatar = () => {
+    const src = objUrl || (existingAvatar ? media(existingAvatar) : '');
+    const initial = (nameEl.value.trim() || teacher?.name || 'T').slice(0, 1).toUpperCase();
+    const fallback = () => h('div', { class: 'td-avatar', 'aria-hidden': 'true' }, initial);
+    if (src) {
+      const img = h('img', { class: 'td-avatar', src, alt: 'صورة الأستاذ' });
+      img.onerror = () => img.replaceWith(fallback());
+      avatarWrap.replaceChildren(img);
+    } else {
+      avatarWrap.replaceChildren(fallback());
+    }
+    fileBtnLabel.textContent = selectedFile ? selectedFile.name : 'اختيار صورة جديدة';
+    clearImgBtn.hidden = !selectedFile;
+  };
+
+  fileInput.onchange = () => {
+    if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = null; }
+    selectedFile = fileInput.files?.[0] || null;
+    if (selectedFile) objUrl = URL.createObjectURL(selectedFile);
+    renderAvatar();
+  };
+  clearImgBtn.onclick = () => {
+    if (objUrl) { URL.revokeObjectURL(objUrl); objUrl = null; }
+    selectedFile = null;
+    fileInput.value = '';
+    renderAvatar();
+  };
+
+  /* Form fields (NO email, NO niveau, NO filier, NO birthDate, NO bio) */
+  const nameEl = h('input', { type: 'text', dir: 'auto', required: true, value: initName });
+  nameEl.oninput = () => { if (!selectedFile && !existingAvatar) renderAvatar(); };
+
+  const phoneEl = h('input', { type: 'tel', dir: 'ltr', value: initPhone });
+  const genderEl = h('select', {},
+    h('option', { value: '' }, 'غير محدد'),
+    h('option', { value: 'male' }, 'ذكر'),
+    h('option', { value: 'female' }, 'أنثى'));
+  genderEl.value = ['male', 'female'].includes(initGender) ? initGender : '';
+
+  /* Assigned Matieres multi-select Autocomplete */
+  const chipsWrap = h('div', { class: 'ac-control' });
+  const acSearch = h('input', { type: 'text', class: 'ac-input', dir: 'auto', autocomplete: 'off', 'aria-label': 'المواد المسندة' });
+  const acToggle = h('button', { type: 'button', class: 'ac-toggle', 'aria-label': 'عرض قائمة المواد', onclick: e => {
+    e.stopPropagation();
+    acOpen = !acOpen;
+    renderAc();
+    if (acOpen) acSearch.focus();
+  } }, ico('fas fa-chevron-down'));
+  const acList = h('div', { class: 'ac-list', role: 'listbox', hidden: true });
+  const acWrap = h('div', { class: 'ac-wrap' }, chipsWrap, acList);
+
+  const findMatOption = sid =>
+    matieres.find(m => Number(m.id) === Number(sid)) ||
+    currentAllowedMatiers.find(m => Number(m.id) === Number(sid)) ||
+    (teacher?.subjects || teacher?.matieres || []).find(s => Number(s?.id) === Number(sid)) ||
+    { id: sid, name: `مادة #${sid}` };  const getMatLabel = m => { const name = m?.name ?? `مادة #${m?.id}`;
+    const filier = m?.filier?.name || m?.filierName;
+    return filier ? `${name} (${filier})` : name;
+  };
+
+  const renderAc = () => {
+    const chips = selectedIds.map(sid => {
+      const opt = findMatOption(sid);
+      return h('span', { class: 'ac-chip' },
+        h('span', { dir: 'auto' }, opt?.name || `#${sid}`), h('button', { type: 'button', class: 'ac-chip-x', 'aria-label': 'إزالة المادة', onclick: e => { e.stopPropagation(); selectedIds = selectedIds.filter(x => x !== sid); renderAc(); } }, '×')); }); acSearch.placeholder = selectedIds.length ? '' : 'اختر مادة أو أكثر...'; chipsWrap.replaceChildren(...chips, acSearch, acToggle);  acList.hidden = !acOpen; acToggle.replaceChildren(ico(acOpen ? 'fas fa-chevron-up' : 'fas fa-chevron-down')); if (!acOpen) return;  if (loadingMatieres) { acList.replaceChildren(h('p', { class: 'ac-empty' }, 'جارٍ تحميل المواد...')); return; } const q = acSearch.value.trim().toLowerCase(); const filtered = matieres.filter(m => !q ?? getMatLabel(m).toLowerCase().includes(q)); if (!filtered.length) { acList.replaceChildren(h('p', { class: 'ac-empty' }, 'لا توجد مواد متاحة')); return; } acList.replaceChildren(...filtered.map(m => { const mId = Number(m.id); const isOn = selectedIds.includes(mId); return h('button', { type: 'button', class: 'ac-option' + (isOn ? ' on' : ''), role: 'option', 'aria-selected': String(isOn), onclick: e => { e.stopPropagation(); if (!Number.isInteger(mId) ?? mId <= 0) return; selectedIds = isOn ? selectedIds.filter(x => x !== mId) : [...selectedIds, mId]; acSearch.value = ''; renderAc(); acSearch.focus(); } }, h('span', { dir: 'auto' }, getMatLabel(m)), isOn ? ico('fas fa-check') : null); })); };  chipsWrap.onclick = e => { if (e.target.closest('button')) return; acOpen = true; renderAc(); acSearch.focus(); }; acSearch.onfocus = () => { if (!acOpen) { acOpen = true; renderAc(); } }; acSearch.oninput = () => { acOpen = true; renderAc(); };  renderAvatar(); renderAc();  /* Dialog chrome matching TeacherEditDialog */ const closeBtn = h('button', { type: 'button', class: 'td-close', 'aria-label': 'إغلاق', onclick: () => { if (!saving) d.close(); } }, '×'); const cancelBtn = h('button', { type: 'button', onclick: () => { if (!saving) d.close(); } }, 'إلغاء'); const saveBtn = h('button', { type: 'submit', class: 'p' }, 'حفظ التغييرات');  const form = h('form', { novalidate: true }, h('div', { class: 'td-head' }, h('div', { class: 'td-icon' }, ico('fas fa-graduation-cap')), h('div', { class: 'td-title' }, h('b', {}, 'تعديل بيانات الأستاذ'), h('small', { dir: 'auto' }, teacher?.name ?? `#${tUid}`)),
+      closeBtn),
+    h('div', { class: 'td-body' },
+      alertEl,
+      h('div', { class: 'td-avatar-row' },
+        avatarWrap,
+        h('div', { class: 'td-avatar-meta' },
+          h('span', {}, 'الصورة الشخصية'),
+          h('div', { class: 'td-avatar-btns' },
+            h('label', { class: 'file-btn' }, ico('fas fa-camera'), fileBtnLabel, fileInput),
+            clearImgBtn))),
+      h('div', { class: 'td-grid' },
+        h('label', { class: 'td-field full' }, 'الاسم الكامل *', nameEl),
+        h('label', { class: 'td-field' }, 'رقم الهاتف', phoneEl),
+        h('label', { class: 'td-field' }, 'الجنس', genderEl),
+        h('div', { class: 'full' },
+          h('span', { class: 'td-field', style: 'display:block' }, 'المواد المسندة'),
+          acWrap))),
+    h('div', { class: 'td-foot' }, cancelBtn, saveBtn));
+
+  const d = h('dialog', { class: 'teacher-dialog', 'aria-label': 'تعديل بيانات الأستاذ' }, form);
+
+  let alive = true;
+  d.onclick = e => {
+    if (acOpen && !e.target.closest('.ac-wrap')) {
+      acOpen = false;
+      renderAc();
+    }
+  };
+  d.addEventListener('cancel', e => {
+    if (acOpen) {
+      e.preventDefault();
+      acOpen = false;
+      renderAc();
+    } else if (saving) {
+      e.preventDefault();
+    }
+  });
+  d.onclose = () => {
+    alive = false;
+    if (objUrl) URL.revokeObjectURL(objUrl);
+    d.remove();
+  };
+
+  form.onsubmit = async ev => {
+    ev.preventDefault();
+    if (saving) return;
+    setErr('');
+    const name = nameEl.value.trim();
+    if (!name) { setErr('الرجاء إدخال اسم الأستاذ.'); nameEl.focus(); return; }
+
+    saving = true;
+    saveBtn.disabled = true; cancelBtn.disabled = true; closeBtn.disabled = true;
+    saveBtn.textContent = 'جارٍ الحفظ...';
+    try {
+      const fdBody = new FormData();
+      fdBody.append('name', name);
+      fdBody.append('phone', phoneEl.value.trim());
+      if (genderEl.value) fdBody.append('gender', genderEl.value);
+      fdBody.append('matiereIds', selectedIds.join(','));
+      if (selectedFile) fdBody.append('profileImage', selectedFile);
+
+      await api('POST', `/auth/users/${tUid}/profile`, fdBody); cache = {}; d.close(); toast('تم تحديث بيانات الأستاذ'); route(); } catch (e) { setErr(e.message); saving = false; saveBtn.disabled = false; cancelBtn.disabled = false; closeBtn.disabled = false; saveBtn.textContent = 'حفظ التغييرات'; } };  document.body.append(d); d.showModal(); nameEl.focus();  /* Load /matieres after opening dialog (matches TeacherEditDialog) */ getMatieres() .then(rows => { if (alive) matieres = rows; }) .catch(() => { if (alive) matieres = []; }) .finally(() => { if (!alive) return; loadingMatieres = false; renderAc(); }); }  function openChangePasswordDialog(teacher) { const tUid = uid(teacher); const tName = nameOf(teacher) ?? ('#' + tUid); const pw1 = makePasswordInput('كلمة المرور الجديدة'); const pw2 = makePasswordInput('تأكيد كلمة المرور'); fieldDialog('تغيير كلمة مرور الأستاذ', [ h('p', { class: 'hint', style: 'margin:0' }, 'الأستاذ: ', h('b', { dir: 'auto' }, tName)), h('label', {}, 'كلمة المرور الجديدة *', pw1.wrap), h('label', {}, 'تأكيد كلمة المرور *', pw2.wrap), h('p', { class: 'hint' }, 'يفضّل استخدام 6 أحرف على الأقل.') ], async () => { const p1 = pw1.input.value; const p2 = pw2.input.value; if (!p1) throw Error('كلمة المرور الجديدة مطلوبة'); if (p1.length < 6) throw Error('يجب أن تكون كلمة المرور 6 أحرف على الأقل'); if (p1 !== p2) throw Error('كلمتا المرور غير متطابقتين'); await changeTeacherPassword(tUid, p1); return { message: 'تم تغيير كلمة المرور بنجاح' }; }, 'تحديث كلمة المرور', null, 'fas fa-key'); }  async function openAddAllowedMatierDialog(teacher, currentAllowedMatiers) { const tUid = uid(teacher); const [filieres, matieres] = await Promise.all([getFilieres(), getMatieres()]); const existingIds = new Set(currentAllowedMatiers.map(m => String(m.id)));  const filEl = h('select', {}, h('option', { value: '' }, 'اختر الشعبة…'), filieres.map(f => h('option', { value: f.id }, [f.name, f.niveau?.name].filter(Boolean).join(' - ')))); const matEl = h('select', { disabled: true }, h('option', { value: '' }, 'اختر الشعبة أولًا…')); const hintEl = h('p', { class: 'hint' }, 'اختر الشعبة لعرض المواد التابعة لها.');  const syncMats = () => { const fid = filEl.value; if (!fid) { matEl.disabled = true; matEl.replaceChildren(h('option', { value: '' }, 'اختر الشعبة أولًا…')); hintEl.textContent = 'اختر الشعبة لعرض المواد التابعة لها.'; return; } const matching = matieres.filter(m => String(m.filier_id ?? m.filiere_id ?? m.filier?.id ?? m.filiere?.id ?? '') === String(fid)); if (!matching.length) { matEl.disabled = true; matEl.replaceChildren(h('option', { value: '' }, 'لا توجد مواد في هذه الشعبة')); hintEl.textContent = 'لم يتم العثور على مواد مرتبطة بهذه الشعبة.'; return; } matEl.disabled = false; const availCount = matching.filter(m => !existingIds.has(String(m.id))).length; matEl.replaceChildren( h('option', { value: '' }, 'اختر المادة…'), ...matching.map(m => { const added = existingIds.has(String(m.id)); return h('option', { value: m.id, disabled: added }, (m.name ?? m.title ?? ('#' + m.id)) + (added ? ' (مضافة مسبقًا)' : '')); }) ); hintEl.textContent = availCount ? `متاح للإضافة: ${num(availCount)} مادة.` : 'كل مواد هذه الشعبة مضافة بالفعل لهذا الأستاذ.';
+  };
+  filEl.onchange = syncMats;
+
+  fieldDialog('إضافة مادة مسموح بها', [
+    h('label', {}, 'الشعبة (Filière) *', filEl),
+    h('label', {}, 'المادة (Matière) *', matEl),
+    hintEl
+  ], async () => {
+    if (!filEl.value) throw Error('يرجى اختيار الشعبة أولًا');
+    if (!matEl.value) throw Error('يرجى اختيار المادة');
+    const newId = Number(matEl.value);
+    if (existingIds.has(String(newId))) return 'unchanged';
+    const nextIds = [...currentAllowedMatiers.map(m => m.id).filter(Number.isFinite), newId];
+    await setTeacherAllowedMatiers(tUid, nextIds);
+    return { message: 'تمت إضافة المادة المسموح بها' };
+  }, 'إضافة المادة', null, 'fas fa-plus');
+}
+
+/* ---------- course & pack edit dialogs ---------- */
+function openEditCourse(course) {
+  const titleEl = h('input', { type: 'text', dir: 'auto', value: course.title ?? course.name ?? '' });
+  const descEl = h('textarea', { dir: 'auto', rows: 4 }, course.description ?? '');
+  const priceEl = h('input', { type: 'number', step: 'any', min: '0', value: course.price ?? '' });
+  const freeEl = h('input', { type: 'checkbox', checked: !!course.free });
+  const img = makeImagePreviewInput(course.image);
+  fieldDialog('تعديل الدرس', [
+    h('label', {}, 'عنوان الدرس *', titleEl),
+    h('label', {}, 'الوصف', descEl),
+    h('div', { class: 'price-row' },
+      h('label', {}, 'السعر (دج — يُعرض أيضًا عند التفعيل كمجاني)', priceEl),
+      h('label', { class: 'chk', style: 'min-height:44px' }, freeEl, 'مجاني')),
+    h('div', {}, h('label', {}, 'صورة الدرس (اختياري)', img.input), img.previewWrap)
+  ], async () => {
+    const title = titleEl.value.trim();
+    if (!title) throw Error('عنوان الدرس مطلوب');
+    const payload = { id: course.id, title, description: descEl.value.trim(), free: freeEl.checked };
+    if (priceEl.value !== '') payload.price = Number(priceEl.value);
+    if (img.input.files[0]) payload.image = img.input.files[0];
+    await api('POST', '/courses/update', fd(payload));
+  }, 'حفظ التعديلات', img.cleanup, 'fas fa-pen');
+}
+
+async function openPackDialog(existing = null) {
+  const isEdit = !!existing;
+  const [filieres, teachers, allCourses] = await Promise.all([
+    isEdit ? Promise.resolve([]) : getFilieres().catch(() => []),
+    getTeachers().catch(() => []),
+    fetchCoursesByFiliere('all').catch(() => [])
+  ]);
+
+  const initTitle = existing?.title ?? existing?.name ?? '';
+  const initDesc = existing?.description ?? '';
+  const initPrice = existing?.price ?? '';
+  const initFree = existing?.free === true;
+  const initFilier = String(existing?.filier_id ?? existing?.filier?.id ?? existing?.filiere?.id ?? '');
+  const initTeacher = String(existing?.teacher_id ?? uid(existing?.teacher) ?? '');
+  const initCourseIds = Array.isArray(existing?.courses)
+    ? existing.courses.map(c => String(c?.course?.id ?? c?.course_id ?? c?.id)).filter(x => x && x !== 'undefined')
+    : (Array.isArray(existing?.courseIds) ? existing.courseIds.map(String) : []);
+
+  const titleEl = h('input', { type: 'text', dir: 'auto', placeholder: 'مثال: باقة المراجعة النهائية', value: initTitle });
+  const descEl = h('textarea', { dir: 'auto', rows: 3, placeholder: 'وصف قصير لمحتوى الباقة…' }, initDesc);
+  const priceEl = h('input', { type: 'number', step: 'any', min: '0', placeholder: '0', value: initPrice });
+  const freeEl = h('input', { type: 'checkbox', checked: initFree });
+  const filEl = isEdit ? null : h('select', {}, h('option', { value: '' }, 'اختر الشعبة…'), filieres.map(f => h('option', { value: f.id, selected: String(f.id) === initFilier }, [f.name, f.niveau?.name].filter(Boolean).join(' - '))));
+  const teachEl = h('select', {}, h('option', { value: '' }, 'اختر الأستاذ…'), teachers.map(t => {
+    const id = uid(t);
+    return h('option', { value: id, selected: String(id) === initTeacher || String(t.id) === initTeacher }, nameOf(t) || ('#' + id));
+  }));
+  const img = makeImagePreviewInput(existing?.image);
+
+  const selectedIds = new Set(initCourseIds);
+  const pickerSearch = h('input', { type: 'search', class: 'picker-search', placeholder: 'ابحث عن درس لإضافته للباقة…', dir: 'auto' });
+  const pickerCount = h('span', { class: 'tag' }, selectedIds.size + ' محدد');
+  const pickerList = h('div', { class: 'picker-list' });
+
+  const renderPicker = () => {
+    pickerCount.textContent = selectedIds.size + ' محدد';
+    const q = pickerSearch.value.trim().toLowerCase();
+    const fil = filEl ? filEl.value : '';
+    const shown = allCourses.filter(c => {
+      if (fil && !selectedIds.has(String(c.id))) {
+        const cFils = (c._filiers?.length ? c._filiers : (c.filier ? [c.filier] : [])).map(x => String(x?.id));
+        if (!cFils.includes(String(fil)) && String(c.filier_id ?? '') !== String(fil)) return false;
+      }
+      if (!q) return true;
+      return [c.title, c.name, nameOf(c.matier), nameOf(c.teacher), nameOf(c.filier)].join(' ').toLowerCase().includes(q);
+    });
+    if (!shown.length) {
+      pickerList.replaceChildren(h('p', { class: 'hint', style: 'padding:6px' }, allCourses.length ? 'لا توجد دروس مطابقة.' : 'لا توجد دروس محمّلة بعد.'));
+      return;
+    }
+    pickerList.replaceChildren(...shown.map(c => {
+      const idStr = String(c.id);
+      const checked = selectedIds.has(idStr);
+      const cb = h('input', { type: 'checkbox', checked, onchange: () => {
+        if (cb.checked) selectedIds.add(idStr); else selectedIds.delete(idStr);
+        row.classList.toggle('on', cb.checked);
+        pickerCount.textContent = selectedIds.size + ' محدد';
+      } });
+      const row = h('label', { class: 'picker-row' + (checked ? ' on' : '') },
+        cb,
+        h('div', { class: 'p-meta' },
+          h('b', { dir: 'auto' }, c.title ?? c.name ?? ('#' + c.id)),
+          h('small', {}, [nameOf(c.matier), nameOf(c.filier), nameOf(c.teacher), pricePillText(c)].filter(Boolean).join(' · '))));
+      return row;
+    }));
+  };
+  pickerSearch.oninput = renderPicker;
+  if (filEl) filEl.onchange = renderPicker;
+  renderPicker();
+
+  const sortedInitIds = [...initCourseIds].sort().join(',');
+
+  fieldDialog(isEdit ? 'تعديل الباقة' : 'إضافة باقة جديدة', [
+    h('label', {}, 'عنوان الباقة *', titleEl),
+    h('label', {}, 'الوصف', descEl),
+    h('div', { class: 'price-row' },
+      h('label', {}, 'السعر (دج — يُعرض أيضًا عند التفعيل كمجاني)', priceEl),
+      h('label', { class: 'chk', style: 'min-height:44px' }, freeEl, 'مجاني')),
+    isEdit
+      ? h('label', {}, 'الأستاذ', teachEl)
+      : h('div', { class: 'two-col' },
+          h('label', {}, 'الشعبة (اختياري)', filEl),
+          h('label', {}, 'الأستاذ (اختياري)', teachEl)),
+    h('div', {},
+      h('div', { class: 'picker-head' },
+        h('span', { style: 'font-weight:500' }, 'الدروس المضمنة في الباقة'),
+        pickerCount),
+      h('div', { class: 'course-picker' }, pickerSearch, pickerList),
+      isEdit && h('p', { class: 'hint' }, 'تُرسل الحقول الإضافية (مجاني/الأستاذ/الدروس) في التعديل فقط إذا قمت بتغييرها.')),
+    h('div', {}, h('label', {}, 'صورة الباقة (اختياري)', img.input), img.previewWrap)
+  ], async () => {
+    const title = titleEl.value.trim();
+    if (!title) throw Error('عنوان الباقة مطلوب');
+    const curIds = [...selectedIds].map(Number).filter(Number.isFinite);
+
+    if (!isEdit) {
+      const payload = { title, free: freeEl.checked };
+      if (descEl.value.trim()) payload.description = descEl.value.trim();
+      payload.price = priceEl.value !== '' ? Number(priceEl.value) : 0;
+      if (filEl.value) payload.filier_id = Number(filEl.value);
+      if (teachEl.value) payload.teacher_id = Number(teachEl.value);
+      if (curIds.length) payload.courseIds = curIds;
+      if (img.input.files[0]) payload.image = img.input.files[0];
+      const res = await api('POST', '/packs', fd(payload));
+      const createdId = unwrapPackDetail(res)?.id;
+      return createdId ? { redirect: 'pack/' + createdId } : true;
+    }
+
+    const payload = { id: existing.id, title, description: descEl.value.trim() };
+    if (priceEl.value !== '') payload.price = Number(priceEl.value);
+    if (freeEl.checked !== initFree) payload.free = freeEl.checked;
+    if (teachEl.value && teachEl.value !== initTeacher) payload.teacher_id = Number(teachEl.value);
+    if ([...selectedIds].sort().join(',') !== sortedInitIds) payload.courseIds = curIds;
+    if (img.input.files[0]) payload.image = img.input.files[0];
+    await api('POST', '/packs/update', fd(payload));
+  }, isEdit ? 'حفظ التعديلات' : 'إنشاء الباقة', img.cleanup, isEdit ? 'fas fa-pen' : 'fas fa-plus');
+}
+
+function openEditSource(courseId, src) {
+  const nameEl = h('input', { type: 'text', dir: 'auto', value: src.name ?? src.title ?? '' });
+  const typeEl = h('select', {}, ['pdf', 'video', 'ressource'].map(t => h('option', { value: t, selected: src.type === t }, TR[t] || t)));
+  const fileEl = h('input', { type: 'file' });
+  const curUrl = sourceUrl(src);
+  fieldDialog('تعديل المصدر', [
+    h('label', {}, 'الاسم *', nameEl),
+    h('label', {}, 'النوع *', typeEl),
+    h('div', {},
+      h('label', {}, 'استبدال الملف (اختياري)', fileEl),
+      curUrl && h('p', { class: 'cur-file' }, 'الملف/الرابط الحالي:', h('a', { class: 'open', href: media(curUrl), target: '_blank', rel: 'noopener' }, 'فتح')))
+  ], async () => {
+    const name = nameEl.value.trim();
+    if (!name) throw Error('اسم المصدر مطلوب');
+    const payload = { source_id: src.id, course_id: courseId, name, type: typeEl.value };
+    if (fileEl.files[0]) payload.file = fileEl.files[0];
+    await api('POST', '/courses/sources/update', fd(payload));
+  });
+}
+
+function openRenameQcm(q) {
+  const el = h('input', { type: 'text', dir: 'auto', value: q.name ?? q.title ?? '' });
+  fieldDialog('تعديل اسم QCM', [h('label', {}, 'الاسم *', el)], async () => {
+    const name = el.value.trim();
+    if (!name) throw Error('الاسم مطلوب');
+    if (name === (q.name ?? q.title ?? '')) return 'unchanged';
+    await api('PUT', '/courses/qcm/' + q.id, { name });
+  });
+}
+function openEditQuestion(q) {
+  const el = h('textarea', { dir: 'auto', rows: 3 }, q.name ?? q.title ?? q.qst ?? '');
+  fieldDialog('تعديل السؤال', [h('label', {}, 'نص السؤال *', el)], async () => {
+    const name = el.value.trim();
+    if (!name) throw Error('نص السؤال مطلوب');
+    if (name === (q.name ?? q.title ?? q.qst ?? '')) return 'unchanged';
+    await api('POST', '/courses/question/' + q.id, fd({ name }));
+  });
+}
+function openEditResponse(r) {
+  const el = h('textarea', { dir: 'auto', rows: 2 }, r.title ?? r.name ?? r.response ?? '');
+  fieldDialog('تعديل الإجابة', [h('label', {}, 'نص الإجابة *', el)], async () => {
+    const title = el.value.trim();
+    if (!title) throw Error('نص الإجابة مطلوب');
+    if (title === (r.title ?? r.name ?? r.response ?? '')) return 'unchanged';
+    await api('PUT', '/courses/response/' + r.id, { title });
+  });
+}
+
+/* ---------- course list card & table ---------- */
+function courseCard(c, { hideTeacher = false } = {}) {
+  const open = () => { location.hash = 'course/' + c.id; };
+  const t = c.teacher;
+  const tUid = uid(t) ?? c.teacher_id;
+  const tName = nameOf(t) || (c.teacher_id ? 'أستاذ #' + c.teacher_id : 'غير محدد');
+  const matName = nameOf(c.matier);
+  const filNames = (c._filiers?.length ? c._filiers : (c.filier ? [c.filier] : [])).map(nameOf).filter(Boolean);
+  const nivName = nameOf(c.niveau);
+  const sales = getSales(c);
+  const profit = getProfit(c);
+
+  return h('article', { class: 'course-card', tabindex: 0, onclick: e => { if (!e.target.closest('button,a')) open(); }, onkeydown: e => { if (e.key === 'Enter' && e.target === e.currentTarget) open(); } },
+    h('div', { class: 'cover' },
+      imgEl(c.image, '', c.title ?? c.name ?? 'د', c.title ?? '', 'cover-av'),
+      h('span', { class: 'price-pill' + (c.free === true ? ' free' : '') }, pricePillText(c))),
+    h('div', { class: 'card-body' },
+      h('h3', { class: 'card-title', dir: 'auto' }, c.title ?? c.name ?? 'درس بدون عنوان'),
+      c.description && h('p', { class: 'card-desc', dir: 'auto' }, c.description),
+      h('div', { class: 'tag-row' },
+        matName && h('span', { class: 'tag' }, matName),
+        ...filNames.slice(0, 2).map(n => h('span', { class: 'tag blue' }, n)),
+        nivName && h('span', { class: 'tag gold' }, nivName)),
+      !hideTeacher && (tUid ? h('a', { class: 'teacher-chip', href: `/legacy/teacher-profile.html?profile=1#teacher/${encodeURIComponent(tUid)}`, target: '_blank', rel: 'noopener noreferrer', onclick: e => e.stopPropagation() },
+        imgEl(t?.profileImage ?? t?.image, 'sm round', tName, tName, 'av round'),
+        h('div', { style: 'min-width:0' },
+          h('small', {}, 'الأستاذ'),
+          h('div', { class: 't-name', dir: 'auto' }, tName)))
+        : h('div', { class: 'teacher-chip' },
+          h('span', { class: 'av round' }, '؟'),
+          h('div', {}, h('small', {}, 'الأستاذ'), h('div', { class: 't-name' }, tName))))),
+    h('div', { class: 'card-metrics' },
+      h('div', {}, h('small', {}, 'السعر'), h('strong', {}, priceNumText(c))),
+      h('div', {}, h('small', {}, 'المبيعات'), h('strong', {}, sales != null ? num(sales) : '—')),
+      h('div', { class: 'is-profit' }, h('small', {}, 'الأرباح'), h('strong', {}, profit != null ? money(profit) : '—'))),
+    h('div', { class: 'card-foot' },
+      h('span', { class: 'date-note' }, c.createdAt ? fmtDate(c.createdAt) : ''),
+      h('div', { class: 'tools' },
+        h('button', { type: 'button', onclick: e => { e.stopPropagation(); open(); } }, 'التفاصيل'),
+        h('button', { type: 'button', onclick: async e => { e.stopPropagation(); try { await openEditCourse(c); } catch (err) { toast(err.message); } } }, ico('fas fa-pen'), 'تعديل'))));
+}
+
+function coursesTable(rows) {
+  return h('div', { class: 'box' }, h('table', {},
+    h('thead', {}, h('tr', {}, ['الدرس', 'الأستاذ', 'المادة', 'الشعبة', 'السعر', 'الحالة', 'المبيعات', 'الأرباح', ''].map(x => h('th', {}, x)))),
+    h('tbody', {}, rows.map(c => {
+      const t = c.teacher, tUid = uid(t) ?? c.teacher_id;
+      const tName = nameOf(t) || (c.teacher_id ? '#' + c.teacher_id : '-');
+      const sales = getSales(c), profit = getProfit(c);
+      return h('tr', { onclick: e => { if (!e.target.closest('a,button')) location.hash = 'course/' + c.id; } },
+        h('td', {}, h('div', { class: 'who' }, imgEl(c.image, 'sm', c.title ?? 'د'), h('div', {}, h('b', { dir: 'auto' }, c.title ?? c.name ?? '-'), c.description && h('small', { dir: 'auto' }, String(c.description).slice(0, 50))))),
+        h('td', {}, tUid ? h('a', { href: '#teacher/' + tUid, class: 'who', style: 'text-decoration:none;color:inherit' }, imgEl(t?.profileImage ?? t?.image, 'sm round', tName, tName, 'av round'), h('span', { dir: 'auto' }, tName)) : tName),
+        h('td', {}, nameOf(c.matier) || '-'),
+        h('td', {}, (c._filiers?.length ? c._filiers.map(nameOf).join('، ') : nameOf(c.filier)) || '-'),
+        h('td', { class: 'num-cell' }, priceNumText(c)),
+        h('td', {}, h('span', { class: c.free === true ? 'tag' : 'tag gold' }, c.free === true ? 'مجاني' : 'مدفوع')),
+        h('td', { class: 'num-cell' }, sales != null ? num(sales) : '—'),
+        h('td', { class: 'profit-cell' }, profit != null ? money(profit) : '—'),
+        h('td', {}, h('div', { class: 'tools' }, h('button', { type: 'button', onclick: async e => { e.stopPropagation(); try { await openEditCourse(c); } catch (err) { toast(err.message); } } }, ico('fas fa-pen'), 'تعديل'))));
+    }))));
+}
+
+async function coursesPage(main) {
+  const [filieres, matieres, teachers] = await Promise.all([
+    getFilieres().catch(() => []),
+    getMatieres().catch(() => []),
+    getTeachers().catch(() => [])
+  ]);
+  const allCourses = await fetchCoursesByFiliere(filters.filier);
+  const gridWrap = h('div');
+
+  const filSel = h('select', { 'aria-label': 'الشعبة', onchange: e => { filters.filier = e.target.value; filters.matier = 'all'; route(); } },
+    h('option', { value: 'all', selected: filters.filier === 'all' }, 'كل الشعب'),
+    filieres.map(f => h('option', { value: f.id, selected: String(f.id) === String(filters.filier) }, [f.name, f.niveau?.name].filter(Boolean).join(' - '))));
+  const availMats = filters.filier === 'all' ? matieres : matieres.filter(m => String(m.filier_id ?? m.filier?.id ?? m.filiere_id) === String(filters.filier));
+  const matSel = h('select', { 'aria-label': 'المادة', onchange: e => { filters.matier = e.target.value; draw(); } },
+    h('option', { value: 'all', selected: filters.matier === 'all' }, 'كل المواد'),
+    availMats.map(m => h('option', { value: m.id, selected: String(m.id) === String(filters.matier) }, [m.name, filters.filier === 'all' ? m.filier?.name : ''].filter(Boolean).join(' - '))));
+  const teachSel = h('select', { 'aria-label': 'الأستاذ', onchange: e => { filters.teacher = e.target.value; draw(); } },
+    h('option', { value: 'all', selected: filters.teacher === 'all' }, 'كل الأساتذة'),
+    teachers.map(t => {
+      const id = uid(t);
+      return h('option', { value: id, selected: String(id) === String(filters.teacher) }, nameOf(t) || ('#' + id));
+    }));
+  const priceSel = h('select', { 'aria-label': 'الحالة', onchange: e => { filters.pricing = e.target.value; draw(); } },
+    [['all', 'الكل (مجاني ومدفوع)'], ['free', 'مجاني فقط'], ['paid', 'مدفوع فقط']].map(([v, l]) => h('option', { value: v, selected: filters.pricing === v }, l)));
+  const sortSel = h('select', { 'aria-label': 'الترتيب', onchange: e => { filters.sort = e.target.value; draw(); } },
+    SORT_OPTIONS.map(([v, l]) => h('option', { value: v, selected: filters.sort === v }, l)));
+  const qInput = h('input', { type: 'search', placeholder: 'ابحث بعنوان الدرس أو الوصف أو الأستاذ…', 'aria-label': 'بحث', dir: 'auto', value: filters.q, oninput: e => { filters.q = e.target.value; draw(); } });
+
+  const bCards = h('button', { type: 'button', onclick: () => { coursesView = 'cards'; ls.coursesView = 'cards'; syncToggle(); draw(); } }, ico('fas fa-grip'), 'بطاقات');
+  const bTable = h('button', { type: 'button', onclick: () => { coursesView = 'table'; ls.coursesView = 'table'; syncToggle(); draw(); } }, ico('fas fa-table'), 'جدول');
+  const syncToggle = () => { bCards.classList.toggle('on', coursesView === 'cards'); bTable.classList.toggle('on', coursesView === 'table'); };
+  syncToggle();
+
+  const kpiWrap = h('div', { class: 'kpis' });
+  const draw = () => {
+    const q = filters.q.trim().toLowerCase();
+    const filtered = allCourses.filter(c => {
+      if (filters.matier !== 'all' && String(c.matier_id ?? c.matier?.id ?? c.matiere?.id) !== String(filters.matier)) return false;
+      if (filters.teacher !== 'all') {
+        const ids = [c.teacher_id, uid(c.teacher), c.teacher?.id].filter(x => x != null).map(String);
+        if (!ids.includes(String(filters.teacher))) return false;
+      }
+      if (filters.pricing === 'free' && c.free !== true) return false;
+      if (filters.pricing === 'paid' && c.free === true) return false;
+      if (q) {
+        const hay = [c.title, c.name, c.description, nameOf(c.teacher), c.teacher?.email, nameOf(c.matier), nameOf(c.filier)].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const shown = sortItems(filtered, filters.sort);
+    const freeCount = shown.filter(c => c.free === true).length;
+    const paidCount = shown.length - freeCount;
+    const hasSales = shown.some(c => getSales(c) !== null);
+    const hasProfit = shown.some(c => getProfit(c) !== null);
+    const totalSales = shown.reduce((a, c) => a + (getSales(c) ?? 0), 0);
+    const totalProfit = shown.reduce((a, c) => a + (getProfit(c) ?? 0), 0);
+    const uniqueTeachers = new Set(shown.map(c => uid(c.teacher) ?? c.teacher_id).filter(Boolean)).size;
+
+    kpiWrap.replaceChildren(
+      h('div', { class: 'kpi' }, h('div', { class: 'kpi-ic indigo' }, ico('fas fa-circle-play')), h('div', {}, h('div', { class: 'kpi-val' }, num(shown.length)), h('div', { class: 'kpi-lbl' }, 'عدد الدروس'))),
+      h('div', { class: 'kpi' }, h('div', { class: 'kpi-ic warn' }, ico('fas fa-users')), h('div', {}, h('div', { class: 'kpi-val' }, hasSales ? num(totalSales) : '—'), h('div', { class: 'kpi-lbl' }, 'إجمالي المبيعات'))),
+      h('div', { class: 'kpi' }, h('div', { class: 'kpi-ic ok' }, ico('fas fa-coins')), h('div', {}, h('div', { class: 'kpi-val' }, hasProfit ? money(totalProfit) : '—'), h('div', { class: 'kpi-lbl' }, 'إجمالي الأرباح'))),
+      h('div', { class: 'kpi' }, h('div', { class: 'kpi-ic info' }, ico('fas fa-chalkboard-user')), h('div', {}, h('div', { class: 'kpi-val' }, num(uniqueTeachers)), h('div', { class: 'kpi-lbl' }, 'الأساتذة'))));
+
+    if (!shown.length) {
+      gridWrap.replaceChildren(h('div', { class: 'box pad' }, h('p', { class: 'empty' }, q || filters.matier !== 'all' || filters.teacher !== 'all' || filters.pricing !== 'all' ? 'لا توجد دروس مطابقة للفلاتر الحالية.' : 'لا توجد دروس في هذه الشعبة بعد.')));
+      return;
+    }
+    gridWrap.replaceChildren(coursesView === 'table' ? coursesTable(shown) : h('div', { class: 'course-grid' }, shown.map(courseCard)));
+  };
+
+  draw();
+  main.replaceChildren(
+    h('div', { class: 'head' },
+      h('h1', {}, 'الدروس'),
+      h('div', { class: 'view-toggle', role: 'group', 'aria-label': 'طريقة العرض' }, bCards, bTable),
+      h('button', { type: 'button', onclick: () => { cache = {}; route(); } }, ico('fas fa-rotate-right'), 'تحديث')),
+    kpiWrap,
+    h('div', { class: 'box filters' }, qInput, filSel, matSel, teachSel, priceSel, sortSel),
+    gridWrap);
+}
+
+/* ---------- packs listing, card, table & detail ---------- */
+function packCard(p, { hideTeacher = false } = {}) {
+  const open = () => { location.hash = 'pack/' + p.id; };
+  const t = p.teacher;
+  const tUid = uid(t) ?? p.teacher_id;
+  const tName = nameOf(t) || (p.teacher_id ? 'أستاذ #' + p.teacher_id : 'غير محدد');
+  const filNames = (p._filiers?.length ? p._filiers : (p.filier ? [p.filier] : [])).map(nameOf).filter(Boolean);
+  const cCount = getCoursesCount(p);
+  const sales = getSales(p);
+  const profit = getProfit(p);
+
+  return h('article', { class: 'course-card', tabindex: 0, onclick: e => { if (!e.target.closest('button,a')) open(); }, onkeydown: e => { if (e.key === 'Enter' && e.target === e.currentTarget) open(); } },
+    h('div', { class: 'cover pack-cover' },
+      imgEl(p.image, '', p.title ?? p.name ?? 'ب', p.title ?? '', 'cover-av'),
+      h('span', { class: 'price-pill' + (p.free === true ? ' free' : '') }, pricePillText(p)),
+      h('span', { class: 'count-pill' }, num(cCount) + (cCount === 1 ? ' درس' : ' دروس'))),
+    h('div', { class: 'card-body' },
+      h('h3', { class: 'card-title', dir: 'auto' }, p.title ?? p.name ?? 'باقة بدون عنوان'),
+      p.description && h('p', { class: 'card-desc', dir: 'auto' }, p.description),
+      h('div', { class: 'tag-row' },
+        h('span', { class: 'tag gold' }, 'باقة'),
+        ...filNames.slice(0, 2).map(n => h('span', { class: 'tag blue' }, n)),
+        nameOf(p.niveau) && h('span', { class: 'tag off' }, nameOf(p.niveau))),
+      !hideTeacher && (tUid ? h('a', { class: 'teacher-chip', href: `/legacy/teacher-profile.html?profile=1#teacher/${encodeURIComponent(tUid)}`, target: '_blank', rel: 'noopener noreferrer', onclick: e => e.stopPropagation() },
+        imgEl(t?.profileImage ?? t?.image, 'sm round', tName, tName, 'av round'),
+        h('div', { style: 'min-width:0' },
+          h('small', {}, 'الأستاذ'),
+          h('div', { class: 't-name', dir: 'auto' }, tName)))
+        : h('div', { class: 'teacher-chip' },
+          h('span', { class: 'av round' }, '؟'),
+          h('div', {}, h('small', {}, 'الأستاذ'), h('div', { class: 't-name' }, tName))))),
+    h('div', { class: 'card-metrics' },
+      h('div', {}, h('small', {}, 'السعر'), h('strong', {}, priceNumText(p))),
+      h('div', {}, h('small', {}, 'المبيعات'), h('strong', {}, sales != null ? num(sales) : '—')),
+      h('div', { class: 'is-profit' }, h('small', {}, 'الأرباح'), h('strong', {}, profit != null ? money(profit) : '—'))),
+    h('div', { class: 'card-foot' },
+      h('span', { class: 'date-note' }, p.createdAt ? fmtDate(p.createdAt) : ''),
+      h('div', { class: 'tools' },
+        h('button', { type: 'button', onclick: e => { e.stopPropagation(); open(); } }, 'التفاصيل'),
+        h('button', { type: 'button', onclick: async e => { e.stopPropagation(); try { await openPackDialog(p); } catch (err) { toast(err.message); } } }, ico('fas fa-pen'), 'تعديل'))));
+}
+
+function packsTable(rows) {
+  return h('div', { class: 'box' }, h('table', {},
+    h('thead', {}, h('tr', {}, ['الباقة', 'الأستاذ', 'الشعبة', 'الدروس', 'السعر', 'الحالة', 'المبيعات', 'الأرباح', ''].map(x => h('th', {}, x)))),
+    h('tbody', {}, rows.map(p => {
+      const t = p.teacher, tUid = uid(t) ?? p.teacher_id;
+      const tName = nameOf(t) || (p.teacher_id ? '#' + p.teacher_id : '-');
+      const sales = getSales(p), profit = getProfit(p);
+      return h('tr', { onclick: e => { if (!e.target.closest('a,button')) location.hash = 'pack/' + p.id; } },
+        h('td', {}, h('div', { class: 'who' }, imgEl(p.image, 'sm', p.title ?? 'ب'), h('div', {}, h('b', { dir: 'auto' }, p.title ?? p.name ?? '-'), p.description && h('small', { dir: 'auto' }, String(p.description).slice(0, 50))))),
+        h('td', {}, tUid ? h('a', { href: '#teacher/' + tUid, class: 'who', style: 'text-decoration:none;color:inherit' }, imgEl(t?.profileImage ?? t?.image, 'sm round', tName, tName, 'av round'), h('span', { dir: 'auto' }, tName)) : tName),
+        h('td', {}, (p._filiers?.length ? p._filiers.map(nameOf).join('، ') : nameOf(p.filier)) || '-'),
+        h('td', { class: 'num-cell' }, num(getCoursesCount(p))),
+        h('td', { class: 'num-cell' }, priceNumText(p)),
+        h('td', {}, h('span', { class: p.free === true ? 'tag' : 'tag gold' }, p.free === true ? 'مجاني' : 'مدفوع')),
+        h('td', { class: 'num-cell' }, sales != null ? num(sales) : '—'),
+        h('td', { class: 'profit-cell' }, profit != null ? money(profit) : '—'),
+        h('td', {}, h('div', { class: 'tools' }, h('button', { type: 'button', onclick: async e => { e.stopPropagation(); try { await openPackDialog(p); } catch (err) { toast(err.message); } } }, ico('fas fa-pen'), 'تعديل'))));
+    }))));
+}
+
+async function packsPage(main) {
+  const [filieres, teachers] = await Promise.all([
+    getFilieres().catch(() => []),
+    getTeachers().catch(() => [])
+  ]);
+  const allPacks = await fetchPacksByFiliere(pFilters.filier);
+  const gridWrap = h('div');
+
+  const filSel = h('select', { 'aria-label': 'الشعبة', onchange: e => { pFilters.filier = e.target.value; route(); } },
+    h('option', { value: 'all', selected: pFilters.filier === 'all' }, 'كل الشعب'),
+    filieres.map(f => h('option', { value: f.id, selected: String(f.id) === String(pFilters.filier) }, [f.name, f.niveau?.name].filter(Boolean).join(' - '))));
+  const teachSel = h('select', { 'aria-label': 'الأستاذ', onchange: e => { pFilters.teacher = e.target.value; draw(); } },
+    h('option', { value: 'all', selected: pFilters.teacher === 'all' }, 'كل الأساتذة'),
+    teachers.map(t => {
+      const id = uid(t);
+      return h('option', { value: id, selected: String(id) === String(pFilters.teacher) }, nameOf(t) || ('#' + id));
+    }));
+  const priceSel = h('select', { 'aria-label': 'الحالة', onchange: e => { pFilters.pricing = e.target.value; draw(); } },
+    [['all', 'الكل (مجاني ومدفوع)'], ['free', 'مجاني فقط'], ['paid', 'مدفوع فقط']].map(([v, l]) => h('option', { value: v, selected: pFilters.pricing === v }, l)));
+  const sortSel = h('select', { 'aria-label': 'الترتيب', onchange: e => { pFilters.sort = e.target.value; draw(); } },
+    SORT_OPTIONS.map(([v, l]) => h('option', { value: v, selected: pFilters.sort === v }, l)));
+  const qInput = h('input', { type: 'search', placeholder: 'ابحث بعنوان الباقة أو الوصف أو الأستاذ…', 'aria-label': 'بحث', dir: 'auto', value: pFilters.q, oninput: e => { pFilters.q = e.target.value; draw(); } });
+
+  const bCards = h('button', { type: 'button', onclick: () => { packsView = 'cards'; ls.packsView = 'cards'; syncToggle(); draw(); } }, ico('fas fa-grip'), 'بطاقات');
+  const bTable = h('button', { type: 'button', onclick: () => { packsView = 'table'; ls.packsView = 'table'; syncToggle(); draw(); } }, ico('fas fa-table'), 'جدول');
+  const syncToggle = () => { bCards.classList.toggle('on', packsView === 'cards'); bTable.classList.toggle('on', packsView === 'table'); };
+  syncToggle();
+
+  const kpiWrap = h('div', { class: 'kpis' });
+  const draw = () => {
+    const q = pFilters.q.trim().toLowerCase();
+    const filtered = allPacks.filter(p => {
+      if (pFilters.teacher !== 'all') {
+        const ids = [p.teacher_id, uid(p.teacher), p.teacher?.id].filter(x => x != null).map(String);
+        if (!ids.includes(String(pFilters.teacher))) return false;
+      }
+      if (pFilters.pricing === 'free' && p.free !== true) return false;
+      if (pFilters.pricing === 'paid' && p.free === true) return false;
+      if (q) {
+        const hay = [p.title, p.name, p.description, nameOf(p.teacher), p.teacher?.email, nameOf(p.filier)].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    const shown = sortItems(filtered, pFilters.sort);
+    const totalCourses = shown.reduce((a, p) => a + getCoursesCount(p), 0);
+    const hasSales = shown.some(p => getSales(p) !== null);
+    const hasProfit = shown.some(p => getProfit(p) !== null);
+    const totalSales = shown.reduce((a, p) => a + (getSales(p) ?? 0), 0);
+    const totalProfit = shown.reduce((a, p) => a + (getProfit(p) ?? 0), 0);
+
+    kpiWrap.replaceChildren(
+      h('div', { class: 'kpi' }, h('div', { class: 'kpi-ic indigo' }, ico('fas fa-box-open')), h('div', {}, h('div', { class: 'kpi-val' }, num(shown.length)), h('div', { class: 'kpi-lbl' }, 'عدد الباقات'))),
+      h('div', { class: 'kpi' }, h('div', { class: 'kpi-ic info' }, ico('fas fa-circle-play')), h('div', {}, h('div', { class: 'kpi-val' }, num(totalCourses)), h('div', { class: 'kpi-lbl' }, 'إجمالي الدروس'))),
+      h('div', { class: 'kpi' }, h('div', { class: 'kpi-ic warn' }, ico('fas fa-users')), h('div', {}, h('div', { class: 'kpi-val' }, hasSales ? num(totalSales) : '—'), h('div', { class: 'kpi-lbl' }, 'إجمالي المبيعات'))),
+      h('div', { class: 'kpi' }, h('div', { class: 'kpi-ic ok' }, ico('fas fa-coins')), h('div', {}, h('div', { class: 'kpi-val' }, hasProfit ? money(totalProfit) : '—'), h('div', { class: 'kpi-lbl' }, 'إجمالي الأرباح'))));
+
+    if (!shown.length) {
+      gridWrap.replaceChildren(h('div', { class: 'box pad' }, h('p', { class: 'empty' }, q || pFilters.teacher !== 'all' || pFilters.pricing !== 'all' ? 'لا توجد باقات مطابقة للفلاتر الحالية.' : 'لا توجد باقات بعد. اضغط على «إضافة باقة» أعلاه.')));
+      return;
+    }
+    gridWrap.replaceChildren(packsView === 'table' ? packsTable(shown) : h('div', { class: 'course-grid' }, shown.map(packCard)));
+  };
+
+  draw();
+  main.replaceChildren(
+    h('div', { class: 'head' },
+      h('h1', {}, 'الباقات'),
+      h('button', { type: 'button', class: 'p', onclick: async () => { try { await openPackDialog(null); } catch (e) { toast(e.message); } } }, ico('fas fa-plus'), 'إضافة باقة'),
+      h('div', { class: 'view-toggle', role: 'group', 'aria-label': 'طريقة العرض' }, bCards, bTable),
+      h('button', { type: 'button', onclick: () => { cache = {}; route(); } }, ico('fas fa-rotate-right'), 'تحديث')),
+    kpiWrap,
+    h('div', { class: 'box filters' }, qInput, filSel, teachSel, priceSel, sortSel),
+    gridWrap);
+}
+
+async function packDetailPage(main, id, isLive) {
+  const [rawDetail, teachers] = await Promise.all([
+    api('GET', '/packs/' + id),
+    getTeachers().catch(() => [])
+  ]);
+  if (!isLive()) return;
+  const unwrapped = unwrapPackDetail(rawDetail);
+  const basePack = normalizePack(unwrapped, {}, teachers);
+  const tUid = uid(basePack.teacher) ?? basePack.teacher_id;
+  let detailWrap = null;
+  if (tUid) {
+    try { detailWrap = await getTeacherDetail(tUid); } catch { /* fall back */ }
+  }
+  if (!isLive()) return;
+  const detailBody = detailWrap?.raw ? body(detailWrap.raw) : null;
+  const detailUser = detailBody?.user ?? detailBody?.profile?.user ?? detailBody?.teacher?.user ?? null;
+  const teacher = normalizeTeacher(
+    findTeacherInList(teachers, basePack),
+    basePack.teacher,
+    detailWrap?.data,
+    detailUser ? { user: detailUser } : null
+  );
+
+  let packCourses = (Array.isArray(unwrapped.courses) ? unwrapped.courses : []).map(item => {
+    const inner = item?.course && typeof item.course === 'object' ? { ...item, ...item.course } : (typeof item === 'number' || typeof item === 'string' ? { id: Number(item) } : item);
+    return normalizeCourse(inner, { filier: basePack.filier }, teachers);
+  }).filter(x => x && typeof x === 'object');
+
+  if (packCourses.some(c => c.title == null || !hasVal(c.price) || !c.teacher)) {
+    const allCourses = await fetchCoursesByFiliere(basePack.filier?.id || 'all').catch(() => []);
+    if (!isLive()) return;
+    const byId = new Map(allCourses.map(c => [String(c.id), c]));
+    packCourses = packCourses.map(c => {
+      const match = byId.get(String(c.id));
+      return match ? normalizeCourse({ ...match, ...c, teacher: c.teacher ?? match.teacher, matier: c.matier ?? match.matier, filier: c.filier ?? match.filier }, {}, teachers) : c;
+    });
+  }
+
+  const sales = getSales(unwrapped);
+  const profit = getProfit(unwrapped);
+  const cCount = Math.max(getCoursesCount(unwrapped), packCourses.length);
+  const embeddedStudents = Array.isArray(unwrapped.students) ? unwrapped.students : null;
+
+  const RESERVED = new Set(['id', 'title', 'name', 'description', 'image', 'price', 'free', 'filier', 'filiere', 'filier_id', 'filiere_id', 'niveau', 'niveau_id', 'teacher', 'teacher_id', 'teacherId', 'courses', 'courseIds', 'coursesCount', 'courses_count', 'students', 'createdAt', 'updatedAt', '_filiers', '_count', 'counts', 'success', 'token', ...METRIC_KEYS]);
+  const extraStats = [], extraObj = {};
+  for (const [k, v] of Object.entries(unwrapped)) {
+    if (RESERVED.has(k) || HIDE.test(k) || v == null || v === '' || (Array.isArray(v) && !v.length)) continue;
+    if (typeof v === 'number') extraStats.push([k, v]);
+    else extraObj[k] = v;
+  }
+
+  const statTiles = [
+    { label: 'السعر', val: priceNumText(basePack) },
+    { label: 'الدروس', val: num(cCount) },
+    { label: 'المبيعات', val: sales != null ? num(sales) : '—' },
+    { label: 'الأرباح', val: profit != null ? money(profit) : '—', cls: 'profit-tile' },
+    ...extraStats.map(([k, v]) => ({ label: nice(k), val: MONEY_KEY.test(k) ? money(v) : num(v) }))
+  ];
+
+  const hero = h('section', { class: 'box hero pack-hero' },
+    h('div', { class: 'hero-cover' }, imgEl(basePack.image, '', basePack.title ?? 'ب', basePack.title ?? '', 'cover-av')),
+    h('div', { class: 'intro' },
+      h('div', { class: 'tag-row' },
+        h('span', { class: 'tag gold' }, 'باقة'),
+        h('span', { class: basePack.free === true ? 'tag' : 'tag blue' }, basePack.free === true ? 'مجاني' : 'مدفوع'),
+        h('span', { class: 'tag off' }, 'السعر: ' + priceNumText(basePack)),
+        nameOf(basePack.filier) && h('span', { class: 'tag blue' }, nameOf(basePack.filier)),
+        nameOf(basePack.niveau) && h('span', { class: 'tag off' }, nameOf(basePack.niveau))),
+      h('h1', { dir: 'auto' }, basePack.title ?? basePack.name ?? ('باقة #' + id)),
+      basePack.description && h('p', { class: 'prose', dir: 'auto' }, basePack.description),
+      basePack.createdAt && h('small', { style: 'color:var(--mute)' }, 'تاريخ الإنشاء: ' + fmtDate(basePack.createdAt)),
+      h('div', { class: 'bar' },
+        h('button', { type: 'button', class: 'p', onclick: async () => { try { await openPackDialog({ ...basePack, courses: packCourses }); } catch (e) { toast(e.message); } } }, ico('fas fa-pen'), 'تعديل الباقة'),
+        armDanger('حذف الباقة', async () => { await api('DELETE', '/packs/' + id); cache = {}; toast('تم حذف الباقة'); location.hash = 'packs'; }, { icon: 'fas fa-trash' }),
+        h('button', { type: 'button', onclick: () => { cache = {}; route(); } }, ico('fas fa-rotate-right'), 'تحديث'))));
+
+  const tabs = [
+    { id: 'courses', label: 'الدروس داخل الباقة', title: 'الدروس المضمنة', count: packCourses.length,
+      body: packCourses.length ? h('div', { class: 'course-grid' }, packCourses.map(courseCard)) : h('p', { class: 'empty' }, 'لا توجد دروس مرتبطة بهذه الباقة بعد.') }
+  ];
+  if (embeddedStudents) {
+    tabs.push({ id: 'students', label: 'الطلاب', title: 'الطلاب المشتركون', count: embeddedStudents.length, body: studentsListView(embeddedStudents) });
+  }
+  if (Object.keys(extraObj).length) {
+    tabs.push({ id: 'extra', label: 'بيانات إضافية', title: 'بيانات إضافية من الخادم', count: Object.keys(extraObj).length, body: tree(extraObj) });
+  }
+
+  let active = tabs.some(t => t.id === packTabs[id]) ? packTabs[id] : 'courses';
+  const btns = [], panels = [];
+  const select = tid => {
+    active = tid; packTabs[id] = tid;
+    btns.forEach(x => { const on = x.dataset.tab === tid; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; });
+    panels.forEach(p => { p.hidden = p.dataset.tabPanel !== tid; });
+  };
+  tabs.forEach(t => {
+    btns.push(h('button', { type: 'button', role: 'tab', 'data-tab': t.id, onclick: () => select(t.id) }, t.label, h('span', { class: 'tag' }, t.count)));
+    panels.push(h('div', { class: 'tab-panel', role: 'tabpanel', 'data-tab-panel': t.id },
+      h('div', { class: 'tab-head' }, h('h3', {}, t.title, h('span', { class: 'tag' }, t.count))),
+      t.body));
+  });
+  select(active);
+
+  main.replaceChildren(
+    h('button', { type: 'button', class: 'back', onclick: () => history.length > 1 ? history.back() : (location.hash = 'packs') }, ico('fas fa-arrow-right'), 'رجوع إلى الباقات'),
+    hero,
+    teacherCard(teacher, tUid),
+    h('div', { class: 'tiles' }, statTiles.map(t => h('div', { class: t.cls }, h('strong', {}, t.val), h('span', {}, t.label)))),
+    h('div', { class: 'box tree' }, h('div', { class: 'task-tabbar', role: 'tablist', 'aria-label': 'محتوى الباقة' }, btns), panels));
+}
+
+/* ---------- teacher card (compact on course/pack detail; full on teacher profile) ---------- */
+const SKIP_TEACHER_STAT = new Set(['user_id', 'bacMoyen', 'active', 'isActive', 'enabled']);
+
+function teacherCard(t, tUid, opts = {}) {
+  if (!t && !tUid) return h('div', { class: 'box pad' }, h('p', { class: 'empty' }, 'لا توجد بيانات أستاذ مرفقة.'));
+  const name = nameOf(t) || ('أستاذ #' + tUid);
+  const avatar = t?.profileImage ?? t?.image ?? t?.avatar;
+  const gender = t?.gender ? (TR[t.gender] || t.gender) : null;
+  const activeVal = getTeacherActive(t);
+  const joinedAt = t?.user?.createdAt ?? t?.user?.created_at ?? t?.createdAt ?? t?.created_at ?? null;
+  const hasJoinedAt = joinedAt != null && joinedAt !== '' && !isNaN(Date.parse(joinedAt));
+
+  if (!opts.isProfile) {
+    return h('section', { class: 'box teacher-card', 'aria-label': 'بيانات الأستاذ' },
+      imgEl(avatar, 'face', name, name, 'face av'),
+      h('div', { class: 't-info' },
+        h('div', { class: 't-head' },
+          h('span', { class: 'tag gold' }, 'الأستاذ'),
+          h('h2', { dir: 'auto' }, name),
+          gender && h('span', { class: 'tag off' }, gender),
+          activeVal !== null && h('span', { class: activeVal ? 'tag' : 'tag bad' },
+            ico(activeVal ? 'fas fa-check-circle' : 'fas fa-ban'), activeVal ? 'مفعّل' : 'معطّل')),
+        hasJoinedAt && h('div', { class: 'tag-row' },
+          h('span', { class: 'tag off' },
+            ico('fas fa-calendar-days'), 'تاريخ الانضمام: ' + fmtDate(joinedAt)))),
+      tUid && h('div', { class: 't-actions' },
+        h('a', { class: 'open', href: '#teacher/' + tUid }, ico('fas fa-external-link-alt'), 'ملف الأستاذ ودروسه')));
+  }
+
+  const extraStats = Object.entries(t || {}).filter(([k, v]) => typeof v === 'number' && !HIDE.test(k) && !METRIC_KEYS.includes(k) && !SKIP_TEACHER_STAT.has(k));
+  const otherInfo = Object.entries(t || {}).filter(([k, v]) =>
+    !HIDE.test(k) && v != null && v !== '' && !isList(v) && typeof v !== 'number' && typeof v !== 'boolean' &&
+    !['user', 'name', 'title', 'email', 'phone', 'gender', 'bio', 'profileImage', 'image', 'avatar', 'subjects', 'matiers', 'matieres', 'allowedMatiers', 'allowedMatieres', 'allowedModules', 'role', 'active', 'isActive', 'enabled'].includes(k) &&
+    !isImgUrl(k, v));
+
+  return h('section', { class: 'box teacher-card', 'aria-label': 'بيانات الأستاذ' },
+    imgEl(avatar, 'face', name, name, 'face av'),
+    h('div', { class: 't-info' },
+      h('div', { class: 't-head' },
+        h('span', { class: 'tag gold' }, 'الأستاذ'),
+        h('h2', { dir: 'auto' }, name),
+        gender && h('span', { class: 'tag off' }, gender),
+        activeVal !== null && h('span', { class: activeVal ? 'tag' : 'tag bad' },
+          ico(activeVal ? 'fas fa-check-circle' : 'fas fa-ban'), activeVal ? 'مفعّل' : 'معطّل')),
+      (t?.email || t?.phone) && h('div', { class: 'contact-row' },
+        t.email && h('a', { class: 'contact-chip', href: 'mailto:' + t.email, dir: 'ltr' }, ico('fas fa-envelope'), t.email),
+        t.phone && h('a', { class: 'contact-chip', href: 'tel:' + t.phone, dir: 'ltr' }, ico('fas fa-phone'), t.phone)),
+      t?.bio && h('p', { class: 'prose', dir: 'auto', style: 'font-size:14.5px;color:var(--mute)' }, t.bio),
+      (extraStats.length > 0 || otherInfo.length > 0) && h('div', { class: 'tag-row' },
+        extraStats.map(([k, v]) => h('span', { class: 'tag blue' }, nice(k) + ': ' + (MONEY_KEY.test(k) ? money(v) : num(v)))),
+        otherInfo.slice(0, 6).map(([k, v]) => h('span', { class: 'tag off' }, nice(k) + ': ' + (typeof v === 'object' ? (nameOf(v) || JSON.stringify(v)) : (/At$|date$/i.test(k) ? fmtDate(v) : String(v)))))),
+      t?.badges && Array.isArray(t.badges) && t.badges.length > 0 && h('div', { class: 'tag-row' }, t.badges.map(b => h('span', { class: 'tag gold' }, typeof b === 'object' ? (nameOf(b) || JSON.stringify(b)) : String(b)))),
+      h('div', { class: 'profile-actions' },
+        h('button', { type: 'button', class: 'p', onclick: () => openEditTeacherProfile(t, opts.allowedMatiers || []) }, ico('fas fa-user-edit'), 'تعديل الملف'),
+        h('button', { type: 'button', onclick: () => openChangePasswordDialog(t) }, ico('fas fa-key'), 'تغيير كلمة المرور'),
+        makeTeacherToggleBtn(t),
+        makeUnlinkDevicesBtn(t),
+        h('button', { type: 'button', onclick: async () => { try { await openAddAllowedMatierDialog(t, opts.allowedMatiers || []); } catch (e) { toast(e.message); } } }, ico('fas fa-plus'), 'إضافة مادة مسموح بها'))));
+}
+
+/* ---------- course content tabs ---------- */
+function sourceRow(courseId, src) {
+  const url = sourceUrl(src);
+  const yt = isYouTubeUrl(url) ? youTubeEmbed(url) : null;
+  const vidFile = isVideoFile(url);
+  const previewWrap = h('div', { class: 'video-wrap', hidden: true });
+  let previewBtn = null;
+  if (yt || vidFile) {
+    previewBtn = h('button', { type: 'button', onclick: () => {
+      if (previewWrap.hidden) {
+        if (!previewWrap.childNodes.length) {
+          previewWrap.append(h('div', { class: 'video-frame' },
+            yt ? h('iframe', { src: yt, title: src.name ?? src.title ?? 'فيديو', allowfullscreen: true, loading: 'lazy' })
+               : h('video', { src: media(url), controls: true, preload: 'metadata' })));
+        }
+        previewWrap.hidden = false; previewBtn.textContent = 'إخفاء المعاينة';
+      } else {
+        previewWrap.hidden = true; previewBtn.textContent = 'معاينة';
+      }
+    } }, 'معاينة');
+  }
+  return h('div', { class: 'file' },
+    h('span', { class: 'av' }, String(TR[src.type] || src.type || 'ملف').slice(0, 4)),
+    h('b', { dir: 'auto' }, src.name ?? src.title ?? 'ملف بدون اسم'),
+    h('div', { class: 'tools' },
+      previewBtn,
+      url && h('a', { class: 'open', href: media(url), target: '_blank', rel: 'noopener' }, src.type === 'video' ? 'فتح الفيديو' : 'فتح'),
+      h('button', { type: 'button', onclick: () => openEditSource(courseId, src) }, 'تعديل'),
+      armDanger('حذف', async () => { await api('DELETE', '/courses/sources/' + src.id); cache = {}; toast('تم حذف المصدر'); route(); }, { icon: 'fas fa-trash' })),
+    previewWrap);
+}
+
+function qcmCards(qcms) {
+  return qcms.map((q, qi) => {
+    const qs = Array.isArray(q.questions) ? q.questions : [];
+    const sum = h('summary', { onclick: e => { if (e.target.closest('.tools')) e.preventDefault(); } },
+      h('span', { class: 'set-title', dir: 'auto' }, q.name ?? q.title ?? ('QCM ' + (qi + 1))),
+      h('span', { class: 'tag', dir: 'ltr' }, qs.length + (qs.length === 1 ? ' question' : ' questions')),
+      h('div', { class: 'tools' },
+        h('button', { type: 'button', onclick: () => openRenameQcm(q) }, 'إعادة التسمية'),
+        armDanger('حذف', async () => { await api('DELETE', '/courses/qcm/' + q.id); cache = {}; toast('تم حذف QCM'); route(); }, { icon: 'fas fa-trash' })));
+
+    const bodyEls = qs.length ? qs.map((u, i) => {
+      const rk = u.reponses ? 'reponses' : 'responses';
+      const reqImg = isReqImg(u);
+      const qImg = u.image || u.qst_image;
+      return h('article', { class: 'quest' + (reqImg ? ' req-img' : '') },
+        h('h4', {},
+          h('span', { class: 'num' }, i + 1),
+          h('span', { class: 'set-title', dir: 'auto' }, u.title ?? u.name ?? u.qst ?? 'سؤال'),
+          reqImg && h('span', { class: 'req-badge' }, 'مطلوب صورة')),
+        qImg && h('a', { href: media(qImg), target: '_blank', rel: 'noopener' }, imgEl(qImg, 'shot', 'صورة السؤال')),
+        h('ul', {}, (u[rk] || []).map(a => {
+          const ok = a.correct ?? a.isCorrect ?? a.is_correct;
+          return h('li', { class: ok ? 'right' : null },
+            h('b', { 'aria-label': ok ? 'صحيح' : 'خطأ' }, ok ? '✓' : '✕'),
+            h('div', { dir: 'auto' },
+              a.title ?? a.name ?? a.response ?? '-',
+              a.justification && h('small', {}, a.justification)),
+            h('div', { class: 'tools' },
+              h('button', { type: 'button', onclick: () => openEditResponse(a) }, 'تعديل'),
+              armDanger('حذف', async () => { await api('DELETE', '/courses/response/' + a.id); cache = {}; toast('تم حذف الإجابة'); route(); })));
+        })),
+        h('div', { class: 'tools' },
+          h('button', { type: 'button', onclick: () => openEditQuestion(u) }, 'تعديل السؤال'),
+          armDanger('حذف السؤال', async () => { await api('DELETE', '/courses/question/' + u.id); cache = {}; toast('تم حذف السؤال'); route(); })));
+    }) : [h('p', { class: 'empty' }, 'لا توجد أسئلة في هذه المجموعة.')];
+
+    return h('details', { class: 'set', open: qcms.length < 3 }, sum, bodyEls);
+  });
+}
+
+function studentsTabContent(courseId, tabTag) {
+  const wrap = h('div', {}, h('p', { class: 'skeleton' }, 'جارٍ تحميل قائمة الطلاب…'));
+  let loaded = false;
+  const loadNow = async () => {
+    if (loaded) return;
+    loaded = true;
+    try {
+      const rows = list(await api('GET', '/courses/' + courseId + '/students'));
+      if (tabTag) tabTag.textContent = rows.length;
+      wrap.replaceChildren(studentsListView(rows));
+    } catch (e) {
+      loaded = false;
+      wrap.replaceChildren(h('p', { class: 'error' }, e.message), h('button', { type: 'button', onclick: loadNow }, 'أعد المحاولة'));
+    }
+  };
+  return { el: wrap, loadNow };
+}
+
+function courseContentView(courseId, content, extraObj) {
+  const { pdf, video, ressource, qcms } = content;
+  const studentsTag = h('span', { class: 'tag' }, '…');
+  const studentsView = studentsTabContent(courseId, studentsTag);
+  const hasExtra = extraObj && Object.keys(extraObj).length > 0;
+
+  const tabs = [
+    { id: 'pdf', label: 'PDF', title: 'ملفات PDF', count: pdf.length,
+      body: pdf.length ? pdf.map(s => sourceRow(courseId, s)) : h('p', { class: 'empty' }, 'لا توجد ملفات PDF في هذا الدرس.') },
+    { id: 'qcm', label: 'QCM', title: 'أسئلة QCM', count: qcms.length,
+      body: qcms.length ? qcmCards(qcms) : h('p', { class: 'empty' }, 'لا توجد أسئلة QCM في هذا الدرس.') },
+    { id: 'video', label: 'فيديو', title: 'الفيديوهات', count: video.length,
+      body: video.length ? video.map(s => sourceRow(courseId, s)) : h('p', { class: 'empty' }, 'لا توجد فيديوهات في هذا الدرس.') },
+    { id: 'ressource', label: 'موارد', title: 'الموارد', count: ressource.length,
+      body: ressource.length ? ressource.map(s => sourceRow(courseId, s)) : h('p', { class: 'empty' }, 'لا توجد موارد إضافية.') },
+    { id: 'students', label: 'الطلاب', title: 'الطلاب المسجلون', countEl: studentsTag, onOpen: studentsView.loadNow,
+      body: studentsView.el }
+  ];
+  if (hasExtra) {
+    tabs.push({ id: 'extra', label: 'بيانات إضافية', title: 'بيانات إضافية من الخادم', count: Object.keys(extraObj).length, body: tree(extraObj) });
+  }
+
+  let active = tabs.some(t => t.id === courseTabs[courseId]) ? courseTabs[courseId] : 'pdf';
+  const btns = [], panels = [];
+  const select = id => {
+    active = id; courseTabs[courseId] = id;
+    btns.forEach(x => { const on = x.dataset.tab === id; x.classList.toggle('on', on); x.setAttribute('aria-selected', String(on)); x.tabIndex = on ? 0 : -1; });
+    panels.forEach(p => { p.hidden = p.dataset.tabPanel !== id; });
+    tabs.find(t => t.id === id)?.onOpen?.();
+    updateReqImgNavVisibility();
+  };
+  const onKey = e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    const i = tabs.findIndex(t => t.id === active);
+    const step = e.key === 'ArrowLeft' ? 1 : -1;
+    const next = tabs[(i + step + tabs.length) % tabs.length];
+    e.preventDefault(); select(next.id); btns.find(x => x.dataset.tab === next.id)?.focus();
+  };
+  tabs.forEach(t => {
+    const bEl = h('button', { type: 'button', role: 'tab', 'data-tab': t.id, id: `course-${courseId}-tab-${t.id}`, 'aria-controls': `course-${courseId}-panel-${t.id}`, onclick: () => select(t.id), onkeydown: onKey },
+      t.label, t.countEl || h('span', { class: 'tag' }, t.count));
+    const pEl = h('div', { class: 'tab-panel', role: 'tabpanel', 'data-tab-panel': t.id, id: `course-${courseId}-panel-${t.id}`, 'aria-labelledby': `course-${courseId}-tab-${t.id}` },
+      h('div', { class: 'tab-head' }, h('h3', {}, t.title, t.countEl ? null : h('span', { class: 'tag' }, t.count))),
+      t.body);
+    btns.push(bEl); panels.push(pEl);
+  });
+  select(active);
+  return h('div', { class: 'box tree task-tabs' },
+    h('div', { class: 'task-tabbar', role: 'tablist', 'aria-label': 'محتوى الدرس' }, btns),
+    panels);
+}
+
+/* ---------- course detail page ---------- */
+async function courseDetailPage(main, id, isLive) {
+  const [rawDetail, teachers] = await Promise.all([
+    api('GET', '/courses/details/' + id),
+    getTeachers().catch(() => [])
+  ]);
+  if (!isLive()) return;
+  const unwrapped = unwrapCourseDetail(rawDetail);
+  const baseCourse = normalizeCourse(unwrapped, {}, teachers);
+  const tUid = uid(baseCourse.teacher) ?? baseCourse.teacher_id;
+  let detailWrap = null;
+  if (tUid) {
+    try { detailWrap = await getTeacherDetail(tUid); } catch { /* fall back */ }
+  }
+  if (!isLive()) return;
+  const detailBody = detailWrap?.raw ? body(detailWrap.raw) : null;
+  const detailUser = detailBody?.user ?? detailBody?.profile?.user ?? detailBody?.teacher?.user ?? null;
+  const teacher = normalizeTeacher(
+    findTeacherInList(teachers, baseCourse),
+    baseCourse.teacher,
+    detailWrap?.data,
+    detailUser ? { user: detailUser } : null
+  );
+  const content = extractCourseContent(unwrapped);
+  const sales = getSales(unwrapped);
+  const profit = getProfit(unwrapped);
+
+  const RESERVED = new Set(['id', 'title', 'name', 'description', 'image', 'price', 'free', 'matier', 'matiere', 'matier_id', 'matiere_id', 'filier', 'filiere', 'filier_id', 'filiere_id', 'niveau', 'niveau_id', 'chapitre', 'chapitre_id', 'teacher', 'teacher_id', 'teacherId', 'pdf', 'video', 'ressource', 'resource', 'sources', 'qcm', 'qcms', 'createdAt', 'updatedAt', '_filiers', '_count', 'counts', 'success', 'token', ...METRIC_KEYS]);
+  const extraStats = [], extraObj = {};
+  for (const [k, v] of Object.entries(unwrapped)) {
+    if (RESERVED.has(k) || HIDE.test(k) || v == null || v === '' || (Array.isArray(v) && !v.length)) continue;
+    if (typeof v === 'number') extraStats.push([k, v]);
+    else extraObj[k] = v;
+  }
+
+  const statTiles = [
+    { label: 'السعر', val: priceNumText(baseCourse) },
+    { label: 'المبيعات', val: sales != null ? num(sales) : '—' },
+    { label: 'الأرباح', val: profit != null ? money(profit) : '—', cls: 'profit-tile' },
+    { label: 'PDF', val: num(content.pdf.length) },
+    { label: 'فيديو', val: num(content.video.length) },
+    { label: 'موارد', val: num(content.ressource.length) },
+    { label: 'QCM', val: num(content.qcms.length) },
+    ...extraStats.map(([k, v]) => ({ label: nice(k), val: MONEY_KEY.test(k) ? money(v) : num(v) }))
+  ];
+
+  const hero = h('section', { class: 'box hero' },
+    h('div', { class: 'hero-cover' }, imgEl(baseCourse.image, '', baseCourse.title ?? 'د', baseCourse.title ?? '', 'cover-av')),
+    h('div', { class: 'intro' },
+      h('div', { class: 'tag-row' },
+        h('span', { class: baseCourse.free === true ? 'tag' : 'tag gold' }, baseCourse.free === true ? 'مجاني' : 'مدفوع'),
+        h('span', { class: 'tag off' }, 'السعر: ' + priceNumText(baseCourse)),
+        nameOf(baseCourse.matier) && h('span', { class: 'tag' }, nameOf(baseCourse.matier)),
+        nameOf(baseCourse.filier) && h('span', { class: 'tag blue' }, nameOf(baseCourse.filier)),
+        nameOf(baseCourse.niveau) && h('span', { class: 'tag off' }, nameOf(baseCourse.niveau)),
+        nameOf(baseCourse.chapitre) && h('span', { class: 'tag off' }, nameOf(baseCourse.chapitre))),
+      h('h1', { dir: 'auto' }, baseCourse.title ?? baseCourse.name ?? ('درس #' + id)),
+      baseCourse.description && h('p', { class: 'prose', dir: 'auto' }, baseCourse.description),
+      baseCourse.createdAt && h('small', { style: 'color:var(--mute)' }, 'تاريخ الإنشاء: ' + fmtDate(baseCourse.createdAt)),
+      h('div', { class: 'bar' },
+        h('button', { type: 'button', class: 'p', onclick: async () => { try { await openEditCourse(baseCourse); } catch (e) { toast(e.message); } } }, ico('fas fa-pen'), 'تعديل الدرس'),
+        armDanger('حذف الدرس', async () => { await api('DELETE', '/courses/' + id); cache = {}; toast('تم حذف الدرس'); location.hash = 'courses'; }, { icon: 'fas fa-trash' }),
+        h('button', { type: 'button', onclick: () => { cache = {}; route(); } }, ico('fas fa-rotate-right'), 'تحديث'))));
+
+  main.replaceChildren(
+    h('button', { type: 'button', class: 'back', onclick: () => history.length > 1 ? history.back() : (location.hash = 'courses') }, ico('fas fa-arrow-right'), 'رجوع إلى الدروس'),
+    hero,
+    teacherCard(teacher, tUid),
+    h('div', { class: 'tiles' }, statTiles.map(t => h('div', { class: t.cls }, h('strong', {}, t.val), h('span', {}, t.label)))),
+    courseContentView(id, content, extraObj));
+  syncReqImgNav(main);
+}
+
+/* ---------- teacher profile ---------- */
+async function teacherDetailPage(main, id, isLive) {
+  const [teachers, detailWrap, allCourses, allPacks, allMatieres, filieres] = await Promise.all([
+    getTeachers().catch(() => []),
+    getTeacherDetail(id).catch(() => null),
+    fetchCoursesByFiliere('all').catch(() => []),
+    fetchPacksByFiliere('all').catch(() => []),
+    getMatieres().catch(() => []),
+    getFilieres().catch(() => [])
+  ]);
+  if (!isLive()) return;
+  const fromList = teachers.find(t => String(uid(t)) === String(id) || String(t.id) === String(id));
+  const rawBody = detailWrap?.raw ? body(detailWrap.raw) : null;
+  const detailUser = rawBody?.user ?? rawBody?.profile?.user ?? rawBody?.teacher?.user ?? null;
+  const teacher = normalizeTeacher(
+    fromList,
+    detailWrap?.data,
+    detailUser ? { user: detailUser } : null
+  );
+  if (!teacher) {
+    main.replaceChildren(h('button', { type: 'button', class: 'back', onclick: () => history.length > 1 ? history.back() : (location.hash = 'courses') }, ico('fas fa-arrow-right'), 'رجوع'), h('div', { class: 'box pad' }, h('p', { class: 'empty' }, 'لم يتم العثور على هذا الأستاذ.')));
+    return;
+  }
+
+  const tUid = uid(teacher) ?? id;
+  const fullStats = computeTeacherStats(teacher, allCourses, allPacks, allMatieres, filieres, 'all');
+  const allowedMatiers = fullStats.allowedMatiers;
+
+  /* Allowed Matières management box */
+  const allowedSection = h('section', { class: 'box pad', 'aria-label': 'المواد المسموح بها' },
+    h('div', { class: 'section-head' },
+      h('h2', {}, ico('fas fa-book-bookmark'), 'المواد المسموح بها', h('span', { class: 'tag' }, num(allowedMatiers.length))),
+      h('button', { type: 'button', class: 'p', onclick: async () => { try { await openAddAllowedMatierDialog(teacher, allowedMatiers); } catch (e) { toast(e.message); } } }, ico('fas fa-plus'), 'إضافة مادة مسموح بها')),
+    allowedMatiers.length
+      ? h('div', { class: 'allowed-grid' }, allowedMatiers.map(m => h('div', { class: 'allowed-item' },
+          h('div', { class: 'a-meta' },
+            h('b', { dir: 'auto' }, m.name),
+            (m.filierName || m.niveauName) && h('div', { class: 'tag-row' },
+              m.filierName && h('span', { class: 'tag blue' }, m.filierName),
+              m.niveauName && h('span', { class: 'tag off' }, m.niveauName))),
+          armDanger('حذف', async () => {
+            const remaining = allowedMatiers.filter(x => x.id !== m.id).map(x => x.id);
+            await setTeacherAllowedMatiers(tUid, remaining);
+            cache = {}; toast('تم حذف المادة المسموح بها'); route();
+          }, { icon: 'fas fa-trash', confirmText: 'تأكيد؟', title: 'حذف المادة المسموح بها' }))))
+      : h('p', { class: 'empty' }, 'لا توجد مواد مسموح بها لهذا الأستاذ بعد. اضغط على «إضافة مادة مسموح بها» لإضافتها.'));
+
+  /* Per-filière profit & sales breakdown */
+  const filById = new Map(filieres.map(f => [String(f.id), f]));
+  const breakdownMap = new Map();
+  const addToBreakdown = (item, kind) => {
+    const fids = [...getItemFilierIds(item, allMatieres)];
+    const targets = fids.length ? fids : ['unknown'];
+    for (const fid of targets) {
+      if (!breakdownMap.has(fid)) {
+        const fObj = filById.get(fid);
+        breakdownMap.set(fid, { fid, name: fObj ? [fObj.name, fObj.niveau?.name].filter(Boolean).join(' - ') : 'غير محدد', courses: 0, packs: 0, sales: 0, profit: 0, hasSales: false, hasProfit: false });
+      }
+      const b = breakdownMap.get(fid);
+      if (kind === 'course') b.courses++; else b.packs++;
+      const s = getSales(item), p = getProfit(item);
+      if (s !== null) { b.sales += s; b.hasSales = true; }
+      if (p !== null) { b.profit += p; b.hasProfit = true; }
+    }
+  };
+  fullStats.ownCoursesAll.forEach(c => addToBreakdown(c, 'course'));
+  fullStats.ownPacksAll.forEach(p => addToBreakdown(p, 'pack'));
+  const breakdownRows = [...breakdownMap.values()].sort((a, b) => b.profit - a.profit);
+
+  /* Filière filter for this teacher's stats, courses & packs */
+  const curFil = teacherFilierState[id] || 'all';
+  const relevantFilierIds = [...new Set([...fullStats.tFilierIds])].filter(fid => filById.has(String(fid)));
+  const filOptions = relevantFilierIds.length ? relevantFilierIds.map(fid => filById.get(String(fid))) : filieres;
+
+  const statsWrap = h('div');
+  const coursesWrap = h('div');
+  const packsWrap = h('div');
+
+  const filFilterSel = h('select', { 'aria-label': 'تصفية دروس وباقات وأرباح الأستاذ بالشعبة', onchange: e => { teacherFilierState[id] = e.target.value; drawFiltered(); } },
+    h('option', { value: 'all', selected: curFil === 'all' }, 'كل الشعب'),
+    filOptions.map(f => h('option', { value: f.id, selected: String(f.id) === String(curFil) }, [f.name, f.niveau?.name].filter(Boolean).join(' - '))));
+
+  const drawFiltered = () => {
+    const fVal = teacherFilierState[id] || 'all';
+    const st = computeTeacherStats(teacher, allCourses, allPacks, allMatieres, filieres, fVal);
+    const filLabel = fVal === 'all' ? 'الكل' : (nameOf(filById.get(String(fVal))) || 'الشعبة المختارة');
+
+    const tiles = [
+      { label: 'إجمالي الأرباح', val: st.totalProfit != null ? money(st.totalProfit) : '—', sub: fVal !== 'all' ? filLabel : '', cls: 'profit-tile' },
+      { label: 'إجمالي المبيعات', val: st.totalSales != null ? num(st.totalSales) : '—', sub: fVal !== 'all' ? filLabel : '' },
+      { label: 'أرباح الدروس', val: st.hasCourseProfit ? money(st.coursesProfit) : '—', sub: `${num(st.courseCount)} درس` }, { label: 'مبيعات الدروس', val: st.hasCourseSales ? num(st.coursesSales) : '—' }, { label: 'أرباح الباقات', val: st.hasPackProfit ? money(st.packsProfit) : '—', sub: `${num(st.packCount)} باقة` },
+      { label: 'مبيعات الباقات', val: st.hasPackSales ? num(st.packsSales) : '—' }
+    ];
+    statsWrap.replaceChildren(h('div', { class: 'tiles' }, tiles.map(t => h('div', { class: t.cls }, h('strong', {}, t.val), h('span', {}, t.label), t.sub && h('small', {}, t.sub)))));
+
+    coursesWrap.replaceChildren(
+      h('div', { class: 'head', style: 'margin-top:8px' }, h('h2', { style: 'margin:0' }, `دروس الأستاذ (${num(st.ownCourses.length)})`)), st.ownCourses.length ? h('div', { class: 'course-grid' }, st.ownCourses.map(c => courseCard(c, { hideTeacher: true }))) : h('div', { class: 'box pad' }, h('p', { class: 'empty' }, fVal === 'all' ? 'لا توجد دروس مرتبطة بهذا الأستاذ حاليًا.' : 'لا توجد دروس لهذا الأستاذ ضمن هذه الشعبة.')));  packsWrap.replaceChildren( h('div', { class: 'head', style: 'margin-top:22px' }, h('h2', { style: 'margin:0' }, `باقات الأستاذ (${num(st.ownPacks.length)})`)),
+      st.ownPacks.length ? h('div', { class: 'course-grid' }, st.ownPacks.map(p => packCard(p, { hideTeacher: true })))
+        : h('div', { class: 'box pad' }, h('p', { class: 'empty' }, fVal === 'all' ? 'لا توجد باقات مرتبطة بهذا الأستاذ حاليًا.' : 'لا توجد باقات لهذا الأستاذ ضمن هذه الشعبة.')));
+  };
+  drawFiltered();
+
+  const breakdownBox = breakdownRows.length ? h('div', { class: 'box' },
+    h('div', { style: 'padding:16px 20px 0' }, h('h2', { style: 'margin:0' }, 'توزيع المبيعات والأرباح حسب الشعبة')),
+    h('table', {},
+      h('thead', {}, h('tr', {}, ['الشعبة', 'الدروس', 'الباقات', 'المبيعات', 'الأرباح'].map(x => h('th', {}, x)))),
+      h('tbody', {}, breakdownRows.map(b => h('tr', { onclick: () => {
+        if (b.fid !== 'unknown') { teacherFilierState[id] = b.fid; filFilterSel.value = b.fid; drawFiltered(); }
+      } },
+        h('td', {}, h('b', {}, b.name)),
+        h('td', { class: 'num-cell' }, num(b.courses)),
+        h('td', { class: 'num-cell' }, num(b.packs)),
+        h('td', { class: 'num-cell' }, b.hasSales ? num(b.sales) : '—'),
+        h('td', { class: 'profit-cell' }, b.hasProfit ? money(b.profit) : '—')))))) : null;
+
+  main.replaceChildren(
+    h('button', { type: 'button', class: 'back', onclick: closeProfileTab }, ico('fas fa-arrow-right'), 'إغلاق الملف'),
+    teacherCard(teacher, tUid, { isProfile: true, allowedMatiers }),
+    allowedSection,
+    h('div', { class: 'box profile-filter-bar' },
+      h('label', {}, ico('fas fa-filter'), 'تصفية الأرباح والمبيعات والمحتوى حسب الشعبة:', filFilterSel),
+      curFil !== 'all' && h('button', { type: 'button', onclick: () => { teacherFilierState[id] = 'all'; filFilterSel.value = 'all'; drawFiltered(); } }, 'إظهار كل الشعب')),
+    statsWrap,
+    breakdownBox,
+    coursesWrap,
+    packsWrap);
+}
+
+/* ---------- shell & routing ---------- */
+let seq = 0;
+async function route() {
+  if (!ls.token) return;
+  const n = ++seq, isLive = () => n === seq;
+  const [name = 'courses', id] = location.hash.slice(1).split('/');
+  const main = h('main', {}, h('p', { class: 'skeleton' }, 'جارٍ التحميل…'));
+  syncReqImgNav();
+  $('main')?.replaceWith(main);
+  scrollTo(0, 0);
+
+  const activeNav = name === 'teacher' ? '' : (name === 'pack' || name === 'packs' ? 'packs' : 'courses');
+  document.querySelectorAll('aside a').forEach(a => a.classList.toggle('on', activeNav && a.getAttribute('href') === '#' + activeNav));
+
+  try {
+    if (name === 'course' && id) await courseDetailPage(main, id, isLive);
+    else if (name === 'pack' && id) await packDetailPage(main, id, isLive);
+    else if (name === 'packs') await packsPage(main);
+    else if (name === 'teacher' && id) await teacherDetailPage(main, id, isLive);
+    else await coursesPage(main);
+  } catch (e) {
+    if (!isLive()) return;
+    main.replaceChildren(
+      h('button', { type: 'button', class: 'back', onclick: () => (location.hash = activeNav || 'courses') }, ico('fas fa-arrow-right'), 'العودة'),
+      h('div', { class: 'box pad' },
+        h('p', { class: 'error', role: 'alert' }, e.message),
+        h('button', { type: 'button', class: 'p', onclick: () => { cache = {}; route(); } }, ico('fas fa-rotate-right'), 'أعد المحاولة')));
+  }
+}
+
+function signOut() {
+  api('POST', '/auth/logout').catch(() => {});
+  delete ls.token; location.hash = ''; boot();
+}
+
+function boot() {
+  cache = {}; syncReqImgNav();
+  if (!ls.token) {
+    const err = h('p', { class: 'error', role: 'alert' });
+    const go = h('button', { type: 'submit', class: 'p' }, 'دخول');
+    const f = h('form', { class: 'login box' },
+      h('h1', {}, 'أكاديمية وليد'),
+      h('p', {}, 'سجّل الدخول بحساب المشرف لعرض الدروس والباقات.'),
+      h('label', {}, 'البريد الإلكتروني', h('input', { name: 'email', type: 'email', required: true, autocomplete: 'username', dir: 'ltr' })),
+      h('label', {}, 'كلمة المرور', h('input', { name: 'password', type: 'password', required: true, autocomplete: 'current-password', dir: 'ltr' })),
+      err, go);
+    f.onsubmit = async e => {
+      e.preventDefault(); go.disabled = true; go.textContent = 'جارٍ الدخول…'; err.textContent = '';
+      ls.device ??= 'admin-web-' + Date.now() + Math.random().toString(36).slice(2);
+      try {
+        const d = await api('POST', '/auth/login', {
+          ...Object.fromEntries(new FormData(f)),
+          type: 'admin',
+          device: { deviceId: ls.device, platform: 'web', model: 'Admin dashboard', appVersion: '2.0.0' }
+        });
+        if (!d.token) throw Error('لم يُرجع الخادم رمز الدخول.');
+        ls.token = d.token;
+        if (!location.hash) location.hash = 'courses';
+        boot();
+      } catch (x) { err.textContent = x.message; go.disabled = false; go.textContent = 'دخول'; }
+    };
+    $('#app').replaceChildren(f);
+    return;
+  }
+  const side = h('aside', { onclick: e => { if (e.target.tagName === 'A' || e.target.closest('a')) side.classList.remove('open'); } },
+    h('b', {}, 'أكاديمية وليد'),
+    h('button', { type: 'button', class: 'menu', onclick: () => side.classList.toggle('open') }, ico('fas fa-bars'), 'القائمة'),
+    h('nav', {},
+      h('a', { href: '/legacy/courses.html' }, ico('fas fa-book-open'), 'الدروس'),
+      h('a', { href: '/legacy/packs.html' }, ico('fas fa-box-open'), 'الباقات'),
+      h('button', { type: 'button', onclick: signOut }, ico('fas fa-right-from-bracket'), 'تسجيل الخروج')));
+  $('#app').replaceChildren(side, h('main'));
+  route();
+}
+
+addEventListener('hashchange', route);
+boot();
+</script></body></html>

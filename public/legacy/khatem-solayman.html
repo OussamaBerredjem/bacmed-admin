@@ -1,0 +1,1946 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>خاتم سليمان — لوحة أكاديمية وليد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#17202e;--mute:#687386;--line:#e6e9ef;--acc:#0786a3;--soft:#e0f2fe;--bad:#c0362c;--gold:#f2b33d;--navy:#132a46;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10141a;--card:#181e27;--ink:#e9edf3;--mute:#98a3b5;--line:#2a323f;--acc:#4ac3a6;--soft:#18332e;--bad:#ff8d83;--gold:#f2b33d;--navy:#0c1726}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif}
+#app{display:flex;min-height:100vh}
+aside{width:240px;flex:none;background:var(--navy);padding:20px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+aside b{color:#fff;font-size:20px;padding:0 12px 18px}
+aside nav{display:flex;flex-direction:column;gap:3px}
+aside a{color:#d5e0ef;text-decoration:none;padding:10px 12px;border-radius:9px;font-weight:500;display:flex;align-items:center;gap:10px}
+aside a i{width:18px;text-align:center;opacity:.9}
+aside a:hover{background:#ffffff14}
+aside a.on{background:var(--gold);color:#132a46;font-weight:700}
+aside nav button{margin-top:16px;background:transparent;color:#d5e0ef;border:1px solid #3a5273;width:100%}
+.menu{display:none}
+main{flex:1;min-width:0;padding:28px 32px 96px;max-width:1360px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 12px}h3{font-size:16px;margin:0 0 10px;display:flex;gap:8px;align-items:center}
+.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}.head h1{margin:0;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.head-title-ico{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-size:19px;flex:none;border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line))}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 14px;min-height:44px}
+button{cursor:pointer;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover{border-color:var(--acc)}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+button.d{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+button.warn{color:color-mix(in srgb,var(--ink) 88%,#6b4700);background:color-mix(in srgb,var(--gold) 22%,var(--card));border-color:color-mix(in srgb,var(--gold) 55%,var(--line));font-weight:700}
+button.sm-btn,a.sm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:5px 11px;font-size:13px;border-radius:8px;white-space:nowrap;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);font-weight:500;cursor:pointer}
+a.sm-btn:hover{border-color:var(--acc)}
+button.is-armed{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:13px;direction:ltr;unicode-bidi:isolate}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:auto}.pad{padding:20px}
+
+/* tags */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--soft);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:500}
+.tag.off{background:var(--line);color:var(--mute)}
+.tag.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.tag.gold{background:color-mix(in srgb,var(--gold) 24%,var(--card));color:color-mix(in srgb,var(--ink) 90%,#5c3f00);font-weight:700}
+.tag.blue{background:color-mix(in srgb,#4a7dff 14%,var(--card));color:color-mix(in srgb,#2952cc 85%,var(--ink))}
+.tag.mono{font-family:var(--mono);font-size:12px;direction:ltr;unicode-bidi:isolate}
+.sub-ops{display:inline-flex;gap:4px;font-family:var(--mono);font-size:11px;margin-inline-start:3px;direction:ltr;unicode-bidi:isolate}
+.sub-ops b{padding:0 5px;border-radius:99px;font-weight:700}
+.sub-ops .c{background:var(--soft);color:var(--acc)}
+.sub-ops .u{background:color-mix(in srgb,var(--gold) 30%,var(--card));color:color-mix(in srgb,var(--ink) 90%,#5c3f00)}
+.sub-ops .d{background:color-mix(in srgb,var(--bad) 18%,var(--card));color:var(--bad)}
+
+/* tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:6px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:16px}
+.tabs button{flex:1;min-width:130px;min-height:42px;border:0;background:transparent;color:var(--mute);border-radius:10px;font-weight:700;padding:8px 14px}
+.tabs button:hover{color:var(--ink);background:var(--bg)}
+.tabs button.on{background:var(--acc);color:var(--card)}
+.tabs .cnt{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:99px;font-size:12px;background:color-mix(in srgb,var(--ink) 10%,transparent);font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.tabs button.on .cnt{background:#ffffff30;color:var(--card)}
+
+/* toolbar / filters */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;margin-bottom:16px;overflow:visible}
+.filters input[type=search]{flex:2;min-width:200px;min-height:40px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.view-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--bg);border:1px solid var(--line);flex:none}
+.view-toggle button{min-height:34px;padding:4px 11px;border:0;background:transparent;color:var(--mute);border-radius:7px;font-weight:700;font-size:13.5px}
+.view-toggle button.on{background:var(--card);color:var(--acc);box-shadow:0 1px 4px #0002}
+.filter-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filter-chips button{min-height:34px;padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.filter-chips button.on{background:var(--soft);border-color:var(--acc);color:var(--acc);font-weight:700}
+
+/* bulk selection bar */
+.bulk-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;margin-bottom:14px;border-radius:13px;background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 22%,var(--card)),var(--soft));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line))}
+.bulk-bar b{margin-inline-end:auto;font-size:14.5px}
+
+/* source cards & table */
+.s-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.s-card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .14s ease,box-shadow .14s ease}
+.s-card:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 8px 20px #00000010}
+.s-thumb{height:150px;background:var(--bg);border-bottom:1px solid var(--line);position:relative;display:grid;place-items:center;overflow:hidden;text-decoration:none;color:inherit}
+a.s-thumb:hover{background:color-mix(in srgb,var(--soft) 55%,var(--bg))}
+.s-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.s-thumb .big-ico{font-size:44px;color:var(--acc);opacity:.78}
+.s-thumb .play-badge{position:absolute;width:48px;height:48px;border-radius:50%;background:#000a;color:#fff;display:grid;place-items:center;font-size:18px;border:2px solid #fff}
+.s-card-body{padding:14px 16px;display:grid;gap:8px;flex:1}
+.s-card-body h3{margin:0;font-size:16px;line-height:1.4;overflow-wrap:anywhere;display:block}
+.s-url{font-family:var(--mono);font-size:12px;color:var(--mute);direction:ltr;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--bg);padding:5px 8px;border-radius:7px;border:1px solid var(--line)}
+.s-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card));flex-wrap:wrap}
+
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}
+tr:last-child td{border:0}tbody tr:hover{background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.url-cell{font-family:var(--mono);font-size:12px;color:var(--mute);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;direction:ltr;text-align:left}
+
+/* QCM cards */
+.qcm-list{display:grid;gap:14px}
+.qcm-card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .15s ease}
+.qcm-card.is-sel{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 45%,transparent)}
+.qcm-head{display:flex;align-items:center;gap:10px;padding:14px 16px;cursor:pointer;flex-wrap:wrap;background:color-mix(in srgb,var(--bg) 45%,var(--card))}
+.qcm-head:hover{background:color-mix(in srgb,var(--soft) 45%,var(--card))}
+.qcm-chk{width:19px;height:19px;min-height:0;padding:0;accent-color:var(--acc);cursor:pointer;flex:none}
+.qcm-title-wrap{flex:1;min-width:190px;display:flex;flex-direction:column;gap:4px}
+.qcm-title-wrap b{font-size:16.5px;overflow-wrap:anywhere}
+.qcm-chevron{width:28px;height:28px;display:grid;place-items:center;color:var(--mute);transition:transform .16s ease;flex:none}
+.qcm-card.open .qcm-chevron{transform:rotate(180deg)}
+.qcm-body{padding:14px 16px;border-top:1px solid var(--line);display:grid;gap:12px}
+.q-item{background:var(--bg);border:1px solid var(--line);border-radius:13px;padding:13px 14px;display:grid;gap:10px;transition:box-shadow .2s ease,border-color .2s ease}
+.q-item.needs-img{border-color:color-mix(in srgb,var(--gold) 70%,var(--line));background:color-mix(in srgb,var(--gold) 7%,var(--bg))}
+.q-item.is-jump-target{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 28%,transparent)}
+.q-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.q-title{font-weight:700;font-size:15px;flex:1;min-width:200px;overflow-wrap:anywhere;line-height:1.45}
+.q-num{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:99px;background:var(--navy);color:#fff;font-size:12px;font-weight:700;margin-inline-end:7px;font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+@media(prefers-color-scheme:dark){.q-num{background:var(--gold);color:#132a46}}
+.q-img-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:var(--card);border:1px dashed var(--line)}
+.q-img-row.missing{border-color:color-mix(in srgb,var(--gold) 80%,var(--line));background:color-mix(in srgb,var(--gold) 12%,var(--card))}
+.q-img-thumb{width:110px;height:78px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block;background:var(--bg);flex:none}
+.resp-grid{display:grid;gap:6px}
+.resp-item{display:flex;align-items:flex-start;gap:8px;padding:8px 11px;border-radius:9px;background:var(--card);border:1px solid var(--line);font-size:14px}
+.resp-item.ok{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:var(--soft)}
+.resp-item .r-ico{margin-top:3px;flex:none}
+.resp-item.ok .r-ico{color:var(--acc)}
+.resp-item:not(.ok) .r-ico{color:var(--mute)}
+.resp-text{flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.resp-just{font-size:12.5px;color:var(--mute);line-height:1.4}
+
+/* floating image navigator */
+.img-nav-fab{position:fixed;bottom:20px;inset-inline-start:20px;z-index:35;background:var(--navy);color:#fff;border:2px solid var(--gold);border-radius:99px;padding:10px 18px;box-shadow:0 8px 26px #0004;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:46px}
+.img-nav-fab:hover{background:#1b385d;border-color:var(--gold)}
+.img-nav-fab .fab-cnt{background:var(--gold);color:#132a46;border-radius:99px;padding:1px 9px;font-family:var(--mono);font-size:13px;font-weight:700;direction:ltr;unicode-bidi:isolate}
+
+/* modal dialogs */
+dialog{width:min(780px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:18px;padding:0;background:var(--card);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:#0008}
+dialog form,.dlg-shell{display:flex;flex-direction:column;max-height:92vh}
+.dlg-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(120deg,var(--soft),color-mix(in srgb,var(--navy) 6%,var(--card)));border-bottom:1px solid var(--line)}
+.dlg-icon{width:40px;height:40px;border-radius:11px;background:var(--acc);color:var(--card);display:grid;place-items:center;font-size:17px;flex:none}
+.dlg-head h2{margin:0;font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}
+.dlg-close{min-height:34px;width:34px;padding:0;border:0;background:transparent;color:var(--mute);border-radius:50%;font-size:20px}
+.dlg-close:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.dlg-body{padding:18px 20px;overflow-y:auto;display:grid;gap:14px}
+.dlg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;border-top:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.dlg-foot-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-inline-start:auto}
+.field>label,.field-label{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.field input[type=text],.field input[type=url],.field select,.field textarea{display:block;width:100%}
+.hint{margin:4px 0 0;color:var(--mute);font-size:13px;line-height:1.45}
+.mode-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.mode-toggle button{min-height:36px;padding:4px 14px;border:0;background:transparent;color:var(--mute);border-radius:7px;font-weight:700;font-size:13.5px}
+.mode-toggle button.on{background:var(--card);color:var(--acc);box-shadow:0 1px 4px #0002}
+.drop-zone{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;background:var(--bg);display:grid;gap:8px;justify-items:center}
+.drop-zone input[type=file]{max-width:100%;min-height:0;padding:8px;background:var(--card)}
+.preview-img{max-width:100%;max-height:260px;border-radius:12px;border:1px solid var(--line);display:block;margin:auto;object-fit:contain}
+
+/* QCM visual editor inside dialog */
+.ed-q-card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:13px;display:grid;gap:10px}
+.ed-q-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.ed-checks{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:13.5px}
+.ed-checks label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:500}
+.ed-checks input[type=checkbox]{width:17px;height:17px;min-height:0;padding:0;accent-color:var(--acc)}
+.ed-resp-row{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:start;padding:8px;border-radius:10px;background:var(--card);border:1px solid var(--line)}
+.ed-resp-row.no-del{grid-template-columns:auto 1fr}
+.ed-resp-row.ok{border-color:color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.ed-resp-fields{display:grid;gap:6px}
+.ed-resp-fields input{min-height:36px;padding:6px 10px;font-size:14px}
+.ed-resp-chk{width:19px;height:19px;min-height:0;padding:0;margin-top:9px;accent-color:var(--acc);cursor:pointer}
+
+/* AI prompt & JSON dialog */
+.ai-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 20%,var(--card)),var(--soft));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line))}
+.ai-banner-text{flex:1;min-width:220px}
+.ai-banner-text b{display:block;font-size:14.5px;margin-bottom:2px}
+.ai-banner-text small{color:var(--mute);font-size:13px;display:block;line-height:1.4}
+.ai-paste-area{font-family:var(--mono);font-size:12.5px;line-height:1.5;direction:ltr;text-align:left;min-height:260px;resize:vertical;width:100%}
+.ai-paste-area.is-valid{border-color:var(--acc)}
+.ai-paste-area.is-invalid{border-color:var(--bad)}
+.json-validation-box{border-radius:12px;padding:10px 13px;font-size:13px;display:grid;gap:6px;border:1px solid var(--line);background:var(--bg)}
+.json-validation-box.ok{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));background:var(--soft);color:var(--acc)}
+.json-validation-box.bad{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 8%,var(--card));color:var(--bad)}
+.json-validation-head{display:flex;align-items:center;gap:7px;font-weight:700}
+.json-preview-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+
+.empty-state{text-align:center;padding:38px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute)}
+.empty-state i{font-size:36px;opacity:.5;color:var(--acc)}
+.empty-state p{margin:0;max-width:52ch}
+.login{margin:auto;width:min(400px,92vw);padding:32px}.login h1{margin-bottom:4px}.login p{color:var(--mute);margin:0 0 18px}.login label{display:block;margin-bottom:14px;font-weight:500}.login label input{display:block;width:100%;margin-top:6px}.login button{width:100%;display:flex}
+.error{color:var(--bad);margin:0;font-size:14px;white-space:pre-wrap}
+#toast{position:fixed;bottom:18px;inset-inline-end:18px;z-index:50;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;max-width:90vw;box-shadow:0 6px 20px #0003}#toast:empty{display:none}
+.skeleton{color:var(--mute);padding:24px;text-align:center}
+
+@media(max-width:860px){
+  #app{display:block}
+  aside{display:block;width:auto;height:auto;padding:10px 12px;max-height:100vh;z-index:20}
+  aside b{display:inline-block;padding:8px}
+  .menu{display:inline-flex;float:left;margin:0;background:transparent;color:#fff;border-color:#3a5273}
+  aside nav{display:none;clear:both;margin-top:8px}aside.open nav{display:flex}
+  main{padding:16px 16px 96px}
+  .img-nav-fab{bottom:14px;inset-inline-start:14px;font-size:13px;padding:8px 14px}
+}
+</style><style id="bacmed-unified-host">
+:root { --primary:#0786a3; --primary-color:#0786a3; --accent:#0786a3; --text:#182b39; --text-color:#182b39; --muted:#647887; --border:#e5ebef; --surface:#fff; --bg:#f7f9fb; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { min-height:100%!important; height:auto!important; width:100%!important; margin:0!important; background:#f7f9fb!important; color:#182b39!important; font-family:"Cairo","Tajawal",Arial,sans-serif!important; overflow-x:hidden!important; }
+body { padding:0!important; }
+header.topbar, .topbar, #topbar, #drawer, .drawer, #drawerBackdrop, .drawer-backdrop { display:none!important; }
+.shell { display:block!important; width:100%!important; min-height:0!important; height:auto!important; padding:0!important; margin:0!important; grid-template-columns:minmax(0,1fr)!important; }
+.main-col { display:block!important; width:100%!important; min-width:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+#app { display:block!important; width:100%!important; max-width:none!important; min-height:0!important; margin:0!important; padding:18px 20px!important; }
+#app > aside, #app > nav { display:none!important; }
+main.container, .container { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; }
+main.page { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; background:transparent!important; }
+.settingsModal, #settingsModal, #settingsBtn, #errorSettingsBtn, #btnOpenLogin, #loginModalBackdrop, #connect, .connection, .conn-bar, #authAlert, .auth-alert { display:none!important; }
+#cfgBaseUrl, #cfgToken, #cfgPasswordKey, #cfgEmailOverride, #apiBase, #adminToken, #base, #token { display:none!important; }
+.login, .login-card, #loginForm { display:none!important; }
+.card, .box, .panel, .stat-card, .kpi-card, .section-card, .table-card, .table-wrap, .data-card, .surface-card {
+  border-color:#e5ebef!important; border-radius:14px!important; box-shadow:0 1px 2px rgba(16,38,52,.035)!important;
+}
+table { border-collapse:separate!important; border-spacing:0!important; }
+thead th { background:#f7fafc!important; color:#526675!important; font-weight:700!important; }
+button, input, select, textarea { font-family:"Cairo","Tajawal",Arial,sans-serif!important; }
+.btn-primary, .btn.btn-primary, button.p, .button-primary { background:#087f9b!important; border-color:#087f9b!important; }
+.btn-secondary, .btn.btn-secondary { border-color:#dfe7ec!important; }
+:focus-visible { outline-color:rgba(8,127,155,.4)!important; }
+html[data-theme="dark"] body { background:#111827!important; color:#e7edf3!important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .box, html[data-theme="dark"] .panel, html[data-theme="dark"] .table-card { background:#182536!important; border-color:#2c3d50!important; }
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    try { document.documentElement.dataset.theme = localStorage.getItem('bacmed-drawer-theme') === 'dark' ? 'dark' : 'light'; } catch(_) {}
+  }
+  syncTheme();
+  window.addEventListener('storage', function(e){ if(e.key === 'bacmed-drawer-theme') syncTheme(); });
+})();
+</script>
+</head><body><div id="app"></div><div id="toast" role="status"></div>
+<script>
+'use strict';
+const API = 'http://127.0.0.1:3000';
+const BASE = API;
+const FIXED_RESP_COUNT = 4;
+const MAX_QUESTIONS_PER_REQ = 30;
+const $ = s => document.querySelector(s);
+let ls; try { ls = localStorage; } catch { ls = {}; }
+
+/* Runtime state */
+let state = { content_id: null, pdf: [], video: [], ressource: [], qcm: [] };
+let activeTab = ['pdf', 'video', 'ressource', 'qcm'].includes(ls.khatemTab) ? ls.khatemTab : 'pdf';
+let sourceView = ls.khatemSourceView === 'table' ? 'table' : 'cards';
+let searchQ = '';
+let qcmFilter = 'all'; // 'all' | 'needs_image'
+const openQcmIds = new Set();
+const selectedQcmIds = new Set();
+let fabJumpIdx = -1;
+let fabEl = null;
+let seq = 0;
+
+function h(t, a = {}, ...c) {
+  const e = document.createElement(t);
+  for (const [k, v] of Object.entries(a)) {
+    if (k.startsWith('on')) e[k] = v;
+    else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...c.flat(9).filter(x => x != null && x !== false));
+  return e;
+}
+const ico = (cls, extra = '') => h('i', { class: cls + (extra ? ' ' + extra : ''), 'aria-hidden': 'true' });
+const toast = m => { $('#toast').textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => $('#toast').textContent = '', 5000); };
+const num = x => (Number(x) || 0).toLocaleString('en-US');
+const hasVal = v => v !== undefined && v !== null && v !== '';
+const isPlainObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+async function copyText(text) {
+  if (navigator.clipboard?.writeText) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+  }
+  try {
+    const ta = h('textarea', { style: 'position:fixed;opacity:0;pointer-events:none' });
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch { return false; }
+}
+
+async function api(method, path, bodyData) {
+  const o = { method, headers: {} };
+  if (ls.token) o.headers.Authorization = 'Bearer ' + ls.token;
+  if (bodyData instanceof FormData) {
+    o.body = bodyData;
+  } else if (bodyData !== undefined) {
+    o.headers['Content-Type'] = 'application/json';
+    o.body = JSON.stringify(bodyData);
+  }
+  let r;
+  try { r = await fetch(BASE + path, o); }
+  catch { throw Error('تعذّر الاتصال بالخادم على ' + BASE + '. إذا كنت تفتح الصفحة داخل معاينة، نزّل الملف وافتحه مباشرة في المتصفح.'); }
+  const d = await r.json().catch(() => null);
+  if (r.status === 401 && ls.token && path !== '/auth/login') { delete ls.token; boot(); }
+  if (!d) throw Error('لم يُرجع الخادم بيانات (' + r.status + ').');
+  if (!r.ok || d.success === false) {
+    const e = d.errors ?? d.data?.issues;
+    throw Error((d.message ?? d.data?.message ?? 'فشل الطلب (' + r.status + ')') + (e ? ': ' + JSON.stringify(e.fieldErrors ?? e) : ''));
+  }
+  return d;
+}
+
+/* ---------- media URL & file validation helpers ---------- */
+function resolveMediaUrl(raw) {
+  const s = String(raw ?? '').trim();
+  if (!s) return '';
+  if (/^(https?:|data:|blob:)/i.test(s)) return s;
+  return BASE.replace(/\/+$/, '') + '/' + s.replace(/^\/+/, '');
+}
+
+function getYouTubeId(url) {
+  const s = String(url ?? '').trim();
+  if (!s) return null;
+  const m = s.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+function isImageUrl(url) {
+  return /\.(png|jpe?g|webp|gif|svg|bmp|avif)(\?.*)?$/i.test(String(url ?? ''));
+}
+
+function isPdfFile(file) {
+  if (!file) return false;
+  const mime = String(file.type || '').toLowerCase();
+  if (mime === 'application/pdf') return true;
+  return /\.pdf$/i.test(file.name || '');
+}
+
+function isImageFile(file) {
+  if (!file) return false;
+  const mime = String(file.type || '').toLowerCase();
+  if (mime.startsWith('image/')) return true;
+  return /\.(png|jpe?g|webp|gif|svg|bmp|avif)$/i.test(file.name || '');
+}
+
+function isAllowedUploadFile(type, file) {
+  if (type === 'pdf') return isPdfFile(file);
+  if (type === 'ressource') return isImageFile(file) || isPdfFile(file);
+  return false;
+}
+
+/* ---------- normalization of GET /maystro/khatem-solayman ---------- */
+const TYPE_META = {
+  pdf: {
+    key: 'pdf', label: 'ملفات PDF', singular: 'ملف PDF', icon: 'fas fa-file-pdf',
+    accept: 'application/pdf,.pdf', defaultMode: 'file', allowFile: true,
+    hint: 'ارفع ملف PDF فقط أو أضف رابطًا مباشرًا للملف.'
+  },
+  video: {
+    key: 'video', label: 'الفيديوهات', singular: 'فيديو', icon: 'fas fa-circle-play',
+    defaultMode: 'url', allowFile: false,
+    hint: 'رابط فقط — أدخل رابط YouTube أو رابط فيديو مباشر (رفع الملفات غير مسموح).'
+  },
+  ressource: {
+    key: 'ressource', label: 'الموارد', singular: 'مورد', icon: 'fas fa-paperclip',
+    accept: 'image/*,application/pdf,.pdf', defaultMode: 'file', allowFile: true,
+    hint: 'للرفع يُسمح بالصور أو ملفات PDF فقط، أو أضف رابطًا خارجيًا.'
+  },
+  qcm: {
+    key: 'qcm', label: 'اختبارات QCM', singular: 'اختبار QCM', icon: 'fas fa-list-check'
+  }
+};
+
+function normalizeSourceType(t) {
+  const s = String(t ?? '').trim().toLowerCase();
+  if (s === 'pdf') return 'pdf';
+  if (s === 'video') return 'video';
+  if (s === 'resource' || s === 'ressource') return 'ressource';
+  return 'ressource';
+}
+
+function normalizeSource(raw, fallbackType) {
+  const urlRaw = raw?.url ?? raw?.link ?? raw?.file ?? raw?.path ?? '';
+  return {
+    id: Number(raw?.id),
+    name: String(raw?.name ?? raw?.title ?? '').trim() || 'بدون اسم',
+    type: normalizeSourceType(raw?.type ?? fallbackType),
+    rawUrl: String(urlRaw ?? '').trim(),
+    url: resolveMediaUrl(urlRaw),
+    isLink: Boolean(raw?.url || raw?.link) && !raw?.file
+  };
+}
+
+function normalizeResponse(raw) {
+  return {
+    id: hasVal(raw?.id) ? Number(raw.id) : null,
+    title: String(raw?.title ?? raw?.text ?? '').trim(),
+    correct: Boolean(raw?.correct ?? raw?.isCorrect ?? false),
+    justification: raw?.justification != null ? String(raw.justification) : ''
+  };
+}
+
+function normalizeQuestion(raw) {
+  const resps = Array.isArray(raw?.responses) ? raw.responses
+    : Array.isArray(raw?.reponses) ? raw.reponses
+    : [];
+  const imgRaw = raw?.image ?? raw?.image_url ?? '';
+  return {
+    id: hasVal(raw?.id) ? Number(raw.id) : null,
+    title: String(raw?.title ?? raw?.question ?? '').trim(),
+    mutilple: Boolean(raw?.mutilple ?? raw?.multiple ?? raw?.isMultiple ?? false),
+    require_image: Boolean(raw?.require_image ?? raw?.requireImage ?? false),
+    imageRaw: String(imgRaw ?? '').trim(),
+    image: resolveMediaUrl(imgRaw),
+    responses: resps.map(normalizeResponse)
+  };
+}
+
+function normalizeQcm(raw) {
+  const qs = Array.isArray(raw?.questions) ? raw.questions : [];
+  return {
+    id: Number(raw?.id),
+    title: String(raw?.title ?? raw?.name ?? '').trim() || ('اختبار #' + raw?.id),
+    questions: qs.map(normalizeQuestion)
+  };
+}
+
+function normalizeKhatem(res) {
+  const root = res?.data ?? res?.item ?? res ?? {};
+  const srcObj = isPlainObj(root.content) ? root.content : root;
+  const contentIdRaw = root.content_id ?? srcObj.content_id ?? srcObj.id ?? root.id ?? null;
+  const content_id = hasVal(contentIdRaw) && Number.isInteger(Number(contentIdRaw)) ? Number(contentIdRaw) : null;
+
+  const pdf = [];
+  const video = [];
+  const ressource = [];
+  const pushUnique = (arr, item) => {
+    if (Number.isInteger(item.id) && item.id > 0 && arr.some(x => x.id === item.id)) return;
+    arr.push(item);
+  };
+
+  if (Array.isArray(srcObj.pdf)) srcObj.pdf.forEach(x => pushUnique(pdf, normalizeSource(x, 'pdf')));
+  if (Array.isArray(srcObj.video)) srcObj.video.forEach(x => pushUnique(video, normalizeSource(x, 'video')));
+  if (Array.isArray(srcObj.ressource)) srcObj.ressource.forEach(x => pushUnique(ressource, normalizeSource(x, 'ressource')));
+  if (Array.isArray(srcObj.resource)) srcObj.resource.forEach(x => pushUnique(ressource, normalizeSource(x, 'ressource')));
+
+  const flatSources = Array.isArray(srcObj.sources) ? srcObj.sources
+    : Array.isArray(root.sources) ? root.sources
+    : [];
+  for (const s of flatSources) {
+    const ns = normalizeSource(s, s?.type);
+    if (ns.type === 'pdf') pushUnique(pdf, ns);
+    else if (ns.type === 'video') pushUnique(video, ns);
+    else pushUnique(ressource, ns);
+  }
+
+  const rawQcms = Array.isArray(srcObj.qcm) ? srcObj.qcm
+    : Array.isArray(srcObj.qcms) ? srcObj.qcms
+    : Array.isArray(root.qcm) ? root.qcm
+    : Array.isArray(root.qcms) ? root.qcms
+    : [];
+
+  return {
+    content_id,
+    pdf,
+    video,
+    ressource,
+    qcm: rawQcms.map(normalizeQcm)
+  };
+}
+
+async function fetchKhatem() {
+  const res = await api('GET', '/maystro/khatem-solayman');
+  state = normalizeKhatem(res);
+  const liveIds = new Set(state.qcm.map(q => q.id));
+  for (const id of [...selectedQcmIds]) { if (!liveIds.has(id)) selectedQcmIds.delete(id); }
+}
+
+function getMissingImageQuestions() {
+  const out = [];
+  for (const qcm of state.qcm) {
+    qcm.questions.forEach((q, qi) => {
+      if (q.require_image && !q.image) {
+        out.push({ qcmId: qcm.id, qcmTitle: qcm.title, questionId: q.id, qIndex: qi, title: q.title });
+      }
+    });
+  }
+  return out;
+}
+
+/* ---------- confirm button & modal helper ---------- */
+function armDanger(text, onConfirm, opts = {}) {
+  const iconCls = opts.icon ?? 'fas fa-trash';
+  const confirmText = opts.confirmText ?? 'اضغط للتأكيد';
+  let armed = false, t;
+  const b = h('button', { type: 'button', class: 'sm-btn d' + (opts.extraClass ? ' ' + opts.extraClass : ''), title: opts.title ?? text });
+  const paint = (iCls, lbl) => { b.replaceChildren(ico(iCls), lbl || false); };
+  paint(iconCls, text);
+  b.onclick = async e => {
+    e.stopPropagation();
+    if (!armed) {
+      armed = true; b.classList.add('is-armed'); paint('fas fa-triangle-exclamation', confirmText);
+      t = setTimeout(() => { armed = false; b.classList.remove('is-armed'); paint(iconCls, text); }, 4000);
+      return;
+    }
+    clearTimeout(t); b.disabled = true; b.classList.remove('is-armed');
+    try { await onConfirm(); }
+    catch (err) { toast(err.message); b.disabled = false; armed = false; paint(iconCls, text); }
+  };
+  return b;
+}
+
+function openModal({ title, icon = 'fas fa-layer-group', bodyEls, footLeft = null, footEls, onSubmit, onClose, width = 'min(780px,96vw)' }) {
+  const errEl = h('p', { class: 'error', role: 'alert', hidden: true });
+  const setErr = msg => { errEl.textContent = msg ?? ''; errEl.hidden = !msg; };
+  const close = () => d.close();
+  const head = h('div', { class: 'dlg-head' },
+    h('div', { class: 'dlg-icon' }, ico(icon)),
+    h('h2', {}, title),
+    h('button', { type: 'button', class: 'dlg-close', 'aria-label': 'إغلاق', onclick: close }, '×'));
+  const dBody = h('div', { class: 'dlg-body' }, errEl, bodyEls);
+  const dFoot = h('div', { class: 'dlg-foot' }, footLeft, h('div', { class: 'dlg-foot-btns' }, footEls));
+  const inner = onSubmit
+    ? h('form', { novalidate: true }, head, dBody, dFoot)
+    : h('div', { class: 'dlg-shell' }, head, dBody, dFoot);
+  const d = h('dialog', { style: 'width:' + width, 'aria-label': title }, inner);
+  if (onSubmit) {
+    inner.onsubmit = async ev => {
+      ev.preventDefault(); setErr('');
+      try { await onSubmit({ close, setErr }); }
+      catch (e) { setErr(e.message); }
+    };
+  }
+  d.onclose = () => { onClose?.(); d.remove(); };
+  document.body.append(d);
+  d.showModal();
+  return { d, close, setErr };
+}
+
+/* ---------- Add / Edit Source dialog (pdf, video [link only], ressource [images/pdf or link]) ---------- */
+function openSourceDialog(type, existing = null) {
+  const meta = TYPE_META[type] ?? TYPE_META.ressource;
+  const isEdit = Boolean(existing);
+  const nameEl = h('input', { type: 'text', dir: 'auto', placeholder: `اسم ال${meta.singular}`, value: existing?.name ?? '' });
+
+  /* Video strictly allows URL only — no file upload */
+  let mode = !meta.allowFile
+    ? 'url'
+    : isEdit
+      ? (existing.isLink || getYouTubeId(existing.rawUrl) ? 'url' : 'file')
+      : meta.defaultMode;
+
+  const existingUrlValue = !meta.allowFile
+    ? (existing?.rawUrl ? (/^https?:\/\//i.test(existing.rawUrl) ? existing.rawUrl : existing.url) : '')
+    : (existing?.rawUrl && (existing.isLink || getYouTubeId(existing.rawUrl)) ? existing.rawUrl : '');
+
+  const urlEl = h('input', {
+    type: 'url', dir: 'ltr', style: 'text-align:left',
+    placeholder: type === 'video' ? 'https://www.youtube.com/watch?v=...' : 'https://...',
+    value: existingUrlValue
+  });
+
+  const urlWrap = h('div', { class: 'field' },
+    h('label', {}, type === 'video' ? 'رابط الفيديو (YouTube أو رابط مباشر) *' : 'الرابط (URL) *'),
+    urlEl,
+    !meta.allowFile && h('p', { class: 'hint' }, meta.hint));
+
+  let fileEl = null;
+  let fileWrap = null;
+  let modeField = null;
+
+  if (meta.allowFile) {
+    fileEl = h('input', { type: 'file', accept: meta.accept });
+    const fileNameHint = h('p', { class: 'hint', style: 'margin:0' },
+      isEdit && existing.rawUrl && !existing.isLink
+        ? 'الملف الحالي محفوظ؛ اختر ملفًا جديدًا فقط إذا أردت استبداله.'
+        : (type === 'ressource' ? 'يُسمح فقط بالصور (PNG/JPG/WebP/GIF…) أو ملفات PDF.' : 'يُسمح فقط بملفات PDF.'));
+
+    fileEl.onchange = () => {
+      const f = fileEl.files?.[0];
+      if (!f) { fileNameHint.textContent = 'لم يتم اختيار ملف بعد.'; return; }
+      if (!isAllowedUploadFile(type, f)) {
+        fileEl.value = '';
+        const msg = type === 'ressource' ? 'نوع الملف غير مدعوم — يُسمح بالصور أو ملفات PDF فقط.' : 'نوع الملف غير مدعوم — يُسمح بملفات PDF فقط.';
+        fileNameHint.textContent = msg;
+        toast(msg);
+        return;
+      }
+      fileNameHint.textContent = `الملف المحدد: ${f.name} (${(f.size / 1024).toFixed(0)} KB)`;
+    };
+
+    fileWrap = h('div', { class: 'field' },
+      h('label', {}, (type === 'ressource' ? 'ملف صورة أو PDF ' : 'ملف PDF ') + (isEdit ? '(اختياري للاستبدال)' : '*')),
+      h('div', { class: 'drop-zone' }, ico(meta.icon, 'fa-2x'), fileEl, fileNameHint));
+
+    const bFile = h('button', { type: 'button', onclick: () => { mode = 'file'; syncMode(); } }, ico('fas fa-upload'), 'رفع ملف');
+    const bUrl = h('button', { type: 'button', onclick: () => { mode = 'url'; syncMode(); } }, ico('fas fa-link'), 'رابط خارجي');
+    const syncMode = () => {
+      bFile.classList.toggle('on', mode === 'file');
+      bUrl.classList.toggle('on', mode === 'url');
+      fileWrap.hidden = mode !== 'file';
+      urlWrap.hidden = mode !== 'url';
+    };
+    modeField = h('div', { class: 'field' },
+      h('div', { class: 'field-label' }, h('span', {}, 'طريقة الإدخال'), h('div', { class: 'mode-toggle' }, bFile, bUrl)),
+      h('p', { class: 'hint' }, meta.hint));
+    syncMode();
+  }
+
+  const submitBtn = h('button', { type: 'submit', class: 'p' }, ico(isEdit ? 'fas fa-check' : 'fas fa-plus'), isEdit ? 'حفظ التعديل' : 'إضافة');
+  let ctrl;
+  ctrl = openModal({
+    title: isEdit ? `تعديل ${meta.singular} #${existing.id}` : `إضافة ${meta.singular}`,
+    icon: meta.icon,
+    width: 'min(620px,96vw)',
+    bodyEls: [
+      h('div', { class: 'field' }, h('label', {}, 'الاسم (name) *'), nameEl),
+      modeField,
+      fileWrap,
+      urlWrap
+    ],
+    footEls: [
+      h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'),
+      submitBtn
+    ],
+    onSubmit: async ({ close, setErr }) => {
+      const cleanName = nameEl.value.trim();
+      if (!cleanName) throw Error('الرجاء إدخال الاسم');
+      if (!isEdit && state.content_id == null) {
+        throw Error('لم يُرجع الخادم content_id لمحتوى خاتم سليمان');
+      }
+
+      let payload;
+      if (meta.allowFile && mode === 'file') {
+        const file = fileEl.files?.[0] ?? null;
+        if (!isEdit && !file) throw Error('اختر ملفًا لرفعه أو بدّل إلى وضع «رابط خارجي»');
+        if (file) {
+          if (!isAllowedUploadFile(type, file)) {
+            throw Error(type === 'ressource' ? 'يُسمح في الموارد برفع الصور أو ملفات PDF فقط' : 'يُسمح برفع ملفات PDF فقط');
+          }
+          const fd = new FormData();
+          if (state.content_id != null) fd.append('content_id', String(state.content_id));
+          fd.append('name', cleanName);
+          fd.append('type', type);
+          fd.append('file', file);
+          payload = fd;
+        } else {
+          payload = { name: cleanName, type };
+        }
+      } else {
+        const cleanUrl = urlEl.value.trim();
+        if (!cleanUrl) throw Error('الرجاء إدخال رابط صالح');
+        if (!/^https?:\/\//i.test(cleanUrl)) throw Error('يجب أن يبدأ الرابط بـ http:// أو https://');
+        payload = isEdit
+          ? { name: cleanName, type, url: cleanUrl }
+          : { content_id: state.content_id, name: cleanName, type, url: cleanUrl };
+      }
+
+      submitBtn.disabled = true; submitBtn.textContent = isEdit ? 'جارٍ الحفظ…' : 'جارٍ الإضافة…';
+      try {
+        if (isEdit) await api('PUT', `/maystro/khatem-solayman/sources/${existing.id}`, payload);
+        else await api('POST', '/maystro/khatem-solayman/sources', payload);
+        await fetchKhatem();
+        close();
+        toast(isEdit ? 'تم تحديث العنصر بنجاح' : 'تمت الإضافة بنجاح');
+        route();
+      } catch (e) {
+        submitBtn.disabled = false;
+        submitBtn.replaceChildren(ico(isEdit ? 'fas fa-check' : 'fas fa-plus'), isEdit ? 'حفظ التعديل' : 'إضافة');
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- Question Image upload dialog ---------- */
+function openQuestionImageDialog(question) {
+  let blobUrl = null;
+  const fileEl = h('input', { type: 'file', accept: 'image/*' });
+  const prevImg = h('img', { class: 'preview-img', hidden: !question.image, src: question.image || '' });
+  const info = h('p', { class: 'hint', style: 'margin:0' }, question.image ? 'اختر صورة جديدة لاستبدال الصورة الحالية.' : 'اختر صورة لهذا السؤال (PNG / JPG / WebP).');
+  const submitBtn = h('button', { type: 'submit', class: 'p', disabled: true }, ico('fas fa-upload'), question.image ? 'استبدال الصورة' : 'رفع الصورة');
+
+  fileEl.onchange = () => {
+    if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+    const f = fileEl.files?.[0];
+    if (!f) { submitBtn.disabled = true; prevImg.hidden = !question.image; prevImg.src = question.image || ''; return; }
+    if (!isImageFile(f)) {
+      fileEl.value = '';
+      submitBtn.disabled = true;
+      toast('يُسمح برفع الصور فقط');
+      return;
+    }
+    blobUrl = URL.createObjectURL(f);
+    prevImg.src = blobUrl;
+    prevImg.hidden = false;
+    info.textContent = `الصورة المختارة: ${f.name} (${(f.size / 1024).toFixed(0)} KB)`;
+    submitBtn.disabled = false;
+  };
+
+  let ctrl;
+  ctrl = openModal({
+    title: `صورة السؤال #${question.id}`,
+    icon: 'fas fa-image',
+    width: 'min(600px,96vw)',
+    onClose: () => { if (blobUrl) URL.revokeObjectURL(blobUrl); },
+    bodyEls: [
+      h('p', { style: 'margin:0;font-weight:500', dir: 'auto' }, question.title),
+      h('div', { class: 'drop-zone' }, fileEl, info),
+      prevImg
+    ],
+    footLeft: question.image
+      ? armDanger('حذف الصورة الحالية', async () => {
+          await api('DELETE', `/maystro/khatem-solayman/question/${question.id}/image`);
+          await fetchKhatem();
+          ctrl.close();
+          toast('تم حذف صورة السؤال');
+          route();
+        })
+      : null,
+    footEls: [
+      h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'),
+      submitBtn
+    ],
+    onSubmit: async ({ close, setErr }) => {
+      const f = fileEl.files?.[0];
+      if (!f || !isImageFile(f)) throw Error('اختر صورة صالحة أولًا');
+      const fd = new FormData();
+      fd.append('question_id', String(question.id));
+      fd.append('image', f);
+      submitBtn.disabled = true; submitBtn.textContent = 'جارٍ الرفع…';
+      try {
+        await api('POST', '/maystro/khatem-solayman/question/image', fd);
+        await fetchKhatem();
+        close();
+        toast('تم رفع صورة السؤال بنجاح');
+        route();
+      } catch (e) {
+        submitBtn.disabled = false;
+        submitBtn.replaceChildren(ico('fas fa-upload'), question.image ? 'استبدال الصورة' : 'رفع الصورة');
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- QCM validation (strictly 4 responses & max 30 questions per request) ---------- */
+function parseStrictJsonRoot(rawText, key) {
+  const cleaned = String(rawText ?? '').trim();
+  if (!cleaned) throw Error('الصق كود JSON أولًا');
+  if (cleaned.startsWith('```') || cleaned.endsWith('```')) {
+    throw Error('أزل علامات markdown (```) والصق JSON خام فقط');
+  }
+  let parsed;
+  try { parsed = JSON.parse(cleaned); }
+  catch (e) { throw Error('تنسيق JSON غير صالح: ' + e.message); }
+  if (!isPlainObj(parsed) || !Array.isArray(parsed[key])) {
+    throw Error(`يجب أن يكون JSON كائنًا يحتوي على مصفوفة "${key}"`);
+  }
+  if (!parsed[key].length) throw Error(`مصفوفة "${key}" فارغة`);
+  return parsed[key];
+}
+
+function validateCreateQuestionObj(q, prefix) {
+  if (!isPlainObj(q)) throw Error(`${prefix}: يجب أن يكون كائن JSON`);
+  if (q.action !== 'create') throw Error(`${prefix}: يجب أن تكون قيمة "action" هي "create"`);
+  const title = String(q.title ?? '').trim();
+  if (!title) throw Error(`${prefix}: نص السؤال "title" مطلوب`);
+  if (q.mutilple !== undefined && typeof q.mutilple !== 'boolean') {
+    throw Error(`${prefix}: حقل "mutilple" يجب أن يكون true أو false`);
+  }
+  if (q.require_image !== undefined && typeof q.require_image !== 'boolean') {
+    throw Error(`${prefix}: حقل "require_image" يجب أن يكون true أو false`);
+  }
+  const mut = Boolean(q.mutilple ?? false);
+  const reqImg = Boolean(q.require_image ?? false);
+  if (!Array.isArray(q.responses) || q.responses.length !== FIXED_RESP_COUNT) {
+    const count = Array.isArray(q.responses) ? q.responses.length : 0;
+    throw Error(`${prefix}: يجب أن يحتوي السؤال على ${FIXED_RESP_COUNT} إجابات (responses) بالضبط لا أكثر ولا أقل (الحالي: ${count})`);
+  }
+  const responses = [];
+  let correctCount = 0;
+  for (let ri = 0; ri < q.responses.length; ri++) {
+    const r = q.responses[ri];
+    const rp = `${prefix} — الإجابة #${ri + 1}`;
+    if (!isPlainObj(r)) throw Error(`${rp}: يجب أن تكون كائن JSON`);
+    if (r.action !== 'create') throw Error(`${rp}: يجب أن تكون قيمة "action" هي "create"`);
+    const rt = String(r.title ?? '').trim();
+    if (!rt) throw Error(`${rp}: نص الإجابة "title" مطلوب`);
+    if (typeof r.correct !== 'boolean') throw Error(`${rp}: حقل "correct" يجب أن يكون true أو false`);
+    if (r.correct) correctCount++;
+    const just = r.justification != null ? String(r.justification).trim() : '';
+    const out = { action: 'create', title: rt, correct: r.correct };
+    if (just) out.justification = just;
+    responses.push(out);
+  }
+  if (correctCount === 0) throw Error(`${prefix}: يجب تحديد إجابة صحيحة واحدة على الأقل`);
+  if (!mut && correctCount > 1) throw Error(`${prefix}: السؤال أحادي الإجابة (mutilple: false) لا يقبل أكثر من إجابة صحيحة`);
+  return { action: 'create', title, mutilple: mut, require_image: reqImg, responses };
+}
+
+function parseCreateQcmsJson(rawText) {
+  const arr = parseStrictJsonRoot(rawText, 'qcms');
+  const qcms = [];
+  let totalQuestions = 0;
+  for (let i = 0; i < arr.length; i++) {
+    const raw = arr[i];
+    const qp = `QCM #${i + 1}`;
+    if (!isPlainObj(raw)) throw Error(`${qp}: يجب أن يكون كائن JSON`);
+    if (raw.action !== 'create') throw Error(`${qp}: يجب أن تكون قيمة "action" هي "create"`);
+    const title = String(raw.title ?? '').trim();
+    if (!title) throw Error(`${qp}: حقل "title" مطلوب`);
+    if (!Array.isArray(raw.questions) || !raw.questions.length) throw Error(`${qp}: يجب أن يحتوي على سؤال واحد على الأقل`);
+    const questions = raw.questions.map((q, qi) => validateCreateQuestionObj(q, `${qp} — سؤال #${qi + 1}`));
+    totalQuestions += questions.length;
+    qcms.push({ action: 'create', title, questions });
+  }
+  if (totalQuestions > MAX_QUESTIONS_PER_REQ) {
+    throw Error(`الحد الأقصى للطلب الواحد هو ${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا عبر جميع اختبارات QCM (الحالي: ${totalQuestions}). قسّم الإرسال إلى دفعات لا تتجاوز ${MAX_QUESTIONS_PER_REQ} سؤالًا.`);
+  }
+  return { qcms, totalQuestions };
+}
+
+function parseUpdateQcmsJson(rawText, currentQcms) {
+  const arr = parseStrictJsonRoot(rawText, 'qcms');
+  const qcmMap = new Map(currentQcms.map(x => [x.id, x]));
+  const seenQcm = new Set();
+  const payload = [];
+  const meta = [];
+  let totalQuestions = 0;
+
+  for (let i = 0; i < arr.length; i++) {
+    const raw = arr[i];
+    const qp = `عنصر #${i + 1}`;
+    if (!isPlainObj(raw)) throw Error(`${qp}: يجب أن يكون كائن JSON`);
+    if (!['create', 'edit', 'delete'].includes(raw.action)) {
+      throw Error(`${qp}: قيمة "action" غير صالحة (المسموح فقط: "create" أو "edit" أو "delete" — وليس "update")`);
+    }
+
+    if (raw.action === 'create') {
+      const title = String(raw.title ?? '').trim();
+      if (!title) throw Error(`${qp}: حقل "title" مطلوب`);
+      if (!Array.isArray(raw.questions) || !raw.questions.length) throw Error(`${qp}: أضف سؤالًا واحدًا على الأقل`);
+      const questions = raw.questions.map((q, qi) => validateCreateQuestionObj(q, `${qp} — سؤال #${qi + 1}`));
+      totalQuestions += questions.length;
+      payload.push({ action: 'create', title, questions });
+      meta.push({ action: 'create', title, qC: questions.length, qE: 0, qD: 0 });
+      continue;
+    }
+
+    if (!Number.isInteger(raw.id) || raw.id <= 0) throw Error(`${qp}: حقل "id" يجب أن يكون رقمًا صحيحًا موجبًا`);
+    const origQcm = qcmMap.get(raw.id);
+    if (!origQcm) throw Error(`${qp}: المعرّف id=${raw.id} غير موجود في اختبارات QCM الحالية`);
+    if (seenQcm.has(raw.id)) throw Error(`${qp}: المعرّف id=${raw.id} مكرر`);
+    seenQcm.add(raw.id);
+
+    if (raw.action === 'delete') {
+      payload.push({ action: 'delete', id: raw.id });
+      meta.push({ action: 'delete', id: raw.id, title: origQcm.title });
+      continue;
+    }
+
+    /* action === 'edit' */
+    const rp = `QCM #${raw.id}`;
+    const title = String(raw.title ?? origQcm.title).trim();
+    if (!title) throw Error(`${rp}: حقل "title" لا يمكن أن يكون فارغًا`);
+    const rawQs = Array.isArray(raw.questions) ? raw.questions : [];
+    const origQMap = new Map(origQcm.questions.map(x => [x.id, x]));
+    const seenQ = new Set();
+    const outQs = [];
+    let qC = 0, qE = 0, qD = 0;
+
+    for (let qi = 0; qi < rawQs.length; qi++) {
+      const rq = rawQs[qi];
+      const qLabel = `${rp} — سؤال #${qi + 1}`;
+      if (!isPlainObj(rq) || !['create', 'edit', 'delete'].includes(rq.action)) {
+        throw Error(`${qLabel}: قيمة "action" مطلوبة ("create" أو "edit" أو "delete" فقط)`);
+      }
+      if (rq.action === 'create') {
+        outQs.push(validateCreateQuestionObj(rq, qLabel));
+        qC++;
+        continue;
+      }
+      if (!Number.isInteger(rq.id) || rq.id <= 0) throw Error(`${qLabel}: حقل "id" مطلوب ويجب أن يكون رقمًا صحيحًا موجبًا`);
+      const origQ = origQMap.get(rq.id);
+      if (!origQ) throw Error(`${qLabel}: السؤال id=${rq.id} غير موجود داخل QCM #${raw.id}`);
+      if (seenQ.has(rq.id)) throw Error(`${qLabel}: السؤال id=${rq.id} مكرر`);
+      seenQ.add(rq.id);
+      if (rq.action === 'delete') {
+        outQs.push({ action: 'delete', id: rq.id });
+        qD++;
+        continue;
+      }
+
+      /* question action === 'edit' */
+      const qt = String(rq.title ?? origQ.title).trim();
+      if (!qt) throw Error(`${qLabel}: نص السؤال مطلوب`);
+      if (rq.mutilple !== undefined && typeof rq.mutilple !== 'boolean') {
+        throw Error(`${qLabel}: حقل "mutilple" يجب أن يكون true أو false`);
+      }
+      if (rq.require_image !== undefined && typeof rq.require_image !== 'boolean') {
+        throw Error(`${qLabel}: حقل "require_image" يجب أن يكون true أو false`);
+      }
+      const mut = typeof rq.mutilple === 'boolean' ? rq.mutilple : origQ.mutilple;
+      const reqImg = typeof rq.require_image === 'boolean' ? rq.require_image : origQ.require_image;
+      const rawRs = Array.isArray(rq.responses) ? rq.responses : [];
+      const origRMap = new Map(origQ.responses.map(x => [x.id, x]));
+      const seenR = new Set();
+      const outRs = [];
+
+      /* Simulate final response state to strictly enforce 4 responses & valid correct count */
+      const finalRespMap = new Map(origQ.responses.map(x => [x.id, { title: x.title, correct: x.correct }]));
+      const createdResps = [];
+      let createRCount = 0;
+      let deleteRCount = 0;
+
+      for (let ri = 0; ri < rawRs.length; ri++) {
+        const rr = rawRs[ri];
+        const rLabel = `${qLabel} — إجابة #${ri + 1}`;
+        if (!isPlainObj(rr) || !['create', 'edit', 'delete'].includes(rr.action)) {
+          throw Error(`${rLabel}: قيمة "action" مطلوبة ("create" أو "edit" أو "delete" فقط)`);
+        }
+        if (rr.action === 'create') {
+          const rt = String(rr.title ?? '').trim();
+          if (!rt) throw Error(`${rLabel}: نص الإجابة مطلوب`);
+          if (typeof rr.correct !== 'boolean') throw Error(`${rLabel}: حقل "correct" يجب أن يكون true أو false`);
+          const ro = { action: 'create', title: rt, correct: rr.correct };
+          const j = rr.justification != null ? String(rr.justification).trim() : '';
+          if (j) ro.justification = j;
+          outRs.push(ro);
+          createdResps.push({ title: rt, correct: rr.correct });
+          createRCount++;
+          continue;
+        }
+        if (!Number.isInteger(rr.id) || rr.id <= 0) throw Error(`${rLabel}: حقل "id" مطلوب`);
+        const origR = origRMap.get(rr.id);
+        if (!origR) throw Error(`${rLabel}: الإجابة id=${rr.id} غير موجودة في السؤال #${rq.id}`);
+        if (seenR.has(rr.id)) throw Error(`${rLabel}: الإجابة id=${rr.id} مكررة`);
+        seenR.add(rr.id);
+        if (rr.action === 'delete') {
+          outRs.push({ action: 'delete', id: rr.id });
+          finalRespMap.delete(rr.id);
+          deleteRCount++;
+          continue;
+        }
+        const rt = String(rr.title ?? origR.title).trim();
+        if (!rt) throw Error(`${rLabel}: نص الإجابة مطلوب`);
+        if (rr.correct !== undefined && typeof rr.correct !== 'boolean') {
+          throw Error(`${rLabel}: حقل "correct" يجب أن يكون true أو false`);
+        }
+        const corr = typeof rr.correct === 'boolean' ? rr.correct : origR.correct;
+        const ro = { action: 'edit', id: rr.id, title: rt, correct: corr };
+        if (rr.justification !== undefined) ro.justification = rr.justification == null ? '' : String(rr.justification).trim();
+        else if (origR.justification) ro.justification = origR.justification;
+        outRs.push(ro);
+        finalRespMap.set(rr.id, { title: rt, correct: corr });
+      }
+
+      const finalResponses = [...finalRespMap.values(), ...createdResps];
+      if (finalResponses.length !== FIXED_RESP_COUNT) {
+        throw Error(`${qLabel}: بعد تطبيق الإضافات (+${createRCount}) والحذوفات (-${deleteRCount}) سيصبح عدد الإجابات ${finalResponses.length}. يجب أن يحتوي السؤال على ${FIXED_RESP_COUNT} إجابات بالضبط لا أكثر ولا أقل.`);
+      }
+      const finalCorrectCount = finalResponses.filter(r => r.correct).length;
+      if (finalCorrectCount === 0) {
+        throw Error(`${qLabel}: يجب أن تبقى إجابة صحيحة واحدة على الأقل بعد التعديل.`);
+      }
+      if (!mut && finalCorrectCount > 1) {
+        throw Error(`${qLabel}: السؤال أحادي الإجابة (mutilple: false) لا يقبل أكثر من إجابة صحيحة بعد التعديل.`);
+      }
+
+      const qPayload = { action: 'edit', id: rq.id, title: qt, mutilple: mut, require_image: reqImg };
+      if (outRs.length) qPayload.responses = outRs;
+      outQs.push(qPayload);
+      qE++;
+    }
+
+    totalQuestions += outQs.length;
+    const qcmPayload = { action: 'edit', id: raw.id, title };
+    if (outQs.length) qcmPayload.questions = outQs;
+    payload.push(qcmPayload);
+    meta.push({ action: 'edit', id: raw.id, title, qC, qE, qD });
+  }
+
+  if (totalQuestions > MAX_QUESTIONS_PER_REQ) {
+    throw Error(`الحد الأقصى للطلب الواحد هو ${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا في الطلب الواحد (الحالي: ${totalQuestions}). قسّم التعديلات إلى دفعات لا تتجاوز ${MAX_QUESTIONS_PER_REQ} سؤالًا.`);
+  }
+
+  return { qcms: payload, meta, totalQuestions, hasCreateQcm: payload.some(x => x.action === 'create') };
+}
+
+function buildCreateQcmPrompt() {
+  return `أنت مساعد لإنشاء اختبارات QCM لصفحة «خاتم سليمان» في منصة أكاديمية وليد.
+
+الخطوة 1 (مهم جدًا — لا تُخرج أي JSON الآن):
+قبل توليد الـ JSON، اسألني أولًا بوضوح عمّا يلي وانتظر ردي:
+1. ما عنوان الاختبار (أو الاختبارات) وعدد الأسئلة المطلوب؟ (الحد الأقصى ${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا في كل طلب)
+2. ما نص كل سؤال؟ (أو هل تريد تزويدي بالمحتوى/الدرس لصياغة الأسئلة؟)
+3. ما هي الإجابات الأربع (4 إجابات بالضبط لكل سؤال)؟
+4. أي إجابة (أو إجابات) هي الصحيحة لكل سؤال؟ وهل السؤال أحادي الإجابة أم متعدد (mutilple)؟
+5. هل يوجد أي سؤال يحتاج إلى صورة توضيحية يرفعها المشرف لاحقًا (require_image)؟
+6. هل تريد إضافة تعليل (justification) للإجابات؟
+
+الخطوة 2 (بعد أن أجيبك وأؤكد):
+أرجع JSON خام فقط بدون أي شرح وبدون علامات markdown مثل \`\`\`json.
+
+قواعد صارمة للـ JSON:
+- الحد الأقصى للطلب الواحد: يجب ألا يتجاوز مجموع الأسئلة في جميع اختبارات QCM داخل كائن JSON الواحد **${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا**. إذا كان العدد المطلوب أكثر من ${MAX_QUESTIONS_PER_REQ} سؤالًا، قسّم النتيجة إلى دفعات JSON مستقلة لا تتجاوز كل دفعة ${MAX_QUESTIONS_PER_REQ} سؤالًا.
+- كل QCM وكل سؤال وكل إجابة يجب أن تحتوي على "action": "create" (بدون أي "id").
+- اسم الحقل الخاص بالاختيار المتعدد هو "mutilple" تمامًا بهذه التهجئة (boolean).
+- الحقل "require_image" يكون boolean.
+- شرط إلزامي لا استثناء فيه: كل سؤال يجب أن يحتوي على **${FIXED_RESP_COUNT} إجابات بالضبط** داخل "responses" (لا أكثر ولا أقل).
+- كل سؤال يجب أن يحتوي على إجابة واحدة صحيحة على الأقل ("correct": true). وإذا كان "mutilple": false فيُمنع وجود أكثر من إجابة صحيحة واحدة.
+- الحقل "justification" اختياري لتعليل الإجابة.
+
+الشكل المطلوب تمامًا:
+{
+  "qcms": [
+    {
+      "action": "create",
+      "title": "عنوان الاختبار",
+      "questions": [
+        {
+          "action": "create",
+          "title": "نص السؤال؟",
+          "mutilple": false,
+          "require_image": false,
+          "responses": [
+            { "action": "create", "title": "الخيار الأول", "correct": true, "justification": "سبب صحة الخيار" },
+            { "action": "create", "title": "الخيار الثاني", "correct": false },
+            { "action": "create", "title": "الخيار الثالث", "correct": false },
+            { "action": "create", "title": "الخيار الرابع", "correct": false }
+          ]
+        }
+      ]
+    }
+  ]
+}`;
+}
+
+function buildUpdateQcmPrompt() {
+  const currentData = {
+    qcms: state.qcm.map(qcm => ({
+      id: qcm.id,
+      title: qcm.title,
+      questions: qcm.questions.map(q => ({
+        id: q.id,
+        title: q.title,
+        mutilple: q.mutilple,
+        require_image: q.require_image,
+        responses: q.responses.map(r => ({
+          id: r.id,
+          title: r.title,
+          correct: r.correct,
+          justification: r.justification || ''
+        }))
+      }))
+    }))
+  };
+  return `أنت مساعد لتعديل أو إضافة أو حذف اختبارات QCM لصفحة «خاتم سليمان» في منصة أكاديمية وليد.
+
+البيانات الحالية (استعمل نفس المعرّفات id بدقة):
+${JSON.stringify(currentData, null, 2)}
+
+الخطوة 1 (مهم جدًا — لا تُخرج أي JSON الآن):
+قبل توليد الـ JSON، اسألني أولًا بوضوح عمّا يلي وانتظر ردي:
+1. أي اختبار (أو اختبارات) تريد تعديلها أو حذفها أو إضافتها؟ (بحد أقصى ${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا في كل طلب)
+2. للأسئلة الجديدة أو المعدّلة: ما نص السؤال الجديد؟
+3. ما هي الإجابات الأربع (4 إجابات بالضبط) لكل سؤال جديد أو معدّل؟ وأي إجابة (أو إجابات) هي الصحيحة؟
+4. هل السؤال أحادي أم متعدد (mutilple)؟ وهل يحتاج صورة توضيحية (require_image)؟ وما التعليل (justification) إن وُجد؟
+5. هل تريد حذف أي سؤال أو اختبار كامل؟
+
+الخطوة 2 (بعد أن أجيبك وأؤكد):
+أرجع JSON خام فقط بدون أي شرح وبدون علامات markdown مثل \`\`\`json.
+
+قواعد صارمة للـ JSON:
+- الحد الأقصى للطلب الواحد: يجب ألا يتجاوز مجموع الأسئلة المرسلة داخل جميع عناصر "qcms" في كائن JSON الواحد (سواء "create" أو "edit" أو "delete") **${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا**. إذا تجاوزت التعديلات ${MAX_QUESTIONS_PER_REQ} سؤالًا، قسّم النتيجة إلى دفعات JSON مستقلة لا تتجاوز كل دفعة ${MAX_QUESTIONS_PER_REQ} سؤالًا.
+- القيم المسموحة للحقل "action" في كل المستويات (qcms / questions / responses) هي: "create" أو "edit" أو "delete" فقط. يُمنع استخدام "update".
+- العناصر الجديدة ("action": "create") تكون بدون "id".
+- العناصر المعدّلة ("action": "edit") والمحذوفة ("action": "delete") يجب أن تتضمن "id" الصحيح من البيانات الحالية أعلاه.
+- اسم حقل الاختيار المتعدد هو "mutilple" تمامًا بهذه التهجئة (boolean).
+- شرط إلزامي لا استثناء فيه: يجب أن يحتوي كل سؤال على **${FIXED_RESP_COUNT} إجابات بالضبط** (لا أكثر ولا أقل):
+  * أي سؤال جديد ("action": "create") يجب أن يتضمن 4 إجابات بالضبط.
+  * عند تعديل سؤال موجود ("action": "edit")، إذا حذفت إجابة يجب إضافة إجابة بديلة في نفس السؤال ليظل المجموع النهائي 4 إجابات بالضبط. يُمنع أن ينتهي أي سؤال بـ 3 أو 5 إجابات.
+- يجب أن تبقى إجابة واحدة صحيحة على الأقل بعد التعديل؛ وإذا كان "mutilple": false فيُمنع وجود أكثر من إجابة صحيحة واحدة.
+- لا تُدرج الاختبارات أو الأسئلة أو الإجابات التي لم يتغيّر فيها شيء.`;
+}
+
+/* ---------- Shared diff helper for visual QCM edit (used for live cap & submit) ---------- */
+function computeEditQActions(existing, draftQs) {
+  const origQMap = new Map(existing.questions.map(q => [q.id, q]));
+  const keptQIds = new Set();
+  const qActions = [];
+
+  for (const q of draftQs) {
+    if (q.id == null || !origQMap.has(q.id)) {
+      qActions.push({
+        action: 'create',
+        title: q.title.trim(),
+        mutilple: Boolean(q.mutilple),
+        require_image: Boolean(q.require_image),
+        responses: q.responses.map(r => {
+          const ro = { action: 'create', title: r.title.trim(), correct: Boolean(r.correct) };
+          if (r.justification.trim()) ro.justification = r.justification.trim();
+          return ro;
+        })
+      });
+      continue;
+    }
+    keptQIds.add(q.id);
+    const origQ = origQMap.get(q.id);
+    const origRMap = new Map(origQ.responses.map(r => [r.id, r]));
+    const keptRIds = new Set();
+    const rActions = [];
+
+    for (const r of q.responses) {
+      if (r.id == null || !origRMap.has(r.id)) {
+        const ro = { action: 'create', title: r.title.trim(), correct: Boolean(r.correct) };
+        if (r.justification.trim()) ro.justification = r.justification.trim();
+        rActions.push(ro);
+        continue;
+      }
+      keptRIds.add(r.id);
+      const origR = origRMap.get(r.id);
+      const nextJ = r.justification.trim();
+      const origJ = String(origR.justification ?? '').trim();
+      if (origR.title !== r.title.trim() || origR.correct !== Boolean(r.correct) || origJ !== nextJ) {
+        rActions.push({ action: 'edit', id: r.id, title: r.title.trim(), correct: Boolean(r.correct), justification: nextJ });
+      }
+    }
+    for (const [rid] of origRMap) {
+      if (!keptRIds.has(rid)) rActions.push({ action: 'delete', id: rid });
+    }
+
+    const qBaseChanged = origQ.title !== q.title.trim() || origQ.mutilple !== Boolean(q.mutilple) || origQ.require_image !== Boolean(q.require_image);
+    if (qBaseChanged || rActions.length) {
+      const qo = { action: 'edit', id: q.id, title: q.title.trim(), mutilple: Boolean(q.mutilple), require_image: Boolean(q.require_image) };
+      if (rActions.length) qo.responses = rActions;
+      qActions.push(qo);
+    }
+  }
+  for (const [qid] of origQMap) {
+    if (!keptQIds.has(qid)) qActions.push({ action: 'delete', id: qid });
+  }
+  return qActions;
+}
+
+/* ---------- Visual QCM Create / Edit Dialog (strictly 4 responses & max 30 qst/request) ---------- */
+function openQcmFormDialog(existing = null) {
+  const isEdit = Boolean(existing);
+  const titleEl = h('input', { type: 'text', dir: 'auto', placeholder: 'مثال: اختبار الفصل الأول', value: existing?.title ?? '' });
+
+  const makeBlankResp = () => ({ id: null, title: '', correct: false, justification: '' });
+  const makeBlankQ = () => ({
+    id: null, title: '', mutilple: false, require_image: false,
+    responses: Array.from({ length: FIXED_RESP_COUNT }, makeBlankResp)
+  });
+
+  const draftQs = isEdit
+    ? existing.questions.map(q => ({
+        id: q.id,
+        title: q.title,
+        mutilple: q.mutilple,
+        require_image: q.require_image,
+        responses: q.responses.map(r => ({ id: r.id, title: r.title, correct: r.correct, justification: r.justification }))
+      }))
+    : [makeBlankQ()];
+
+  const qsWrap = h('div', { style: 'display:grid;gap:12px' });
+  const qCountTag = h('span', { class: 'tag mono' });
+
+  const addQBtn = h('button', {
+    type: 'button', class: 'sm-btn',
+    onclick: () => {
+      const curCount = isEdit ? computeEditQActions(existing, draftQs).length : draftQs.length;
+      if (curCount >= MAX_QUESTIONS_PER_REQ) {
+        toast(`الحد الأقصى للطلب الواحد هو ${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا.`);
+        return;
+      }
+      draftQs.push(makeBlankQ());
+      renderQs();
+    }
+  }, ico('fas fa-plus'), 'إضافة سؤال');
+
+  const updateQCountUI = () => {
+    const reqCount = isEdit ? computeEditQActions(existing, draftQs).length : draftQs.length;
+    qCountTag.textContent = isEdit
+      ? `في الطلب: ${reqCount}/${MAX_QUESTIONS_PER_REQ}`
+      : `${reqCount}/${MAX_QUESTIONS_PER_REQ} سؤال`;
+    qCountTag.className = 'tag mono' + (reqCount > MAX_QUESTIONS_PER_REQ ? ' bad' : reqCount === MAX_QUESTIONS_PER_REQ ? ' gold' : '');
+    addQBtn.disabled = reqCount >= MAX_QUESTIONS_PER_REQ;
+  };
+
+  const renderQs = () => {
+    if (!draftQs.length) {
+      qsWrap.replaceChildren(h('p', { class: 'hint', style: 'margin:0' }, 'لا توجد أسئلة. اضغط «إضافة سؤال».'));
+      updateQCountUI();
+      return;
+    }
+    qsWrap.replaceChildren(...draftQs.map((q, qi) => {
+      const rLen = q.responses.length;
+      const canAddResp = rLen < FIXED_RESP_COUNT;
+      const canDelResp = rLen > FIXED_RESP_COUNT;
+
+      const qTitle = h('textarea', {
+        rows: 2, dir: 'auto', placeholder: 'نص السؤال…', value: q.title,
+        oninput: e => { q.title = e.target.value; updateQCountUI(); }
+      });
+      const mutChk = h('input', {
+        type: 'checkbox', checked: q.mutilple,
+        onchange: e => { q.mutilple = e.target.checked; updateQCountUI(); }
+      });
+      const imgChk = h('input', {
+        type: 'checkbox', checked: q.require_image,
+        onchange: e => { q.require_image = e.target.checked; updateQCountUI(); }
+      });
+
+      const respRows = q.responses.map((r, ri) => {
+        const rowEl = h('div', { class: 'ed-resp-row' + (r.correct ? ' ok' : '') + (!canDelResp ? ' no-del' : '') });
+        const corrChk = h('input', {
+          type: 'checkbox', class: 'ed-resp-chk', title: 'إجابة صحيحة', checked: r.correct,
+          onchange: e => {
+            if (!q.mutilple && e.target.checked) {
+              q.responses.forEach((other, oi) => { if (oi !== ri) other.correct = false; });
+              r.correct = true;
+              renderQs();
+              return;
+            }
+            r.correct = e.target.checked;
+            rowEl.classList.toggle('ok', r.correct);
+            updateQCountUI();
+          }
+        });
+        const tInp = h('input', {
+          type: 'text', dir: 'auto', placeholder: `نص الخيار #${ri + 1}`, value: r.title,
+          oninput: e => { r.title = e.target.value; updateQCountUI(); }
+        });
+        const jInp = h('input', {
+          type: 'text', dir: 'auto', placeholder: 'تعليل الإجابة (اختياري)', value: r.justification,
+          oninput: e => { r.justification = e.target.value; updateQCountUI(); }
+        });
+        rowEl.append(corrChk, h('div', { class: 'ed-resp-fields' }, tInp, jInp));
+        if (canDelResp) {
+          rowEl.append(h('button', { type: 'button', class: 'sm-btn d', title: 'حذف الخيار الزائد للوصول إلى 4 إجابات', onclick: () => {
+            q.responses.splice(ri, 1); renderQs();
+          } }, ico('fas fa-trash')));
+        }
+        return rowEl;
+      });
+
+      return h('div', { class: 'ed-q-card' },
+        h('div', { class: 'ed-q-head' },
+          h('div', { class: 'tag-row' },
+            h('b', {}, `سؤال #${qi + 1}`),
+            q.id ? h('span', { class: 'tag mono' }, '#' + q.id) : h('span', { class: 'tag' }, 'جديد'),
+            rLen === FIXED_RESP_COUNT
+              ? h('span', { class: 'tag' }, `${FIXED_RESP_COUNT}/${FIXED_RESP_COUNT} إجابات ثابتة`)
+              : h('span', { class: 'tag bad' }, `${rLen}/${FIXED_RESP_COUNT} إجابات — يجب أن تكون 4 بالضبط`)),
+          h('div', { class: 'tools' },
+            canAddResp && h('button', { type: 'button', class: 'sm-btn', onclick: () => { q.responses.push(makeBlankResp()); renderQs(); } }, ico('fas fa-plus'), 'إضافة خيار'),
+            h('button', { type: 'button', class: 'sm-btn d', title: 'حذف السؤال', onclick: () => { draftQs.splice(qi, 1); renderQs(); } }, ico('fas fa-trash'), 'حذف'))),
+        qTitle,
+        h('div', { class: 'ed-checks' },
+          h('label', {}, mutChk, 'اختيارات متعددة (mutilple)'),
+          h('label', {}, imgChk, 'يتطلب صورة (require_image)')),
+        h('div', { style: 'display:grid;gap:6px' }, respRows));
+    }));
+    updateQCountUI();
+  };
+  renderQs();
+
+  const submitBtn = h('button', { type: 'submit', class: 'p' }, ico(isEdit ? 'fas fa-check' : 'fas fa-plus'), isEdit ? 'حفظ التعديلات' : 'إنشاء الاختبار');
+
+  let ctrl;
+  ctrl = openModal({
+    title: isEdit ? `تعديل QCM #${existing.id}` : 'إضافة اختبار QCM جديد',
+    icon: isEdit ? 'fas fa-pen' : 'fas fa-list-check',
+    width: 'min(840px,96vw)',
+    bodyEls: [
+      h('div', { class: 'field' }, h('label', {}, 'عنوان الاختبار (title) *'), titleEl),
+      h('div', { class: 'field-label' },
+        h('span', {}, `الأسئلة والإجابات (${FIXED_RESP_COUNT} إجابات ثابتة لكل سؤال — حد أقصى ${MAX_QUESTIONS_PER_REQ} سؤالًا لكل طلب)`),
+        h('div', { class: 'tools' }, qCountTag, addQBtn)),
+      qsWrap
+    ],
+    footLeft: h('span', { class: 'hint', style: 'margin:0' }, `الحد الأقصى للطلب الواحد: ${MAX_QUESTIONS_PER_REQ} سؤالًا`),
+    footEls: [
+      h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'),
+      submitBtn
+    ],
+    onSubmit: async ({ close, setErr }) => {
+      const cleanTitle = titleEl.value.trim();
+      if (!cleanTitle) throw Error('عنوان الاختبار مطلوب');
+      if (!draftQs.length) throw Error('أضف سؤالًا واحدًا على الأقل');
+
+      if (!isEdit && draftQs.length > MAX_QUESTIONS_PER_REQ) {
+        throw Error(`الحد الأقصى للطلب الواحد هو ${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا (الحالي: ${draftQs.length}).`);
+      }
+
+      for (let qi = 0; qi < draftQs.length; qi++) {
+        const q = draftQs[qi];
+        if (!q.title.trim()) throw Error(`نص السؤال #${qi + 1} مطلوب`);
+        if (q.responses.length !== FIXED_RESP_COUNT) {
+          throw Error(`السؤال #${qi + 1} يجب أن يحتوي على ${FIXED_RESP_COUNT} إجابات بالضبط لا أكثر ولا أقل (الحالي: ${q.responses.length})`);
+        }
+        let corr = 0;
+        for (let ri = 0; ri < q.responses.length; ri++) {
+          if (!q.responses[ri].title.trim()) throw Error(`السؤال #${qi + 1} — نص الخيار #${ri + 1} مطلوب`);
+          if (q.responses[ri].correct) corr++;
+        }
+        if (corr === 0) throw Error(`السؤال #${qi + 1}: حدّد إجابة صحيحة واحدة على الأقل`);
+        if (!q.mutilple && corr > 1) throw Error(`السؤال #${qi + 1}: السؤال أحادي الإجابة لا يقبل أكثر من إجابة صحيحة`);
+      }
+
+      if (!isEdit) {
+        if (state.content_id == null) throw Error('لم يُرجع الخادم content_id لمحتوى خاتم سليمان');
+        const payload = {
+          content_id: state.content_id,
+          qcms: [{
+            action: 'create',
+            title: cleanTitle,
+            questions: draftQs.map(q => ({
+              action: 'create',
+              title: q.title.trim(),
+              mutilple: Boolean(q.mutilple),
+              require_image: Boolean(q.require_image),
+              responses: q.responses.map(r => {
+                const ro = { action: 'create', title: r.title.trim(), correct: Boolean(r.correct) };
+                if (r.justification.trim()) ro.justification = r.justification.trim();
+                return ro;
+              })
+            }))
+          }]
+        };
+        submitBtn.disabled = true; submitBtn.textContent = 'جارٍ الإنشاء…';
+        try {
+          await api('POST', '/maystro/khatem-solayman/qcms/many', payload);
+          await fetchKhatem();
+          close();
+          toast('تم إنشاء اختبار QCM بنجاح');
+          route();
+        } catch (e) {
+          submitBtn.disabled = false; submitBtn.replaceChildren(ico('fas fa-plus'), 'إنشاء الاختبار');
+          setErr(e.message);
+        }
+        return;
+      }
+
+      const qActions = computeEditQActions(existing, draftQs);
+      if (qActions.length > MAX_QUESTIONS_PER_REQ) {
+        throw Error(`الحد الأقصى للطلب الواحد هو ${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا في التعديل الواحد (الحالي: ${qActions.length}). احفظ التعديلات على دفعات.`);
+      }
+
+      if (cleanTitle === existing.title && !qActions.length) {
+        close();
+        toast('لا يوجد أي تغيير لإرساله');
+        return;
+      }
+
+      const bodyQcm = { action: 'edit', id: existing.id, title: cleanTitle };
+      if (qActions.length) bodyQcm.questions = qActions;
+
+      submitBtn.disabled = true; submitBtn.textContent = 'جارٍ الحفظ…';
+      try {
+        await api('PUT', '/maystro/khatem-solayman/qcms/many', { qcms: [bodyQcm] });
+        await fetchKhatem();
+        close();
+        toast('تم تحديث اختبار QCM بنجاح');
+        route();
+      } catch (e) {
+        submitBtn.disabled = false; submitBtn.replaceChildren(ico('fas fa-check'), 'حفظ التعديلات');
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- Batch JSON Create / Update QCM Dialogs ---------- */
+function openQcmJsonCreateDialog() {
+  const area = h('textarea', {
+    class: 'ai-paste-area', spellcheck: 'false',
+    placeholder: '{\n  "qcms": [\n    {\n      "action": "create",\n      "title": "اختبار الوحدة الأولى",\n      "questions": [\n        {\n          "action": "create",\n          "title": "نص السؤال؟",\n          "mutilple": false,\n          "require_image": false,\n          "responses": [\n            { "action": "create", "title": "إجابة 1", "correct": true, "justification": "تعليل" },\n            { "action": "create", "title": "إجابة 2", "correct": false },\n            { "action": "create", "title": "إجابة 3", "correct": false },\n            { "action": "create", "title": "إجابة 4", "correct": false }\n          ]\n        }\n      ]\n    }\n  ]\n}'
+  });
+  const valBox = h('div', { class: 'json-validation-box', hidden: true });
+  const statusTag = h('span', { class: 'tag off' }, 'بانتظار JSON صالح');
+  const submitBtn = h('button', { type: 'submit', class: 'p', disabled: true }, ico('fas fa-paper-plane'), 'إنشاء الاختبارات');
+
+  const copyPromptBtn = h('button', { type: 'button', class: 'warn', onclick: async () => {
+    const ok = await copyText(buildCreateQcmPrompt());
+    toast(ok ? `تم نسخ برومبت الذكاء الاصطناعي (يسألك أولًا، 4 إجابات، وبحد أقصى ${MAX_QUESTIONS_PER_REQ} سؤالًا للطلب)` : 'تعذّر النسخ التلقائي');
+  } }, ico('fas fa-copy'), 'نسخ برومبت الذكاء الاصطناعي');
+
+  const formatBtn = h('button', { type: 'button', class: 'sm-btn', onclick: () => {
+    try { area.value = JSON.stringify(JSON.parse(area.value.trim()), null, 2); validateLive(); }
+    catch (e) { toast('تعذّر التنسيق: ' + e.message); }
+  } }, ico('fas fa-code'), 'تنسيق JSON');
+
+  const validateLive = () => {
+    const raw = area.value.trim();
+    if (!raw) {
+      area.classList.remove('is-valid', 'is-invalid');
+      valBox.hidden = true;
+      statusTag.className = 'tag off'; statusTag.textContent = 'بانتظار JSON صالح';
+      submitBtn.disabled = true; return;
+    }
+    try {
+      const res = parseCreateQcmsJson(raw);
+      const qTotal = res.totalQuestions;
+      area.classList.add('is-valid'); area.classList.remove('is-invalid');
+      valBox.hidden = false; valBox.className = 'json-validation-box ok';
+      valBox.replaceChildren(
+        h('div', { class: 'json-validation-head' }, ico('fas fa-circle-check'), `JSON صالح — ${num(res.qcms.length)} QCM (${num(qTotal)}/${MAX_QUESTIONS_PER_REQ} سؤال × ${FIXED_RESP_COUNT} إجابات)`),
+        h('div', { class: 'json-preview-list' },
+          res.qcms.map(m => h('span', { class: 'tag' }, ico('fas fa-plus'), m.title, h('span', { class: 'sub-ops' }, h('b', { class: 'c' }, '+' + m.questions.length + 'س'))))));
+      statusTag.className = 'tag'; statusTag.textContent = `${num(qTotal)}/${MAX_QUESTIONS_PER_REQ} سؤال`;
+      submitBtn.disabled = false;
+    } catch (e) {
+      area.classList.add('is-invalid'); area.classList.remove('is-valid');
+      valBox.hidden = false; valBox.className = 'json-validation-box bad';
+      valBox.replaceChildren(h('div', { class: 'json-validation-head' }, ico('fas fa-triangle-exclamation'), 'JSON غير صالح'), h('div', {}, e.message));
+      statusTag.className = 'tag bad'; statusTag.textContent = 'خطأ في JSON';
+      submitBtn.disabled = true;
+    }
+  };
+  area.addEventListener('input', validateLive);
+
+  let ctrl;
+  ctrl = openModal({
+    title: 'إضافة عدة اختبارات QCM (JSON)',
+    icon: 'fas fa-layer-group',
+    width: 'min(820px,96vw)',
+    bodyEls: [
+      h('div', { class: 'ai-banner' },
+        h('div', { class: 'ai-banner-text' },
+          h('b', {}, 'إنشاء عبر الذكاء الاصطناعي (تفاعلي)'),
+          h('small', {}, `يسألك أولًا عن الأسئلة والإجابات، بـ ${FIXED_RESP_COUNT} إجابات ثابتة لكل سؤال وحد أقصى ${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا للطلب.`)),
+        copyPromptBtn),
+      h('div', { class: 'field' },
+        h('div', { class: 'field-label' }, h('span', {}, 'بيانات QCM (JSON)'), formatBtn),
+        area,
+        h('p', { class: 'hint' }, `الصق JSON خام فقط بدون علامات markdown — ${FIXED_RESP_COUNT} إجابات بالضبط لكل سؤال وحد أقصى ${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا.`)),
+      valBox
+    ],
+    footLeft: statusTag,
+    footEls: [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'), submitBtn],
+    onSubmit: async ({ close, setErr }) => {
+      if (state.content_id == null) throw Error('لم يُرجع الخادم content_id لمحتوى خاتم سليمان');
+      const res = parseCreateQcmsJson(area.value);
+      submitBtn.disabled = true; submitBtn.textContent = 'جارٍ الإرسال…';
+      try {
+        await api('POST', '/maystro/khatem-solayman/qcms/many', { content_id: state.content_id, qcms: res.qcms });
+        await fetchKhatem();
+        close();
+        toast(`تم إنشاء ${num(res.qcms.length)} اختبار QCM (${num(res.totalQuestions)} سؤال) بنجاح`);
+        route();
+      } catch (e) {
+        submitBtn.disabled = false; submitBtn.replaceChildren(ico('fas fa-paper-plane'), 'إنشاء الاختبارات');
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+function openQcmJsonUpdateDialog() {
+  if (!state.qcm.length) { toast('لا توجد اختبارات QCM حالية لتعديلها'); return; }
+  const area = h('textarea', {
+    class: 'ai-paste-area', spellcheck: 'false',
+    placeholder: '{\n  "qcms": [\n    {\n      "action": "edit",\n      "id": 1,\n      "title": "عنوان معدّل",\n      "questions": [\n        { "action": "delete", "id": 5 }\n      ]\n    },\n    {\n      "action": "delete",\n      "id": 2\n    }\n  ]\n}'
+  });
+  const valBox = h('div', { class: 'json-validation-box', hidden: true });
+  const statusTag = h('span', { class: 'tag off' }, 'بانتظار JSON صالح');
+  const submitBtn = h('button', { type: 'submit', class: 'p', disabled: true }, ico('fas fa-paper-plane'), 'تطبيق التغييرات');
+
+  const copyPromptBtn = h('button', { type: 'button', class: 'warn', onclick: async () => {
+    const ok = await copyText(buildUpdateQcmPrompt());
+    toast(ok ? `تم نسخ برومبت التعديل (يسألك أولًا، 4 إجابات، وبحد أقصى ${MAX_QUESTIONS_PER_REQ} سؤالًا للطلب)` : 'تعذّر النسخ التلقائي');
+  } }, ico('fas fa-copy'), 'نسخ برومبت التعديل');
+
+  const formatBtn = h('button', { type: 'button', class: 'sm-btn', onclick: () => {
+    try { area.value = JSON.stringify(JSON.parse(area.value.trim()), null, 2); validateLive(); }
+    catch (e) { toast('تعذّر التنسيق: ' + e.message); }
+  } }, ico('fas fa-code'), 'تنسيق JSON');
+
+  const validateLive = () => {
+    const raw = area.value.trim();
+    if (!raw) {
+      area.classList.remove('is-valid', 'is-invalid');
+      valBox.hidden = true;
+      statusTag.className = 'tag off'; statusTag.textContent = 'بانتظار JSON صالح';
+      submitBtn.disabled = true; return;
+    }
+    try {
+      const res = parseUpdateQcmsJson(raw, state.qcm);
+      const qTotal = res.totalQuestions;
+      area.classList.add('is-valid'); area.classList.remove('is-invalid');
+      valBox.hidden = false; valBox.className = 'json-validation-box ok';
+      valBox.replaceChildren(
+        h('div', { class: 'json-validation-head' }, ico('fas fa-circle-check'), `JSON صالح — ${num(res.qcms.length)} عملية (${num(qTotal)}/${MAX_QUESTIONS_PER_REQ} سؤال — جميع الأسئلة بـ ${FIXED_RESP_COUNT} إجابات)`),
+        h('div', { class: 'json-preview-list' },
+          res.meta.map(m => {
+            if (m.action === 'create') return h('span', { class: 'tag' }, ico('fas fa-plus'), m.title, h('span', { class: 'sub-ops' }, h('b', { class: 'c' }, '+' + m.qC)));
+            if (m.action === 'delete') return h('span', { class: 'tag bad' }, ico('fas fa-trash'), `#${m.id} ${m.title}`);
+            return h('span', { class: 'tag gold' }, ico('fas fa-pen'), `#${m.id} ${m.title}`,
+              (m.qC || m.qE || m.qD) ? h('span', { class: 'sub-ops' },
+                m.qC > 0 && h('b', { class: 'c' }, '+' + m.qC),
+                m.qE > 0 && h('b', { class: 'u' }, '~' + m.qE),
+                m.qD > 0 && h('b', { class: 'd' }, '-' + m.qD)) : null);
+          })));
+      statusTag.className = 'tag gold'; statusTag.textContent = `${num(qTotal)}/${MAX_QUESTIONS_PER_REQ} سؤال`;
+      submitBtn.disabled = false;
+    } catch (e) {
+      area.classList.add('is-invalid'); area.classList.remove('is-valid');
+      valBox.hidden = false; valBox.className = 'json-validation-box bad';
+      valBox.replaceChildren(h('div', { class: 'json-validation-head' }, ico('fas fa-triangle-exclamation'), 'JSON غير صالح'), h('div', {}, e.message));
+      statusTag.className = 'tag bad'; statusTag.textContent = 'خطأ في JSON';
+      submitBtn.disabled = true;
+    }
+  };
+  area.addEventListener('input', validateLive);
+
+  let ctrl;
+  ctrl = openModal({
+    title: 'تعديل أو حذف عدة اختبارات QCM (JSON)',
+    icon: 'fas fa-pen-to-square',
+    width: 'min(820px,96vw)',
+    bodyEls: [
+      h('div', { class: 'ai-banner' },
+        h('div', { class: 'ai-banner-text' },
+          h('b', {}, 'تعديل جماعي عبر الذكاء الاصطناعي (تفاعلي)'),
+          h('small', {}, `يسألك أولًا عن التعديلات مع فرض ${FIXED_RESP_COUNT} إجابات ثابتة، action: "edit" بدل "update"، وحد أقصى ${MAX_QUESTIONS_PER_REQ} سؤالًا للطلب.`)),
+        copyPromptBtn),
+      h('div', { class: 'field' },
+        h('div', { class: 'field-label' }, h('span', {}, 'تعديلات QCM (JSON)'), formatBtn),
+        area,
+        h('p', { class: 'hint' }, `استعمل "action": "create" / "edit" / "delete" — ${FIXED_RESP_COUNT} إجابات بالضبط لكل سؤال وحد أقصى ${MAX_QUESTIONS_PER_REQ} سؤالًا إجمالًا.`)),
+      valBox
+    ],
+    footLeft: statusTag,
+    footEls: [h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'), submitBtn],
+    onSubmit: async ({ close, setErr }) => {
+      const res = parseUpdateQcmsJson(area.value, state.qcm);
+      const bodyPayload = res.hasCreateQcm && state.content_id != null
+        ? { content_id: state.content_id, qcms: res.qcms }
+        : { qcms: res.qcms };
+      submitBtn.disabled = true; submitBtn.textContent = 'جارٍ الإرسال…';
+      try {
+        await api('PUT', '/maystro/khatem-solayman/qcms/many', bodyPayload);
+        await fetchKhatem();
+        close();
+        toast('تم تطبيق تعديلات QCM بنجاح');
+        route();
+      } catch (e) {
+        submitBtn.disabled = false; submitBtn.replaceChildren(ico('fas fa-paper-plane'), 'تطبيق التغييرات');
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- Floating navigator for missing question images ---------- */
+function syncImageFab() {
+  if (fabEl) { fabEl.remove(); fabEl = null; }
+  if (activeTab !== 'qcm') return;
+  const missing = getMissingImageQuestions();
+  if (!missing.length) return;
+
+  fabEl = h('button', {
+    type: 'button',
+    class: 'img-nav-fab',
+    title: 'الانتقال إلى السؤال التالي الذي يحتاج صورة',
+    onclick: () => {
+      fabJumpIdx = (fabJumpIdx + 1) % missing.length;
+      const target = missing[fabJumpIdx];
+      openQcmIds.add(target.qcmId);
+      renderTabPanel();
+      requestAnimationFrame(() => {
+        const el = document.querySelector(`[data-q-key="${target.qcmId}-${target.questionId ?? target.qIndex}"]`);
+        if (el) {
+          document.querySelectorAll('.q-item.is-jump-target').forEach(x => x.classList.remove('is-jump-target'));
+          el.classList.add('is-jump-target');
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => el.classList.remove('is-jump-target'), 2400);
+        }
+      });
+    }
+  }, ico('fas fa-image'), 'أسئلة تحتاج صورة', h('span', { class: 'fab-cnt' }, num(missing.length)));
+  document.body.append(fabEl);
+}
+
+/* ---------- Render tab content ---------- */
+let tabPanelEl = null;
+
+function renderSourcesTab(type) {
+  const meta = TYPE_META[type];
+  const allItems = state[type] ?? [];
+  const listWrap = h('div');
+
+  const qInput = h('input', { type: 'search', placeholder: `ابحث في ${meta.label}…`, 'aria-label': 'بحث', dir: 'auto', value: searchQ, oninput: e => { searchQ = e.target.value; draw(); } });
+  const bCards = h('button', { type: 'button', onclick: () => { sourceView = 'cards'; ls.khatemSourceView = 'cards'; syncT(); draw(); } }, ico('fas fa-grip'), 'بطاقات');
+  const bTable = h('button', { type: 'button', onclick: () => { sourceView = 'table'; ls.khatemSourceView = 'table'; syncT(); draw(); } }, ico('fas fa-table'), 'جدول');
+  const syncT = () => { bCards.classList.toggle('on', sourceView === 'cards'); bTable.classList.toggle('on', sourceView === 'table'); };
+  syncT();
+
+  const removeSource = async item => {
+    await api('DELETE', `/maystro/khatem-solayman/sources/${item.id}`);
+    await fetchKhatem();
+    toast('تم حذف العنصر بنجاح');
+    route();
+  };
+
+  const renderOpenBtn = item => item.url
+    ? h('a', { href: item.url, target: '_blank', rel: 'noopener noreferrer', class: 'sm-btn', title: 'فتح في تبويب جديد' },
+        ico('fas fa-arrow-up-right-from-square'), 'فتح')
+    : h('button', { type: 'button', class: 'sm-btn', disabled: true }, 'لا يوجد رابط');
+
+  const renderThumb = item => {
+    const ytId = item.type === 'video' ? getYouTubeId(item.url) : null;
+    const inner = ytId
+      ? [h('img', { src: `[https://img.youtube.com/vi/$](https://img.youtube.com/vi/$){ytId}/hqdefault.jpg`, alt: item.name, loading: 'lazy' }), h('span', { class: 'play-badge' }, ico('fas fa-play'))]
+      : isImageUrl(item.url)
+        ? [h('img', { src: item.url, alt: item.name, loading: 'lazy' })]
+        : [ico(meta.icon, 'big-ico')];
+    return item.url
+      ? h('a', { class: 's-thumb', href: item.url, target: '_blank', rel: 'noopener noreferrer', title: 'فتح في تبويب جديد' }, inner)
+      : h('div', { class: 's-thumb' }, inner);
+  };
+
+  const renderCard = item => h('article', { class: 's-card' },
+    renderThumb(item),
+    h('div', { class: 's-card-body' },
+      h('div', { class: 'tag-row' },
+        h('span', { class: 'tag mono' }, '#' + item.id),
+        getYouTubeId(item.url) ? h('span', { class: 'tag bad' }, ico('fab fa-youtube'), 'YouTube')
+          : (type === 'video' || item.isLink) ? h('span', { class: 'tag blue' }, ico('fas fa-link'), 'رابط')
+          : h('span', { class: 'tag' }, ico('fas fa-file'), 'ملف')),
+      h('h3', { dir: 'auto' }, item.name),
+      item.url ? h('div', { class: 's-url', title: item.url }, item.url) : h('span', { class: 'hint' }, 'لا يوجد رابط')),
+    h('div', { class: 's-card-foot' },
+      h('div', { class: 'tools' },
+        renderOpenBtn(item),
+        h('button', { type: 'button', class: 'sm-btn', onclick: () => openSourceDialog(type, item) }, ico('fas fa-pen'), 'تعديل')),
+      armDanger('حذف', () => removeSource(item))));
+
+  const renderTable = shown => h('div', { class: 'box' }, h('table', {},
+    h('thead', {}, h('tr', {}, ['#', 'الاسم', 'النوع', 'الرابط / الملف', ''].map(x => h('th', {}, x)))),
+    h('tbody', {}, shown.map(item => h('tr', {},
+      h('td', { class: 'mono' }, '#' + item.id),
+      h('td', {}, h('b', { dir: 'auto' }, item.name)),
+      h('td', {}, getYouTubeId(item.url) ? h('span', { class: 'tag bad' }, 'YouTube') : (type === 'video' || item.isLink) ? h('span', { class: 'tag blue' }, 'رابط') : h('span', { class: 'tag' }, 'ملف')),
+      h('td', { class: 'url-cell', title: item.url }, item.url || '—'),
+      h('td', {}, h('div', { class: 'tools' },
+        renderOpenBtn(item),
+        h('button', { type: 'button', class: 'sm-btn', onclick: () => openSourceDialog(type, item) }, ico('fas fa-pen'), 'تعديل'),
+        armDanger('حذف', () => removeSource(item)))))))));
+
+  const draw = () => {
+    const q = searchQ.trim().toLowerCase();
+    const shown = allItems.filter(x => !q || `${x.id} ${x.name} ${x.url}`.toLowerCase().includes(q));
+    if (!allItems.length) {
+      listWrap.replaceChildren(h('div', { class: 'box empty-state' },
+        ico(meta.icon),
+        h('h2', { style: 'margin:0;color:var(--ink)' }, `لا توجد ${meta.label} بعد`),
+        h('p', {}, meta.hint),
+        h('button', { type: 'button', class: 'p', onclick: () => openSourceDialog(type) }, ico('fas fa-plus'), `إضافة ${meta.singular}`)));
+      return;
+    }
+    if (!shown.length) {
+      listWrap.replaceChildren(h('div', { class: 'box pad' }, h('p', { style: 'margin:0;color:var(--mute)' }, 'لا توجد عناصر مطابقة للبحث.')));
+      return;
+    }
+    listWrap.replaceChildren(sourceView === 'table' ? renderTable(shown) : h('div', { class: 's-grid' }, shown.map(renderCard)));
+  };
+
+  draw();
+  return h('div', {},
+    h('div', { class: 'box filters' },
+      qInput,
+      h('div', { class: 'tools' },
+        h('button', { type: 'button', class: 'p sm-btn', style: 'min-height:40px', onclick: () => openSourceDialog(type) }, ico('fas fa-plus'), `إضافة ${meta.singular}`),
+        h('div', { class: 'view-toggle', role: 'group', 'aria-label': 'طريقة العرض' }, bCards, bTable))),
+    listWrap);
+}
+
+function renderQcmTab() {
+  const listWrap = h('div');
+  const bulkWrap = h('div');
+  const missingTotal = getMissingImageQuestions().length;
+
+  const qInput = h('input', { type: 'search', placeholder: 'ابحث في عناوين QCM أو الأسئلة أو الإجابات…', 'aria-label': 'بحث', dir: 'auto', value: searchQ, oninput: e => { searchQ = e.target.value; draw(); } });
+  const cAll = h('button', { type: 'button', onclick: () => { qcmFilter = 'all'; syncF(); draw(); } }, 'الكل');
+  const cMiss = h('button', { type: 'button', onclick: () => { qcmFilter = 'needs_image'; syncF(); draw(); } }, ico('fas fa-image'), `تحتاج صورة (${num(missingTotal)})`);
+  const syncF = () => { cAll.classList.toggle('on', qcmFilter === 'all'); cMiss.classList.toggle('on', qcmFilter === 'needs_image'); };
+  syncF();
+
+  const toggleAllBtn = h('button', { type: 'button', class: 'sm-btn', style: 'min-height:38px', onclick: () => {
+    const allOpen = state.qcm.length > 0 && state.qcm.every(q => openQcmIds.has(q.id));
+    if (allOpen) openQcmIds.clear();
+    else state.qcm.forEach(q => openQcmIds.add(q.id));
+    draw();
+  } }, ico('fas fa-angles-down'), state.qcm.length && state.qcm.every(q => openQcmIds.has(q.id)) ? 'طي الكل' : 'فتح الكل');
+
+  const drawBulkBar = shown => {
+    if (!selectedQcmIds.size) { bulkWrap.replaceChildren(); return; }
+    bulkWrap.replaceChildren(h('div', { class: 'bulk-bar' },
+      h('b', {}, `تم تحديد ${num(selectedQcmIds.size)} اختبار QCM`),
+      h('button', { type: 'button', class: 'sm-btn', onclick: () => { shown.forEach(q => selectedQcmIds.add(q.id)); draw(); } }, 'تحديد الكل المعروض'),
+      h('button', { type: 'button', class: 'sm-btn', onclick: () => { selectedQcmIds.clear(); draw(); } }, 'إلغاء التحديد'),
+      armDanger(`حذف المحدد (${num(selectedQcmIds.size)})`, async () => {
+        const ids = [...selectedQcmIds];
+        await api('DELETE', '/maystro/khatem-solayman/qcms/many', { ids });
+        selectedQcmIds.clear();
+        await fetchKhatem();
+        toast(`تم حذف ${num(ids.length)} اختبار QCM بنجاح`);
+        route();
+      }, { confirmText: 'تأكيد الحذف الجماعي' })));
+  };
+
+  const renderQcmCard = qcm => {
+    const isOpen = openQcmIds.has(qcm.id);
+    const isSel = selectedQcmIds.has(qcm.id);
+    const missCount = qcm.questions.filter(q => q.require_image && !q.image).length;
+
+    const chk = h('input', {
+      type: 'checkbox', class: 'qcm-chk', checked: isSel, 'aria-label': `تحديد ${qcm.title}`,
+      onclick: e => e.stopPropagation(),
+      onchange: e => {
+        if (e.target.checked) selectedQcmIds.add(qcm.id);
+        else selectedQcmIds.delete(qcm.id);
+        draw();
+      }
+    });
+
+    const head = h('div', { class: 'qcm-head', onclick: () => {
+      if (openQcmIds.has(qcm.id)) openQcmIds.delete(qcm.id);
+      else openQcmIds.add(qcm.id);
+      draw();
+    } },
+      chk,
+      h('div', { class: 'qcm-title-wrap' },
+        h('b', { dir: 'auto' }, qcm.title),
+        h('div', { class: 'tag-row' },
+          h('span', { class: 'tag mono' }, '#' + qcm.id),
+          h('span', { class: 'tag off' }, `${num(qcm.questions.length)} سؤال`),
+          missCount > 0 && h('span', { class: 'tag gold' }, ico('fas fa-image'), `${num(missCount)} يحتاج صورة`))),
+      h('div', { class: 'tools', onclick: e => e.stopPropagation() },
+        h('button', { type: 'button', class: 'sm-btn', onclick: () => openQcmFormDialog(qcm) }, ico('fas fa-pen'), 'تعديل'),
+        armDanger('حذف', async () => {
+          await api('DELETE', `/maystro/khatem-solayman/qcm/${qcm.id}`);
+          await fetchKhatem();
+          toast('تم حذف اختبار QCM بنجاح');
+          route();
+        })),
+      h('span', { class: 'qcm-chevron' }, ico('fas fa-chevron-down')));
+
+    const qListEl = isOpen ? h('div', { class: 'qcm-body' },
+      qcm.questions.length ? qcm.questions.map((q, qi) => {
+        const needsImg = q.require_image && !q.image;
+        const canDeleteExtraResp = q.responses.length > FIXED_RESP_COUNT;
+        return h('div', { class: 'q-item' + (needsImg ? ' needs-img' : ''), 'data-q-key': `${qcm.id}-${q.id ?? qi}` },
+          h('div', { class: 'q-head' },
+            h('div', { class: 'q-title', dir: 'auto' },
+              h('span', { class: 'q-num' }, qi + 1),
+              q.title),
+            h('div', { class: 'tools' },
+              q.id != null && h('span', { class: 'tag mono' }, '#' + q.id),
+              q.mutilple ? h('span', { class: 'tag blue' }, 'متعدد') : h('span', { class: 'tag off' }, 'أحادي'),
+              q.responses.length !== FIXED_RESP_COUNT && h('span', { class: 'tag bad' }, `${q.responses.length}/${FIXED_RESP_COUNT} إجابات`),
+              q.require_image && (q.image
+                ? h('span', { class: 'tag' }, ico('fas fa-circle-check'), 'صورة مرفوعة')
+                : h('span', { class: 'tag gold' }, ico('fas fa-triangle-exclamation'), 'يحتاج صورة')),
+              q.id != null && h('button', { type: 'button', class: 'sm-btn', onclick: () => openQuestionImageDialog(q) }, ico('fas fa-image'), q.image ? 'تغيير الصورة' : 'رفع صورة'),
+              q.id != null && armDanger('', async () => {
+                await api('DELETE', `/maystro/khatem-solayman/question/${q.id}`);
+                await fetchKhatem();
+                toast('تم حذف السؤال بنجاح');
+                route();
+              }, { title: 'حذف السؤال', confirmText: 'تأكيد' }))),
+          (q.image || q.require_image) && h('div', { class: 'q-img-row' + (needsImg ? ' missing' : '') },
+            q.image
+              ? h('a', { href: q.image, target: '_blank', rel: 'noopener noreferrer', title: 'فتح الصورة في تبويب جديد' },
+                  h('img', { class: 'q-img-thumb', src: q.image, alt: q.title }))
+              : ico('fas fa-image', 'fa-lg'),
+            h('div', { style: 'flex:1;min-width:160px;font-size:13.5px' },
+              q.image ? 'صورة السؤال مرفقة (اضغط لفتحها في تبويب جديد).' : 'هذا السؤال يتطلب صورة توضيحية — لم يتم رفع صورة بعد.'),
+            q.image && q.id != null && armDanger('حذف الصورة', async () => {
+              await api('DELETE', `/maystro/khatem-solayman/question/${q.id}/image`);
+              await fetchKhatem();
+              toast('تم حذف صورة السؤال');
+              route();
+            })),
+          h('div', { class: 'resp-grid' },
+            q.responses.map(r => h('div', { class: 'resp-item' + (r.correct ? ' ok' : '') },
+              ico(r.correct ? 'fas fa-circle-check' : 'far fa-circle', 'r-ico'),
+              h('div', { class: 'resp-text', dir: 'auto' },
+                h('span', {}, r.title, r.id != null && h('span', { class: 'mono', style: 'color:var(--mute);margin-inline-start:6px;font-size:11.5px' }, '#' + r.id)),
+                r.justification && h('span', { class: 'resp-just' }, 'التعليل: ' + r.justification)),
+              canDeleteExtraResp && r.id != null && armDanger('', async () => {
+                await api('DELETE', `/maystro/khatem-solayman/response/${r.id}`);
+                await fetchKhatem();
+                toast('تم حذف الإجابة الزائدة بنجاح');
+                route();
+              }, { title: 'حذف الإجابة الزائدة', confirmText: 'تأكيد' })))));
+      }) : h('p', { class: 'hint', style: 'margin:0' }, 'لا توجد أسئلة داخل هذا الاختبار بعد.')) : null;
+
+    return h('article', { class: 'qcm-card' + (isOpen ? ' open' : '') + (isSel ? ' is-sel' : '') }, head, qListEl);
+  };
+
+  const draw = () => {
+    const q = searchQ.trim().toLowerCase();
+    const shown = state.qcm.filter(qcm => {
+      if (qcmFilter === 'needs_image' && !qcm.questions.some(x => x.require_image && !x.image)) return false;
+      if (!q) return true;
+      const hay = [qcm.id, qcm.title, ...qcm.questions.map(x => [x.id, x.title, ...x.responses.map(r => r.title)].join(' '))].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+    drawBulkBar(shown);
+    toggleAllBtn.replaceChildren(ico('fas fa-angles-down'), state.qcm.length && state.qcm.every(x => openQcmIds.has(x.id)) ? 'طي الكل' : 'فتح الكل');
+
+    if (!state.qcm.length) {
+      listWrap.replaceChildren(h('div', { class: 'box empty-state' },
+        ico('fas fa-list-check'),
+        h('h2', { style: 'margin:0;color:var(--ink)' }, 'لا توجد اختبارات QCM بعد'),
+        h('p', {}, `أنشئ اختبارًا يدويًا أو استورد عدة اختبارات بصيغة JSON (${FIXED_RESP_COUNT} إجابات ثابتة لكل سؤال — حد أقصى ${MAX_QUESTIONS_PER_REQ} سؤالًا لكل طلب).`),
+        h('div', { class: 'tools', style: 'justify-content:center;margin-top:4px' },
+          h('button', { type: 'button', class: 'p', onclick: () => openQcmFormDialog() }, ico('fas fa-plus'), 'إضافة QCM'),
+          h('button', { type: 'button', onclick: () => openQcmJsonCreateDialog() }, ico('fas fa-layer-group'), 'إضافة متعددة (JSON)'))));
+      return;
+    }
+    if (!shown.length) {
+      listWrap.replaceChildren(h('div', { class: 'box pad' }, h('p', { style: 'margin:0;color:var(--mute)' }, 'لا توجد اختبارات مطابقة للفلتر أو البحث الحالي.')));
+      return;
+    }
+    listWrap.replaceChildren(h('div', { class: 'qcm-list' }, shown.map(renderQcmCard)));
+  };
+
+  draw();
+  return h('div', {},
+    h('div', { class: 'box filters' },
+      qInput,
+      h('div', { class: 'filter-chips' }, cAll, cMiss),
+      h('div', { class: 'tools' },
+        h('button', { type: 'button', class: 'p sm-btn', style: 'min-height:38px', onclick: () => openQcmFormDialog() }, ico('fas fa-plus'), 'إضافة QCM'),
+        h('button', { type: 'button', class: 'sm-btn', style: 'min-height:38px', onclick: () => openQcmJsonCreateDialog() }, ico('fas fa-layer-group'), 'إضافة متعددة'),
+        h('button', { type: 'button', class: 'sm-btn', style: 'min-height:38px', onclick: () => openQcmJsonUpdateDialog() }, ico('fas fa-pen-to-square'), 'تعديل متعدد'),
+        toggleAllBtn)),
+    bulkWrap,
+    listWrap);
+}
+
+function renderTabPanel() {
+  if (!tabPanelEl) return;
+  tabPanelEl.replaceChildren(activeTab === 'qcm' ? renderQcmTab() : renderSourcesTab(activeTab));
+  syncImageFab();
+}
+
+/* ---------- Main Page ---------- */
+async function khatemPage(main, isLive) {
+  await fetchKhatem();
+  if (!isLive()) return;
+
+  const tabsWrap = h('div', { class: 'tabs', role: 'tablist', 'aria-label': 'أقسام خاتم سليمان' });
+  const renderTabs = () => {
+    tabsWrap.replaceChildren(...['pdf', 'video', 'ressource', 'qcm'].map(k => {
+      const m = TYPE_META[k];
+      return h('button', {
+        type: 'button', role: 'tab', 'aria-selected': String(activeTab === k),
+        class: activeTab === k ? 'on' : '',
+        onclick: () => {
+          activeTab = k; ls.khatemTab = k; searchQ = '';
+          renderTabs(); renderTabPanel();
+        }
+      }, ico(m.icon), m.label, h('span', { class: 'cnt' }, num((state[k] ?? []).length)));
+    }));
+  };
+
+  tabPanelEl = h('div');
+  renderTabs();
+  renderTabPanel();
+
+  main.replaceChildren(
+    h('div', { class: 'head' },
+      h('h1', {}, h('span', { class: 'head-title-ico' }, ico('fas fa-ring')), 'خاتم سليمان'),
+      h('button', { type: 'button', onclick: () => route() }, ico('fas fa-rotate-right'), 'تحديث')),
+    tabsWrap,
+    tabPanelEl);
+}
+
+/* ---------- Shell, Auth & Routing ---------- */
+async function route() {
+  if (!ls.token) return;
+  const n = ++seq, isLive = () => n === seq;
+  const main = h('main', {}, h('p', { class: 'skeleton' }, 'جارٍ التحميل…'));
+  $('main')?.replaceWith(main);
+  if (fabEl) { fabEl.remove(); fabEl = null; }
+
+  document.querySelectorAll('aside a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#khatem-solayman'));
+
+  try {
+    await khatemPage(main, isLive);
+  } catch (e) {
+    if (!isLive()) return;
+    main.replaceChildren(h('div', { class: 'box pad' },
+      h('p', { class: 'error', role: 'alert' }, e.message),
+      h('button', { type: 'button', class: 'p', style: 'margin-top:12px', onclick: () => route() }, ico('fas fa-rotate-right'), 'أعد المحاولة')));
+  }
+}
+
+function signOut() {
+  api('POST', '/auth/logout').catch(() => {});
+  delete ls.token; location.hash = ''; boot();
+}
+
+function boot() {
+  if (fabEl) { fabEl.remove(); fabEl = null; }
+  if (!ls.token) {
+    const err = h('p', { class: 'error', role: 'alert' });
+    const go = h('button', { type: 'submit', class: 'p' }, 'دخول');
+    const f = h('form', { class: 'login box' },
+      h('h1', {}, 'أكاديمية وليد'),
+      h('p', {}, 'سجّل الدخول بحساب المشرف لإدارة محتوى خاتم سليمان.'),
+      h('label', {}, 'البريد الإلكتروني', h('input', { name: 'email', type: 'email', required: true, autocomplete: 'username', dir: 'ltr' })),
+      h('label', {}, 'كلمة المرور', h('input', { name: 'password', type: 'password', required: true, autocomplete: 'current-password', dir: 'ltr' })),
+      err, go);
+    f.onsubmit = async e => {
+      e.preventDefault(); go.disabled = true; go.textContent = 'جارٍ الدخول…'; err.textContent = '';
+      ls.device ??= 'admin-web-' + Date.now() + Math.random().toString(36).slice(2);
+      try {
+        const d = await api('POST', '/auth/login', {
+          ...Object.fromEntries(new FormData(f)),
+          type: 'admin',
+          device: { deviceId: ls.device, platform: 'web', model: 'Admin dashboard', appVersion: '2.0.0' }
+        });
+        if (!d.token) throw Error('لم يُرجع الخادم رمز الدخول.');
+        ls.token = d.token;
+        if (!location.hash) location.hash = 'khatem-solayman';
+        boot();
+      } catch (x) { err.textContent = x.message; go.disabled = false; go.textContent = 'دخول'; }
+    };
+    $('#app').replaceChildren(f);
+    return;
+  }
+  const side = h('aside', { onclick: e => { if (e.target.tagName === 'A' || e.target.closest('a')) side.classList.remove('open'); } },
+    h('b', {}, 'أكاديمية وليد'),
+    h('button', { type: 'button', class: 'menu', onclick: () => side.classList.toggle('open') }, ico('fas fa-bars'), 'القائمة'),
+    h('nav', {},
+      h('a', { href: '#khatem-solayman' }, ico('fas fa-ring'), 'خاتم سليمان'),
+      h('button', { type: 'button', onclick: signOut }, ico('fas fa-right-from-bracket'), 'تسجيل الخروج')));
+  $('#app').replaceChildren(side, h('main'));
+  route();
+}
+
+addEventListener('hashchange', route);
+boot();
+</script></body></html>

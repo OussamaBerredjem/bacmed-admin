@@ -1,0 +1,701 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>زبدة التجارب — لوحة أكاديمية وليد</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<style>
+:root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#17202e;--mute:#687386;--line:#e6e9ef;--acc:#0786a3;--soft:#e0f2fe;--bad:#c0362c;--gold:#f2b33d;--navy:#132a46;--mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#10141a;--card:#181e27;--ink:#e9edf3;--mute:#98a3b5;--line:#2a323f;--acc:#4ac3a6;--soft:#18332e;--bad:#ff8d83;--gold:#f2b33d;--navy:#0c1726}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Tajawal,system-ui,sans-serif}
+#app{display:flex;min-height:100vh}
+aside{width:240px;flex:none;background:var(--navy);padding:20px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+aside b{color:#fff;font-size:20px;padding:0 12px 18px}
+aside nav{display:flex;flex-direction:column;gap:3px}
+aside a{color:#d5e0ef;text-decoration:none;padding:10px 12px;border-radius:9px;font-weight:500;display:flex;align-items:center;gap:10px}
+aside a i{width:18px;text-align:center;opacity:.9}
+aside a:hover{background:#ffffff14}
+aside a.on{background:var(--gold);color:#132a46;font-weight:700}
+aside nav button{margin-top:16px;background:transparent;color:#d5e0ef;border:1px solid #3a5273;width:100%}
+.menu{display:none}
+main{flex:1;min-width:0;padding:28px 32px 64px;max-width:1360px}
+h1{font-size:26px;margin:0}h2{font-size:18px;margin:0 0 12px}
+.head{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.head h1{margin:0;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
+.head-title-ico{width:42px;height:42px;border-radius:12px;background:var(--soft);color:var(--acc);display:grid;place-items:center;font-size:19px;flex:none;border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line))}
+.head-cnt{font-family:var(--mono);font-size:13px;background:var(--soft);color:var(--acc);padding:2px 10px;border-radius:99px;direction:ltr;unicode-bidi:isolate}
+button,input,select,textarea{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:9px 14px;min-height:44px}
+button{cursor:pointer;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover{border-color:var(--acc)}
+button.p{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:700}
+button.d{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+button.sm-btn,a.sm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:34px;padding:5px 11px;font-size:13px;border-radius:8px;white-space:nowrap;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);font-weight:500;cursor:pointer}
+a.sm-btn:hover{border-color:var(--acc)}
+button.is-armed{background:var(--bad)!important;border-color:var(--bad)!important;color:#fff!important}
+button:disabled{opacity:.45;cursor:not-allowed}:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.mono{font-family:var(--mono);font-size:13px;direction:ltr;unicode-bidi:isolate}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:auto}.pad{padding:20px}
+
+/* tags */
+.tag-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:5px;background:var(--soft);color:var(--acc);border-radius:99px;padding:2px 10px;font-size:12.5px;font-weight:500}
+.tag.off{background:var(--line);color:var(--mute)}
+.tag.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));color:var(--bad)}
+.tag.gold{background:color-mix(in srgb,var(--gold) 24%,var(--card));color:color-mix(in srgb,var(--ink) 90%,#5c3f00);font-weight:700}
+.tag.blue{background:color-mix(in srgb,#4a7dff 14%,var(--card));color:color-mix(in srgb,#2952cc 85%,var(--ink))}
+.tag.mono{font-family:var(--mono);font-size:12px;direction:ltr;unicode-bidi:isolate}
+
+/* toolbar */
+.filters{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 14px;margin-bottom:16px;overflow:visible}
+.filters input[type=search]{flex:2;min-width:210px;min-height:40px}
+.filters select{min-height:40px;padding:6px 12px;font-size:14px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.view-toggle{display:inline-flex;gap:4px;padding:4px;border-radius:10px;background:var(--bg);border:1px solid var(--line);flex:none}
+.view-toggle button{min-height:34px;padding:4px 11px;border:0;background:transparent;color:var(--mute);border-radius:7px;font-weight:700;font-size:13.5px}
+.view-toggle button.on{background:var(--card);color:var(--acc);box-shadow:0 1px 4px #0002}
+
+/* cards */
+.z-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+.z-card{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;transition:border-color .14s ease,box-shadow .14s ease}
+.z-card:hover{border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 8px 20px #00000010}
+.z-thumb{height:175px;background:var(--bg);border-bottom:1px solid var(--line);position:relative;display:grid;place-items:center;overflow:hidden;text-decoration:none;color:var(--mute)}
+.z-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .2s ease}
+a.z-thumb:hover img{transform:scale(1.03)}
+.z-thumb .big-ico{font-size:40px;opacity:.55;color:var(--acc)}
+.z-moyen-badge{position:absolute;top:10px;inset-inline-start:10px;background:color-mix(in srgb,var(--navy) 88%,transparent);color:#fff;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);border-radius:99px;padding:3px 11px;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:5px;backdrop-filter:blur(4px)}
+.z-moyen-badge span{color:var(--gold);font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+.z-card-body{padding:14px 16px;display:grid;gap:9px;flex:1;align-content:start}
+.z-desc{margin:0;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.z-card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px;border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 55%,var(--card));flex-wrap:wrap}
+
+/* table */
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);font-weight:700;white-space:nowrap}
+tr:last-child td{border:0}tbody tr:hover{background:color-mix(in srgb,var(--soft) 50%,var(--card))}
+.t-thumb{width:64px;height:46px;border-radius:8px;object-fit:cover;display:block;border:1px solid var(--line);background:var(--bg)}
+.t-thumb-empty{width:64px;height:46px;border-radius:8px;display:grid;place-items:center;border:1px solid var(--line);background:var(--bg);color:var(--mute)}
+.desc-cell{max-width:380px;overflow-wrap:anywhere;white-space:pre-wrap;font-size:14.5px}
+
+/* modal */
+dialog{width:min(640px,96vw);max-height:92vh;border:1px solid var(--line);border-radius:18px;padding:0;background:var(--card);color:var(--ink);overflow:hidden}
+dialog::backdrop{background:#0008}
+dialog form{display:flex;flex-direction:column;max-height:92vh}
+.dlg-head{display:flex;align-items:center;gap:12px;padding:16px 20px;background:linear-gradient(120deg,var(--soft),color-mix(in srgb,var(--navy) 6%,var(--card)));border-bottom:1px solid var(--line)}
+.dlg-icon{width:40px;height:40px;border-radius:11px;background:var(--acc);color:var(--card);display:grid;place-items:center;font-size:17px;flex:none}
+.dlg-head h2{margin:0;font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}
+.dlg-close{min-height:34px;width:34px;padding:0;border:0;background:transparent;color:var(--mute);border-radius:50%;font-size:20px}
+.dlg-close:hover{background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink)}
+.dlg-body{padding:18px 20px;overflow-y:auto;display:grid;gap:14px}
+.dlg-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 20px;border-top:1px solid var(--line);background:var(--card);flex-wrap:wrap}
+.dlg-foot-btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-inline-start:auto}
+.row-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field>label{display:block;font-weight:700;font-size:14.5px;margin-bottom:6px}
+.field input[type=text],.field input[type=url],.field input[type=number],.field select,.field textarea{display:block;width:100%}
+.field textarea{resize:vertical;min-height:110px}
+.hint{margin:4px 0 0;color:var(--mute);font-size:13px;line-height:1.45}
+.drop-zone{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;background:var(--bg);display:grid;gap:10px;justify-items:center}
+.drop-zone input[type=file]{max-width:100%;min-height:0;padding:8px;background:var(--card)}
+.preview-img{max-width:100%;max-height:220px;border-radius:10px;border:1px solid var(--line);display:block;margin:auto;object-fit:contain;background:var(--card)}
+
+.empty-state{text-align:center;padding:42px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;color:var(--mute)}
+.empty-state i{font-size:38px;opacity:.5;color:var(--acc)}
+.empty-state p{margin:0;max-width:48ch}
+.login{margin:auto;width:min(400px,92vw);padding:32px}.login h1{margin-bottom:4px}.login p{color:var(--mute);margin:0 0 18px}.login label{display:block;margin-bottom:14px;font-weight:500}.login label input{display:block;width:100%;margin-top:6px}.login button{width:100%;display:flex}
+.error{color:var(--bad);margin:0;font-size:14px;white-space:pre-wrap}
+#toast{position:fixed;bottom:18px;inset-inline-end:18px;z-index:50;background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:10px;max-width:90vw;box-shadow:0 6px 20px #0003}#toast:empty{display:none}
+.skeleton{color:var(--mute);padding:24px;text-align:center}
+
+@media(max-width:860px){
+  #app{display:block}
+  aside{display:block;width:auto;height:auto;padding:10px 12px;max-height:100vh;z-index:20}
+  aside b{display:inline-block;padding:8px}
+  .menu{display:inline-flex;float:left;margin:0;background:transparent;color:#fff;border-color:#3a5273}
+  aside nav{display:none;clear:both;margin-top:8px}aside.open nav{display:flex}
+  main{padding:16px 16px 64px}
+  .row-2{grid-template-columns:1fr}
+}
+</style><style id="bacmed-unified-host">
+:root { --primary:#0786a3; --primary-color:#0786a3; --accent:#0786a3; --text:#182b39; --text-color:#182b39; --muted:#647887; --border:#e5ebef; --surface:#fff; --bg:#f7f9fb; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { min-height:100%!important; height:auto!important; width:100%!important; margin:0!important; background:#f7f9fb!important; color:#182b39!important; font-family:"Cairo","Tajawal",Arial,sans-serif!important; overflow-x:hidden!important; }
+body { padding:0!important; }
+header.topbar, .topbar, #topbar, #drawer, .drawer, #drawerBackdrop, .drawer-backdrop { display:none!important; }
+.shell { display:block!important; width:100%!important; min-height:0!important; height:auto!important; padding:0!important; margin:0!important; grid-template-columns:minmax(0,1fr)!important; }
+.main-col { display:block!important; width:100%!important; min-width:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+#app { display:block!important; width:100%!important; max-width:none!important; min-height:0!important; margin:0!important; padding:18px 20px!important; }
+#app > aside, #app > nav { display:none!important; }
+main.container, .container { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; }
+main.page { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; background:transparent!important; }
+.settingsModal, #settingsModal, #settingsBtn, #errorSettingsBtn, #btnOpenLogin, #loginModalBackdrop, #connect, .connection, .conn-bar, #authAlert, .auth-alert { display:none!important; }
+#cfgBaseUrl, #cfgToken, #cfgPasswordKey, #cfgEmailOverride, #apiBase, #adminToken, #base, #token { display:none!important; }
+.login, .login-card, #loginForm { display:none!important; }
+.card, .box, .panel, .stat-card, .kpi-card, .section-card, .table-card, .table-wrap, .data-card, .surface-card {
+  border-color:#e5ebef!important; border-radius:14px!important; box-shadow:0 1px 2px rgba(16,38,52,.035)!important;
+}
+table { border-collapse:separate!important; border-spacing:0!important; }
+thead th { background:#f7fafc!important; color:#526675!important; font-weight:700!important; }
+button, input, select, textarea { font-family:"Cairo","Tajawal",Arial,sans-serif!important; }
+.btn-primary, .btn.btn-primary, button.p, .button-primary { background:#087f9b!important; border-color:#087f9b!important; }
+.btn-secondary, .btn.btn-secondary { border-color:#dfe7ec!important; }
+:focus-visible { outline-color:rgba(8,127,155,.4)!important; }
+html[data-theme="dark"] body { background:#111827!important; color:#e7edf3!important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .box, html[data-theme="dark"] .panel, html[data-theme="dark"] .table-card { background:#182536!important; border-color:#2c3d50!important; }
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    try { document.documentElement.dataset.theme = localStorage.getItem('bacmed-drawer-theme') === 'dark' ? 'dark' : 'light'; } catch(_) {}
+  }
+  syncTheme();
+  window.addEventListener('storage', function(e){ if(e.key === 'bacmed-drawer-theme') syncTheme(); });
+})();
+</script>
+</head><body><div id="app"></div><div id="toast" role="status"></div>
+<script>
+'use strict';
+const API = 'http://127.0.0.1:3000';
+const $ = s => document.querySelector(s);
+let ls; try { ls = localStorage; } catch { ls = {}; }
+
+/* Runtime state */
+let items = [];
+let filieres = [];
+let filiereMap = new Map();
+let viewMode = ls.zobdaView === 'table' ? 'table' : 'cards';
+let searchQ = '';
+let filterFiliere = '';
+let sortBy = 'newest';
+let seq = 0;
+
+function h(t, a = {}, ...c) {
+  const e = document.createElement(t);
+  for (const [k, v] of Object.entries(a)) {
+    if (k.startsWith('on')) e[k] = v;
+    else if (v != null && v !== false) e.setAttribute(k, v === true ? '' : v);
+  }
+  e.append(...c.flat(9).filter(x => x != null && x !== false));
+  return e;
+}
+const ico = (cls, extra = '') => h('i', { class: cls + (extra ? ' ' + extra : ''), 'aria-hidden': 'true' });
+const toast = m => { $('#toast').textContent = m; clearTimeout(toast.t); toast.t = setTimeout(() => $('#toast').textContent = '', 5000); };
+const num = x => (Number(x) || 0).toLocaleString('en-US');
+
+async function api(method, path, bodyData) {
+  const o = { method, headers: {} };
+  if (ls.token) o.headers.Authorization = 'Bearer ' + ls.token;
+  if (bodyData instanceof FormData) {
+    o.body = bodyData;
+  } else if (bodyData !== undefined) {
+    o.headers['Content-Type'] = 'application/json';
+    o.body = JSON.stringify(bodyData);
+  }
+  let r;
+  try { r = await fetch(API + path, o); }
+  catch { throw Error('تعذّر الاتصال بالخادم على ' + API + '. إذا كنت تفتح الصفحة داخل معاينة، نزّل الملف وافتحه مباشرة في المتصفح.'); }
+  const d = await r.json().catch(() => null);
+  if (r.status === 401 && ls.token && path !== '/auth/login') { delete ls.token; boot(); }
+  if (!d) throw Error('لم يُرجع الخادم بيانات (' + r.status + ').');
+  if (!r.ok || d.success === false) {
+    const e = d.errors ?? d.data?.issues;
+    throw Error((d.message ?? d.data?.message ?? 'فشل الطلب (' + r.status + ')') + (e ? ': ' + JSON.stringify(e.fieldErrors ?? e) : ''));
+  }
+  return d;
+}
+
+/* ---------- media & URL helpers ---------- */
+function resolveMediaUrl(raw) {
+  const s = String(raw ?? '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  if (s.startsWith('//')) return 'https:' + s;
+  if (/^(javascript|vbscript|data):/i.test(s)) return '';
+  return API.replace(/\/+$/, '') + '/' + s.replace(/^\/+/, '');
+}
+
+function safeExternalUrl(raw) {
+  const s = String(raw ?? '').trim();
+  return /^https?:\/\//i.test(s) ? s : '';
+}
+
+function getYouTubeId(url) {
+  const m = String(url ?? '').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : null;
+}
+
+function isImageFile(file) {
+  if (!file) return false;
+  const mime = String(file.type || '').toLowerCase();
+  if (mime.startsWith('image/')) return true;
+  return /\.(png|jpe?g|webp|gif|svg|bmp|avif)$/i.test(file.name || '');
+}
+
+function formatMoyen(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return String(val ?? '—');
+  return Number.isInteger(n) ? String(n) : String(Number(n.toFixed(2)));
+}
+
+/* ---------- data loading & normalization ---------- */
+function extractFilieres(res) {
+  const root = res?.data ?? res;
+  const list = Array.isArray(root?.items) ? root.items
+    : Array.isArray(root?.filieres) ? root.filieres
+    : Array.isArray(root) ? root
+    : Array.isArray(res?.items) ? res.items
+    : [];
+  return list
+    .map(f => ({
+      id: Number(f?.id),
+      name: String(f?.name ?? f?.title ?? '').trim() || ('شعبة #' + f?.id),
+      niveauId: f?.niveauId ?? f?.niveau_id ?? null,
+      niveauName: f?.niveau?.name ? String(f.niveau.name).trim() : ''
+    }))
+    .filter(f => Number.isInteger(f.id) && f.id > 0);
+}
+
+function normalizeItem(raw) {
+  const filiereIdRaw = raw?.filiere_id ?? raw?.filiere?.id ?? null;
+  const filiere_id = filiereIdRaw != null && Number.isInteger(Number(filiereIdRaw)) ? Number(filiereIdRaw) : null;
+  const moyenNum = Number(String(raw?.moyen ?? '').replace(',', '.'));
+  return {
+    id: Number(raw?.id),
+    moyenRaw: String(raw?.moyen ?? '').trim(),
+    moyen: Number.isFinite(moyenNum) ? moyenNum : null,
+    description: String(raw?.description ?? '').trim(),
+    imageRaw: String(raw?.image ?? '').trim(),
+    image: resolveMediaUrl(raw?.image),
+    videoRaw: String(raw?.video ?? '').trim(),
+    video: safeExternalUrl(raw?.video),
+    filiere_id,
+    filiere: raw?.filiere && raw.filiere.id != null ? {
+      id: Number(raw.filiere.id),
+      name: String(raw.filiere.name ?? '').trim() || ('شعبة #' + raw.filiere.id),
+      niveauId: raw.filiere.niveauId ?? raw.filiere.niveau_id ?? null
+    } : null
+  };
+}
+
+function getFiliereName(item) {
+  if (item.filiere?.name) return item.filiere.name;
+  if (item.filiere_id != null && filiereMap.has(item.filiere_id)) return filiereMap.get(item.filiere_id).name;
+  return item.filiere_id != null ? 'شعبة #' + item.filiere_id : 'غير محددة';
+}
+
+async function fetchAll() {
+  const [zRes, fRes] = await Promise.allSettled([
+    api('GET', '/maystro/zobda-tajarib'),
+    api('GET', '/filieres')
+  ]);
+  if (zRes.status === 'rejected') throw zRes.reason;
+
+  const root = zRes.value?.data ?? zRes.value;
+  const rawItems = Array.isArray(root?.items) ? root.items
+    : Array.isArray(root) ? root
+    : [];
+  items = rawItems.map(normalizeItem);
+
+  const map = new Map();
+  if (fRes.status === 'fulfilled') {
+    for (const f of extractFilieres(fRes.value)) map.set(f.id, f);
+  } else {
+    toast('تعذّر جلب قائمة الشعب (/filieres) — تم الاعتماد مؤقتًا على الشعب الموجودة في السجلات.');
+  }
+  for (const it of items) {
+    if (it.filiere && !map.has(it.filiere.id)) {
+      map.set(it.filiere.id, { id: it.filiere.id, name: it.filiere.name, niveauId: it.filiere.niveauId, niveauName: '' });
+    }
+  }
+  filiereMap = map;
+  filieres = [...map.values()].sort((a, b) => a.id - b.id);
+}
+
+/* ---------- confirm button & modal helpers ---------- */
+function armDanger(text, onConfirm, opts = {}) {
+  const iconCls = opts.icon ?? 'fas fa-trash';
+  const confirmText = opts.confirmText ?? 'اضغط للتأكيد';
+  let armed = false, t;
+  const b = h('button', { type: 'button', class: 'sm-btn d', title: opts.title ?? text });
+  const paint = (iCls, lbl) => { b.replaceChildren(ico(iCls), lbl || false); };
+  paint(iconCls, text);
+  b.onclick = async e => {
+    e.stopPropagation();
+    if (!armed) {
+      armed = true; b.classList.add('is-armed'); paint('fas fa-triangle-exclamation', confirmText);
+      t = setTimeout(() => { armed = false; b.classList.remove('is-armed'); paint(iconCls, text); }, 4000);
+      return;
+    }
+    clearTimeout(t); b.disabled = true; b.classList.remove('is-armed');
+    try { await onConfirm(); }
+    catch (err) { toast(err.message); b.disabled = false; armed = false; paint(iconCls, text); }
+  };
+  return b;
+}
+
+function openModal({ title, icon = 'fas fa-flask', bodyEls, footLeft = null, footEls, onSubmit, onClose }) {
+  const errEl = h('p', { class: 'error', role: 'alert', hidden: true });
+  const setErr = msg => { errEl.textContent = msg ?? ''; errEl.hidden = !msg; };
+  const close = () => d.close();
+  const head = h('div', { class: 'dlg-head' },
+    h('div', { class: 'dlg-icon' }, ico(icon)),
+    h('h2', {}, title),
+    h('button', { type: 'button', class: 'dlg-close', 'aria-label': 'إغلاق', onclick: close }, '×'));
+  const dBody = h('div', { class: 'dlg-body' }, errEl, bodyEls);
+  const dFoot = h('div', { class: 'dlg-foot' }, footLeft, h('div', { class: 'dlg-foot-btns' }, footEls));
+  const form = h('form', { novalidate: true }, head, dBody, dFoot);
+  const d = h('dialog', { 'aria-label': title }, form);
+  form.onsubmit = async ev => {
+    ev.preventDefault(); setErr('');
+    try { await onSubmit({ close, setErr }); }
+    catch (e) { setErr(e.message); }
+  };
+  d.onclose = () => { onClose?.(); d.remove(); };
+  document.body.append(d);
+  d.showModal();
+  return { d, close, setErr };
+}
+
+/* ---------- Add / Edit Dialog ---------- */
+function openItemDialog(existing = null) {
+  const isEdit = Boolean(existing);
+  let blobUrl = null;
+
+  const filiereEl = h('select', {},
+    h('option', { value: '' }, 'اختر الشعبة…'),
+    filieres.map(f => h('option', { value: String(f.id) }, f.niveauName ? `${f.name} — ${f.niveauName}` : f.name)));
+  filiereEl.value = existing?.filiere_id != null ? String(existing.filiere_id) : '';
+
+  const moyenEl = h('input', {
+    type: 'number', step: '0.01', min: '0', max: '20', dir: 'ltr', style: 'text-align:left',
+    placeholder: 'مثال: 11.5'
+  });
+  moyenEl.value = existing?.moyen != null ? String(existing.moyen) : (existing?.moyenRaw ?? '');
+
+  const videoEl = h('input', {
+    type: 'url', dir: 'ltr', style: 'text-align:left',
+    placeholder: 'https://www.youtube.com/watch?v=...'
+  });
+  videoEl.value = existing?.videoRaw ?? '';
+
+  const descEl = h('textarea', {
+    rows: 4, dir: 'auto',
+    placeholder: 'اكتب وصف التجربة وخطوات التطبيق…'
+  });
+  descEl.value = existing?.description ?? '';
+
+  const fileEl = h('input', { type: 'file', accept: 'image/*' });
+  const prevImg = h('img', { class: 'preview-img', alt: 'معاينة الصورة', hidden: !existing?.image, src: existing?.image || '' });
+  const prevWrap = existing?.image
+    ? h('a', { href: existing.image, target: '_blank', rel: 'noopener noreferrer', title: 'فتح الصورة الحالية في تبويب جديد' }, prevImg)
+    : prevImg;
+  const imgHint = h('p', { class: 'hint', style: 'margin:0' },
+    isEdit && existing?.image
+      ? 'الصورة الحالية محفوظة — اختر صورة جديدة فقط إذا أردت استبدالها (اضغط الصورة لفتحها في تبويب جديد).'
+      : 'يُسمح برفع الصور فقط (PNG / JPG / WebP / GIF…).');
+
+  fileEl.onchange = () => {
+    if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+    const f = fileEl.files?.[0];
+    if (!f) {
+      prevImg.hidden = !existing?.image;
+      prevImg.src = existing?.image || '';
+      imgHint.textContent = isEdit && existing?.image
+        ? 'الصورة الحالية محفوظة — اختر صورة جديدة فقط إذا أردت استبدالها.'
+        : 'يُسمح برفع الصور فقط (PNG / JPG / WebP / GIF…).';
+      return;
+    }
+    if (!isImageFile(f)) {
+      fileEl.value = '';
+      prevImg.hidden = !existing?.image;
+      prevImg.src = existing?.image || '';
+      const msg = 'نوع الملف غير مدعوم — يُسمح بالصور فقط.';
+      imgHint.textContent = msg;
+      toast(msg);
+      return;
+    }
+    blobUrl = URL.createObjectURL(f);
+    prevImg.src = blobUrl;
+    prevImg.hidden = false;
+    imgHint.textContent = `الصورة المختارة: ${f.name} (${(f.size / 1024).toFixed(0)} KB)`;
+  };
+
+  const submitBtn = h('button', { type: 'submit', class: 'p' },
+    ico(isEdit ? 'fas fa-check' : 'fas fa-plus'),
+    isEdit ? 'حفظ التعديلات' : 'إضافة التجربة');
+
+  let ctrl;
+  ctrl = openModal({
+    title: isEdit ? `تعديل التجربة #${existing.id}` : 'إضافة تجربة جديدة',
+    icon: isEdit ? 'fas fa-pen' : 'fas fa-flask',
+    onClose: () => { if (blobUrl) URL.revokeObjectURL(blobUrl); },
+    bodyEls: [
+      h('div', { class: 'row-2' },
+        h('div', { class: 'field' }, h('label', {}, 'الشعبة (filiere_id) *'), filiereEl),
+        h('div', { class: 'field' }, h('label', {}, 'المعدل (moyen) *'), moyenEl)),
+      h('div', { class: 'field' },
+        h('label', {}, 'رابط الفيديو (video) *'),
+        videoEl,
+        h('p', { class: 'hint' }, 'رابط فقط (http:// أو https://) — رفع ملفات الفيديو غير مسموح.')),
+      h('div', { class: 'field' }, h('label', {}, 'الوصف (description) *'), descEl),
+      h('div', { class: 'field' },
+        h('label', {}, isEdit ? 'الصورة (image) — اختياري للاستبدال' : 'الصورة (image) *'),
+        h('div', { class: 'drop-zone' }, fileEl, prevWrap, imgHint))
+    ],
+    footEls: [
+      h('button', { type: 'button', onclick: () => ctrl.close() }, 'إلغاء'),
+      submitBtn
+    ],
+    onSubmit: async ({ close, setErr }) => {
+      const fid = Number(filiereEl.value);
+      if (!filiereEl.value || !Number.isInteger(fid) || fid <= 0) {
+        throw Error('الرجاء اختيار الشعبة (filiere_id)');
+      }
+
+      const rawMoyen = String(moyenEl.value ?? '').trim().replace(',', '.');
+      const mVal = Number(rawMoyen);
+      if (rawMoyen === '' || !Number.isFinite(mVal) || mVal < 0 || mVal > 20) {
+        throw Error('المعدل (moyen) يجب أن يكون رقمًا بين 0 و 20');
+      }
+
+      const cleanVideo = videoEl.value.trim();
+      if (!cleanVideo) throw Error('رابط الفيديو (video) مطلوب');
+      if (!/^https?:\/\//i.test(cleanVideo)) throw Error('يجب أن يبدأ رابط الفيديو بـ http:// أو https://');
+
+      const cleanDesc = descEl.value.trim();
+      if (!cleanDesc) throw Error('وصف التجربة (description) مطلوب');
+
+      const file = fileEl.files?.[0] ?? null;
+      if (!isEdit && !file) throw Error('يرجى رفع صورة للتجربة');
+      if (file && !isImageFile(file)) throw Error('نوع الملف غير مدعوم — يُسمح برفع الصور فقط');
+
+      const fd = new FormData();
+      fd.append('moyen', String(mVal));
+      fd.append('description', cleanDesc);
+      fd.append('video', cleanVideo);
+      fd.append('filiere_id', String(fid));
+      if (file) fd.append('image', file);
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = isEdit ? 'جارٍ الحفظ…' : 'جارٍ الإضافة…';
+      try {
+        if (isEdit) await api('PATCH', `/maystro/zobda-tajarib/${existing.id}`, fd);
+        else await api('POST', '/maystro/zobda-tajarib', fd);
+        await fetchAll();
+        close();
+        toast(isEdit ? 'تم تحديث التجربة بنجاح' : 'تمت إضافة التجربة بنجاح');
+        route();
+      } catch (e) {
+        submitBtn.disabled = false;
+        submitBtn.replaceChildren(ico(isEdit ? 'fas fa-check' : 'fas fa-plus'), isEdit ? 'حفظ التعديلات' : 'إضافة التجربة');
+        setErr(e.message);
+      }
+    }
+  });
+}
+
+/* ---------- Main Page ---------- */
+async function zobdaPage(main, isLive) {
+  await fetchAll();
+  if (!isLive()) return;
+
+  const listWrap = h('div');
+  const countBadge = h('span', { class: 'head-cnt' }, num(items.length));
+
+  const qInput = h('input', {
+    type: 'search', placeholder: 'ابحث بالمعرّف، الوصف، المعدل أو الشعبة…', 'aria-label': 'بحث', dir: 'auto',
+    value: searchQ,
+    oninput: e => { searchQ = e.target.value; draw(); }
+  });
+
+  const fSelect = h('select', { 'aria-label': 'تصفية حسب الشعبة', onchange: e => { filterFiliere = e.target.value; draw(); } },
+    h('option', { value: '' }, 'كل الشعب'),
+    filieres.map(f => h('option', { value: String(f.id) }, f.niveauName ? `${f.name} — ${f.niveauName}` : f.name)));
+  fSelect.value = filiereMap.has(Number(filterFiliere)) ? filterFiliere : '';
+  if (!fSelect.value) filterFiliere = '';
+
+  const sSelect = h('select', { 'aria-label': 'الترتيب', onchange: e => { sortBy = e.target.value; draw(); } },
+    h('option', { value: 'newest' }, 'الأحدث (id تنازلي)'),
+    h('option', { value: 'oldest' }, 'الأقدم (id تصاعدي)'),
+    h('option', { value: 'moyen_desc' }, 'المعدل: من الأعلى'),
+    h('option', { value: 'moyen_asc' }, 'المعدل: من الأدنى'));
+  sSelect.value = sortBy;
+
+  const bCards = h('button', { type: 'button', onclick: () => { viewMode = 'cards'; ls.zobdaView = 'cards'; syncView(); draw(); } }, ico('fas fa-grip'), 'بطاقات');
+  const bTable = h('button', { type: 'button', onclick: () => { viewMode = 'table'; ls.zobdaView = 'table'; syncView(); draw(); } }, ico('fas fa-table'), 'جدول');
+  const syncView = () => { bCards.classList.toggle('on', viewMode === 'cards'); bTable.classList.toggle('on', viewMode === 'table'); };
+  syncView();
+
+  const removeItem = async item => {
+    await api('DELETE', `/maystro/zobda-tajarib/${item.id}`);
+    await fetchAll();
+    toast('تم حذف التجربة بنجاح');
+    route();
+  };
+
+  const renderVideoBtn = item => {
+    if (!item.video) return h('button', { type: 'button', class: 'sm-btn', disabled: true }, 'لا يوجد فيديو');
+    const isYt = Boolean(getYouTubeId(item.video));
+    return h('a', {
+      href: item.video, target: '_blank', rel: 'noopener noreferrer', class: 'sm-btn',
+      title: 'فتح الفيديو في تبويب جديد'
+    }, ico(isYt ? 'fab fa-youtube' : 'fas fa-circle-play'), 'فيديو');
+  };
+
+  const renderCard = item => {
+    const fName = getFiliereName(item);
+    const isYt = Boolean(getYouTubeId(item.video));
+    const thumbInner = [
+      item.image ? h('img', { src: item.image, alt: item.description || ('تجربة #' + item.id), loading: 'lazy' }) : ico('fas fa-image', 'big-ico'),
+      h('span', { class: 'z-moyen-badge' }, 'المعدل', h('span', {}, formatMoyen(item.moyen ?? item.moyenRaw)))
+    ];
+    const thumb = item.image
+      ? h('a', { class: 'z-thumb', href: item.image, target: '_blank', rel: 'noopener noreferrer', title: 'فتح الصورة في تبويب جديد' }, thumbInner)
+      : h('div', { class: 'z-thumb' }, thumbInner);
+
+    return h('article', { class: 'z-card' },
+      thumb,
+      h('div', { class: 'z-card-body' },
+        h('div', { class: 'tag-row' },
+          h('span', { class: 'tag mono' }, '#' + item.id),
+          h('span', { class: 'tag blue' }, ico('fas fa-graduation-cap'), fName),
+          isYt && h('span', { class: 'tag bad' }, ico('fab fa-youtube'), 'YouTube')),
+        h('p', { class: 'z-desc', dir: 'auto' }, item.description || '—')),
+      h('div', { class: 'z-card-foot' },
+        h('div', { class: 'tools' },
+          renderVideoBtn(item),
+          h('button', { type: 'button', class: 'sm-btn', onclick: () => openItemDialog(item) }, ico('fas fa-pen'), 'تعديل')),
+        armDanger('حذف', () => removeItem(item))));
+  };
+
+  const renderTable = shown => h('div', { class: 'box' }, h('table', {},
+    h('thead', {}, h('tr', {}, ['الصورة', '#', 'الشعبة', 'المعدل', 'الوصف', 'الفيديو', ''].map(x => h('th', {}, x)))),
+    h('tbody', {}, shown.map(item => h('tr', {},
+      h('td', {}, item.image
+        ? h('a', { href: item.image, target: '_blank', rel: 'noopener noreferrer', title: 'فتح الصورة في تبويب جديد' },
+            h('img', { class: 't-thumb', src: item.image, alt: item.description || ('تجربة #' + item.id), loading: 'lazy' }))
+        : h('div', { class: 't-thumb-empty' }, ico('fas fa-image'))),
+      h('td', { class: 'mono' }, '#' + item.id),
+      h('td', {}, h('span', { class: 'tag blue' }, getFiliereName(item))),
+      h('td', {}, h('span', { class: 'tag gold mono' }, formatMoyen(item.moyen ?? item.moyenRaw))),
+      h('td', { class: 'desc-cell', dir: 'auto' }, item.description || '—'),
+      h('td', {}, renderVideoBtn(item)),
+      h('td', {}, h('div', { class: 'tools' },
+        h('button', { type: 'button', class: 'sm-btn', onclick: () => openItemDialog(item) }, ico('fas fa-pen'), 'تعديل'),
+        armDanger('حذف', () => removeItem(item)))))))));
+
+  const draw = () => {
+    const q = searchQ.trim().toLowerCase();
+    const fidFilter = filterFiliere ? Number(filterFiliere) : null;
+    const shown = items.filter(it => {
+      if (fidFilter != null && it.filiere_id !== fidFilter) return false;
+      if (!q) return true;
+      const hay = `${it.id} ${it.description} ${it.moyenRaw} ${getFiliereName(it)} ${it.videoRaw}`.toLowerCase();
+      return hay.includes(q);
+    });
+
+    shown.sort((a, b) => {
+      if (sortBy === 'oldest') return a.id - b.id;
+      if (sortBy === 'moyen_desc') return (b.moyen ?? -1) - (a.moyen ?? -1);
+      if (sortBy === 'moyen_asc') return (a.moyen ?? 999) - (b.moyen ?? 999);
+      return b.id - a.id;
+    });
+
+    countBadge.textContent = num(items.length);
+
+    if (!items.length) {
+      listWrap.replaceChildren(h('div', { class: 'box empty-state' },
+        ico('fas fa-flask'),
+        h('h2', { style: 'margin:0;color:var(--ink)' }, 'لا توجد تجارب بعد'),
+        h('p', {}, 'أضف أول تجربة مع الصورة، المعدل، الشعبة، الوصف ورابط الفيديو.'),
+        h('button', { type: 'button', class: 'p', onclick: () => openItemDialog() }, ico('fas fa-plus'), 'إضافة تجربة')));
+      return;
+    }
+    if (!shown.length) {
+      listWrap.replaceChildren(h('div', { class: 'box pad', style: 'display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap' },
+        h('p', { style: 'margin:0;color:var(--mute)' }, 'لا توجد نتائج مطابقة للبحث أو الفلتر الحالي.'),
+        h('button', { type: 'button', class: 'sm-btn', onclick: () => {
+          searchQ = ''; filterFiliere = ''; qInput.value = ''; fSelect.value = ''; draw();
+        } }, ico('fas fa-rotate-left'), 'إعادة ضبط')));
+      return;
+    }
+    listWrap.replaceChildren(viewMode === 'table' ? renderTable(shown) : h('div', { class: 'z-grid' }, shown.map(renderCard)));
+  };
+
+  draw();
+  main.replaceChildren(
+    h('div', { class: 'head' },
+      h('h1', {}, h('span', { class: 'head-title-ico' }, ico('fas fa-flask')), 'زبدة التجارب', countBadge),
+      h('button', { type: 'button', onclick: () => route() }, ico('fas fa-rotate-right'), 'تحديث'),
+      h('button', { type: 'button', class: 'p', onclick: () => openItemDialog() }, ico('fas fa-plus'), 'إضافة تجربة')),
+    h('div', { class: 'box filters' },
+      qInput,
+      fSelect,
+      sSelect,
+      h('div', { class: 'view-toggle', role: 'group', 'aria-label': 'طريقة العرض' }, bCards, bTable)),
+    listWrap);
+}
+
+/* ---------- Shell, Auth & Routing ---------- */
+async function route() {
+  if (!ls.token) return;
+  const n = ++seq, isLive = () => n === seq;
+  const main = h('main', {}, h('p', { class: 'skeleton' }, 'جارٍ التحميل…'));
+  $('main')?.replaceWith(main);
+
+  document.querySelectorAll('aside a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#zobda-tajarib'));
+
+  try {
+    await zobdaPage(main, isLive);
+  } catch (e) {
+    if (!isLive()) return;
+    main.replaceChildren(h('div', { class: 'box pad' },
+      h('p', { class: 'error', role: 'alert' }, e.message),
+      h('button', { type: 'button', class: 'p', style: 'margin-top:12px', onclick: () => route() }, ico('fas fa-rotate-right'), 'أعد المحاولة')));
+  }
+}
+
+function signOut() {
+  api('POST', '/auth/logout').catch(() => {});
+  delete ls.token; location.hash = ''; boot();
+}
+
+function boot() {
+  if (!ls.token) {
+    const err = h('p', { class: 'error', role: 'alert' });
+    const go = h('button', { type: 'submit', class: 'p' }, 'دخول');
+    const f = h('form', { class: 'login box' },
+      h('h1', {}, 'أكاديمية وليد'),
+      h('p', {}, 'سجّل الدخول بحساب المشرف لإدارة زبدة التجارب.'),
+      h('label', {}, 'البريد الإلكتروني', h('input', { name: 'email', type: 'email', required: true, autocomplete: 'username', dir: 'ltr' })),
+      h('label', {}, 'كلمة المرور', h('input', { name: 'password', type: 'password', required: true, autocomplete: 'current-password', dir: 'ltr' })),
+      err, go);
+    f.onsubmit = async e => {
+      e.preventDefault(); go.disabled = true; go.textContent = 'جارٍ الدخول…'; err.textContent = '';
+      ls.device ??= 'admin-web-' + Date.now() + Math.random().toString(36).slice(2);
+      try {
+        const d = await api('POST', '/auth/login', {
+          ...Object.fromEntries(new FormData(f)),
+          type: 'admin',
+          device: { deviceId: ls.device, platform: 'web', model: 'Admin dashboard', appVersion: '2.0.0' }
+        });
+        if (!d.token) throw Error('لم يُرجع الخادم رمز الدخول.');
+        ls.token = d.token;
+        if (!location.hash) location.hash = 'zobda-tajarib';
+        boot();
+      } catch (x) { err.textContent = x.message; go.disabled = false; go.textContent = 'دخول'; }
+    };
+    $('#app').replaceChildren(f);
+    return;
+  }
+  const side = h('aside', { onclick: e => { if (e.target.tagName === 'A' || e.target.closest('a')) side.classList.remove('open'); } },
+    h('b', {}, 'أكاديمية وليد'),
+    h('button', { type: 'button', class: 'menu', onclick: () => side.classList.toggle('open') }, ico('fas fa-bars'), 'القائمة'),
+    h('nav', {},
+      h('a', { href: '#zobda-tajarib' }, ico('fas fa-flask'), 'زبدة التجارب'),
+      h('button', { type: 'button', onclick: signOut }, ico('fas fa-right-from-bracket'), 'تسجيل الخروج')));
+  $('#app').replaceChildren(side, h('main'));
+  route();
+}
+
+addEventListener('hashchange', route);
+boot();
+</script></body></html>

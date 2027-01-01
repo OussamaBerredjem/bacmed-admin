@@ -1,0 +1,4000 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة الشعب والمواد والفصول | Walid Academy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700&display=swap"
+    rel="stylesheet"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    :root {
+      --primary: #12715c;
+      --primary-hover: #0e5a49;
+      --primary-soft: #e6f4f0;
+      --navy: #132a46;
+      --navy-light: #1e3d63;
+      --navy-soft: #e9eef5;
+      --gold: #d99b1e;
+      --gold-bright: #f2b33d;
+      --gold-soft: #fef6e4;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+
+      --bg: #f3f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --text-subtle: #94a3b8;
+
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #b45309;
+      --warning-soft: #fffbeb;
+      --info: #0284c7;
+      --info-soft: #f0f9ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.18);
+      --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      overflow-x: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Cairo", "Tajawal", system-ui, -apple-system, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 1px 5px;
+      border-radius: 5px;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* ================= Header ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1520px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-group { display: flex; align-items: center; gap: 12px; min-width: 0; }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--navy), var(--primary));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      box-shadow: 0 4px 12px rgba(19, 42, 70, 0.28);
+      flex-shrink: 0;
+    }
+
+    .title-wrap { min-width: 0; }
+    .title-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .page-title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .count-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #b7e2d7;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .page-subtitle {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .conn-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--gold-bright); }
+    .conn-dot.ok { background: #10b981; }
+    .conn-dot.err { background: var(--danger); }
+
+    /* ================= Layout ================= */
+    .container {
+      max-width: 1520px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 22px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ================= Buttons ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .btn:disabled { opacity: 0.52; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 2px 8px rgba(18, 113, 92, 0.22); }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-navy:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-gold:hover:not(:disabled) { background: #b88014; }
+    .btn-indigo-outline { background: var(--indigo-soft); color: var(--indigo); border-color: #c7d2fe; }
+    .btn-indigo-outline:hover:not(:disabled) { background: #e0e7ff; }
+    .btn-outline { background: var(--surface); color: var(--navy); border-color: var(--border-strong); }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--navy-light); }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .btn-danger-outline { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .btn-danger-outline:hover:not(:disabled) { background: #fee2e2; }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+    .btn-glass:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); }
+    .btn-ghost { background: transparent; color: var(--text-muted); }
+    .btn-ghost:hover:not(:disabled) { background: var(--surface-alt); color: var(--navy); }
+    .btn-sm { height: 34px; padding: 0 11px; font-size: 12px; border-radius: 8px; }
+    .btn-xs { height: 28px; padding: 0 9px; font-size: 11px; border-radius: 7px; }
+    .btn-icon { width: 38px; height: 38px; padding: 0; }
+
+    /* ================= Banners ================= */
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+
+    .banner-warning { background: var(--warning-soft); border-color: #fde68a; color: var(--warning); }
+    .banner-danger { background: var(--danger-soft); border-color: #fecaca; color: var(--danger); }
+    .banner-info { background: var(--info-soft); border-color: #bae6fd; color: var(--info); }
+    .banner-success { background: var(--success-soft); border-color: #a7f3d0; color: var(--success); }
+
+    /* ================= KPI Strip ================= */
+    .kpi-section { display: flex; flex-direction: column; gap: 12px; }
+    .kpi-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .kpi-section-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .kpi-section-title i {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 18px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03), 0 8px 24px -14px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.05), 0 18px 34px -18px rgba(15, 23, 42, 0.2);
+    }
+
+    .kpi-card.featured {
+      background: linear-gradient(135deg, #0d2238 0%, #10454a 55%, #12715c 100%);
+      border-color: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      box-shadow: 0 12px 28px -12px rgba(18, 113, 92, 0.48), 0 4px 12px rgba(13, 34, 56, 0.2);
+    }
+
+    .kpi-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .kpi-meta { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .kpi-icon-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .kpi-icon-badge.gold { background: linear-gradient(135deg, #fef6e4, #fdecc2); color: #9a6700; box-shadow: inset 0 0 0 1px rgba(217, 155, 30, 0.18); }
+    .kpi-icon-badge.indigo { background: linear-gradient(135deg, #eef2ff, #e0e7ff); color: var(--indigo); box-shadow: inset 0 0 0 1px rgba(79, 70, 229, 0.12); }
+    .kpi-icon-badge.emerald { background: linear-gradient(135deg, #e6f4f0, #d1fae5); color: var(--primary); box-shadow: inset 0 0 0 1px rgba(18, 113, 92, 0.14); }
+    .kpi-icon-badge.glass { background: rgba(255, 255, 255, 0.14); color: var(--gold-bright); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18); }
+
+    .kpi-label { font-size: 13.5px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+    .kpi-card.featured .kpi-label { color: #f8fafc; }
+    .kpi-sub { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 2px; direction: ltr; text-align: right; }
+    .kpi-card.featured .kpi-sub { color: rgba(226, 232, 240, 0.8); direction: rtl; }
+
+    .kpi-trend-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .kpi-trend-pill.gold { background: var(--gold-soft); color: #9a6700; border: 1px solid #f6d58a; }
+    .kpi-trend-pill.indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid #c7d2fe; }
+    .kpi-trend-pill.emerald { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
+
+    .kpi-value-row { display: flex; align-items: baseline; gap: 7px; }
+    .kpi-value { font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.05; font-variant-numeric: tabular-nums; }
+    .kpi-unit { font-size: 12.5px; font-weight: 700; color: var(--text-muted); }
+
+    .kpi-footer {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid #eef2f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .kpi-card.featured .kpi-footer { border-top-color: rgba(255, 255, 255, 0.14); }
+    .breadcrumb-mini {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+    .breadcrumb-mini .sep { color: rgba(255, 255, 255, 0.45); font-size: 10px; }
+    .breadcrumb-mini .pill {
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 2px 9px;
+      border-radius: 999px;
+      max-width: 180px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ================= View Switch Bar ================= */
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .view-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 4px;
+      gap: 4px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--transition);
+    }
+
+    .view-btn:hover { color: var(--navy); }
+    .view-btn.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px rgba(18, 113, 92, 0.25); }
+
+    /* ================= Cascade 3-Column Explorer ================= */
+    .cascade-grid {
+      display: grid;
+      grid-template-columns: minmax(270px, 0.95fr) minmax(300px, 1.05fr) minmax(360px, 1.35fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .col-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      min-height: 520px;
+      max-height: 76vh;
+    }
+
+    .col-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #fff 0%, #f8fafc 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .col-title-wrap { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .col-step-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .col-step-badge.gold { background: var(--gold-soft); color: #9a6700; border: 1px solid #f6d58a; }
+    .col-step-badge.indigo { background: var(--indigo-soft); color: var(--indigo); border: 1px solid #c7d2fe; }
+    .col-step-badge.emerald { background: var(--primary-soft); color: var(--primary); border: 1px solid #b7e2d7; }
+
+    .col-title { margin: 0; font-size: 15px; font-weight: 800; color: var(--navy); line-height: 1.2; }
+    .col-subtitle { font-size: 11px; font-weight: 600; color: var(--text-muted); margin-top: 1px; }
+
+    .col-tools {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .search-box { position: relative; display: flex; align-items: center; }
+    .search-box i { position: absolute; right: 12px; color: var(--text-subtle); pointer-events: none; font-size: 13px; }
+    .search-box input { padding-right: 36px; padding-left: 12px; }
+
+    .control {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    select.control {
+      appearance: none;
+      -webkit-appearance: none;
+      padding-left: 30px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 10px center;
+    }
+
+    textarea.control { height: auto; min-height: 110px; padding: 10px 12px; resize: vertical; line-height: 1.65; }
+    .control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(18, 113, 92, 0.14); }
+
+    .col-list {
+      padding: 10px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .col-list::-webkit-scrollbar { width: 6px; }
+    .col-list::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 999px; }
+
+    .entity-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      cursor: pointer;
+      transition: all var(--transition);
+      position: relative;
+    }
+
+    .entity-item:hover { border-color: #9ad9c8; background: #f8fcfb; }
+    .entity-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(18, 113, 92, 0.12);
+    }
+
+    .entity-item.active-indigo {
+      border-color: var(--indigo);
+      background: var(--indigo-soft);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.12);
+    }
+
+    .entity-item.is-checked {
+      border-color: var(--danger);
+      background: #fff7f7;
+    }
+
+    .entity-main { display: flex; align-items: flex-start; gap: 9px; min-width: 0; flex: 1; }
+    .entity-check {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .entity-text { min-width: 0; flex: 1; }
+    .entity-name {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: var(--navy);
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .entity-meta {
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 5px;
+      font-size: 11px;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .entity-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+
+    .act-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      transition: all var(--transition);
+    }
+
+    .act-btn.edit:hover { background: var(--primary-soft); color: var(--primary); border-color: #9ad9c8; }
+    .act-btn.del:hover { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .act-btn.copy:hover { background: var(--navy-soft); color: var(--navy); border-color: #cbd5e1; }
+
+    .bulk-select-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 9px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      flex-wrap: wrap;
+    }
+
+    .order-pill {
+      display: inline-grid;
+      place-items: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background: var(--navy-soft);
+      color: var(--navy);
+      font-size: 11.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    /* ================= Badges ================= */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-primary { background: var(--primary-soft); color: var(--primary); border-color: #b7e2d7; }
+    .badge-gold { background: var(--gold-soft); color: #8a5a00; border-color: #f6d58a; }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); border-color: #c7d2fe; }
+    .badge-navy { background: var(--navy-soft); color: var(--navy); border-color: #cbd5e1; }
+    .badge-muted { background: #f1f5f9; color: var(--text-muted); border-color: var(--border); }
+    .badge-success { background: var(--success-soft); color: var(--success); border-color: #a7f3d0; }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); border-color: #fde68a; }
+
+    /* ================= Full Table View ================= */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .toolbar {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(150px, 1fr)) auto;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .meta-bar {
+      padding: 10px 20px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .table-wrapper { width: 100%; overflow-x: auto; }
+    table { width: 100%; min-width: 780px; border-collapse: collapse; text-align: right; }
+
+    thead th {
+      padding: 12px 16px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td { padding: 12px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fbfa; }
+    tbody tr.is-checked { background: #fff7f7; }
+
+    .pagination {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= States ================= */
+    .state-box {
+      padding: 46px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+
+    .state-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 15px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      color: var(--text-subtle);
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--border);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .hidden { display: none !important; }
+
+    /* ================= Modals ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      backdrop-filter: blur(3px);
+      z-index: 80;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+    }
+
+    .modal-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 640px;
+      max-height: calc(100vh - 28px);
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(12px) scale(0.985);
+      transition: transform var(--transition);
+    }
+
+    .modal-backdrop.open .modal-dialog { transform: translateY(0) scale(1); }
+    .modal-dialog.lg { max-width: 820px; }
+    .modal-dialog.sm { max-width: 470px; }
+
+    .modal-header {
+      padding: 15px 22px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .modal-title { margin: 0; font-size: 17px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 10px; }
+
+    .modal-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-close:hover { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+
+    .modal-form { display: flex; flex-direction: column; min-height: 0; flex: 1; }
+    .modal-body { padding: 18px 22px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+
+    .modal-footer {
+      padding: 13px 22px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .modal-footer-end { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-right: auto; }
+
+    /* ================= Forms & Tabs inside Modal ================= */
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-label { font-size: 12.5px; font-weight: 700; color: var(--navy); }
+    .field-hint { font-size: 11.5px; color: var(--text-muted); }
+
+    .seg-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .seg-tab {
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all var(--transition);
+    }
+
+    .seg-tab:hover { color: var(--navy); }
+    .seg-tab.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .prompt-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--indigo-soft);
+      border: 1px solid #c7d2fe;
+      flex-wrap: wrap;
+    }
+
+    .prompt-bar-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      min-width: 0;
+    }
+
+    .prompt-bar-info i {
+      color: var(--indigo);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .btn-copy-prompt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--indigo);
+      background: var(--indigo);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(79, 70, 229, 0.28);
+      transition: all var(--transition);
+    }
+
+    .btn-copy-prompt:hover:not(:disabled) {
+      background: #4338ca;
+      border-color: #4338ca;
+      transform: translateY(-1px);
+    }
+
+    .btn-copy-prompt.copied {
+      background: var(--success);
+      border-color: var(--success);
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.28);
+    }
+
+    .submode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tabs {
+      display: inline-flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .pill-tab.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .check-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      user-select: none;
+    }
+    .check-inline input { accent-color: var(--primary); width: 15px; height: 15px; cursor: pointer; }
+
+    /* ================= Bulk Preview & Dynamic Rows ================= */
+    .bulk-preview-box {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .bulk-preview-head {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--navy);
+      flex-wrap: wrap;
+    }
+
+    .bulk-preview-list {
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .preview-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12.5px;
+    }
+
+    .preview-item.is-dup { border-color: #fde68a; background: #fffbeb; }
+    .preview-item.is-ok { border-color: #a7f3d0; background: #ecfdf5; }
+    .preview-item.is-err { border-color: #fecaca; background: #fef2f2; }
+
+    .dyn-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 280px;
+      overflow-y: auto;
+      padding: 2px;
+    }
+
+    .dyn-row {
+      display: grid;
+      grid-template-columns: 74px minmax(180px, 1.5fr) minmax(130px, 1fr) 36px;
+      gap: 8px;
+      align-items: center;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+    }
+
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), #10b981);
+      transition: width 0.25s ease;
+    }
+
+    .divider-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .divider-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+    /* ================= Toasts ================= */
+    .toast-container {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      z-index: 140;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: min(420px, calc(100vw - 40px));
+    }
+
+    .toast {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      animation: toastIn 0.22s ease;
+    }
+
+    .toast.success { background: #065f46; }
+    .toast.error { background: #991b1b; }
+    .toast.warning { background: #92400e; }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ================= Responsive ================= */
+    @media (max-width: 1220px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cascade-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cascade-grid .col-panel:last-child { grid-column: 1 / -1; max-height: none; }
+      .toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .toolbar .search-box { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 820px) {
+      .cascade-grid { grid-template-columns: 1fr; }
+      .col-panel { min-height: 320px; max-height: 520px; }
+      .dyn-row { grid-template-columns: 64px 1fr 34px; }
+      .dyn-row .dyn-desc { grid-column: 1 / -1; }
+    }
+
+    @media (max-width: 720px) {
+      .topbar-inner { padding: 12px 14px; }
+      .page-subtitle, .conn-pill, .btn-text { display: none; }
+      .container { padding: 14px 14px 36px; }
+      .kpi-grid, .toolbar, .form-grid { grid-template-columns: 1fr; }
+      .seg-tabs { grid-template-columns: 1fr; }
+    }
+  </style>
+<style id="bacmed-unified-host">
+:root { --primary:#0786a3; --primary-color:#0786a3; --accent:#0786a3; --text:#182b39; --text-color:#182b39; --muted:#647887; --border:#e5ebef; --surface:#fff; --bg:#f7f9fb; }
+*,*::before,*::after { box-sizing:border-box; }
+html,body { min-height:100%!important; height:auto!important; width:100%!important; margin:0!important; background:#f7f9fb!important; color:#182b39!important; font-family:"Cairo","Tajawal",Arial,sans-serif!important; overflow-x:hidden!important; }
+body { padding:0!important; }
+header.topbar, .topbar, #topbar, #drawer, .drawer, #drawerBackdrop, .drawer-backdrop { display:none!important; }
+.shell { display:block!important; width:100%!important; min-height:0!important; height:auto!important; padding:0!important; margin:0!important; grid-template-columns:minmax(0,1fr)!important; }
+.main-col { display:block!important; width:100%!important; min-width:0!important; min-height:0!important; margin:0!important; padding:0!important; }
+#app { display:block!important; width:100%!important; max-width:none!important; min-height:0!important; margin:0!important; padding:18px 20px!important; }
+#app > aside, #app > nav { display:none!important; }
+main.container, .container { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; }
+main.page { width:100%!important; max-width:none!important; margin:0!important; padding:18px 20px!important; background:transparent!important; }
+.settingsModal, #settingsModal, #settingsBtn, #errorSettingsBtn, #btnOpenLogin, #loginModalBackdrop, #connect, .connection, .conn-bar, #authAlert, .auth-alert { display:none!important; }
+#cfgBaseUrl, #cfgToken, #cfgPasswordKey, #cfgEmailOverride, #apiBase, #adminToken, #base, #token { display:none!important; }
+.login, .login-card, #loginForm { display:none!important; }
+.card, .box, .panel, .stat-card, .kpi-card, .section-card, .table-card, .table-wrap, .data-card, .surface-card {
+  border-color:#e5ebef!important; border-radius:14px!important; box-shadow:0 1px 2px rgba(16,38,52,.035)!important;
+}
+table { border-collapse:separate!important; border-spacing:0!important; }
+thead th { background:#f7fafc!important; color:#526675!important; font-weight:700!important; }
+button, input, select, textarea { font-family:"Cairo","Tajawal",Arial,sans-serif!important; }
+.btn-primary, .btn.btn-primary, button.p, .button-primary { background:#087f9b!important; border-color:#087f9b!important; }
+.btn-secondary, .btn.btn-secondary { border-color:#dfe7ec!important; }
+:focus-visible { outline-color:rgba(8,127,155,.4)!important; }
+html[data-theme="dark"] body { background:#111827!important; color:#e7edf3!important; }
+html[data-theme="dark"] .card, html[data-theme="dark"] .box, html[data-theme="dark"] .panel, html[data-theme="dark"] .table-card { background:#182536!important; border-color:#2c3d50!important; }
+</style>
+<script>
+(function(){
+  function syncTheme(){
+    try { document.documentElement.dataset.theme = localStorage.getItem('bacmed-drawer-theme') === 'dark' ? 'dark' : 'light'; } catch(_) {}
+  }
+  syncTheme();
+  window.addEventListener('storage', function(e){ if(e.key === 'bacmed-drawer-theme') syncTheme(); });
+})();
+</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <div class="brand-icon"><i class="fa-solid fa-layer-group"></i></div>
+        <div class="title-wrap">
+          <div class="title-row">
+            <h1 class="page-title">الشعب والمواد والفصول</h1>
+            <span id="headerCountPill" class="count-pill">0 فصل</span>
+          </div>
+          <p class="page-subtitle">Walid Academy — إدارة Filières · Matières · Chapitres وإضافة فصل واحد أو عدة فصول دفعة واحدة</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="conn-pill">
+          <span id="connDot" class="conn-dot"></span>
+          <span id="connLabel">جاري التحقق...</span>
+        </span>
+        <button id="topAddSingleBtn" class="btn btn-outline" type="button">
+          <i class="fa-solid fa-plus"></i>
+          <span class="btn-text">فصل واحد</span>
+        </button>
+        <button id="topAddBulkBtn" class="btn btn-primary" type="button">
+          <i class="fa-solid fa-list-check"></i>
+          <span class="btn-text">إضافة عدة فصول</span>
+        </button>
+        <button id="settingsBtn" class="btn btn-outline btn-icon" type="button" title="إعدادات API والمسارات">
+          <i class="fa-solid fa-sliders"></i>
+        </button>
+        <button id="refreshBtn" class="btn btn-outline btn-icon" type="button" title="تحديث البيانات">
+          <i class="fa-solid fa-rotate"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="authAlert" class="banner banner-warning hidden">
+      <span><i class="fa-solid fa-triangle-exclamation"></i> لم يتم تعيين Bearer Token بعد. أضف التوكن للاتصال بالخادم.</span>
+      <button id="authAlertBtn" class="btn btn-sm btn-outline" type="button">إضافة التوكن</button>
+    </div>
+
+    <div id="partialErrorBanner" class="banner banner-danger hidden"></div>
+
+    <!-- KPI Summary -->
+    <section class="kpi-section" aria-label="ملخص الهيكلة الدراسية">
+      <div class="kpi-header-row">
+        <div class="kpi-section-title">
+          <i class="fa-solid fa-sitemap"></i>
+          <span>ملخص الهيكلة الدراسية</span>
+        </div>
+        <span id="apiBaseBadge" style="font-size:11.5px;font-weight:700;color:var(--text-muted);direction:ltr;">http://127.0.0.1:3000</span>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-meta">
+              <div class="kpi-icon-badge gold"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div>
+                <div class="kpi-label">الشعب</div>
+                <div class="kpi-sub">Filières</div>
+              </div>
+            </div>
+            <span id="kpiNiveauxPill" class="kpi-trend-pill gold">0 مستوى</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="statFilieres" class="kpi-value">0</span>
+            <span class="kpi-unit">شعبة</span>
+          </div>
+          <div class="kpi-footer">
+            <span>مرتبطة بالمواد</span>
+            <span id="statActiveFilieres">0 شعبة</span>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-meta">
+              <div class="kpi-icon-badge indigo"><i class="fa-solid fa-book-open"></i></div>
+              <div>
+                <div class="kpi-label">المواد</div>
+                <div class="kpi-sub">Matières</div>
+              </div>
+            </div>
+            <span id="kpiMatFilteredPill" class="kpi-trend-pill indigo">الكل</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="statMatieres" class="kpi-value">0</span>
+            <span class="kpi-unit">مادة</span>
+          </div>
+          <div class="kpi-footer">
+            <span>المعروضة حالياً</span>
+            <span id="statVisibleMatieres">0 مادة</span>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-top">
+            <div class="kpi-meta">
+              <div class="kpi-icon-badge emerald"><i class="fa-solid fa-bookmark"></i></div>
+              <div>
+                <div class="kpi-label">الفصول</div>
+                <div class="kpi-sub">Chapitres</div>
+              </div>
+            </div>
+            <span id="kpiAvgChapPill" class="kpi-trend-pill emerald">0 / مادة</span>
+          </div>
+          <div class="kpi-value-row">
+            <span id="statChapitres" class="kpi-value">0</span>
+            <span class="kpi-unit">فصل</span>
+          </div>
+          <div class="kpi-footer">
+            <span>المعروضة حالياً</span>
+            <span id="statVisibleChapitres">0 فصل</span>
+          </div>
+        </article>
+
+        <article class="kpi-card featured">
+          <div class="kpi-top">
+            <div class="kpi-meta">
+              <div class="kpi-icon-badge glass"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+              <div>
+                <div class="kpi-label">السياق المختار وإضافة سريعة</div>
+                <div class="kpi-sub">انقر شعبة ثم مادة لتحديد الهدف تلقائياً</div>
+              </div>
+            </div>
+          </div>
+          <div id="featuredBreadcrumb" class="breadcrumb-mini">
+            <span class="pill">كل الشعب</span>
+            <i class="fa-solid fa-chevron-left sep"></i>
+            <span class="pill">كل المواد</span>
+          </div>
+          <div class="kpi-footer">
+            <button id="heroAddSingleBtn" class="btn btn-sm btn-glass" type="button">
+              <i class="fa-solid fa-plus"></i> فصل واحد
+            </button>
+            <button id="heroAddBulkBtn" class="btn btn-sm btn-gold" type="button">
+              <i class="fa-solid fa-layer-group"></i> عدة فصول
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- View Mode Switch -->
+    <div class="mode-bar">
+      <div class="view-switch" role="tablist" aria-label="طريقة العرض">
+        <button id="modeCascadeBtn" class="view-btn active" type="button" role="tab">
+          <i class="fa-solid fa-table-columns"></i>
+          <span>المستعرض المتدرج (شعبة ← مادة ← فصل)</span>
+        </button>
+        <button id="modeTableBtn" class="view-btn" type="button" role="tab">
+          <i class="fa-solid fa-table-list"></i>
+          <span>جدول جميع الفصول</span>
+        </button>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <button id="quickAddFiliereBtn" class="btn btn-sm btn-outline" type="button">
+          <i class="fa-solid fa-plus"></i> شعبة جديدة
+        </button>
+        <button id="quickAddMatiereBtn" class="btn btn-sm btn-indigo-outline" type="button">
+          <i class="fa-solid fa-plus"></i> مادة جديدة
+        </button>
+      </div>
+    </div>
+
+    <!-- Loading / Global Error -->
+    <div id="globalLoading" class="panel state-box">
+      <div class="spinner"></div>
+      <div>جاري تحميل الشعب والمواد والفصول...</div>
+    </div>
+
+    <div id="globalError" class="panel state-box hidden">
+      <div class="state-icon" style="color:var(--danger);background:var(--danger-soft);border-color:#fecaca;">
+        <i class="fa-solid fa-circle-exclamation"></i>
+      </div>
+      <div style="font-weight:800;color:var(--navy);font-size:15px;">تعذر تحميل البيانات الدراسية</div>
+      <div id="globalErrorText" style="font-size:12.5px;max-width:480px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">
+        <button id="retryBtn" class="btn btn-primary btn-sm" type="button"><i class="fa-solid fa-rotate"></i> إعادة المحاولة</button>
+        <button id="errorSettingsBtn" class="btn btn-outline btn-sm" type="button"><i class="fa-solid fa-sliders"></i> إعدادات API</button>
+      </div>
+    </div>
+
+    <!-- Mode 1: Cascade Explorer -->
+    <section id="cascadeView" class="cascade-grid hidden">
+      <!-- Column 1: Filieres -->
+      <div class="col-panel">
+        <div class="col-header">
+          <div class="col-title-wrap">
+            <span class="col-step-badge gold">1</span>
+            <div>
+              <h2 class="col-title">الشعب (Filières)</h2>
+              <div id="filieresColCount" class="col-subtitle">0 شعبة</div>
+            </div>
+          </div>
+          <button id="addFiliereBtn" class="btn btn-xs btn-primary" type="button">
+            <i class="fa-solid fa-plus"></i> إضافة
+          </button>
+        </div>
+        <div class="col-tools">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="filiereSearch" class="control" type="search" placeholder="ابحث في الشعب..." />
+          </div>
+        </div>
+        <div id="filieresList" class="col-list"></div>
+      </div>
+
+      <!-- Column 2: Matieres -->
+      <div class="col-panel">
+        <div class="col-header">
+          <div class="col-title-wrap">
+            <span class="col-step-badge indigo">2</span>
+            <div>
+              <h2 class="col-title">المواد (Matières)</h2>
+              <div id="matieresColCount" class="col-subtitle">0 مادة</div>
+            </div>
+          </div>
+          <button id="addMatiereBtn" class="btn btn-xs btn-primary" type="button">
+            <i class="fa-solid fa-plus"></i> إضافة
+          </button>
+        </div>
+        <div class="col-tools">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input id="matiereSearch" class="control" type="search" placeholder="ابحث في المواد..." />
+          </div>
+          <div id="matiereScopePill" class="field-hint">تعرض كل المواد</div>
+        </div>
+        <div id="matieresList" class="col-list"></div>
+      </div>
+
+      <!-- Column 3: Chapitres -->
+      <div class="col-panel">
+        <div class="col-header">
+          <div class="col-title-wrap">
+            <span class="col-step-badge emerald">3</span>
+            <div>
+              <h2 class="col-title">الفصول (Chapitres)</h2>
+              <div id="chapitresColCount" class="col-subtitle">0 فصل</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button id="addSingleChapBtn" class="btn btn-xs btn-outline" type="button">
+              <i class="fa-solid fa-plus"></i> فصل واحد
+            </button>
+            <button id="addBulkChapBtn" class="btn btn-xs btn-primary" type="button">
+              <i class="fa-solid fa-list-check"></i> عدة فصول
+            </button>
+          </div>
+        </div>
+        <div class="col-tools">
+          <div style="display:flex;gap:8px;align-items:center;">
+            <div class="search-box" style="flex:1;">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input id="chapitreSearch" class="control" type="search" placeholder="ابحث في الفصول..." />
+            </div>
+            <label class="check-inline" title="تحديد جميع الفصول الظاهرة" style="white-space:nowrap;">
+              <input id="selectAllCascadeChaps" type="checkbox" />
+              <span>تحديد الكل</span>
+            </label>
+          </div>
+          <div id="chapitreScopePill" class="field-hint">تعرض كل الفصول</div>
+          <div id="cascadeBulkBar" class="bulk-select-bar hidden">
+            <span id="cascadeBulkCount">تم تحديد 0 فصل</span>
+            <div style="display:flex;gap:6px;">
+              <button id="cascadeClearSelBtn" class="btn btn-xs btn-glass" type="button">إلغاء</button>
+              <button id="cascadeBulkDeleteBtn" class="btn btn-xs btn-danger" type="button">
+                <i class="fa-solid fa-trash"></i> حذف المحدد
+              </button>
+            </div>
+          </div>
+        </div>
+        <div id="chapitresList" class="col-list"></div>
+      </div>
+    </section>
+
+    <!-- Mode 2: Full Chapitres Table -->
+    <section id="tablePanel" class="panel hidden">
+      <div class="toolbar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="tableSearch" class="control" type="search" placeholder="ابحث باسم الفصل، المادة أو المعرّف..." />
+        </div>
+        <select id="tableFilterFiliere" class="control" aria-label="تصفية حسب الشعبة">
+          <option value="">كل الشعب</option>
+        </select>
+        <select id="tableFilterMatiere" class="control" aria-label="تصفية حسب المادة">
+          <option value="">كل المواد</option>
+        </select>
+        <select id="tableSort" class="control" aria-label="ترتيب الفصول">
+          <option value="order_asc">الترتيب ثم المعرّف</option>
+          <option value="id_desc">الأحدث (ID ↓)</option>
+          <option value="id_asc">الأقدم (ID ↑)</option>
+          <option value="name_asc">الاسم (أ ← ي)</option>
+        </select>
+        <button id="tableResetBtn" class="btn btn-ghost btn-sm" type="button">
+          <i class="fa-solid fa-filter-circle-xmark"></i> مسح
+        </button>
+      </div>
+
+      <div class="meta-bar">
+        <span id="tableResultsCount">عرض 0 فصل</span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <button id="tableBulkDeleteBtn" class="btn btn-xs btn-danger hidden" type="button">
+            <i class="fa-solid fa-trash"></i> حذف المحدد (<span id="tableSelectedNum">0</span>)
+          </button>
+          <label style="display:inline-flex;align-items:center;gap:6px;">
+            <span>لكل صفحة:</span>
+            <select id="perPageSelect" class="control" style="height:30px;width:auto;padding:0 28px 0 10px;font-size:12px;font-weight:700;">
+              <option value="20">20</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="all">الكل</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div id="tableEmptyState" class="state-box hidden">
+        <div class="state-icon"><i class="fa-solid fa-bookmark"></i></div>
+        <div style="font-weight:800;color:var(--navy);">لا توجد فصول مطابقة</div>
+        <div class="field-hint">عدّل الفلاتر أو أضف فصولاً جديدة.</div>
+      </div>
+
+      <div id="tableWrapper" class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:42px;"><input id="selectAllTableChaps" class="entity-check" type="checkbox" aria-label="تحديد الكل" /></th>
+              <th>الترتيب</th>
+              <th>الفصل (Chapitre)</th>
+              <th>المادة (Matière)</th>
+              <th>الشعبة (Filière)</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="chapitresTableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="paginationBar" class="pagination hidden">
+        <span id="paginationInfo" style="font-size:12.5px;color:var(--text-muted);font-weight:600;"></span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button id="prevPageBtn" class="btn btn-outline btn-sm" type="button"><i class="fa-solid fa-chevron-right"></i> السابق</button>
+          <span id="pageIndicator" style="font-size:12.5px;font-weight:800;color:var(--navy);padding:0 8px;"></span>
+          <button id="nextPageBtn" class="btn btn-outline btn-sm" type="button">التالي <i class="fa-solid fa-chevron-left"></i></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 1. Filiere Modal (Add / Edit) -->
+  <div id="filiereModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="filiereModalTitle">
+    <div class="modal-dialog sm">
+      <div class="modal-header">
+        <h2 id="filiereModalTitle" class="modal-title">
+          <i class="fa-solid fa-graduation-cap" style="color:var(--gold);"></i>
+          <span>إضافة شعبة جديدة</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="filiereModal" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="filiereForm" class="modal-form" novalidate>
+        <div class="modal-body">
+          <div id="filiereErrorBanner" class="banner banner-danger hidden"></div>
+          <div class="form-group">
+            <label class="form-label" for="filiereNameInput">اسم الشعبة (name) *</label>
+            <input id="filiereNameInput" class="control" type="text" placeholder="مثال: علوم تجريبية" required />
+          </div>
+          <div id="filiereNiveauGroup" class="form-group">
+            <label class="form-label" for="filiereNiveauSelect">المستوى الدراسي (اختياري)</label>
+            <select id="filiereNiveauSelect" class="control">
+              <option value="">— بدون تحديد مستوى —</option>
+            </select>
+            <span id="filiereNiveauHint" class="field-hint"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-end">
+            <button class="btn btn-outline" type="button" data-close="filiereModal">إلغاء</button>
+            <button id="filiereSaveBtn" class="btn btn-primary" type="submit">
+              <i class="fa-solid fa-floppy-disk"></i> حفظ الشعبة
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Matiere Modal (Add / Edit) -->
+  <div id="matiereModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="matiereModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="matiereModalTitle" class="modal-title">
+          <i class="fa-solid fa-book-open" style="color:var(--indigo);"></i>
+          <span>إضافة مادة جديدة</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="matiereModal" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="matiereForm" class="modal-form" novalidate>
+        <div class="modal-body">
+          <div id="matiereErrorBanner" class="banner banner-danger hidden"></div>
+          <div class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="matiereNameInput">اسم المادة (name) *</label>
+              <input id="matiereNameInput" class="control" type="text" placeholder="مثال: الرياضيات" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="matiereFiliereSelect">الشعبة (Filière) *</label>
+              <select id="matiereFiliereSelect" class="control" required>
+                <option value="">اختر الشعبة...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="matiereCoeffInput">المعامل (coefficient)</label>
+              <input id="matiereCoeffInput" class="control" type="number" min="0" step="0.5" dir="ltr" placeholder="مثال: 5" />
+            </div>
+            <div class="form-group full">
+              <label class="form-label" for="matiereDescInput">وصف مختصر (اختياري)</label>
+              <textarea id="matiereDescInput" class="control" style="min-height:74px;" placeholder="ملاحظات حول المادة..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <div class="modal-footer-end">
+            <button class="btn btn-outline" type="button" data-close="matiereModal">إلغاء</button>
+            <button id="matiereSaveBtn" class="btn btn-primary" type="submit">
+              <i class="fa-solid fa-floppy-disk"></i> حفظ المادة
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Chapitre Modal (Single + Many/Bulk + Edit) -->
+  <div id="chapitreModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="chapitreModalTitle">
+    <div class="modal-dialog lg">
+      <div class="modal-header">
+        <h2 id="chapitreModalTitle" class="modal-title">
+          <i class="fa-solid fa-bookmark" style="color:var(--primary);"></i>
+          <span id="chapitreModalTitleText">إضافة فصول</span>
+        </h2>
+        <button id="chapitreModalCloseBtn" class="modal-close" type="button" data-close="chapitreModal" aria-label="إغلاق">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="chapitreForm" class="modal-form" novalidate>
+        <div class="modal-body">
+          <!-- Mode Switcher (hidden when editing existing chapitre) -->
+          <div id="chapModeTabs" class="seg-tabs">
+            <button id="tabSingleChap" class="seg-tab active" type="button">
+              <i class="fa-solid fa-plus-circle"></i> إضافة فصل واحد (Single)
+            </button>
+            <button id="tabBulkChap" class="seg-tab" type="button">
+              <i class="fa-solid fa-list-check"></i> إضافة عدة فصول (Many / Bulk)
+            </button>
+          </div>
+
+          <div id="chapErrorBanner" class="banner banner-danger hidden"></div>
+
+          <!-- Shared Parent Selection -->
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="chapFiliereSelect">الشعبة (لتصفية المواد)</label>
+              <select id="chapFiliereSelect" class="control">
+                <option value="">كل الشعب</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="chapMatiereSelect">المادة المستهدفة (Matière) *</label>
+              <select id="chapMatiereSelect" class="control" required>
+                <option value="">اختر المادة...</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Pane A: Single Chapitre (also used for Edit) -->
+          <div id="singleChapPane" class="form-grid">
+            <div class="form-group full">
+              <label class="form-label" for="singleChapName">اسم الفصل *</label>
+              <input id="singleChapName" class="control" type="text" placeholder="مثال: الدوال العددية" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="singleChapOrder">الترتيب (order — اختياري)</label>
+              <input id="singleChapOrder" class="control" type="number" min="0" step="1" dir="ltr" placeholder="مثال: 1" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="singleChapDesc">وصف مختصر (اختياري)</label>
+              <input id="singleChapDesc" class="control" type="text" placeholder="تفاصيل إضافية إن وجدت..." />
+            </div>
+          </div>
+
+          <!-- Pane B: Bulk / Many Chapitres -->
+          <div id="bulkChapPane" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="prompt-bar">
+              <div class="prompt-bar-info">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>توليد الفصول بالذكاء الاصطناعي (يرسل كل الشعب والمواد)</span>
+              </div>
+              <button id="bulkCopyPromptBtn" class="btn-copy-prompt" type="button" title="نسخ Prompt جاهز للذكاء الاصطناعي يحتوي على جميع الشعب والمواد">
+                <i class="fa-solid fa-copy"></i> نسخ Prompt للـ AI
+              </button>
+            </div>
+
+            <div class="submode-bar">
+              <div class="pill-tabs" role="tablist">
+                <button id="bulkSubPasteBtn" class="pill-tab active" type="button">
+                  <i class="fa-solid fa-paste"></i> لصق أسطر / JSON
+                </button>
+                <button id="bulkSubRowsBtn" class="pill-tab" type="button">
+                  <i class="fa-solid fa-table-cells-row-lock"></i> صفوف تفصيلية
+                </button>
+              </div>
+
+              <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap;">
+                <label class="check-inline">
+                  <input id="bulkAutoOrderChk" type="checkbox" checked />
+                  <span>ترتيب تلقائي</span>
+                </label>
+                <label class="check-inline">
+                  <input id="bulkSkipDupChk" type="checkbox" checked />
+                  <span>تجاهل المكرر</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Submode 1: Paste Lines or JSON -->
+            <div id="bulkPasteSubpane" style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <label class="form-label" for="bulkTextarea" style="margin:0;">اكتب أو الصق أسماء الفصول (فصل في كل سطر) أو JSON</label>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button id="bulkCleanBtn" class="btn btn-xs btn-outline" type="button">
+                    <i class="fa-solid fa-broom"></i> تنظيف الترقيم
+                  </button>
+                  <button id="bulkToRowsBtn" class="btn btn-xs btn-indigo-outline" type="button">
+                    <i class="fa-solid fa-arrow-left"></i> تحويل إلى صفوف
+                  </button>
+                  <button id="bulkClearTextBtn" class="btn btn-xs btn-ghost" type="button">مسح</button>
+                </div>
+              </div>
+              <textarea
+                id="bulkTextarea"
+                class="control"
+                style="min-height:130px;"
+                placeholder="{&#10;  &quot;matiereId&quot;: &quot;2&quot;,&#10;  &quot;chapitres&quot;: [&quot;text historique&quot;]&#10;}"
+              ></textarea>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                <label class="check-inline">
+                  <input id="bulkStripPrefixChk" type="checkbox" checked />
+                  <span>إزالة الترقيم التلقائي (<code>1.</code> <code>-</code> <code>•</code>) أثناء المعاينة</span>
+                </label>
+                <label class="form-label" style="display:inline-flex;align-items:center;gap:6px;margin:0;font-weight:700;">
+                  <span>ابدأ الترتيب من:</span>
+                  <input id="bulkStartOrder" class="control" type="number" min="0" step="1" dir="ltr" value="1" style="width:74px;height:30px;padding:0 8px;" />
+                </label>
+              </div>
+            </div>
+
+            <!-- Submode 2: Dynamic Rows -->
+            <div id="bulkRowsSubpane" class="hidden" style="display:flex;flex-direction:column;gap:8px;">
+              <div class="dyn-rows" id="dynRowsContainer"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="addDynRowBtn" class="btn btn-sm btn-outline" type="button">
+                  <i class="fa-solid fa-plus"></i> إضافة صف
+                </button>
+                <button id="add5DynRowsBtn" class="btn btn-sm btn-ghost" type="button">
+                  <i class="fa-solid fa-plus"></i> إضافة 5 صفوف
+                </button>
+              </div>
+            </div>
+
+            <!-- Live Preview -->
+            <div class="bulk-preview-box">
+              <div class="bulk-preview-head">
+                <span id="bulkPreviewStats">المعاينة: 0 فصل جاهز للإضافة</span>
+                <span id="bulkDupWarning" class="badge badge-warning hidden">0 مكرر</span>
+              </div>
+              <div id="bulkPreviewList" class="bulk-preview-list">
+                <div class="field-hint" style="padding:10px;text-align:center;">أدخل الفصول أعلاه لمعاينتها قبل الإرسال.</div>
+              </div>
+            </div>
+
+            <!-- Progress Box -->
+            <div id="bulkProgressWrap" class="progress-wrap hidden">
+              <div style="display:flex;align-items:center;justify-content:space-between;font-size:12.5px;font-weight:800;color:var(--navy);">
+                <span id="bulkProgressLabel">جاري الإضافة...</span>
+                <span id="bulkProgressPct" dir="ltr">0%</span>
+              </div>
+              <div class="progress-bar-bg"><div id="bulkProgressFill" class="progress-bar-fill"></div></div>
+              <div id="bulkProgressSummary" class="field-hint"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button id="retryFailedBulkBtn" class="btn btn-warning-outline btn-sm hidden" type="button" style="background:var(--warning-soft);color:var(--warning);border-color:#fde68a;">
+            <i class="fa-solid fa-rotate-right"></i> إعادة محاولة الفاشل
+          </button>
+          <div class="modal-footer-end">
+            <button id="chapCancelBtn" class="btn btn-outline" type="button" data-close="chapitreModal">إلغاء</button>
+            <button id="chapSubmitBtn" class="btn btn-primary" type="submit">
+              <i class="fa-solid fa-check"></i>
+              <span id="chapSubmitBtnText">حفظ الفصل</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Delete Confirmation Modal -->
+  <div id="confirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal-dialog sm">
+      <div class="modal-header">
+        <h2 id="confirmTitle" class="modal-title">
+          <i class="fa-solid fa-triangle-exclamation" style="color:var(--danger);"></i>
+          <span>تأكيد الحذف</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="confirmModal" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" style="margin:0;color:var(--text);font-weight:600;"></p>
+        <div id="confirmNote" class="banner banner-warning hidden" style="font-size:12px;"></div>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-end">
+          <button class="btn btn-outline" type="button" data-close="confirmModal">تراجع</button>
+          <button id="confirmExecuteBtn" class="btn btn-danger" type="button">تأكيد الحذف</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="settingsTitle" class="modal-title">
+          <i class="fa-solid fa-sliders" style="color:var(--primary);"></i>
+          <span>إعدادات API والمسارات</span>
+        </h2>
+        <button class="modal-close" type="button" data-close="settingsModal" aria-label="إغلاق"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="settingsForm" class="modal-form">
+        <div class="modal-body">
+          <div class="form-group">
+            <label class="form-label" for="cfgBaseUrl">عنوان الـ API الأساسي</label>
+            <input id="cfgBaseUrl" class="control" type="url" dir="ltr" required placeholder="http://127.0.0.1:3000" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="cfgToken">Bearer Token</label>
+            <textarea id="cfgToken" class="control" dir="ltr" style="min-height:76px;" placeholder="eyJhbGciOiJIUzI1NiIs..."></textarea>
+            <span class="field-hint">يتشارك التوكن تلقائياً مع صفحات <code>admins.html</code> و <code>teachers</code> عبر <code>localStorage</code>.</span>
+          </div>
+
+          <div class="divider-label">مسارات الخادم (Endpoints)</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="cfgFilieresPath">مسار الشعب</label>
+              <input id="cfgFilieresPath" class="control" type="text" dir="ltr" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgMatieresPath">مسار المواد</label>
+              <input id="cfgMatieresPath" class="control" type="text" dir="ltr" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgChapitresPath">مسار الفصول</label>
+              <input id="cfgChapitresPath" class="control" type="text" dir="ltr" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgBulkPath">مسار إضافة عدة فصول</label>
+              <input id="cfgBulkPath" class="control" type="text" dir="ltr" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgNiveauxPath">مسار المستويات (اختياري)</label>
+              <input id="cfgNiveauxPath" class="control" type="text" dir="ltr" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgUpdateMethod">طريقة التعديل (HTTP)</label>
+              <select id="cfgUpdateMethod" class="control">
+                <option value="PATCH">PATCH</option>
+                <option value="PUT">PUT</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="divider-label">أسماء الحقول المرسلة (JSON Keys)</div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="cfgFiliereParentKey">ربط الشعبة بالمستوى</label>
+              <input id="cfgFiliereParentKey" class="control" type="text" dir="ltr" placeholder="niveauId" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgMatiereParentKey">ربط المادة بالشعبة</label>
+              <input id="cfgMatiereParentKey" class="control" type="text" dir="ltr" placeholder="filiereId" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgChapParentKey">ربط الفصل بالمادة</label>
+              <input id="cfgChapParentKey" class="control" type="text" dir="ltr" placeholder="matiereId" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgChapNameKey">حقل اسم الفصل</label>
+              <select id="cfgChapNameKey" class="control">
+                <option value="name">name</option>
+                <option value="title">title</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgBulkShape">شكل Payload الجماعي</label>
+              <select id="cfgBulkShape" class="control">
+                <option value="wrapped">{ matiereId: "2", chapitres: ["..."] }</option>
+                <option value="array">[ { name, matiereId, ... } ]</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cfgBulkArrayKey">اسم المصفوفة (في Wrapped)</label>
+              <input id="cfgBulkArrayKey" class="control" type="text" dir="ltr" placeholder="chapitres" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button id="resetCfgBtn" class="btn btn-ghost btn-sm" type="button">استعادة الافتراضي</button>
+          <div class="modal-footer-end">
+            <button class="btn btn-outline" type="button" data-close="settingsModal">إلغاء</button>
+            <button class="btn btn-primary" type="submit">
+              <i class="fa-solid fa-check"></i> حفظ وإعادة التحميل
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const DEFAULT_BASE_URL = "http://127.0.0.1:3000";
+      const BASE_URL_KEYS = ["wa_base_url", "wa_ads_base_url", "bacmed_ads_api_base", "walid_api_base_url"];
+      const TOKEN_KEYS = [
+        "wa_token",
+        "wa_ads_token",
+        "bacmed_ads_admin_token",
+        "walid_admin_token",
+        "token",
+        "authToken",
+        "accessToken",
+        "adminToken"
+      ];
+      const CFG_KEY = "walid_curriculum_config_v1";
+      const VIEW_KEY = "walid_curriculum_view_v1";
+
+      const DEFAULT_CONFIG = {
+        filieresPath: "/filieres",
+        matieresPath: "/matieres",
+        chapitresPath: "/chapitres",
+        chapitresBulkPath: "/chapitres/many",
+        niveauxPath: "/niveaux",
+        updateMethod: "PATCH",
+        filiereParentKey: "niveauId",
+        matiereParentKey: "filiereId",
+        chapitreParentKey: "matiereId",
+        chapitreNameKey: "name",
+        bulkShape: "wrapped",
+        bulkArrayKey: "chapitres"
+      };
+
+      const numFmt = new Intl.NumberFormat("en-US");
+
+      function readStoredBaseUrl() {
+        for (const k of BASE_URL_KEYS) {
+          const v = localStorage.getItem(k);
+          if (v && v.trim()) return v.trim().replace(/\/+$/, "");
+        }
+        return DEFAULT_BASE_URL;
+      }
+
+      function readConfig() {
+        try {
+          const raw = localStorage.getItem(CFG_KEY);
+          if (!raw) return { ...DEFAULT_CONFIG };
+          return { ...DEFAULT_CONFIG, ...JSON.parse(raw) };
+        } catch {
+          return { ...DEFAULT_CONFIG };
+        }
+      }
+
+      function saveConfig(cfg) {
+        localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
+      }
+
+      const state = {
+        baseUrl: readStoredBaseUrl(),
+        config: readConfig(),
+
+        niveaux: [],
+        filieres: [],
+        matieres: [],
+        chapitres: [],
+
+        selectedFiliereId: "",
+        selectedMatiereId: "",
+        selectedChapIds: new Set(),
+
+        viewMode: localStorage.getItem(VIEW_KEY) === "table" ? "table" : "cascade",
+        perPage: 20,
+        page: 1,
+
+        editingFiliere: null,
+        editingMatiere: null,
+        editingChapitre: null,
+
+        chapModalTab: "single", // "single" | "bulk"
+        bulkSubMode: "paste",   // "paste" | "rows"
+        bulkRows: [{ name: "", order: "", description: "" }],
+        bulkLastResults: [],
+        bulkRunning: false,
+
+        pendingConfirm: null
+      };
+
+      const el = {
+        headerCountPill: document.getElementById("headerCountPill"),
+        connDot: document.getElementById("connDot"),
+        connLabel: document.getElementById("connLabel"),
+        topAddSingleBtn: document.getElementById("topAddSingleBtn"),
+        topAddBulkBtn: document.getElementById("topAddBulkBtn"),
+        settingsBtn: document.getElementById("settingsBtn"),
+        refreshBtn: document.getElementById("refreshBtn"),
+
+        authAlert: document.getElementById("authAlert"),
+        authAlertBtn: document.getElementById("authAlertBtn"),
+        partialErrorBanner: document.getElementById("partialErrorBanner"),
+        apiBaseBadge: document.getElementById("apiBaseBadge"),
+
+        statFilieres: document.getElementById("statFilieres"),
+        kpiNiveauxPill: document.getElementById("kpiNiveauxPill"),
+        statActiveFilieres: document.getElementById("statActiveFilieres"),
+        statMatieres: document.getElementById("statMatieres"),
+        kpiMatFilteredPill: document.getElementById("kpiMatFilteredPill"),
+        statVisibleMatieres: document.getElementById("statVisibleMatieres"),
+        statChapitres: document.getElementById("statChapitres"),
+        kpiAvgChapPill: document.getElementById("kpiAvgChapPill"),
+        statVisibleChapitres: document.getElementById("statVisibleChapitres"),
+        featuredBreadcrumb: document.getElementById("featuredBreadcrumb"),
+        heroAddSingleBtn: document.getElementById("heroAddSingleBtn"),
+        heroAddBulkBtn: document.getElementById("heroAddBulkBtn"),
+
+        modeCascadeBtn: document.getElementById("modeCascadeBtn"),
+        modeTableBtn: document.getElementById("modeTableBtn"),
+        quickAddFiliereBtn: document.getElementById("quickAddFiliereBtn"),
+        quickAddMatiereBtn: document.getElementById("quickAddMatiereBtn"),
+
+        globalLoading: document.getElementById("globalLoading"),
+        globalError: document.getElementById("globalError"),
+        globalErrorText: document.getElementById("globalErrorText"),
+        retryBtn: document.getElementById("retryBtn"),
+        errorSettingsBtn: document.getElementById("errorSettingsBtn"),
+
+        cascadeView: document.getElementById("cascadeView"),
+        filieresColCount: document.getElementById("filieresColCount"),
+        addFiliereBtn: document.getElementById("addFiliereBtn"),
+        filiereSearch: document.getElementById("filiereSearch"),
+        filieresList: document.getElementById("filieresList"),
+
+        matieresColCount: document.getElementById("matieresColCount"),
+        addMatiereBtn: document.getElementById("addMatiereBtn"),
+        matiereSearch: document.getElementById("matiereSearch"),
+        matiereScopePill: document.getElementById("matiereScopePill"),
+        matieresList: document.getElementById("matieresList"),
+
+        chapitresColCount: document.getElementById("chapitresColCount"),
+        addSingleChapBtn: document.getElementById("addSingleChapBtn"),
+        addBulkChapBtn: document.getElementById("addBulkChapBtn"),
+        chapitreSearch: document.getElementById("chapitreSearch"),
+        selectAllCascadeChaps: document.getElementById("selectAllCascadeChaps"),
+        chapitreScopePill: document.getElementById("chapitreScopePill"),
+        cascadeBulkBar: document.getElementById("cascadeBulkBar"),
+        cascadeBulkCount: document.getElementById("cascadeBulkCount"),
+        cascadeClearSelBtn: document.getElementById("cascadeClearSelBtn"),
+        cascadeBulkDeleteBtn: document.getElementById("cascadeBulkDeleteBtn"),
+        chapitresList: document.getElementById("chapitresList"),
+
+        tablePanel: document.getElementById("tablePanel"),
+        tableSearch: document.getElementById("tableSearch"),
+        tableFilterFiliere: document.getElementById("tableFilterFiliere"),
+        tableFilterMatiere: document.getElementById("tableFilterMatiere"),
+        tableSort: document.getElementById("tableSort"),
+        tableResetBtn: document.getElementById("tableResetBtn"),
+        tableResultsCount: document.getElementById("tableResultsCount"),
+        tableBulkDeleteBtn: document.getElementById("tableBulkDeleteBtn"),
+        tableSelectedNum: document.getElementById("tableSelectedNum"),
+        perPageSelect: document.getElementById("perPageSelect"),
+        tableEmptyState: document.getElementById("tableEmptyState"),
+        tableWrapper: document.getElementById("tableWrapper"),
+        selectAllTableChaps: document.getElementById("selectAllTableChaps"),
+        chapitresTableBody: document.getElementById("chapitresTableBody"),
+        paginationBar: document.getElementById("paginationBar"),
+        paginationInfo: document.getElementById("paginationInfo"),
+        prevPageBtn: document.getElementById("prevPageBtn"),
+        pageIndicator: document.getElementById("pageIndicator"),
+        nextPageBtn: document.getElementById("nextPageBtn"),
+
+        filiereModal: document.getElementById("filiereModal"),
+        filiereModalTitle: document.getElementById("filiereModalTitle"),
+        filiereForm: document.getElementById("filiereForm"),
+        filiereErrorBanner: document.getElementById("filiereErrorBanner"),
+        filiereNameInput: document.getElementById("filiereNameInput"),
+        filiereNiveauSelect: document.getElementById("filiereNiveauSelect"),
+        filiereNiveauHint: document.getElementById("filiereNiveauHint"),
+        filiereSaveBtn: document.getElementById("filiereSaveBtn"),
+
+        matiereModal: document.getElementById("matiereModal"),
+        matiereModalTitle: document.getElementById("matiereModalTitle"),
+        matiereForm: document.getElementById("matiereForm"),
+        matiereErrorBanner: document.getElementById("matiereErrorBanner"),
+        matiereNameInput: document.getElementById("matiereNameInput"),
+        matiereFiliereSelect: document.getElementById("matiereFiliereSelect"),
+        matiereCoeffInput: document.getElementById("matiereCoeffInput"),
+        matiereDescInput: document.getElementById("matiereDescInput"),
+        matiereSaveBtn: document.getElementById("matiereSaveBtn"),
+
+        chapitreModal: document.getElementById("chapitreModal"),
+        chapitreModalTitleText: document.getElementById("chapitreModalTitleText"),
+        chapitreModalCloseBtn: document.getElementById("chapitreModalCloseBtn"),
+        chapitreForm: document.getElementById("chapitreForm"),
+        chapModeTabs: document.getElementById("chapModeTabs"),
+        tabSingleChap: document.getElementById("tabSingleChap"),
+        tabBulkChap: document.getElementById("tabBulkChap"),
+        chapErrorBanner: document.getElementById("chapErrorBanner"),
+        chapFiliereSelect: document.getElementById("chapFiliereSelect"),
+        chapMatiereSelect: document.getElementById("chapMatiereSelect"),
+
+        singleChapPane: document.getElementById("singleChapPane"),
+        singleChapName: document.getElementById("singleChapName"),
+        singleChapOrder: document.getElementById("singleChapOrder"),
+        singleChapDesc: document.getElementById("singleChapDesc"),
+
+        bulkChapPane: document.getElementById("bulkChapPane"),
+        bulkSubPasteBtn: document.getElementById("bulkSubPasteBtn"),
+        bulkSubRowsBtn: document.getElementById("bulkSubRowsBtn"),
+        bulkAutoOrderChk: document.getElementById("bulkAutoOrderChk"),
+        bulkSkipDupChk: document.getElementById("bulkSkipDupChk"),
+        bulkPasteSubpane: document.getElementById("bulkPasteSubpane"),
+        bulkTextarea: document.getElementById("bulkTextarea"),
+        bulkCopyPromptBtn: document.getElementById("bulkCopyPromptBtn"),
+        bulkCleanBtn: document.getElementById("bulkCleanBtn"),
+        bulkToRowsBtn: document.getElementById("bulkToRowsBtn"),
+        bulkClearTextBtn: document.getElementById("bulkClearTextBtn"),
+        bulkStripPrefixChk: document.getElementById("bulkStripPrefixChk"),
+        bulkStartOrder: document.getElementById("bulkStartOrder"),
+        bulkRowsSubpane: document.getElementById("bulkRowsSubpane"),
+        dynRowsContainer: document.getElementById("dynRowsContainer"),
+        addDynRowBtn: document.getElementById("addDynRowBtn"),
+        add5DynRowsBtn: document.getElementById("add5DynRowsBtn"),
+        bulkPreviewStats: document.getElementById("bulkPreviewStats"),
+        bulkDupWarning: document.getElementById("bulkDupWarning"),
+        bulkPreviewList: document.getElementById("bulkPreviewList"),
+        bulkProgressWrap: document.getElementById("bulkProgressWrap"),
+        bulkProgressLabel: document.getElementById("bulkProgressLabel"),
+        bulkProgressPct: document.getElementById("bulkProgressPct"),
+        bulkProgressFill: document.getElementById("bulkProgressFill"),
+        bulkProgressSummary: document.getElementById("bulkProgressSummary"),
+
+        retryFailedBulkBtn: document.getElementById("retryFailedBulkBtn"),
+        chapCancelBtn: document.getElementById("chapCancelBtn"),
+        chapSubmitBtn: document.getElementById("chapSubmitBtn"),
+        chapSubmitBtnText: document.getElementById("chapSubmitBtnText"),
+
+        confirmModal: document.getElementById("confirmModal"),
+        confirmTitle: document.getElementById("confirmTitle"),
+        confirmMessage: document.getElementById("confirmMessage"),
+        confirmNote: document.getElementById("confirmNote"),
+        confirmExecuteBtn: document.getElementById("confirmExecuteBtn"),
+
+        settingsModal: document.getElementById("settingsModal"),
+        settingsForm: document.getElementById("settingsForm"),
+        cfgBaseUrl: document.getElementById("cfgBaseUrl"),
+        cfgToken: document.getElementById("cfgToken"),
+        cfgFilieresPath: document.getElementById("cfgFilieresPath"),
+        cfgMatieresPath: document.getElementById("cfgMatieresPath"),
+        cfgChapitresPath: document.getElementById("cfgChapitresPath"),
+        cfgBulkPath: document.getElementById("cfgBulkPath"),
+        cfgNiveauxPath: document.getElementById("cfgNiveauxPath"),
+        cfgUpdateMethod: document.getElementById("cfgUpdateMethod"),
+        cfgFiliereParentKey: document.getElementById("cfgFiliereParentKey"),
+        cfgMatiereParentKey: document.getElementById("cfgMatiereParentKey"),
+        cfgChapParentKey: document.getElementById("cfgChapParentKey"),
+        cfgChapNameKey: document.getElementById("cfgChapNameKey"),
+        cfgBulkShape: document.getElementById("cfgBulkShape"),
+        cfgBulkArrayKey: document.getElementById("cfgBulkArrayKey"),
+        resetCfgBtn: document.getElementById("resetCfgBtn"),
+
+        toastContainer: document.getElementById("toastContainer")
+      };
+
+      /* ================= Helpers ================= */
+      function escapeHtml(val) {
+        return String(val ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatNum(val) {
+        const n = Number(val);
+        return numFmt.format(Number.isFinite(n) ? n : 0);
+      }
+
+      function normalizeKey(path) {
+        const s = String(path || "").trim();
+        if (!s) return "";
+        return s.startsWith("/") ? s : `/${s}`;
+      }
+
+      function toIdValue(val) {
+        const s = String(val ?? "").trim();
+        if (!s) return undefined;
+        return /^\d+$/.test(s) ? Number(s) : s;
+      }
+
+      function normName(val) {
+        return String(val || "")
+          .trim()
+          .toLowerCase()
+          .replace(/\s+/g, " ");
+      }
+
+      function stripCodeFences(str) {
+        return String(str || "")
+          .trim()
+          .replace(/^```(?:json)?\s*/i, "")
+          .replace(/\s*```$/, "")
+          .trim();
+      }
+
+      function getToken() {
+        for (const k of TOKEN_KEYS) {
+          const val = localStorage.getItem(k);
+          if (val && val.trim()) return val.trim().replace(/^Bearer\s+/i, "");
+        }
+        return "";
+      }
+
+      function extractList(payload) {
+        if (Array.isArray(payload)) return payload;
+        if (!payload || typeof payload !== "object") return [];
+        const keys = ["data", "filieres", "matieres", "chapitres", "niveaux", "items", "results", "rows"];
+        for (const k of keys) {
+          if (Array.isArray(payload[k])) return payload[k];
+        }
+        if (payload.data && typeof payload.data === "object") {
+          for (const k of keys) {
+            if (Array.isArray(payload.data[k])) return payload.data[k];
+          }
+        }
+        return [];
+      }
+
+      function toast(message, type = "info") {
+        const node = document.createElement("div");
+        node.className = `toast ${type}`;
+        const icon =
+          type === "success" ? "fa-circle-check" :
+          type === "error" ? "fa-circle-xmark" :
+          type === "warning" ? "fa-triangle-exclamation" : "fa-circle-info";
+        node.innerHTML = `<i class="fa-solid ${icon}"></i><span>${escapeHtml(message)}</span>`;
+        el.toastContainer.appendChild(node);
+        setTimeout(() => {
+          node.style.opacity = "0";
+          node.style.transition = "opacity 0.25s ease";
+          setTimeout(() => node.remove(), 260);
+        }, 3800);
+      }
+
+      async function apiFetch(path, options = {}) {
+        const token = getToken();
+        const headers = new Headers(options.headers || {});
+        if (token && !headers.has("Authorization")) {
+          headers.set("Authorization", `Bearer ${token}`);
+        }
+        if (options.body && !(options.body instanceof FormData) && !headers.has("Content-Type")) {
+          headers.set("Content-Type", "application/json");
+        }
+
+        const res = await fetch(`${state.baseUrl}${normalizeKey(path)}`, { ...options, headers });
+        const ct = res.headers.get("content-type") || "";
+        const data = ct.includes("application/json")
+          ? await res.json().catch(() => ({}))
+          : await res.text().catch(() => "");
+
+        if (!res.ok) {
+          const msg =
+            (data && typeof data === "object" && (data.message || data.error || data.details)) ||
+            (typeof data === "string" && data.trim()) ||
+            `HTTP ${res.status}`;
+          throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+        }
+        return data;
+      }
+
+      /* ================= Normalizers ================= */
+      function normalizeNiveau(raw) {
+        const id = raw.id ?? raw._id ?? raw.niveauId ?? "";
+        const name = raw.name ?? raw.title ?? raw.nom ?? "";
+        return { raw, id: String(id), name: String(name).trim() };
+      }
+
+      function normalizeFiliere(raw) {
+        const id = raw.id ?? raw._id ?? raw.filiereId ?? raw.filierId ?? "";
+        const name = raw.name ?? raw.title ?? raw.nom ?? "";
+        const niveauId =
+          raw.niveauId ??
+          raw.niveau_id ??
+          (raw.niveau && typeof raw.niveau === "object" ? raw.niveau.id : "") ??
+          "";
+        const niveauName =
+          raw.niveauName ??
+          (raw.niveau && typeof raw.niveau === "object" ? raw.niveau.name ?? raw.niveau.title : "") ??
+          "";
+        return {
+          raw,
+          id: String(id),
+          name: String(name).trim(),
+          niveauId: niveauId !== null && niveauId !== undefined ? String(niveauId) : "",
+          niveauName: String(niveauName || "").trim()
+        };
+      }
+
+      function normalizeMatiere(raw) {
+        const id = raw.id ?? raw._id ?? raw.matiereId ?? "";
+        const name = raw.name ?? raw.title ?? raw.nom ?? "";
+        const coeff = raw.coefficient ?? raw.coeff ?? raw.coef ?? "";
+        const description = raw.description ?? raw.desc ?? "";
+
+        // Support single filiereId/filierId OR array of filieres/filiereIds
+        const filiereIds = new Set();
+        const single = raw.filiereId ?? raw.filierId ?? raw.filiere_id ?? raw.filier_id;
+        if (single !== undefined && single !== null && single !== "") {
+          filiereIds.add(String(single));
+        }
+        if (raw.filiere && typeof raw.filiere === "object" && raw.filiere.id !== undefined) {
+          filiereIds.add(String(raw.filiere.id));
+        }
+        if (Array.isArray(raw.filiereIds)) {
+          raw.filiereIds.forEach((fid) => filiereIds.add(String(fid)));
+        }
+        if (Array.isArray(raw.filieres)) {
+          raw.filieres.forEach((f) => {
+            if (f && typeof f === "object" && f.id !== undefined) filiereIds.add(String(f.id));
+            else if (f !== null && f !== undefined) filiereIds.add(String(f));
+          });
+        }
+
+        return {
+          raw,
+          id: String(id),
+          name: String(name).trim(),
+          coefficient: coeff !== null && coeff !== undefined && coeff !== "" ? String(coeff) : "",
+          description: String(description || "").trim(),
+          filiereIds: Array.from(filiereIds)
+        };
+      }
+
+      function normalizeChapitre(raw) {
+        const id = raw.id ?? raw._id ?? raw.chapitreId ?? "";
+        const name = raw.name ?? raw.title ?? raw.nom ?? "";
+        const matiereId =
+          raw.matiereId ??
+          raw.matiere_id ??
+          raw.matierId ??
+          (raw.matiere && typeof raw.matiere === "object" ? raw.matiere.id : "") ??
+          "";
+        const rawOrder = raw.order ?? raw.index ?? raw.ordre ?? raw.position ?? null;
+        const order = rawOrder !== null && rawOrder !== undefined && rawOrder !== "" ? Number(rawOrder) : null;
+        const description = raw.description ?? raw.desc ?? "";
+        return {
+          raw,
+          id: String(id),
+          name: String(name).trim(),
+          matiereId: matiereId !== null && matiereId !== undefined ? String(matiereId) : "",
+          order: Number.isFinite(order) ? order : null,
+          description: String(description || "").trim()
+        };
+      }
+
+      /* ================= Lookups ================= */
+      function getNiveauById(id) { return state.niveaux.find((n) => n.id === String(id)); }
+      function getFiliereById(id) { return state.filieres.find((f) => f.id === String(id)); }
+      function getMatiereById(id) { return state.matieres.find((m) => m.id === String(id)); }
+      function getChapitreById(id) { return state.chapitres.find((c) => c.id === String(id)); }
+
+      function getMatieresForFiliere(filiereId) {
+        if (!filiereId) return state.matieres;
+        const fid = String(filiereId);
+        return state.matieres.filter((m) => m.filiereIds.includes(fid));
+      }
+
+      function getChapitresForMatiere(matiereId) {
+        if (!matiereId) return state.chapitres;
+        const mid = String(matiereId);
+        return state.chapitres.filter((c) => c.matiereId === mid);
+      }
+
+      function filiereNamesForMatiere(matiere) {
+        if (!matiere) return [];
+        return matiere.filiereIds
+          .map((fid) => getFiliereById(fid)?.name || `#${fid}`)
+          .filter(Boolean);
+      }
+
+      /* ================= Load Data ================= */
+      function updateConnUI(okState, label) {
+        const hasToken = Boolean(getToken());
+        el.authAlert.classList.toggle("hidden", hasToken);
+        el.apiBaseBadge.textContent = state.baseUrl;
+        if (okState === "ok") {
+          el.connDot.className = "conn-dot ok";
+        } else if (okState === "err") {
+          el.connDot.className = "conn-dot err";
+        } else {
+          el.connDot.className = "conn-dot";
+        }
+        el.connLabel.textContent = label;
+      }
+
+      async function loadData() {
+        updateConnUI("pending", "جاري التحميل...");
+        el.partialErrorBanner.classList.add("hidden");
+        el.globalError.classList.add("hidden");
+
+        if (!state.filieres.length && !state.matieres.length && !state.chapitres.length) {
+          el.globalLoading.classList.remove("hidden");
+          el.cascadeView.classList.add("hidden");
+          el.tablePanel.classList.add("hidden");
+        }
+
+        const [filRes, matRes, chapRes, nivRes] = await Promise.allSettled([
+          apiFetch(state.config.filieresPath),
+          apiFetch(state.config.matieresPath),
+          apiFetch(state.config.chapitresPath),
+          apiFetch(state.config.niveauxPath)
+        ]);
+
+        const warnings = [];
+        let primaryOk = 0;
+
+        if (filRes.status === "fulfilled") {
+          state.filieres = extractList(filRes.value).map(normalizeFiliere);
+          primaryOk++;
+        } else {
+          warnings.push(`الشعب: ${filRes.reason.message}`);
+        }
+
+        if (matRes.status === "fulfilled") {
+          state.matieres = extractList(matRes.value).map(normalizeMatiere);
+          primaryOk++;
+        } else {
+          warnings.push(`المواد: ${matRes.reason.message}`);
+        }
+
+        if (chapRes.status === "fulfilled") {
+          state.chapitres = extractList(chapRes.value).map(normalizeChapitre);
+          primaryOk++;
+        } else {
+          warnings.push(`الفصول: ${chapRes.reason.message}`);
+        }
+
+        if (nivRes.status === "fulfilled") {
+          state.niveaux = extractList(nivRes.value).map(normalizeNiveau);
+        } else {
+          state.niveaux = [];
+        }
+
+        // Clear stale selections
+        if (state.selectedFiliereId && !getFiliereById(state.selectedFiliereId)) {
+          state.selectedFiliereId = "";
+        }
+        if (state.selectedMatiereId && !getMatiereById(state.selectedMatiereId)) {
+          state.selectedMatiereId = "";
+        }
+        const existingChapIds = new Set(state.chapitres.map((c) => c.id));
+        for (const id of Array.from(state.selectedChapIds)) {
+          if (!existingChapIds.has(id)) state.selectedChapIds.delete(id);
+        }
+
+        el.globalLoading.classList.add("hidden");
+
+        if (primaryOk === 0) {
+          el.globalError.classList.remove("hidden");
+          el.globalErrorText.textContent = warnings.join(" | ");
+          updateConnUI("err", "تعذر الاتصال");
+          toast("تعذر تحميل الشعب والمواد والفصول.", "error");
+          return;
+        }
+
+        if (warnings.length) {
+          el.partialErrorBanner.innerHTML = `<span><i class="fa-solid fa-triangle-exclamation"></i> تعذر تحميل بعض المسارات: ${escapeHtml(warnings.join(" · "))}</span>`;
+          el.partialErrorBanner.classList.remove("hidden");
+          updateConnUI("pending", "اتصال جزئي");
+        } else {
+          updateConnUI("ok", "متصل بالخادم");
+        }
+
+        syncTableFilterDropdowns();
+        render();
+      }
+
+      /* ================= Render ================= */
+      function renderKPIs(visibleMatieres, visibleChapitres) {
+        const linkedFilieres = new Set();
+        state.matieres.forEach((m) => m.filiereIds.forEach((fid) => linkedFilieres.add(fid)));
+
+        el.headerCountPill.textContent = `${formatNum(state.chapitres.length)} فصل`;
+        el.statFilieres.textContent = formatNum(state.filieres.length);
+        el.kpiNiveauxPill.textContent = state.niveaux.length ? `${formatNum(state.niveaux.length)} مستوى` : "Filières";
+        el.statActiveFilieres.textContent = `${formatNum(linkedFilieres.size)} شعبة`;
+
+        el.statMatieres.textContent = formatNum(state.matieres.length);
+        const selFil = state.selectedFiliereId ? getFiliereById(state.selectedFiliereId) : null;
+        el.kpiMatFilteredPill.textContent = selFil ? "مصفاة بالشعبة" : "الكل";
+        el.statVisibleMatieres.textContent = `${formatNum(visibleMatieres.length)} مادة`;
+
+        el.statChapitres.textContent = formatNum(state.chapitres.length);
+        const avg = state.matieres.length ? (state.chapitres.length / state.matieres.length).toFixed(1) : "0";
+        el.kpiAvgChapPill.textContent = `${avg} / مادة`;
+        el.statVisibleChapitres.textContent = `${formatNum(visibleChapitres.length)} فصل`;
+
+        const selMat = state.selectedMatiereId ? getMatiereById(state.selectedMatiereId) : null;
+        el.featuredBreadcrumb.innerHTML = `
+          <span class="pill" title="${escapeHtml(selFil ? selFil.name : "كل الشعب")}">${escapeHtml(selFil ? selFil.name : "كل الشعب")}</span>
+          <i class="fa-solid fa-chevron-left sep"></i>
+          <span class="pill" title="${escapeHtml(selMat ? selMat.name : "كل المواد")}">${escapeHtml(selMat ? selMat.name : "كل المواد")}</span>
+        `;
+      }
+
+      function sortChapitres(list, mode = "order_asc") {
+        const copy = [...list];
+        if (mode === "name_asc") {
+          return copy.sort((a, b) => a.name.localeCompare(b.name, "ar"));
+        }
+        if (mode === "id_desc") {
+          return copy.sort((a, b) => Number(b.id) - Number(a.id));
+        }
+        if (mode === "id_asc") {
+          return copy.sort((a, b) => Number(a.id) - Number(b.id));
+        }
+        // order_asc
+        return copy.sort((a, b) => {
+          const oa = a.order ?? Number.MAX_SAFE_INTEGER;
+          const ob = b.order ?? Number.MAX_SAFE_INTEGER;
+          if (oa !== ob) return oa - ob;
+          return Number(a.id) - Number(b.id);
+        });
+      }
+
+      function getFilteredCascadeData() {
+        const fq = el.filiereSearch.value.trim().toLowerCase();
+        const mq = el.matiereSearch.value.trim().toLowerCase();
+        const cq = el.chapitreSearch.value.trim().toLowerCase();
+
+        const filieres = state.filieres.filter((f) => {
+          if (!fq) return true;
+          return `${f.id} ${f.name} ${f.niveauName}`.toLowerCase().includes(fq);
+        });
+
+        let matieres = getMatieresForFiliere(state.selectedFiliereId);
+        if (mq) {
+          matieres = matieres.filter((m) => `${m.id} ${m.name} ${m.coefficient}`.toLowerCase().includes(mq));
+        }
+
+        let chapitres = state.chapitres;
+        if (state.selectedMatiereId) {
+          chapitres = chapitres.filter((c) => c.matiereId === state.selectedMatiereId);
+        } else if (state.selectedFiliereId) {
+          const validMatIds = new Set(getMatieresForFiliere(state.selectedFiliereId).map((m) => m.id));
+          chapitres = chapitres.filter((c) => validMatIds.has(c.matiereId));
+        }
+        if (cq) {
+          chapitres = chapitres.filter((c) => {
+            const matName = getMatiereById(c.matiereId)?.name || "";
+            return `${c.id} ${c.name} ${matName} ${c.description}`.toLowerCase().includes(cq);
+          });
+        }
+        chapitres = sortChapitres(chapitres, "order_asc");
+
+        return { filieres, matieres, chapitres };
+      }
+
+      function renderCascade() {
+        const { filieres, matieres, chapitres } = getFilteredCascadeData();
+        renderKPIs(matieres, chapitres);
+
+        // Column 1: Filieres
+        el.filieresColCount.textContent = `${formatNum(filieres.length)} شعبة`;
+        const allActive = !state.selectedFiliereId;
+        const allFilRow = `
+          <div class="entity-item ${allActive ? "active" : ""}" data-select-filiere="">
+            <div class="entity-main">
+              <div class="entity-text">
+                <div class="entity-name"><i class="fa-solid fa-layer-group" style="color:var(--primary);margin-left:5px;"></i> كل الشعب</div>
+                <div class="entity-meta"><span>إظهار جميع المواد (${formatNum(state.matieres.length)})</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+        const filRows = filieres.map((f) => {
+          const matCount = getMatieresForFiliere(f.id).length;
+          const nivName = f.niveauName || (f.niveauId ? getNiveauById(f.niveauId)?.name : "");
+          const isAct = state.selectedFiliereId === f.id;
+          return `
+            <div class="entity-item ${isAct ? "active" : ""}" data-select-filiere="${escapeHtml(f.id)}">
+              <div class="entity-main">
+                <div class="entity-text">
+                  <div class="entity-name">${escapeHtml(f.name || "بدون اسم")}</div>
+                  <div class="entity-meta">
+                    <span class="badge badge-muted">#${escapeHtml(f.id)}</span>
+                    ${nivName ? `<span class="badge badge-gold">${escapeHtml(nivName)}</span>` : ""}
+                    <span class="badge badge-indigo">${formatNum(matCount)} مادة</span>
+                  </div>
+                </div>
+              </div>
+              <div class="entity-actions">
+                <button class="act-btn edit" type="button" data-edit-filiere="${escapeHtml(f.id)}" title="تعديل الشعبة"><i class="fa-solid fa-pen"></i></button>
+                <button class="act-btn del" type="button" data-del-filiere="${escapeHtml(f.id)}" title="حذف الشعبة"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          `;
+        }).join("");
+        el.filieresList.innerHTML = filieres.length
+          ? allFilRow + filRows
+          : allFilRow + `<div class="state-box" style="padding:26px 10px;"><div class="field-hint">لا توجد شعب مطابقة للبحث.</div></div>`;
+
+        // Column 2: Matieres
+        const selFil = state.selectedFiliereId ? getFiliereById(state.selectedFiliereId) : null;
+        el.matieresColCount.textContent = `${formatNum(matieres.length)} مادة`;
+        el.matiereScopePill.textContent = selFil ? `ضمن شعبة: ${selFil.name}` : "تعرض كل المواد";
+
+        const allMatActive = !state.selectedMatiereId;
+        const allMatRow = `
+          <div class="entity-item ${allMatActive ? "active-indigo" : ""}" data-select-matiere="">
+            <div class="entity-main">
+              <div class="entity-text">
+                <div class="entity-name"><i class="fa-solid fa-books" style="color:var(--indigo);margin-left:5px;"></i> كل المواد</div>
+                <div class="entity-meta"><span>${selFil ? "كل مواد الشعبة المختارة" : "إظهار جميع الفصول"}</span></div>
+              </div>
+            </div>
+          </div>
+        `;
+        const matRows = matieres.map((m) => {
+          const chapCount = getChapitresForMatiere(m.id).length;
+          const fNames = filiereNamesForMatiere(m);
+          const isAct = state.selectedMatiereId === m.id;
+          return `
+            <div class="entity-item ${isAct ? "active-indigo" : ""}" data-select-matiere="${escapeHtml(m.id)}">
+              <div class="entity-main">
+                <div class="entity-text">
+                  <div class="entity-name">${escapeHtml(m.name || "بدون اسم")}</div>
+                  <div class="entity-meta">
+                    <span class="badge badge-muted">#${escapeHtml(m.id)}</span>
+                    ${m.coefficient ? `<span class="badge badge-gold">معامل ${escapeHtml(m.coefficient)}</span>` : ""}
+                    <span class="badge badge-primary">${formatNum(chapCount)} فصل</span>
+                    ${!selFil && fNames.length ? `<span class="badge badge-navy">${escapeHtml(fNames.join("، "))}</span>` : ""}
+                  </div>
+                </div>
+              </div>
+              <div class="entity-actions">
+                <button class="act-btn edit" type="button" data-edit-matiere="${escapeHtml(m.id)}" title="تعديل المادة"><i class="fa-solid fa-pen"></i></button>
+                <button class="act-btn del" type="button" data-del-matiere="${escapeHtml(m.id)}" title="حذف المادة"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+          `;
+        }).join("");
+        el.matieresList.innerHTML = matieres.length
+          ? allMatRow + matRows
+          : allMatRow + `<div class="state-box" style="padding:26px 10px;"><div class="field-hint">لا توجد مواد في هذا النطاق. أضف مادة جديدة من الأعلى.</div></div>`;
+
+        // Column 3: Chapitres
+        const selMat = state.selectedMatiereId ? getMatiereById(state.selectedMatiereId) : null;
+        el.chapitresColCount.textContent = `${formatNum(chapitres.length)} فصل`;
+        el.chapitreScopePill.textContent = selMat
+          ? `ضمن مادة: ${selMat.name}`
+          : selFil
+            ? `كل فصول شعبة: ${selFil.name}`
+            : "تعرض كل الفصول";
+
+        if (!chapitres.length) {
+          el.chapitresList.innerHTML = `
+            <div class="state-box" style="padding:34px 12px;">
+              <div class="state-icon"><i class="fa-solid fa-bookmark"></i></div>
+              <div style="font-weight:800;color:var(--navy);">لا توجد فصول بعد</div>
+              <div class="field-hint">يمكنك إضافة فصل واحد أو لصق عدة فصول دفعة واحدة.</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:4px;">
+                <button class="btn btn-xs btn-outline" type="button" data-open-single="1"><i class="fa-solid fa-plus"></i> فصل واحد</button>
+                <button class="btn btn-xs btn-primary" type="button" data-open-bulk="1"><i class="fa-solid fa-list-check"></i> عدة فصول</button>
+              </div>
+            </div>
+          `;
+        } else {
+          el.chapitresList.innerHTML = chapitres.map((c, idx) => {
+            const mat = getMatiereById(c.matiereId);
+            const checked = state.selectedChapIds.has(c.id);
+            return `
+              <div class="entity-item ${checked ? "is-checked" : ""}" style="cursor:default;">
+                <div class="entity-main">
+                  <input class="entity-check" type="checkbox" data-check-chap="${escapeHtml(c.id)}" ${checked ? "checked" : ""} aria-label="تحديد ${escapeHtml(c.name)}" />
+                  <span class="order-pill" title="الترتيب">${c.order !== null ? escapeHtml(c.order) : idx + 1}</span>
+                  <div class="entity-text">
+                    <div class="entity-name">${escapeHtml(c.name || "بدون اسم")}</div>
+                    <div class="entity-meta">
+                      <span class="badge badge-muted">#${escapeHtml(c.id)}</span>
+                      ${mat && !selMat ? `<span class="badge badge-indigo">${escapeHtml(mat.name)}</span>` : ""}
+                      ${c.description ? `<span style="color:var(--text-subtle);font-weight:600;">${escapeHtml(c.description.slice(0, 60))}${c.description.length > 60 ? "…" : ""}</span>` : ""}
+                    </div>
+                  </div>
+                </div>
+                <div class="entity-actions">
+                  <button class="act-btn copy" type="button" data-copy-id="${escapeHtml(c.id)}" title="نسخ المعرّف"><i class="fa-regular fa-copy"></i></button>
+                  <button class="act-btn edit" type="button" data-edit-chap="${escapeHtml(c.id)}" title="تعديل الفصل"><i class="fa-solid fa-pen"></i></button>
+                  <button class="act-btn del" type="button" data-del-chap="${escapeHtml(c.id)}" title="حذف الفصل"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        }
+
+        // Sync select-all checkbox & bulk bar
+        const allVisibleSelected = chapitres.length > 0 && chapitres.every((c) => state.selectedChapIds.has(c.id));
+        el.selectAllCascadeChaps.checked = allVisibleSelected;
+        el.cascadeBulkBar.classList.toggle("hidden", state.selectedChapIds.size === 0);
+        el.cascadeBulkCount.textContent = `تم تحديد ${formatNum(state.selectedChapIds.size)} فصل`;
+      }
+
+      function syncTableFilterDropdowns() {
+        const curFil = el.tableFilterFiliere.value;
+        el.tableFilterFiliere.innerHTML =
+          `<option value="">كل الشعب</option>` +
+          state.filieres.map((f) => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.name)} (#${escapeHtml(f.id)})</option>`).join("");
+        if (curFil && getFiliereById(curFil)) el.tableFilterFiliere.value = curFil;
+
+        syncTableMatiereFilter();
+      }
+
+      function syncTableMatiereFilter() {
+        const fid = el.tableFilterFiliere.value;
+        const curMat = el.tableFilterMatiere.value;
+        const mats = getMatieresForFiliere(fid);
+        el.tableFilterMatiere.innerHTML =
+          `<option value="">كل المواد</option>` +
+          mats.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} (#${escapeHtml(m.id)})</option>`).join("");
+        if (curMat && mats.some((m) => m.id === curMat)) el.tableFilterMatiere.value = curMat;
+      }
+
+      function getFilteredTableChapitres() {
+        const q = el.tableSearch.value.trim().toLowerCase();
+        const fid = el.tableFilterFiliere.value;
+        const mid = el.tableFilterMatiere.value;
+        const sort = el.tableSort.value;
+
+        let list = state.chapitres.filter((c) => {
+          if (mid && c.matiereId !== mid) return false;
+          if (fid) {
+            const mat = getMatiereById(c.matiereId);
+            if (!mat || !mat.filiereIds.includes(fid)) return false;
+          }
+          if (q) {
+            const mat = getMatiereById(c.matiereId);
+            const fNames = filiereNamesForMatiere(mat).join(" ");
+            const hay = `${c.id} ${c.name} ${c.description} ${mat?.name || ""} ${fNames}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        return sortChapitres(list, sort);
+      }
+
+      function renderTable() {
+        const list = getFilteredTableChapitres();
+        const visMat = getMatieresForFiliere(el.tableFilterFiliere.value);
+        renderKPIs(visMat, list);
+
+        el.tableResultsCount.textContent = `عرض ${formatNum(list.length)} من أصل ${formatNum(state.chapitres.length)} فصل`;
+        el.tableBulkDeleteBtn.classList.toggle("hidden", state.selectedChapIds.size === 0);
+        el.tableSelectedNum.textContent = formatNum(state.selectedChapIds.size);
+
+        if (!list.length) {
+          el.tableEmptyState.classList.remove("hidden");
+          el.tableWrapper.classList.add("hidden");
+          el.paginationBar.classList.add("hidden");
+          return;
+        }
+
+        el.tableEmptyState.classList.add("hidden");
+        el.tableWrapper.classList.remove("hidden");
+
+        const perPage = state.perPage === "all" ? list.length : Number(state.perPage);
+        const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+        if (state.page > totalPages) state.page = totalPages;
+        const start = (state.page - 1) * perPage;
+        const pageItems = list.slice(start, start + perPage);
+
+        el.chapitresTableBody.innerHTML = pageItems.map((c) => {
+          const mat = getMatiereById(c.matiereId);
+          const fNames = filiereNamesForMatiere(mat);
+          const checked = state.selectedChapIds.has(c.id);
+          return `
+            <tr class="${checked ? "is-checked" : ""}">
+              <td><input class="entity-check" type="checkbox" data-check-chap="${escapeHtml(c.id)}" ${checked ? "checked" : ""} /></td>
+              <td><span class="order-pill">${c.order !== null ? escapeHtml(c.order) : "—"}</span></td>
+              <td>
+                <div style="font-weight:800;color:var(--navy);">${escapeHtml(c.name || "بدون اسم")}</div>
+                <div class="field-hint">#${escapeHtml(c.id)}${c.description ? ` · ${escapeHtml(c.description.slice(0, 70))}` : ""}</div>
+              </td>
+              <td>${mat ? `<span class="badge badge-indigo">${escapeHtml(mat.name)}</span>` : `<span class="badge badge-muted">#${escapeHtml(c.matiereId || "—")}</span>`}</td>
+              <td>${fNames.length ? fNames.map((n) => `<span class="badge badge-gold" style="margin-left:4px;">${escapeHtml(n)}</span>`).join("") : `<span class="field-hint">—</span>`}</td>
+              <td>
+                <div class="entity-actions">
+                  <button class="act-btn copy" type="button" data-copy-id="${escapeHtml(c.id)}" title="نسخ المعرّف"><i class="fa-regular fa-copy"></i></button>
+                  <button class="act-btn edit" type="button" data-edit-chap="${escapeHtml(c.id)}" title="تعديل"><i class="fa-solid fa-pen"></i></button>
+                  <button class="act-btn del" type="button" data-del-chap="${escapeHtml(c.id)}" title="حذف"><i class="fa-solid fa-trash"></i></button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        el.selectAllTableChaps.checked = pageItems.length > 0 && pageItems.every((c) => state.selectedChapIds.has(c.id));
+
+        if (state.perPage === "all" || totalPages <= 1) {
+          el.paginationBar.classList.add("hidden");
+        } else {
+          el.paginationBar.classList.remove("hidden");
+          const end = Math.min(list.length, start + pageItems.length);
+          el.paginationInfo.textContent = `عرض ${formatNum(start + 1)}–${formatNum(end)} من ${formatNum(list.length)}`;
+          el.pageIndicator.textContent = `صفحة ${state.page} / ${totalPages}`;
+          el.prevPageBtn.disabled = state.page <= 1;
+          el.nextPageBtn.disabled = state.page >= totalPages;
+        }
+      }
+
+      function render() {
+        el.modeCascadeBtn.classList.toggle("active", state.viewMode === "cascade");
+        el.modeTableBtn.classList.toggle("active", state.viewMode === "table");
+        el.cascadeView.classList.toggle("hidden", state.viewMode !== "cascade");
+        el.tablePanel.classList.toggle("hidden", state.viewMode !== "table");
+
+        if (state.viewMode === "cascade") renderCascade();
+        else renderTable();
+      }
+
+      /* ================= Modal Helpers ================= */
+      function openModal(modal) {
+        modal.classList.add("open");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal(modal) {
+        if (modal === el.chapitreModal && state.bulkRunning) {
+          toast("يرجى انتظار انتهاء الإضافة الجماعية...", "warning");
+          return;
+        }
+        modal.classList.remove("open");
+        if (!document.querySelector(".modal-backdrop.open")) {
+          document.body.style.overflow = "";
+        }
+      }
+
+      /* ================= 1. Filiere CRUD ================= */
+      function openFiliereModal(filiere = null) {
+        state.editingFiliere = filiere;
+        el.filiereErrorBanner.classList.add("hidden");
+        el.filiereModalTitle.innerHTML = filiere
+          ? `<i class="fa-solid fa-pen" style="color:var(--primary);"></i><span>تعديل الشعبة #${escapeHtml(filiere.id)}</span>`
+          : `<i class="fa-solid fa-graduation-cap" style="color:var(--gold);"></i><span>إضافة شعبة جديدة</span>`;
+        el.filiereNameInput.value = filiere ? filiere.name : "";
+
+        el.filiereNiveauSelect.innerHTML =
+          `<option value="">— بدون تحديد مستوى —</option>` +
+          state.niveaux.map((n) => `<option value="${escapeHtml(n.id)}">${escapeHtml(n.name)} (#${escapeHtml(n.id)})</option>`).join("");
+        el.filiereNiveauSelect.value = filiere?.niveauId || "";
+        el.filiereNiveauHint.textContent = state.niveaux.length
+          ? `تم جلب ${state.niveaux.length} مستوى.`
+          : `لم يتم العثور على مستويات (اختياري).`;
+        openModal(el.filiereModal);
+        setTimeout(() => el.filiereNameInput.focus(), 60);
+      }
+
+      async function handleFiliereSubmit(e) {
+        e.preventDefault();
+        const name = el.filiereNameInput.value.trim();
+        if (!name) {
+          el.filiereErrorBanner.textContent = "يرجى إدخال اسم الشعبة.";
+          el.filiereErrorBanner.classList.remove("hidden");
+          return;
+        }
+
+        const body = { name };
+        const nivVal = toIdValue(el.filiereNiveauSelect.value);
+        if (nivVal !== undefined) body[state.config.filiereParentKey] = nivVal;
+
+        el.filiereErrorBanner.classList.add("hidden");
+        el.filiereSaveBtn.disabled = true;
+        try {
+          if (state.editingFiliere) {
+            await apiFetch(`${state.config.filieresPath}/${encodeURIComponent(state.editingFiliere.id)}`, {
+              method: state.config.updateMethod,
+              body: JSON.stringify(body)
+            });
+            toast("تم تحديث الشعبة بنجاح.", "success");
+          } else {
+            await apiFetch(state.config.filieresPath, {
+              method: "POST",
+              body: JSON.stringify(body)
+            });
+            toast("تمت إضافة الشعبة بنجاح.", "success");
+          }
+          closeModal(el.filiereModal);
+          await loadData();
+        } catch (err) {
+          el.filiereErrorBanner.textContent = `فشل الحفظ: ${err.message}`;
+          el.filiereErrorBanner.classList.remove("hidden");
+        } finally {
+          el.filiereSaveBtn.disabled = false;
+        }
+      }
+
+      /* ================= 2. Matiere CRUD ================= */
+      function openMatiereModal(matiere = null) {
+        state.editingMatiere = matiere;
+        el.matiereErrorBanner.classList.add("hidden");
+        el.matiereModalTitle.innerHTML = matiere
+          ? `<i class="fa-solid fa-pen" style="color:var(--primary);"></i><span>تعديل المادة #${escapeHtml(matiere.id)}</span>`
+          : `<i class="fa-solid fa-book-open" style="color:var(--indigo);"></i><span>إضافة مادة جديدة</span>`;
+
+        el.matiereFiliereSelect.innerHTML =
+          `<option value="">اختر الشعبة...</option>` +
+          state.filieres.map((f) => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.name)} (#${escapeHtml(f.id)})</option>`).join("");
+
+        el.matiereNameInput.value = matiere ? matiere.name : "";
+        el.matiereFiliereSelect.value = matiere
+          ? (matiere.filiereIds[0] || "")
+          : (state.selectedFiliereId || "");
+        el.matiereCoeffInput.value = matiere?.coefficient || "";
+        el.matiereDescInput.value = matiere?.description || "";
+        openModal(el.matiereModal);
+        setTimeout(() => el.matiereNameInput.focus(), 60);
+      }
+
+      async function handleMatiereSubmit(e) {
+        e.preventDefault();
+        const name = el.matiereNameInput.value.trim();
+        const filId = toIdValue(el.matiereFiliereSelect.value);
+        if (!name || filId === undefined) {
+          el.matiereErrorBanner.textContent = "يرجى إدخال اسم المادة واختيار الشعبة.";
+          el.matiereErrorBanner.classList.remove("hidden");
+          return;
+        }
+
+        const body = { name, [state.config.matiereParentKey]: filId };
+        const coeffRaw = el.matiereCoeffInput.value.trim();
+        if (coeffRaw !== "") body.coefficient = Number(coeffRaw);
+        const desc = el.matiereDescInput.value.trim();
+        if (desc) body.description = desc;
+
+        el.matiereErrorBanner.classList.add("hidden");
+        el.matiereSaveBtn.disabled = true;
+        try {
+          if (state.editingMatiere) {
+            await apiFetch(`${state.config.matieresPath}/${encodeURIComponent(state.editingMatiere.id)}`, {
+              method: state.config.updateMethod,
+              body: JSON.stringify(body)
+            });
+            toast("تم تحديث المادة بنجاح.", "success");
+          } else {
+            await apiFetch(state.config.matieresPath, {
+              method: "POST",
+              body: JSON.stringify(body)
+            });
+            toast("تمت إضافة المادة بنجاح.", "success");
+          }
+          closeModal(el.matiereModal);
+          await loadData();
+        } catch (err) {
+          el.matiereErrorBanner.textContent = `فشل الحفظ: ${err.message}`;
+          el.matiereErrorBanner.classList.remove("hidden");
+        } finally {
+          el.matiereSaveBtn.disabled = false;
+        }
+      }
+
+      /* ================= 3. Chapitre Modal (Single / Many / Edit) ================= */
+      function populateChapModalDropdowns(preferredFiliereId, preferredMatiereId) {
+        el.chapFiliereSelect.innerHTML =
+          `<option value="">كل الشعب</option>` +
+          state.filieres.map((f) => `<option value="${escapeHtml(f.id)}">${escapeHtml(f.name)} (#${escapeHtml(f.id)})</option>`).join("");
+        el.chapFiliereSelect.value = preferredFiliereId && getFiliereById(preferredFiliereId) ? preferredFiliereId : "";
+        refreshChapMatiereOptions(preferredMatiereId);
+      }
+
+      function refreshChapMatiereOptions(preferredMatiereId = "") {
+        const fid = el.chapFiliereSelect.value;
+        const mats = getMatieresForFiliere(fid);
+        const prev = preferredMatiereId || el.chapMatiereSelect.value;
+        el.chapMatiereSelect.innerHTML =
+          `<option value="">اختر المادة...</option>` +
+          mats.map((m) => `<option value="${escapeHtml(m.id)}">${escapeHtml(m.name)} (#${escapeHtml(m.id)})</option>`).join("");
+        if (prev && mats.some((m) => m.id === String(prev))) {
+          el.chapMatiereSelect.value = String(prev);
+        } else if (mats.length === 1) {
+          el.chapMatiereSelect.value = mats[0].id;
+        }
+        updateBulkStartOrderDefault();
+        renderBulkPreview();
+      }
+
+      function updateBulkStartOrderDefault() {
+        const mid = el.chapMatiereSelect.value;
+        const existing = getChapitresForMatiere(mid);
+        const maxOrder = existing.reduce((mx, c) => Math.max(mx, c.order ?? 0), 0);
+        const nextOrder = existing.length ? Math.max(maxOrder + 1, existing.length + 1) : 1;
+        el.bulkStartOrder.value = String(nextOrder);
+        if (!state.editingChapitre && !el.singleChapOrder.value) {
+          el.singleChapOrder.placeholder = `مقترح: ${nextOrder}`;
+        }
+      }
+
+      function setChapModalTab(tab) {
+        state.chapModalTab = tab === "bulk" ? "bulk" : "single";
+        el.tabSingleChap.classList.toggle("active", state.chapModalTab === "single");
+        el.tabBulkChap.classList.toggle("active", state.chapModalTab === "bulk");
+        el.singleChapPane.classList.toggle("hidden", state.chapModalTab !== "single");
+        el.bulkChapPane.classList.toggle("hidden", state.chapModalTab !== "bulk");
+        el.retryFailedBulkBtn.classList.add("hidden");
+        el.bulkProgressWrap.classList.add("hidden");
+        updateChapSubmitLabel();
+        if (state.chapModalTab === "bulk") renderBulkPreview();
+      }
+
+      function setBulkSubMode(sub) {
+        state.bulkSubMode = sub === "rows" ? "rows" : "paste";
+        el.bulkSubPasteBtn.classList.toggle("active", state.bulkSubMode === "paste");
+        el.bulkSubRowsBtn.classList.toggle("active", state.bulkSubMode === "rows");
+        el.bulkPasteSubpane.classList.toggle("hidden", state.bulkSubMode !== "paste");
+        el.bulkRowsSubpane.classList.toggle("hidden", state.bulkSubMode !== "rows");
+        if (state.bulkSubMode === "rows") renderDynRows();
+        renderBulkPreview();
+      }
+
+      function openChapitreModal(mode = "single", chapitre = null) {
+        state.editingChapitre = chapitre;
+        state.bulkLastResults = [];
+        el.chapErrorBanner.classList.add("hidden");
+        el.bulkProgressWrap.classList.add("hidden");
+        el.retryFailedBulkBtn.classList.add("hidden");
+
+        if (chapitre) {
+          el.chapitreModalTitleText.textContent = `تعديل الفصل #${chapitre.id}`;
+          el.chapModeTabs.classList.add("hidden");
+          const mat = getMatiereById(chapitre.matiereId);
+          populateChapModalDropdowns(mat?.filiereIds[0] || state.selectedFiliereId, chapitre.matiereId);
+          setChapModalTab("single");
+          el.singleChapName.value = chapitre.name;
+          el.singleChapOrder.value = chapitre.order !== null ? String(chapitre.order) : "";
+          el.singleChapDesc.value = chapitre.description || "";
+        } else {
+          el.chapitreModalTitleText.textContent = mode === "bulk" ? "إضافة عدة فصول دفعة واحدة" : "إضافة فصل جديد";
+          el.chapModeTabs.classList.remove("hidden");
+          populateChapModalDropdowns(state.selectedFiliereId, state.selectedMatiereId);
+          el.singleChapName.value = "";
+          el.singleChapOrder.value = "";
+          el.singleChapDesc.value = "";
+          el.bulkTextarea.value = "";
+          state.bulkRows = [
+            { name: "", order: "", description: "" },
+            { name: "", order: "", description: "" },
+            { name: "", order: "", description: "" }
+          ];
+          setBulkSubMode("paste");
+          setChapModalTab(mode === "bulk" ? "bulk" : "single");
+        }
+
+        openModal(el.chapitreModal);
+        setTimeout(() => {
+          if (state.chapModalTab === "bulk") el.bulkTextarea.focus();
+          else el.singleChapName.focus();
+        }, 60);
+      }
+
+      function cleanLinePrefix(line) {
+        return line
+          .trim()
+          .replace(/^[\s•●▪◦‣–—\-*]+/, "")
+          .replace(/^(?:الفصل|الوحدة|المحور|chapter|chapitre)\s*\d+\s*[:\-–—.]?\s*/i, "")
+          .replace(/^\d+\s*[.):\-–—]\s*/, "")
+          .trim();
+      }
+
+      function buildBulkChapitresPrompt() {
+        const selectedFiliereId = el.chapFiliereSelect.value;
+        const selectedMatiereId = el.chapMatiereSelect.value;
+        const selectedFiliere = selectedFiliereId ? getFiliereById(selectedFiliereId) : null;
+        const selectedMatiere = selectedMatiereId ? getMatiereById(selectedMatiereId) : null;
+        const existing = selectedMatiereId ? getChapitresForMatiere(selectedMatiereId) : [];
+
+        const filieresData = state.filieres.map((f) => {
+          const nivName = f.niveauName || (f.niveauId ? getNiveauById(f.niveauId)?.name : "");
+          return nivName
+            ? `- id: "${f.id}" | الاسم: ${f.name} | المستوى: ${nivName}`
+            : `- id: "${f.id}" | الاسم: ${f.name}`;
+        });
+
+        const matieresData = state.matieres.map((m) => {
+          const fNames = m.filiereIds
+            .map((fid) => {
+              const f = getFiliereById(fid);
+              return f ? `${f.name} (id: "${f.id}")` : `id: "${fid}"`;
+            })
+            .join("، ");
+          return fNames
+            ? `- id: "${m.id}" | الاسم: ${m.name} | الشعب: ${fNames}`
+            : `- id: "${m.id}" | الاسم: ${m.name}`;
+        });
+
+        const exampleMatiereId = selectedMatiereId || "2";
+        const targetLines = [];
+        if (selectedFiliere) {
+          targetLines.push(`- الشعبة المختارة حالياً: ${selectedFiliere.name} (id: "${selectedFiliere.id}")`);
+        }
+        if (selectedMatiere) {
+          targetLines.push(`- المادة المختارة حالياً: ${selectedMatiere.name} (id: "${selectedMatiere.id}")`);
+        }
+        if (existing.length) {
+          targetLines.push(`- الفصول الموجودة مسبقاً في هذه المادة (لا تكررها): ${existing.map((c) => c.name).join("، ")}`);
+        }
+
+        return [
+          `أنت خبير مناهج تعليمية جزائرية (البكالوريا).`,
+          `أعطني قائمة الفصول/الوحدات الدراسية بصيغة JSON فقط اعتماداً على جميع الشعب والمواد التالية.`,
+          ``,
+          `جميع الشعب (Filières):`,
+          filieresData.length ? filieresData.join("\n") : `- (لا توجد شعب محمّلة حالياً)`,
+          ``,
+          `جميع المواد (Matières):`,
+          matieresData.length ? matieresData.join("\n") : `- (لا توجد مواد محمّلة حالياً)`,
+          ...(targetLines.length ? [``, `الهدف الحالي:`, ...targetLines] : []),
+          ``,
+          `شروط الإخراج (مهم جداً):`,
+          `- أرجع كائن JSON واحد صالح فقط بدون أي شرح أو مقدمة أو خاتمة وبدون علامات \`\`\`json.`,
+          `- التزم بهذا الشكل بالضبط ولا تضف أو تحذف أي مفتاح:`,
+          `{`,
+          `  "matiereId": "${exampleMatiereId}",`,
+          `  "chapitres":["text historique"]`,
+          `}`,
+          `- يجب أن تكون قيمة "matiereId" نصاً (String) يطابق أحد معرّفات المواد (id) أعلاه.`,
+          `- يجب أن تكون قيمة "chapitres" مصفوفة نصوص (Array of strings) تحتوي على أسماء الفصول فقط بالترتيب الرسمي للمنهاج.`
+        ].join("\n");
+      }
+
+      function syncMatiereFromPastedJson() {
+        const text = stripCodeFences(el.bulkTextarea.value);
+        if (!text.startsWith("{")) return;
+        try {
+          const parsed = JSON.parse(text);
+          const parentKey = state.config.chapitreParentKey || "matiereId";
+          const rawMid = parsed?.[parentKey] ?? parsed?.matiereId;
+          if (rawMid === undefined || rawMid === null || String(rawMid).trim() === "") return;
+          const mid = String(rawMid).trim();
+          const mat = getMatiereById(mid);
+          if (!mat) return;
+          if (el.chapMatiereSelect.value !== mid) {
+            const curFil = el.chapFiliereSelect.value;
+            if (curFil && !mat.filiereIds.includes(curFil)) {
+              el.chapFiliereSelect.value = mat.filiereIds[0] || "";
+              refreshChapMatiereOptions(mid);
+            } else {
+              el.chapMatiereSelect.value = mid;
+              updateBulkStartOrderDefault();
+            }
+          }
+        } catch {
+          // Ignore incomplete JSON while typing
+        }
+      }
+
+      function parseBulkItems() {
+        const autoOrder = el.bulkAutoOrderChk.checked;
+        const startOrder = Number(el.bulkStartOrder.value) || 1;
+        const stripPrefix = el.bulkStripPrefixChk.checked;
+        const mid = el.chapMatiereSelect.value;
+
+        const existingNames = new Set(getChapitresForMatiere(mid).map((c) => normName(c.name)));
+        const rawItems = [];
+
+        if (state.bulkSubMode === "paste") {
+          const text = stripCodeFences(el.bulkTextarea.value);
+          if (text) {
+            if (text.startsWith("{")) {
+              try {
+                const parsed = JSON.parse(text);
+                const arrKey = state.config.bulkArrayKey || "chapitres";
+                const arr = Array.isArray(parsed?.[arrKey])
+                  ? parsed[arrKey]
+                  : Array.isArray(parsed?.chapitres)
+                    ? parsed.chapitres
+                    : null;
+                if (arr) {
+                  arr.forEach((entry, idx) => {
+                    if (typeof entry === "string" && entry.trim()) {
+                      rawItems.push({
+                        name: entry.trim(),
+                        order: autoOrder ? startOrder + idx : null,
+                        description: ""
+                      });
+                    } else if (entry && typeof entry === "object") {
+                      const n = String(entry.name ?? entry.title ?? entry.nom ?? "").trim();
+                      if (n) {
+                        rawItems.push({
+                          name: n,
+                          order: entry.order !== undefined ? Number(entry.order) : (autoOrder ? startOrder + idx : null),
+                          description: String(entry.description ?? entry.desc ?? "").trim()
+                        });
+                      }
+                    }
+                  });
+                }
+              } catch {
+                text.split(/\r?\n/).forEach((ln) => {
+                  const cleaned = stripPrefix ? cleanLinePrefix(ln) : ln.trim();
+                  if (cleaned) rawItems.push({ name: cleaned, order: null, description: "" });
+                });
+              }
+            } else if (text.startsWith("[")) {
+              try {
+                const parsed = JSON.parse(text);
+                if (Array.isArray(parsed)) {
+                  parsed.forEach((entry, idx) => {
+                    if (typeof entry === "string" && entry.trim()) {
+                      rawItems.push({
+                        name: stripPrefix ? cleanLinePrefix(entry) : entry.trim(),
+                        order: autoOrder ? startOrder + idx : null,
+                        description: ""
+                      });
+                    } else if (entry && typeof entry === "object") {
+                      const n = String(entry.name ?? entry.title ?? entry.nom ?? "").trim();
+                      if (n) {
+                        rawItems.push({
+                          name: n,
+                          order: entry.order !== undefined ? Number(entry.order) : (autoOrder ? startOrder + idx : null),
+                          description: String(entry.description ?? entry.desc ?? "").trim()
+                        });
+                      }
+                    }
+                  });
+                }
+              } catch {
+                // Fall back to line-by-line if JSON is incomplete/invalid
+                text.split(/\r?\n/).forEach((ln) => {
+                  const cleaned = stripPrefix ? cleanLinePrefix(ln) : ln.trim();
+                  if (cleaned) rawItems.push({ name: cleaned, order: null, description: "" });
+                });
+              }
+            } else {
+              text.split(/\r?\n/).forEach((ln) => {
+                const cleaned = stripPrefix ? cleanLinePrefix(ln) : ln.trim();
+                if (cleaned) rawItems.push({ name: cleaned, order: null, description: "" });
+              });
+            }
+          }
+        } else {
+          state.bulkRows.forEach((r) => {
+            const n = String(r.name || "").trim();
+            if (!n) return;
+            const ord = r.order !== "" && r.order !== null && r.order !== undefined ? Number(r.order) : null;
+            rawItems.push({
+              name: n,
+              order: Number.isFinite(ord) ? ord : null,
+              description: String(r.description || "").trim()
+            });
+          });
+        }
+
+        // Tag duplicates (both existing in DB and repeated in batch)
+        const seenBatch = new Set();
+        let nextAuto = startOrder;
+        return rawItems.map((item) => {
+          const key = normName(item.name);
+          const dupDb = existingNames.has(key);
+          const dupBatch = seenBatch.has(key);
+          seenBatch.add(key);
+          const duplicate = dupDb || dupBatch;
+          const dupReason = dupDb ? "موجود مسبقاً" : dupBatch ? "مكرر بالقائمة" : "";
+          const skip = el.bulkSkipDupChk.checked && duplicate;
+          const assignedOrder = item.order !== null ? item.order : (autoOrder && !skip ? nextAuto++ : null);
+          return {
+            name: item.name,
+            order: assignedOrder,
+            description: item.description,
+            duplicate,
+            dupReason,
+            skip
+          };
+        });
+      }
+
+      function renderDynRows() {
+        el.dynRowsContainer.innerHTML = state.bulkRows.map((r, i) => `
+          <div class="dyn-row" data-row-idx="${i}">
+            <input class="control" type="number" min="0" step="1" dir="ltr" data-row-field="order" value="${escapeHtml(r.order)}" placeholder="${i + (Number(el.bulkStartOrder.value) || 1)}" title="الترتيب" />
+            <input class="control" type="text" data-row-field="name" value="${escapeHtml(r.name)}" placeholder="اسم الفصل رقم ${i + 1}" />
+            <input class="control dyn-desc" type="text" data-row-field="description" value="${escapeHtml(r.description)}" placeholder="وصف (اختياري)" />
+            <button class="act-btn del" type="button" data-del-row="${i}" title="حذف الصف"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+        `).join("");
+      }
+
+      function renderBulkPreview(statusMap = null) {
+        const items = parseBulkItems();
+        const ready = items.filter((i) => !i.skip);
+        const dups = items.filter((i) => i.duplicate);
+
+        el.bulkPreviewStats.textContent = `المعاينة: ${formatNum(ready.length)} فصل جاهز للإضافة${items.length !== ready.length ? ` (سيُتجاهل ${formatNum(items.length - ready.length)})` : ""}`;
+        el.bulkDupWarning.classList.toggle("hidden", dups.length === 0);
+        el.bulkDupWarning.textContent = `${formatNum(dups.length)} مكرر`;
+
+        if (!items.length) {
+          el.bulkPreviewList.innerHTML = `<div class="field-hint" style="padding:10px;text-align:center;">أدخل الفصول أعلاه لمعاينتها قبل الإرسال.</div>`;
+        } else {
+          el.bulkPreviewList.innerHTML = items.map((item, idx) => {
+            const st = statusMap ? statusMap[idx] : null;
+            const cls = st?.state === "ok" ? "is-ok" : st?.state === "err" ? "is-err" : item.duplicate ? "is-dup" : "";
+            const badge = st?.state === "ok"
+              ? `<span class="badge badge-success"><i class="fa-solid fa-check"></i> تم</span>`
+              : st?.state === "err"
+                ? `<span class="badge badge-danger" title="${escapeHtml(st.msg || "")}"><i class="fa-solid fa-xmark"></i> فشل</span>`
+                : st?.state === "pending"
+                  ? `<span class="badge badge-navy"><i class="fa-solid fa-spinner fa-spin"></i> جاري...</span>`
+                  : item.duplicate
+                    ? `<span class="badge badge-warning">${escapeHtml(item.dupReason)}${item.skip ? " (تخطّي)" : ""}</span>`
+                    : `<span class="badge badge-primary">جاهز</span>`;
+            return `
+              <div class="preview-item ${cls}">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                  <span class="order-pill">${item.order !== null ? escapeHtml(item.order) : "—"}</span>
+                  <div style="min-width:0;">
+                    <div style="font-weight:700;color:var(--navy);word-break:break-word;">${escapeHtml(item.name)}</div>
+                    ${item.description ? `<div class="field-hint">${escapeHtml(item.description)}</div>` : ""}
+                    ${st?.state === "err" && st.msg ? `<div style="font-size:11px;color:var(--danger);font-weight:700;">${escapeHtml(st.msg)}</div>` : ""}
+                  </div>
+                </div>
+                ${badge}
+              </div>
+            `;
+          }).join("");
+        }
+
+        updateChapSubmitLabel(ready.length);
+      }
+
+      function updateChapSubmitLabel(readyCount = null) {
+        if (state.editingChapitre) {
+          el.chapSubmitBtnText.textContent = "حفظ التعديلات";
+          return;
+        }
+        if (state.chapModalTab === "single") {
+          el.chapSubmitBtnText.textContent = "إضافة الفصل";
+        } else {
+          const cnt = readyCount !== null ? readyCount : parseBulkItems().filter((i) => !i.skip).length;
+          el.chapSubmitBtnText.textContent = cnt ? `إضافة ${formatNum(cnt)} فصل` : "إضافة الفصول";
+        }
+      }
+
+      function buildChapitrePayload(item, matiereId) {
+        const body = {
+          [state.config.chapitreNameKey]: item.name,
+          [state.config.chapitreParentKey]: toIdValue(matiereId)
+        };
+        if (item.order !== null && item.order !== undefined && Number.isFinite(Number(item.order))) {
+          body.order = Number(item.order);
+        }
+        if (item.description) body.description = item.description;
+        return body;
+      }
+
+      async function runBulkSubmission(itemsToSend, matiereId) {
+        state.bulkRunning = true;
+        el.chapSubmitBtn.disabled = true;
+        el.chapCancelBtn.disabled = true;
+        el.chapitreModalCloseBtn.disabled = true;
+        el.retryFailedBulkBtn.classList.add("hidden");
+        el.chapErrorBanner.classList.add("hidden");
+        el.bulkProgressWrap.classList.remove("hidden");
+        el.bulkProgressSummary.textContent = "";
+
+        let okCount = 0;
+        const failedItems = [];
+
+        el.bulkProgressLabel.textContent = `جاري إرسال ${itemsToSend.length} فصل دفعة واحدة...`;
+        el.bulkProgressPct.textContent = "50%";
+        el.bulkProgressFill.style.width = "50%";
+
+        const batchBody = state.config.bulkShape === "array"
+          ? itemsToSend.map((it) => buildChapitrePayload(it, matiereId))
+          : {
+              [state.config.chapitreParentKey || "matiereId"]: String(matiereId),
+              [state.config.bulkArrayKey || "chapitres"]: itemsToSend.map((it) => it.name)
+            };
+
+        try {
+          await apiFetch(state.config.chapitresBulkPath, {
+            method: "POST",
+            body: JSON.stringify(batchBody)
+          });
+          okCount = itemsToSend.length;
+          el.bulkProgressFill.style.width = "100%";
+          el.bulkProgressPct.textContent = "100%";
+          el.bulkProgressLabel.textContent = "اكتملت الإضافة الجماعية بنجاح";
+          el.bulkProgressSummary.textContent = `تمت إضافة ${okCount} فصل.`;
+          toast(`تمت إضافة ${okCount} فصل بنجاح.`, "success");
+        } catch (err) {
+          el.bulkProgressFill.style.width = "100%";
+          el.bulkProgressPct.textContent = "خطأ";
+          el.bulkProgressLabel.textContent = "فشل الطلب الجماعي";
+          el.chapErrorBanner.textContent = `فشل الطلب الجماعي: ${err.message}. يمكنك التحقق من الإعدادات.`;
+          el.chapErrorBanner.classList.remove("hidden");
+          failedItems.push(...itemsToSend);
+        }
+
+        state.bulkLastResults = failedItems;
+        state.bulkRunning = false;
+        el.chapSubmitBtn.disabled = false;
+        el.chapCancelBtn.disabled = false;
+        el.chapitreModalCloseBtn.disabled = false;
+
+        await loadData();
+
+        if (failedItems.length === 0) {
+          closeModal(el.chapitreModal);
+        } else {
+          el.retryFailedBulkBtn.classList.remove("hidden");
+        }
+      }
+
+      async function handleChapitreSubmit(e) {
+        e.preventDefault();
+        const matiereId = el.chapMatiereSelect.value;
+        if (!matiereId) {
+          el.chapErrorBanner.textContent = "يرجى اختيار المادة المستهدفة أولاً.";
+          el.chapErrorBanner.classList.remove("hidden");
+          return;
+        }
+
+        if (state.editingChapitre || state.chapModalTab === "single") {
+          const name = el.singleChapName.value.trim();
+          if (!name) {
+            el.chapErrorBanner.textContent = "يرجى إدخال اسم الفصل.";
+            el.chapErrorBanner.classList.remove("hidden");
+            return;
+          }
+          const ordVal = el.singleChapOrder.value.trim();
+          const item = {
+            name,
+            order: ordVal !== "" ? Number(ordVal) : null,
+            description: el.singleChapDesc.value.trim()
+          };
+          const payload = buildChapitrePayload(item, matiereId);
+
+          el.chapErrorBanner.classList.add("hidden");
+          el.chapSubmitBtn.disabled = true;
+          try {
+            if (state.editingChapitre) {
+              await apiFetch(`${state.config.chapitresPath}/${encodeURIComponent(state.editingChapitre.id)}`, {
+                method: state.config.updateMethod,
+                body: JSON.stringify(payload)
+              });
+              toast("تم تحديث الفصل بنجاح.", "success");
+            } else {
+              await apiFetch(state.config.chapitresPath, {
+                method: "POST",
+                body: JSON.stringify(payload)
+              });
+              toast("تمت إضافة الفصل بنجاح.", "success");
+            }
+            closeModal(el.chapitreModal);
+            await loadData();
+          } catch (err) {
+            el.chapErrorBanner.textContent = `فشل الحفظ: ${err.message}`;
+            el.chapErrorBanner.classList.remove("hidden");
+          } finally {
+            el.chapSubmitBtn.disabled = false;
+          }
+          return;
+        }
+
+        // Bulk mode
+        const parsed = parseBulkItems();
+        const toSend = parsed
+          .map((item, idx) => ({ ...item, _previewIdx: idx }))
+          .filter((item) => !item.skip);
+
+        if (!toSend.length) {
+          el.chapErrorBanner.textContent = "لا توجد فصول صالحة للإضافة (تحقق من النص أو من خيار تجاهل المكرر).";
+          el.chapErrorBanner.classList.remove("hidden");
+          return;
+        }
+
+        await runBulkSubmission(toSend, matiereId);
+      }
+
+      /* ================= 4. Delete Confirmation ================= */
+      function promptDelete({ title, message, note = "", execute }) {
+        state.pendingConfirm = execute;
+        el.confirmTitle.innerHTML = `<i class="fa-solid fa-trash" style="color:var(--danger);"></i><span>${escapeHtml(title)}</span>`;
+        el.confirmMessage.textContent = message;
+        el.confirmNote.textContent = note;
+        el.confirmNote.classList.toggle("hidden", !note);
+        openModal(el.confirmModal);
+      }
+
+      async function executeBulkDeleteSelected() {
+        const ids = Array.from(state.selectedChapIds);
+        if (!ids.length) return;
+        let ok = 0;
+        let fail = 0;
+        for (const id of ids) {
+          try {
+            await apiFetch(`${state.config.chapitresPath}/${encodeURIComponent(id)}`, { method: "DELETE" });
+            ok++;
+            state.selectedChapIds.delete(id);
+          } catch {
+            fail++;
+          }
+        }
+        if (ok && !fail) toast(`تم حذف ${ok} فصل بنجاح.`, "success");
+        else if (ok && fail) toast(`تم حذف ${ok} فصل وفشل ${fail}.`, "warning");
+        else toast(`فشل حذف الفصول المحددة.`, "error");
+        await loadData();
+      }
+
+      /* ================= 5. Settings Modal ================= */
+      function openSettingsModal() {
+        el.cfgBaseUrl.value = state.baseUrl;
+        el.cfgToken.value = getToken();
+        el.cfgFilieresPath.value = state.config.filieresPath;
+        el.cfgMatieresPath.value = state.config.matieresPath;
+        el.cfgChapitresPath.value = state.config.chapitresPath;
+        el.cfgBulkPath.value = state.config.chapitresBulkPath;
+        el.cfgNiveauxPath.value = state.config.niveauxPath;
+        el.cfgUpdateMethod.value = state.config.updateMethod;
+        el.cfgFiliereParentKey.value = state.config.filiereParentKey;
+        el.cfgMatiereParentKey.value = state.config.matiereParentKey;
+        el.cfgChapParentKey.value = state.config.chapitreParentKey;
+        el.cfgChapNameKey.value = state.config.chapitreNameKey;
+        el.cfgBulkShape.value = state.config.bulkShape;
+        el.cfgBulkArrayKey.value = state.config.bulkArrayKey;
+        openModal(el.settingsModal);
+      }
+
+      /* ================= Events ================= */
+      function bindEvents() {
+        el.settingsBtn.addEventListener("click", openSettingsModal);
+        el.authAlertBtn.addEventListener("click", openSettingsModal);
+        el.errorSettingsBtn.addEventListener("click", openSettingsModal);
+        el.refreshBtn.addEventListener("click", loadData);
+        el.retryBtn.addEventListener("click", loadData);
+
+        el.topAddSingleBtn.addEventListener("click", () => openChapitreModal("single"));
+        el.topAddBulkBtn.addEventListener("click", () => openChapitreModal("bulk"));
+        el.heroAddSingleBtn.addEventListener("click", () => openChapitreModal("single"));
+        el.heroAddBulkBtn.addEventListener("click", () => openChapitreModal("bulk"));
+        el.addSingleChapBtn.addEventListener("click", () => openChapitreModal("single"));
+        el.addBulkChapBtn.addEventListener("click", () => openChapitreModal("bulk"));
+
+        el.addFiliereBtn.addEventListener("click", () => openFiliereModal(null));
+        el.quickAddFiliereBtn.addEventListener("click", () => openFiliereModal(null));
+        el.addMatiereBtn.addEventListener("click", () => openMatiereModal(null));
+        el.quickAddMatiereBtn.addEventListener("click", () => openMatiereModal(null));
+
+        el.modeCascadeBtn.addEventListener("click", () => {
+          state.viewMode = "cascade";
+          localStorage.setItem(VIEW_KEY, "cascade");
+          render();
+        });
+        el.modeTableBtn.addEventListener("click", () => {
+          state.viewMode = "table";
+          localStorage.setItem(VIEW_KEY, "table");
+          render();
+        });
+
+        // Cascade search inputs
+        el.filiereSearch.addEventListener("input", renderCascade);
+        el.matiereSearch.addEventListener("input", renderCascade);
+        el.chapitreSearch.addEventListener("input", renderCascade);
+
+        // Cascade list delegation
+        el.filieresList.addEventListener("click", (e) => {
+          const editBtn = e.target.closest("[data-edit-filiere]");
+          if (editBtn) {
+            e.stopPropagation();
+            const f = getFiliereById(editBtn.dataset.editFiliere);
+            if (f) openFiliereModal(f);
+            return;
+          }
+          const delBtn = e.target.closest("[data-del-filiere]");
+          if (delBtn) {
+            e.stopPropagation();
+            const f = getFiliereById(delBtn.dataset.delFiliere);
+            if (!f) return;
+            const linked = getMatieresForFiliere(f.id).length;
+            promptDelete({
+              title: "حذف الشعبة",
+              message: `هل تريد حذف شعبة «${f.name}» (#${f.id})؟`,
+              note: linked ? `تنبيه: توجد ${linked} مادة مرتبطة بهذه الشعبة.` : "",
+              execute: async () => {
+                await apiFetch(`${state.config.filieresPath}/${encodeURIComponent(f.id)}`, { method: "DELETE" });
+                toast("تم حذف الشعبة.", "success");
+                await loadData();
+              }
+            });
+            return;
+          }
+          const row = e.target.closest("[data-select-filiere]");
+          if (row) {
+            state.selectedFiliereId = row.dataset.selectFiliere;
+            if (state.selectedMatiereId && state.selectedFiliereId) {
+              const valid = getMatieresForFiliere(state.selectedFiliereId).some((m) => m.id === state.selectedMatiereId);
+              if (!valid) state.selectedMatiereId = "";
+            }
+            renderCascade();
+          }
+        });
+
+        el.matieresList.addEventListener("click", (e) => {
+          const editBtn = e.target.closest("[data-edit-matiere]");
+          if (editBtn) {
+            e.stopPropagation();
+            const m = getMatiereById(editBtn.dataset.editMatiere);
+            if (m) openMatiereModal(m);
+            return;
+          }
+          const delBtn = e.target.closest("[data-del-matiere]");
+          if (delBtn) {
+            e.stopPropagation();
+            const m = getMatiereById(delBtn.dataset.delMatiere);
+            if (!m) return;
+            const linked = getChapitresForMatiere(m.id).length;
+            promptDelete({
+              title: "حذف المادة",
+              message: `هل تريد حذف مادة «${m.name}» (#${m.id})؟`,
+              note: linked ? `تنبيه: يوجد ${linked} فصل مرتبط بهذه المادة.` : "",
+              execute: async () => {
+                await apiFetch(`${state.config.matieresPath}/${encodeURIComponent(m.id)}`, { method: "DELETE" });
+                toast("تم حذف المادة.", "success");
+                await loadData();
+              }
+            });
+            return;
+          }
+          const row = e.target.closest("[data-select-matiere]");
+          if (row) {
+            state.selectedMatiereId = row.dataset.selectMatiere;
+            renderCascade();
+          }
+        });
+
+        async function handleChapitreActionClick(e) {
+          if (e.target.closest("[data-open-single]")) { openChapitreModal("single"); return; }
+          if (e.target.closest("[data-open-bulk]")) { openChapitreModal("bulk"); return; }
+
+          const chk = e.target.closest("[data-check-chap]");
+          if (chk) {
+            const id = chk.dataset.checkChap;
+            if (chk.checked) state.selectedChapIds.add(id);
+            else state.selectedChapIds.delete(id);
+            render();
+            return;
+          }
+
+          const copyBtn = e.target.closest("[data-copy-id]");
+          if (copyBtn) {
+            try {
+              await navigator.clipboard.writeText(copyBtn.dataset.copyId);
+              toast(`تم نسخ المعرّف #${copyBtn.dataset.copyId}.`, "success");
+            } catch {
+              toast("تعذر النسخ التلقائي.", "warning");
+            }
+            return;
+          }
+
+          const editBtn = e.target.closest("[data-edit-chap]");
+          if (editBtn) {
+            const c = getChapitreById(editBtn.dataset.editChap);
+            if (c) openChapitreModal("single", c);
+            return;
+          }
+
+          const delBtn = e.target.closest("[data-del-chap]");
+          if (delBtn) {
+            const c = getChapitreById(delBtn.dataset.delChap);
+            if (!c) return;
+            promptDelete({
+              title: "حذف الفصل",
+              message: `هل تريد حذف فصل «${c.name}» (#${c.id})؟`,
+              execute: async () => {
+                await apiFetch(`${state.config.chapitresPath}/${encodeURIComponent(c.id)}`, { method: "DELETE" });
+                state.selectedChapIds.delete(c.id);
+                toast("تم حذف الفصل.", "success");
+                await loadData();
+              }
+            });
+          }
+        }
+
+        el.chapitresList.addEventListener("click", handleChapitreActionClick);
+        el.chapitresTableBody.addEventListener("click", handleChapitreActionClick);
+
+        el.selectAllCascadeChaps.addEventListener("change", () => {
+          const { chapitres } = getFilteredCascadeData();
+          if (el.selectAllCascadeChaps.checked) chapitres.forEach((c) => state.selectedChapIds.add(c.id));
+          else chapitres.forEach((c) => state.selectedChapIds.delete(c.id));
+          renderCascade();
+        });
+
+        el.cascadeClearSelBtn.addEventListener("click", () => {
+          state.selectedChapIds.clear();
+          render();
+        });
+
+        function confirmBulkDelete() {
+          const count = state.selectedChapIds.size;
+          if (!count) return;
+          promptDelete({
+            title: "حذف عدة فصول",
+            message: `هل أنت متأكد من حذف ${formatNum(count)} فصل محدد؟`,
+            note: `سيتم حذف الفصول المحددة نهائياً.`,
+            execute: executeBulkDeleteSelected
+          });
+        }
+
+        el.cascadeBulkDeleteBtn.addEventListener("click", confirmBulkDelete);
+        el.tableBulkDeleteBtn.addEventListener("click", confirmBulkDelete);
+
+        // Table filters
+        el.tableSearch.addEventListener("input", () => { state.page = 1; renderTable(); });
+        el.tableFilterFiliere.addEventListener("change", () => {
+          syncTableMatiereFilter();
+          state.page = 1;
+          renderTable();
+        });
+        el.tableFilterMatiere.addEventListener("change", () => { state.page = 1; renderTable(); });
+        el.tableSort.addEventListener("change", () => { state.page = 1; renderTable(); });
+        el.tableResetBtn.addEventListener("click", () => {
+          el.tableSearch.value = "";
+          el.tableFilterFiliere.value = "";
+          syncTableMatiereFilter();
+          el.tableFilterMatiere.value = "";
+          el.tableSort.value = "order_asc";
+          state.page = 1;
+          renderTable();
+        });
+
+        el.selectAllTableChaps.addEventListener("change", () => {
+          const list = getFilteredTableChapitres();
+          const perPage = state.perPage === "all" ? list.length : Number(state.perPage);
+          const start = (state.page - 1) * perPage;
+          const pageItems = list.slice(start, start + perPage);
+          if (el.selectAllTableChaps.checked) pageItems.forEach((c) => state.selectedChapIds.add(c.id));
+          else pageItems.forEach((c) => state.selectedChapIds.delete(c.id));
+          renderTable();
+        });
+
+        el.perPageSelect.addEventListener("change", () => {
+          state.perPage = el.perPageSelect.value === "all" ? "all" : Number(el.perPageSelect.value);
+          state.page = 1;
+          renderTable();
+        });
+
+        el.prevPageBtn.addEventListener("click", () => {
+          if (state.page > 1) { state.page--; renderTable(); window.scrollTo({ top: 0, behavior: "smooth" }); }
+        });
+        el.nextPageBtn.addEventListener("click", () => {
+          state.page++;
+          renderTable();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+        // Forms
+        el.filiereForm.addEventListener("submit", handleFiliereSubmit);
+        el.matiereForm.addEventListener("submit", handleMatiereSubmit);
+        el.chapitreForm.addEventListener("submit", handleChapitreSubmit);
+
+        // Chapitre modal controls
+        el.tabSingleChap.addEventListener("click", () => setChapModalTab("single"));
+        el.tabBulkChap.addEventListener("click", () => setChapModalTab("bulk"));
+        el.chapFiliereSelect.addEventListener("change", () => refreshChapMatiereOptions(""));
+        el.chapMatiereSelect.addEventListener("change", () => {
+          updateBulkStartOrderDefault();
+          renderBulkPreview();
+        });
+
+        el.bulkSubPasteBtn.addEventListener("click", () => setBulkSubMode("paste"));
+        el.bulkSubRowsBtn.addEventListener("click", () => setBulkSubMode("rows"));
+        el.bulkTextarea.addEventListener("input", () => {
+          syncMatiereFromPastedJson();
+          renderBulkPreview();
+        });
+        el.bulkStripPrefixChk.addEventListener("change", () => renderBulkPreview());
+        el.bulkAutoOrderChk.addEventListener("change", () => renderBulkPreview());
+        el.bulkSkipDupChk.addEventListener("change", () => renderBulkPreview());
+        el.bulkStartOrder.addEventListener("input", () => renderBulkPreview());
+
+        let copyPromptTimer = null;
+        el.bulkCopyPromptBtn.addEventListener("click", async () => {
+          const prompt = buildBulkChapitresPrompt();
+          let copied = false;
+          try {
+            await navigator.clipboard.writeText(prompt);
+            copied = true;
+          } catch {
+            try {
+              const ta = document.createElement("textarea");
+              ta.value = prompt;
+              ta.style.position = "fixed";
+              ta.style.opacity = "0";
+              document.body.appendChild(ta);
+              ta.select();
+              copied = document.execCommand("copy");
+              ta.remove();
+            } catch {
+              copied = false;
+            }
+          }
+
+          if (copied) {
+            toast("تم نسخ الـ Prompt (يتضمن جميع الشعب والمواد) — الصق كائن JSON هنا.", "success");
+            el.bulkCopyPromptBtn.classList.add("copied");
+            el.bulkCopyPromptBtn.innerHTML = `<i class="fa-solid fa-check"></i> تم النسخ`;
+            clearTimeout(copyPromptTimer);
+            copyPromptTimer = setTimeout(() => {
+              el.bulkCopyPromptBtn.classList.remove("copied");
+              el.bulkCopyPromptBtn.innerHTML = `<i class="fa-solid fa-copy"></i> نسخ Prompt للـ AI`;
+            }, 1600);
+          } else {
+            toast("تعذر النسخ التلقائي.", "warning");
+          }
+        });
+
+        el.bulkCleanBtn.addEventListener("click", () => {
+          const lines = el.bulkTextarea.value.split(/\r?\n/).map(cleanLinePrefix).filter(Boolean);
+          el.bulkTextarea.value = lines.join("\n");
+          renderBulkPreview();
+          toast(`تم تنظيف ${lines.length} سطر.`, "info");
+        });
+
+        el.bulkClearTextBtn.addEventListener("click", () => {
+          el.bulkTextarea.value = "";
+          renderBulkPreview();
+        });
+
+        el.bulkToRowsBtn.addEventListener("click", () => {
+          const items = parseBulkItems().filter((i) => !i.skip);
+          if (!items.length) {
+            toast("أدخل أسطر فصول أولاً قبل التحويل.", "warning");
+            return;
+          }
+          state.bulkRows = items.map((i) => ({
+            name: i.name,
+            order: i.order !== null ? String(i.order) : "",
+            description: i.description || ""
+          }));
+          setBulkSubMode("rows");
+          toast(`تم تحويل ${items.length} فصل إلى صفوف تفصيلية.`, "success");
+        });
+
+        el.dynRowsContainer.addEventListener("input", (e) => {
+          const rowEl = e.target.closest("[data-row-idx]");
+          const field = e.target.dataset.rowField;
+          if (!rowEl || !field) return;
+          const idx = Number(rowEl.dataset.rowIdx);
+          if (state.bulkRows[idx]) {
+            state.bulkRows[idx][field] = e.target.value;
+            renderBulkPreview();
+          }
+        });
+
+        el.dynRowsContainer.addEventListener("click", (e) => {
+          const del = e.target.closest("[data-del-row]");
+          if (!del) return;
+          const idx = Number(del.dataset.delRow);
+          state.bulkRows.splice(idx, 1);
+          if (!state.bulkRows.length) state.bulkRows.push({ name: "", order: "", description: "" });
+          renderDynRows();
+          renderBulkPreview();
+        });
+
+        el.addDynRowBtn.addEventListener("click", () => {
+          state.bulkRows.push({ name: "", order: "", description: "" });
+          renderDynRows();
+        });
+
+        el.add5DynRowsBtn.addEventListener("click", () => {
+          for (let i = 0; i < 5; i++) state.bulkRows.push({ name: "", order: "", description: "" });
+          renderDynRows();
+        });
+
+        el.retryFailedBulkBtn.addEventListener("click", async () => {
+          const matId = el.chapMatiereSelect.value;
+          if (!matId || !state.bulkLastResults.length) return;
+          await runBulkSubmission(state.bulkLastResults, matId);
+        });
+
+        // Confirm execution
+        el.confirmExecuteBtn.addEventListener("click", async () => {
+          if (!state.pendingConfirm) return;
+          const fn = state.pendingConfirm;
+          const orig = el.confirmExecuteBtn.textContent;
+          el.confirmExecuteBtn.disabled = true;
+          el.confirmExecuteBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> جاري التنفيذ...`;
+          try {
+            await fn();
+            closeModal(el.confirmModal);
+            state.pendingConfirm = null;
+          } catch (err) {
+            toast(`فشلت العملية: ${err.message}`, "error");
+          } finally {
+            el.confirmExecuteBtn.disabled = false;
+            el.confirmExecuteBtn.textContent = orig;
+          }
+        });
+
+        // Settings
+        el.resetCfgBtn.addEventListener("click", () => {
+          el.cfgFilieresPath.value = DEFAULT_CONFIG.filieresPath;
+          el.cfgMatieresPath.value = DEFAULT_CONFIG.matieresPath;
+          el.cfgChapitresPath.value = DEFAULT_CONFIG.chapitresPath;
+          el.cfgBulkPath.value = DEFAULT_CONFIG.chapitresBulkPath;
+          el.cfgNiveauxPath.value = DEFAULT_CONFIG.niveauxPath;
+          el.cfgUpdateMethod.value = DEFAULT_CONFIG.updateMethod;
+          el.cfgFiliereParentKey.value = DEFAULT_CONFIG.filiereParentKey;
+          el.cfgMatiereParentKey.value = DEFAULT_CONFIG.matiereParentKey;
+          el.cfgChapParentKey.value = DEFAULT_CONFIG.chapitreParentKey;
+          el.cfgChapNameKey.value = DEFAULT_CONFIG.chapitreNameKey;
+          el.cfgBulkShape.value = DEFAULT_CONFIG.bulkShape;
+          el.cfgBulkArrayKey.value = DEFAULT_CONFIG.bulkArrayKey;
+        });
+
+        el.settingsForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const base = el.cfgBaseUrl.value.trim().replace(/\/+$/, "");
+          const token = el.cfgToken.value.trim().replace(/^Bearer\s+/i, "");
+
+          if (base) {
+            state.baseUrl = base;
+            localStorage.setItem("wa_base_url", base);
+            localStorage.setItem("wa_ads_base_url", base);
+            localStorage.setItem("walid_api_base_url", base);
+          }
+          if (token) {
+            localStorage.setItem("wa_token", token);
+            localStorage.setItem("wa_ads_token", token);
+            localStorage.setItem("walid_admin_token", token);
+          } else {
+            TOKEN_KEYS.forEach((k) => localStorage.removeItem(k));
+          }
+
+          state.config = {
+            filieresPath: normalizeKey(el.cfgFilieresPath.value) || DEFAULT_CONFIG.filieresPath,
+            matieresPath: normalizeKey(el.cfgMatieresPath.value) || DEFAULT_CONFIG.matieresPath,
+            chapitresPath: normalizeKey(el.cfgChapitresPath.value) || DEFAULT_CONFIG.chapitresPath,
+            chapitresBulkPath: normalizeKey(el.cfgBulkPath.value) || DEFAULT_CONFIG.chapitresBulkPath,
+            niveauxPath: normalizeKey(el.cfgNiveauxPath.value) || DEFAULT_CONFIG.niveauxPath,
+            updateMethod: el.cfgUpdateMethod.value === "PUT" ? "PUT" : "PATCH",
+            filiereParentKey: el.cfgFiliereParentKey.value.trim() || DEFAULT_CONFIG.filiereParentKey,
+            matiereParentKey: el.cfgMatiereParentKey.value.trim() || DEFAULT_CONFIG.matiereParentKey,
+            chapitreParentKey: el.cfgChapParentKey.value.trim() || DEFAULT_CONFIG.chapitreParentKey,
+            chapitreNameKey: el.cfgChapNameKey.value === "title" ? "title" : "name",
+            bulkShape: el.cfgBulkShape.value === "array" ? "array" : "wrapped",
+            bulkArrayKey: el.cfgBulkArrayKey.value.trim() || DEFAULT_CONFIG.bulkArrayKey
+          };
+          saveConfig(state.config);
+          closeModal(el.settingsModal);
+          toast("تم حفظ الإعدادات وإعادة تحميل البيانات.", "success");
+          loadData();
+        });
+
+        // Close modal bindings
+        document.querySelectorAll("[data-close]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const target = document.getElementById(btn.dataset.close);
+            if (target) closeModal(target);
+          });
+        });
+
+        document.querySelectorAll(".modal-backdrop").forEach((bd) => {
+          bd.addEventListener("click", (e) => {
+            if (e.target === bd) closeModal(bd);
+          });
+        });
+
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+          const openModals = Array.from(document.querySelectorAll(".modal-backdrop.open"));
+          if (openModals.length) closeModal(openModals[openModals.length - 1]);
+        });
+      }
+
+      bindEvents();
+      loadData();
+    })();
+  </script>
+</body>
+</html>
